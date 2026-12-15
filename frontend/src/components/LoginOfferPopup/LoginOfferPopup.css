@@ -1,0 +1,108 @@
+/* Sits above page content but below the mobile menu / checkout modals. */
+.lo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(7, 26, 47, 0.6);
+  animation: lo-fade 0.25s ease;
+}
+
+.lo-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  padding: 30px 22px calc(24px + env(safe-area-inset-bottom, 0px));
+  border-radius: 20px 20px 0 0;
+  background: var(--c-ivory);
+  border-top: 4px solid var(--c-gold);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: lo-rise 0.3s ease;
+}
+
+.lo-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--c-ink);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.lo-icon {
+  align-self: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--c-navy);
+  color: var(--c-gold-light);
+  font-size: 26px;
+  animation: lo-bob 2.4s ease-in-out infinite;
+}
+
+.lo-eyebrow {
+  margin: 4px 0 0;
+  color: var(--c-gold-ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.lo-modal h2 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--c-ink);
+}
+
+.lo-modal h2 strong { color: var(--c-gold-ink); }
+
+.lo-text {
+  margin: 0;
+  color: var(--c-ink-soft);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.lo-note {
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 13px;
+}
+
+.lo-btn {
+  min-height: 48px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lo-btn-gold { margin-top: 6px; background: var(--c-gold); color: var(--c-navy); }
+.lo-btn-gold:hover { background: var(--c-gold-light); }
+.lo-btn-ghost { background: transparent; color: var(--c-muted); font-weight: 600; font-size: 14px; }
+
+@keyframes lo-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lo-rise { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lo-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+@media (min-width: 640px) {
+  .lo-overlay { align-items: center; }
+  .lo-modal { border-radius: 20px; padding-bottom: 24px; }
+}

@@ -1,0 +1,338 @@
+/* Customer login / sign-up. Colours come from the brand tokens in index.css.
+   Desktop: navy brand panel on the left, ivory form panel on the right.
+   Mobile: the same two stacked. */
+.auth-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  background: var(--c-ivory);
+  font-family: Mulish, "Inter", sans-serif;
+}
+
+/* ------------------------------------------------------------ brand panel */
+.auth-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 28px 20px 52px;
+  color: #fff;
+  background: radial-gradient(circle at 20% 0%, rgba(201, 162, 39, 0.16), transparent 55%),
+    linear-gradient(160deg, var(--c-navy) 0%, var(--c-navy-2) 100%);
+}
+.auth-brand-logo img {
+  display: block;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+.auth-brand h1 {
+  margin: 4px 0 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--c-gold-light);
+}
+.auth-brand-lead {
+  max-width: 420px;
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.85);
+}
+.auth-benefits {
+  display: none; /* shown from the desktop breakpoint */
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  max-width: 420px;
+  gap: 18px;
+  text-align: left;
+}
+.auth-benefits li {
+  display: grid;
+  gap: 2px;
+  padding-left: 18px;
+  border-left: 2px solid var(--c-gold);
+}
+.auth-benefits strong {
+  font-size: 15px;
+  color: var(--c-gold-light);
+}
+.auth-benefits span {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ------------------------------------------------------------- form panel */
+.auth-panel {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0 16px 40px;
+}
+.customer-login-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin-top: -28px; /* overlaps the brand panel on mobile */
+  padding: 28px 22px 26px;
+  background: #fff;
+  border: 1px solid var(--c-line-soft);
+  border-radius: 18px;
+  box-shadow: 0 18px 46px rgba(7, 26, 47, 0.14);
+}
+.auth-back {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-aqua-ink);
+  text-decoration: none;
+}
+.auth-back:hover {
+  text-decoration: underline;
+}
+
+.customer-login-logo h2 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--c-navy);
+}
+.customer-login-logo p {
+  margin: 6px 0 20px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--c-muted);
+}
+
+/* Login / Create account switch */
+.auth-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  background: var(--c-ivory-2);
+}
+.auth-tab {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--c-ink-soft);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.auth-tab.is-active {
+  background: var(--c-navy);
+  color: var(--c-gold-light);
+}
+.auth-tab:focus-visible {
+  outline: 2px solid var(--c-aqua);
+  outline-offset: 2px;
+}
+
+.customer-error-alert {
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border-radius: 9px;
+  background: #fdecea;
+  border: 1px solid #f3b8b2;
+  color: #8a1c13;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Fields (also used by the OTP step) */
+.customer-login-form .form-group {
+  margin-bottom: 16px;
+}
+.customer-login-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+.customer-login-form input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid #cfc7ad;
+  background: #fff;
+  color: var(--c-ink);
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.customer-login-form input:focus {
+  border-color: var(--c-aqua);
+  box-shadow: 0 0 0 3px rgba(0, 127, 158, 0.18);
+}
+.customer-login-form input::placeholder {
+  color: var(--c-muted-light);
+}
+.form-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--c-muted);
+}
+
+.auth-password {
+  position: relative;
+}
+.auth-password input {
+  padding-right: 68px;
+}
+.auth-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  min-width: 56px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--c-aqua-ink);
+  cursor: pointer;
+}
+.auth-password-toggle:hover {
+  background: var(--c-ivory-2);
+}
+
+.customer-login-btn {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--c-gold) 0%, var(--c-gold-light) 100%);
+  color: var(--c-navy);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.2s;
+}
+.customer-login-btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+.customer-login-btn:focus-visible {
+  outline: 2px solid var(--c-aqua);
+  outline-offset: 2px;
+}
+.customer-login-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-legal {
+  margin: 18px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--c-muted);
+}
+.auth-legal a {
+  color: var(--c-aqua-ink);
+  font-weight: 600;
+}
+
+/* "Back to login" link under the OTP step */
+.customer-login-toggle {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--c-ink-soft);
+}
+.customer-login-toggle button {
+  background: none;
+  border: none;
+  padding: 8px 4px;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--c-aqua-ink);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* OTP verification step (inside the light card) */
+.otp-step { display: flex; flex-direction: column; gap: 14px; }
+.otp-intro { margin: 0; text-align: center; color: var(--c-ink-soft); font-size: 14px; line-height: 1.6; }
+.otp-code-input { text-align: center; letter-spacing: 10px; font-size: 22px !important; font-weight: 700; }
+.otp-dev { margin: 0; text-align: center; font-size: 13px; color: var(--c-muted); }
+.otp-links { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.otp-links button { background: none; border: 0; padding: 10px 4px; min-height: 44px; color: var(--c-aqua-ink); font-weight: 600; font-size: 14px; cursor: pointer; }
+.otp-links button:disabled { color: var(--c-muted-light); cursor: not-allowed; }
+
+/* ------------------------------------------------------------ larger screens */
+@media (min-width: 640px) {
+  .customer-login-card {
+    padding: 36px 36px 30px;
+  }
+}
+
+@media (min-width: 900px) {
+  .auth-page {
+    grid-template-columns: minmax(380px, 1fr) minmax(480px, 1fr);
+    grid-template-rows: 1fr;
+  }
+  .auth-brand {
+    align-items: flex-start;
+    justify-content: center;
+    text-align: left;
+    padding: 56px clamp(32px, 6vw, 96px);
+  }
+  .auth-brand-logo img {
+    width: 150px;
+    height: 150px;
+    margin-left: -12px;
+  }
+  .auth-brand h1 {
+    margin-top: 12px;
+    font-size: clamp(34px, 3.4vw, 46px);
+  }
+  .auth-brand-lead {
+    font-size: 16px;
+  }
+  .auth-benefits {
+    display: grid;
+  }
+  .auth-panel {
+    align-items: center;
+    padding: 40px 24px;
+  }
+  .customer-login-card {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .customer-login-btn,
+  .auth-tab {
+    transition: none;
+  }
+}

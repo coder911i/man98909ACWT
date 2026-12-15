@@ -1,0 +1,28 @@
+.acct {
+  max-width: 560px;
+}
+
+.acct-current {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.acct-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 12px;
+}
+
+.acct-card .user-email,
+.acct-card .pim-notice {
+  margin: 0;
+}
+
+.acct-card h4.acct-section {
+  padding-top: 14px;
+  border-top: 1px solid rgba(201, 162, 39, 0.35);
+}

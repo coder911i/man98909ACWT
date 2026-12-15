@@ -1,0 +1,156 @@
+/* Astro Logical Solutions — themed loading indicator.
+   Palette matches the site: deep teal (aqua) + gold (gold),
+   on the brand's cream background. Font matches headings (Cormorant Garamond). */
+
+.astro-loader {
+  --gold: var(--c-gold);
+  --gold-soft: rgba(201, 162, 39, 0.35);
+  --teal: var(--c-aqua);
+  --teal-soft: rgba(0, 127, 158, 0.22);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.astro-loader-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 253, 248, 0.94);
+  backdrop-filter: blur(2px);
+  z-index: 9999;
+}
+
+.astro-loader-inline {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+}
+
+/* ---------- ring ---------- */
+
+.astro-loader-ring {
+  position: relative;
+  width: var(--astro-loader-size, 84px);
+  height: var(--astro-loader-size, 84px);
+}
+
+.astro-loader-tick {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 9%;
+  min-height: 6px;
+  margin: -4.5% 0 0 -1.5px;
+  border-radius: 2px;
+  background: var(--gold);
+  transform-origin: 50% 50%;
+  transform: rotate(calc(var(--i) * 30deg))
+    translateY(calc(var(--astro-loader-size, 84px) / -2 + 3px));
+  opacity: 0.2;
+  animation: astroTickPulse 1.44s linear infinite;
+  animation-delay: calc(var(--i) * 0.12s);
+}
+
+.astro-loader-arc {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: var(--gold);
+  border-right-color: var(--gold-soft);
+  border-bottom-color: var(--teal-soft);
+  animation: astroSpin 1.1s cubic-bezier(0.55, 0.1, 0.45, 0.9) infinite;
+}
+
+.astro-loader-core {
+  position: absolute;
+  inset: 40%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--c-gold-light), var(--gold) 70%);
+  box-shadow: 0 0 12px 2px rgba(201, 162, 39, 0.55);
+  animation: astroCorePulse 1.6s ease-in-out infinite alternate;
+}
+
+/* ---------- label ---------- */
+
+.astro-loader-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  color: var(--teal);
+}
+
+.astro-loader-shimmer {
+  width: 52px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold) 45%,
+    var(--gold) 55%,
+    transparent
+  );
+  background-size: 220% 100%;
+  animation: astroShimmer 1.6s linear infinite;
+}
+
+/* ---------- keyframes ---------- */
+
+@keyframes astroSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes astroTickPulse {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes astroCorePulse {
+  from {
+    transform: scale(0.9);
+    opacity: 0.85;
+  }
+  to {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes astroShimmer {
+  from {
+    background-position: 140% 0;
+  }
+  to {
+    background-position: -60% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astro-loader-tick,
+  .astro-loader-arc,
+  .astro-loader-core,
+  .astro-loader-shimmer {
+    animation-duration: 2.6s;
+  }
+}

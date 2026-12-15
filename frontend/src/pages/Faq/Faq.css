@@ -1,0 +1,369 @@
+.astroFaq-section {
+  width: 74%;
+  margin: auto;
+  padding: 62px 0;
+}
+
+.astroFaq-category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 10px;
+}
+
+.astroFaq-category-btn {
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--c-line);
+  border-radius: 8px;
+  font-family: Mulish, sans-serif;
+  cursor: pointer;
+  transition: .3s;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.astroFaq-category-btn:hover {
+  border-color: var(--c-gold-ink);
+  color: var(--c-gold-ink);
+}
+
+.astroFaq-category-btn.active {
+  background: var(--c-gold-ink);
+  color: #fff;
+  border-color: var(--c-gold-ink);
+}
+
+.astroFaq-list {
+  max-width: 900px;
+}
+
+.astroFaq-item {
+  border-bottom: 1px solid var(--c-line);
+  padding: 2px 0;
+}
+
+.astroFaq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding: 22px 0;
+}
+
+.astroFaq-question h4 {
+  margin: 0;
+  font-size: 18px;
+  font-family: Mulish, sans-serif;
+}
+
+.astroFaq-answer {
+  padding-bottom: 20px;
+  color: var(--c-muted);
+  font-family: Mulish, sans-serif;
+  line-height: 1.8;
+}
+
+@media (max-width:768px) {
+  .astroFaq-category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width:480px) {
+
+  .astroFaq-section {
+    width: 89%;
+    margin-top: -64px;
+  }
+
+  .astroFaq-category-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 7px;
+  }
+
+    .astroFaq-category-btn {
+        padding: 8px;
+        font-size: 12px;
+        font-family: Mulish, sans-serif;
+        font-weight: 600;
+    }
+
+  .astroFaq-list {
+        max-width: 94%;
+        margin-left: 2%;
+  }
+
+  .astroFaq-question h4 {
+        font-size: 14px;
+
+  }
+
+  .astroFaq-answer {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}
+
+.support-section {
+  width: 100%;
+  padding: 40px 20px;
+  background: linear-gradient(90deg, var(--c-ivory), var(--c-ivory-2));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.support-content {
+  text-align: center;
+}
+
+.support-content h2 {
+    font-size: 28px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+  color: var(--c-ink);
+  margin-bottom: 20px;
+
+}
+
+.support-content p {
+    font-size: 15px;
+    color: var(--c-ink);
+    margin-bottom: 35px;
+    font-family: 'Mulish';
+}
+
+.support-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 38px;
+  margin-left: 14px;
+text-decoration: none;
+  border: none;
+  border-radius: 40px;
+  background: var(--c-gold);
+  color: var(--c-navy);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.35s;
+  box-shadow: 0 10px 20px rgba(199, 155, 75, 0.25);
+}
+
+.support-btn svg {
+  font-size: 22px;
+}
+
+.support-btn:hover {
+  background: var(--c-gold);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 25px rgba(199, 155, 75, 0.35);
+}
+
+@media (max-width: 992px) {
+  .support-content h2 {
+    font-size: 40px;
+  }
+
+  .support-content p {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 768px) {
+  .support-section {
+    padding: 36px 20px;
+
+  }
+
+  .support-content h2 {
+        font-size: 26px;
+  }
+
+  .support-content p {
+    font-size: 18px;
+  }
+
+    .support-btn {
+     padding: 9px 44px;
+        font-size: 15px;
+        flex-direction: row;
+    }
+}
+
+@media (max-width: 480px) {
+  .support-content h2 {
+        font-size: 17px;
+  }
+
+  .support-content p {
+    font-size: 14px;
+  }
+    .support-btn {
+        padding: 10px 18px;
+        font-size: 15px;
+        flex-direction: row;
+        text-decoration: none;
+    }
+}
+
+
+/* banner */
+
+.faq-banner {
+  width: 100%;
+  height: 350px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.faq-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Left Content */
+
+.faq-overlay {
+  position: absolute;
+  top: 50%;
+  left: 6%;
+  transform: translateY(-50%);
+  width: 46%;
+  color: #fff;
+}
+
+.faq-overlay h1 {
+  color: var(--c-gold);
+  font-size: 40px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  font-family: "Cormorant Garamond", serif;
+}
+
+
+.faq-overlay p {
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+  font-family: Mulish, sans-serif;
+  color: #ffffff;
+}
+
+.faq-search {
+  width: 90%;
+  height: 53px;
+  background: #fff;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  padding: 0px 12px;
+  border: 2px solid var(--c-gold);
+}
+
+.faq-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  color: var(--c-ink-soft);
+}
+
+.faq-search input::placeholder {
+  color: var(--c-muted-light);
+}
+
+.search-iconv {
+  font-size: 26px;
+  color: var(--c-gold);
+  margin-top: 0%;
+  margin-right: 1%;
+  cursor: pointer;
+}
+
+
+@media (max-width: 992px) {
+  .faq-banner {
+    height: 320px;
+  }
+
+  .faq-overlay {
+    width: 60%;
+  }
+
+  .faq-overlay h1 {
+    font-size: 40px;
+  }
+
+  .faq-overlay p {
+    font-size: 18px;
+  }
+
+  .faq-search {
+    height: 58px;
+  }
+}
+
+@media (max-width: 768px) {
+  .faq-banner {
+    height: 250px;
+  }
+.astroFaq-section {
+    width: 90%;
+    margin: auto;
+    padding: 15px 0;
+}
+  .faq-search {
+        width: 62%;
+    height: 53px;
+    background: #fff;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    padding: 0px 12px;
+    border: 2px solid var(--c-gold);
+  }
+
+  .faq-overlay {
+    width: 90%;
+    left: 5%;
+  }
+
+  .faq-overlay h1 {
+        font-size: 20px;
+
+
+  }
+
+  .faq-overlay p {
+    display: none;
+  }
+
+  .faq-banner-img {
+    width: 100%;
+    height: 91%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .faq-search {
+    height: 40px;
+  }
+
+  .faq-search input {
+    font-size: 16px;
+        max-width: 167px;
+
+  }
+
+  .search-iconv {
+    font-size: 22px;        margin-left: 43%;
+
+  }
+}

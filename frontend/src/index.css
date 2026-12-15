@@ -1,0 +1,154 @@
+/* =========================================================
+   BRAND PALETTE  (single source of truth — every stylesheet
+   uses these variables instead of hard-coded colours)
+
+   Direction: Navy background -> Dark Aqua glow -> Gold logo /
+   headings -> Ivory content sections.
+   ========================================================= */
+:root {
+  /* Navy — dark backgrounds, headings */
+  --c-navy: #071A2F;
+  --c-navy-2: #0B2440;
+
+  /* Dark aqua — buttons, links, glows */
+  --c-aqua: #007F9E;
+  --c-aqua-ink: #00708C;     /* aqua TEXT on ivory/white (5.3:1) */
+  --c-aqua-light: #33B5D1;   /* aqua text/glow on navy (7.2:1) */
+  --c-aqua-glow: rgba(0, 127, 158, 0.35);
+
+  /* Gold — logo, headings on dark, accents, borders */
+  --c-gold: #C9A227;
+  --c-gold-light: #E6CB6B;
+  --c-gold-dark: #A88A18;    /* darker end of gold gradients; navy text stays 5.3:1 */
+  --c-gold-ink: #7F6409;     /* gold TEXT on ivory/white (5.3:1) */
+
+  /* Ivory — page and content sections */
+  --c-ivory: #FAF7EE;
+  --c-ivory-2: #F3EDDC;
+
+  /* Navy-tinted text and ivory-tinted lines */
+  --c-ink: #0E2238;
+  --c-ink-soft: #3F5168;
+  --c-muted: #5B6B7D;
+  --c-muted-light: #7C8896;
+  --c-line: #DDD5BF;
+  --c-line-soft: #ECE6D6;
+}
+
+body {
+  margin: 0;
+  /* background: var(--c-ivory); */
+  /* color: var(--c-ink); */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Hide Google Translate's own UI; language is chosen from the header dropdown */
+.goog-te-banner-frame,
+.skiptranslate > iframe,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-tooltip {
+  display: none !important;
+}
+body {
+  top: 0 !important;
+}
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* =========================================================
+   MOBILE BASELINE (phones are ~all of the traffic)
+   ========================================================= */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+a,
+button,
+select,
+input,
+textarea,
+label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(201, 162, 39, 0.25);
+}
+
+@media (max-width: 768px) {
+  /* iOS Safari zooms the whole page when a field under 16px is focused */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Comfortable (>= 44px) tap targets for small links / icon buttons */
+  footer a,
+  .astroFooterCol a {
+    display: inline-block;
+    padding: 12px 0;
+  }
+
+  .cartIcon,
+  .review-arrow,
+  .viewAll,
+  .explore-btn {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-category-header {
+    padding: 13px 0;
+  }
+
+  /* Desktop-only left offsets that pushed these blocks past the right edge */
+  .premium-trust-bar,
+  .product-info-section {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box;
+    padding: 0 16px;
+  }
+
+  .product-info-heading {
+    font-size: 22px !important;
+  }
+
+  /* Shop toolbar: search on its own row, Filter + Sort side by side */
+  .shop-topbar {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    box-sizing: border-box;
+  }
+
+  .shop-topbar .category-search {
+    grid-column: 1 / -1;
+    order: -1;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    box-sizing: border-box;
+    padding: 8px 12px;
+  }
+}

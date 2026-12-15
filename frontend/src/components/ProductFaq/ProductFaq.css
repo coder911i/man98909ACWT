@@ -1,0 +1,99 @@
+/* Per-product FAQ accordion on the product page. Colours come from the brand tokens in index.css. */
+.pfaq {
+  padding: 36px 16px;
+}
+.pfaq-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.pfaq-title {
+   margin: 0;
+    font-size: 28px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    text-align: center;
+    margin-bottom: 30px;
+}
+.pfaq-title small {
+  display: block;
+  margin-top: 4px;
+  font-family: Mulish, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--c-muted);
+}
+
+.pfaq-card {
+  background: #fff;
+  border: 1px solid var(--c-line-soft);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.pfaq-card:hover,
+.pfaq-card.is-open {
+  border-color: var(--c-gold);
+}
+.pfaq-card.is-open {
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+.pfaq-q {
+  margin: 0;
+  font: inherit;
+}
+.pfaq-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 0;
+  background: transparent;
+  font-family: Mulish, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--c-ink);
+  cursor: pointer;
+}
+.pfaq-btn:focus-visible {
+  outline: 2px solid var(--c-aqua);
+  outline-offset: -2px;
+}
+.pfaq-icon {
+  flex: none;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--c-gold-ink);
+}
+.pfaq-answer {
+  padding: 0 18px 18px;
+  border-top: 1px solid var(--c-line-soft);
+}
+.pfaq-answer[hidden] {
+  display: none;
+}
+.pfaq-answer p {
+  margin: 14px 0 0;
+  font-family: Mulish, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: var(--c-ink-soft);
+  white-space: pre-line; /* keeps the line breaks the admin typed */
+}
+
+@media (max-width: 768px) {
+  .pfaq {
+    padding: 28px 14px;
+  }
+  .pfaq-title {
+        font-size: 20px;
+  }
+  .pfaq-btn {
+    font-size: 15px;
+    padding: 14px;
+  }
+}

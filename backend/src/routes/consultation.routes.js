@@ -1,0 +1,45 @@
+const express = require('express');
+const router = express.Router();
+const multer = require('multer');
+const { protect, optionalAuth } = require('../middleware/auth');
+const { restrictTo } = require('../middleware/role');
+const { contactLimiter } = require('../middleware/rateLimit');
+const controller = require('../controllers/consultation.controller');
+
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    if (['image/jpeg', 'image/png', 'image/webp', 'image/jpg'].includes(file.mimetype)) {
+      cb(null, true);
+    } else {
+      cb(new Error('Only JPEG, PNG, and WebP images are allowed'), false);
+    }
+  }
+});
+
+// Public: browse services, consultants and free slots
+router.get('/services', controller.listServices);
+router.get('/services/:slug', controller.getService);
+router.get('/consultants/:id/slots', controller.getConsultantSlots);
+
+// Public (guests allowed): start a booking, read a booking by its unguessable id
+// Each booking holds a slot for 15 minutes, so bound per-IP creation.
+router.post('/bookings', contactLimiter, optionalAuth, controller.createBooking);
+router.get('/bookings/:id', controller.getBooking);
+
+// Admin
+router.get('/admin/consultants', protect, restrictTo('ADMIN'), controller.adminListConsultants);
+router.post('/admin/consultants', protect, restrictTo('ADMIN'), upload.single('photo'), controller.adminCreateConsultant);
+router.put('/admin/consultants/:id', protect, restrictTo('ADMIN'), upload.single('photo'), controller.adminUpdateConsultant);
+router.delete('/admin/consultants/:id', protect, restrictTo('ADMIN'), controller.adminDeleteConsultant);
+
+router.get('/admin/services', protect, restrictTo('ADMIN'), controller.adminListServices);
+router.post('/admin/services', protect, restrictTo('ADMIN'), upload.single('image'), controller.adminCreateService);
+router.put('/admin/services/:id', protect, restrictTo('ADMIN'), upload.single('image'), controller.adminUpdateService);
+router.delete('/admin/services/:id', protect, restrictTo('ADMIN'), controller.adminDeleteService);
+
+router.get('/admin/bookings', protect, restrictTo('ADMIN'), controller.adminListBookings);
+router.patch('/admin/bookings/:id', protect, restrictTo('ADMIN'), controller.adminUpdateBooking);
+
+module.exports = router;

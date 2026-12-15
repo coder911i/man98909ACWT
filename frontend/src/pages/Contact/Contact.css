@@ -1,0 +1,1978 @@
+.breadcrumb a,
+.num,
+.number,
+.productCard,
+.social-icons a,
+.viewAll {
+    text-decoration: none
+}
+
+.info-item,
+.info-item>div:last-child {
+    min-width: 0
+}
+
+.contact-info-box,
+.form-grid {
+    grid-template-columns: repeat(2, 1fr)
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box
+}
+
+.contact-banner {
+    width: 100%;
+    height: 670px;
+    background-image: url(https://res.cloudinary.com/dbb2hkjri/image/upload/v1793265113/file_000000004704820aaf8613ce07705374_mhgg2e.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    position: relative
+}
+
+.banner-content {
+    color: #fff;
+    border: 2px solid var(--c-gold);
+    padding: 30px 20px;
+    border-radius: 24px
+}
+
+.breadcrumb a:hover,
+.contact-subtitle,
+.viewAll:hover {
+    color: var(--c-gold)
+}
+
+.banner-content h1 {
+    font-size: 50px;
+    text-align: center;
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 600;
+    margin-bottom: 20px
+}
+
+.banner-content p {
+    font-size: 15px;
+    font-weight: 400;
+    text-align: center;
+    margin-top: -18px;
+    max-width: 800px;
+    line-height: 1.6
+}
+
+.breadcrumb a,
+.breadcrumb span {
+    color: #fff;
+    font-size: 16px
+}
+
+.breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, .15);
+    backdrop-filter: blur(5px);
+    padding: 10px 22px;
+    margin-top: 10px;
+    border-radius: 30px
+}
+
+.breadcrumb a {
+    transition: .3s
+}
+
+.breadcrumb .active {
+    color: var(--c-gold-ink);
+    font-weight: 600
+}
+
+.contact-section {
+    width: 100%;
+    background: var(--c-ivory);
+    padding: 31px 14px
+}
+
+.contact-container {
+    width: 90%;
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px
+}
+
+.contact-left {
+    width: 47%
+}
+
+.contact-subtitle {
+    font-size: 9px;
+    letter-spacing: 3px;
+    display: block;
+    text-align: left;
+    margin-bottom: 9px
+}
+
+.contact-left h2,
+.contact-right h3 {
+    margin-bottom: 10px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    line-height: 1.38;
+    font-weight: 400;
+    color: var(--c-ink);
+    letter-spacing: -.5px
+}
+
+.contact-left p {
+    margin-top: -2px;
+    font-size: 15px;
+    color: var(--c-ink);
+    font-family: Mulish, sans-serif;
+    line-height: 1.8;
+    margin-bottom: 32px
+}
+
+.info-item h3,
+.info-item span {
+    color: #fff;
+    font-family: Mulish, sans-serif
+}
+
+.contact-info-box {
+    display: grid;
+    background: linear-gradient(135deg, var(--c-navy) 0, var(--c-navy-2) 45%, var(--c-aqua) 70%)
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 25px;
+    border: 1px solid rgba(255, 255, 255, .25)
+}
+
+.info-item:nth-child(2) {
+    grid-column: 1/-1;
+    order: 3
+}
+
+.icon {
+    padding: 9px;
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    color: var(--c-aqua-ink);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    font-size: 18px
+}
+
+.info-item h3 {
+    font-size: 16px;
+    margin-bottom: 6px
+}
+
+.info-item span {
+    display: block;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere
+}
+
+.offer-title,
+.social-section span {
+    font-family: Georgia, "Times New Roman", serif
+}
+
+.social-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px
+}
+
+.social-section span {
+    margin-left: -4%;
+    font-size: 21px
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px
+}
+
+.social-icons a {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--c-gold);
+    border-radius: 50%;
+    margin-top: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--c-gold-ink);
+    transition: .4s
+}
+
+.social-icons a:hover {
+    background: var(--c-gold);
+    color: var(--c-navy)
+}
+
+.contact-right {
+    width: 50%;
+    background: #fff;
+    border-radius: 27px;
+    padding: 35px
+}
+
+.form-grid {
+    display: grid;
+    gap: 20px
+}
+
+.contact-right select,
+.contact-right textarea,
+.form-grid input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--c-line);
+    outline: 0;
+    font-size: 16px;
+    border-radius: 27px;
+    margin-bottom: 20px
+}
+
+.contact-right textarea {
+    resize: none
+}
+
+.contact-right button {
+    background: var(--c-gold);
+    color: #fff;
+    border: none;
+    padding: 13px 20px;
+    font-size: 15px;
+    font-family: Mulish, sans-serif;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: .3s
+}
+
+.contact-right button:hover {
+    background: var(--c-aqua)
+}
+
+.contact-right button:disabled {
+    opacity: .6;
+    cursor: not-allowed
+}
+
+.contact-form-error,
+.contact-form-success {
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    margin-bottom: 20px
+}
+
+.contact-form-success {
+    background: #e6f4ea;
+    color: #1e7d32;
+    border: 1px solid #b7e1c0
+}
+
+.contact-form-error {
+    background: #fdecea;
+    color: #c62828;
+    border: 1px solid #f5c6c2
+}
+
+@media (max-width:992px) {
+    .contact-banner {
+        height: 380px
+    }
+
+    .banner-content h1 {
+        font-size: 56px
+    }
+
+    .banner-content p {
+        font-size: 20px
+    }
+
+    .contact-container {
+        flex-direction: column;
+        gap: 50px
+    }
+
+    .contact-left,
+    .contact-right {
+        width: 100%
+    }
+
+    .contact-left h2 {
+        font-size: 44px
+    }
+
+    .contact-right h3 {
+        font-size: 32px
+    }
+}
+
+@media (max-width:768px) {
+    .contact-banner {
+        height: 320px;
+        padding: 40px 20px
+    }
+
+    .banner-content {
+        text-align: center;
+        max-width: 90%;
+        margin: 0 auto
+    }
+
+    .banner-content h1 {
+        font-size: 34px;
+        line-height: 1.2;
+        margin-bottom: 12px
+    }
+
+    .banner-content p {
+        font-size: 16px;
+        line-height: 1.6;
+        max-width: 600px;
+        margin: 0 auto
+    }
+
+    .contact-info-box,
+    .form-grid {
+        grid-template-columns: 1fr
+    }
+
+    .contact-section {
+        padding: 4px 19px
+    }
+
+    .contact-container {
+        width: 100%;
+        gap: 40px
+    }
+
+    .contact-left h2 {
+        font-size: 36px
+    }
+
+    .contact-left p {
+        font-size: 16px;
+        line-height: 28px
+    }
+
+    .info-item:nth-child(2) {
+        grid-column: auto;
+        order: 0
+    }
+
+    .form-grid {
+        gap: 0
+    }
+
+    .contact-right {
+        padding: 25px
+    }
+
+    .contact-right h3 {
+        font-size: 28px
+    }
+
+    .social-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px
+    }
+}
+
+.offer-grid,
+.productGrid {
+    grid-template-columns: repeat(6, 1fr)
+}
+
+@media (min-width:1400px) {
+    .contact-container {
+        max-width: 1320px
+    }
+}
+
+.contact-page {
+    width: 96%;
+    margin-left: 20px;
+    margin-bottom: 13px;
+    border-radius: 24px;
+    margin-top: 13px;
+    padding: 20px
+}
+
+.contact-map {
+    width: 100%;
+    overflow: hidden
+}
+
+.contact-map iframe {
+    width: 100%;
+    border-radius: 24px;
+    height: 300px;
+    border: none;
+    display: block
+}
+
+.offer-section {
+    padding: 40px 6%;
+    background: var(--c-ivory);
+    text-align: center
+}
+
+.offer-small-title {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--c-gold);
+    display: block;
+    text-align: center;
+    margin-bottom: 9px
+}
+
+.offer-title {
+    font-size: 26px;
+    line-height: 1.38;
+    font-weight: 400;
+    color: var(--c-ink);
+    letter-spacing: -.5px
+}
+
+.offer-grid {
+    display: grid;
+    gap: 22px;
+    margin-top: 5%
+}
+
+.offer-cardg {
+    background: #fff;
+    border-radius: 22px;
+    transition: .35s;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .05)
+}
+
+.offer-cardg:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .12)
+}
+
+.offer-icon {
+    margin-top: -18%;
+    font-size: 56px;
+    color: var(--c-gold-ink);
+    margin-bottom: 12px
+}
+
+.offer-cardg h2 {
+    color: var(--c-navy-2);
+    font-size: 18px;
+    font-family: "Cormorant Garamond", serif;
+    margin-bottom: 19px;
+    font-weight: 800
+}
+
+.offer-cardg p,
+.viewAll {
+    font-family: Mulish, sans-serif
+}
+
+.offer-cardg p {
+    color: var(--c-ink-soft);
+    line-height: 1.8;
+    font-size: 13px;
+    margin-bottom: 24px
+}
+
+@media (max-width:991px) {
+    .offer-grid {
+        display: flex !important;
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 20px;
+        padding: 40px 5px 20px;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        -ms-overflow-style: none
+    }
+
+    .offer-icon {
+        margin-top: -11%;
+        font-size: 56px;
+        color: var(--c-gold-ink);
+        margin-bottom: 12px
+    }
+
+    .offer-grid::-webkit-scrollbar {
+        display: none
+    }
+
+    .offer-cardg {
+        flex: 0 0 calc(50% - 10px);
+        min-width: calc(50% - 10px);
+        scroll-snap-align: start
+    }
+
+    .offer-title {
+        text-align: center;
+        line-height: 1.3
+    }
+
+    .about-heading-line {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 49px
+    }
+}
+
+@media (max-width:576px) {
+    .contact-left h2 {
+        color: #000;
+        font-size: 20px
+    }
+
+    .contact-subtitle {
+        font-size: 13px;
+        font-weight: 600
+    }
+
+    .contact-left p {
+        font-family: Mulish;
+        font-size: 14px
+    }
+
+    .info-item {
+        padding: 18px
+    }
+
+    .icon {
+        width: 30px;
+        height: 30px;
+        font-size: 16px
+    }
+
+    .info-item h3,
+    .info-item span {
+        font-size: 13px
+    }
+
+    .contact-right {
+        padding: 20px;
+        margin-top: -10%;
+        margin-bottom: 12px
+    }
+
+    .contact-right h3 {
+        font-size: 20px;
+        margin-bottom: 30px;
+        color: #000
+    }
+
+    .contact-right select,
+    .contact-right textarea,
+    .form-grid input {
+        margin-bottom: 8px;
+        padding: 9px;
+        font-size: 12px
+    }
+
+    .contact-right button {
+        width: 62%;
+        padding: 10px;
+        font-size: 15px
+    }
+
+    .social-section span {
+        font-size: 18px
+    }
+
+    .social-icons {
+        gap: 7px;
+        flex-wrap: wrap;
+        margin-left: -5%
+    }
+
+    .social-icons a {
+        font-size: 15px;
+        width: 35px;
+        height: 35px;
+        border: 1px solid var(--c-gold);
+        border-radius: 50%;
+        margin-top: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: var(--c-gold-ink);
+        text-decoration: none;
+        transition: .4s
+    }
+
+    .offer-section {
+        overflow: hidden
+    }
+
+    .offer-grid {
+        height: 210px;
+        display: flex !important;
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 15px;
+        width: 95%;
+        padding: 5px 5px 6px;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        -ms-overflow-style: none
+    }
+
+    .offer-cardg p {
+        color: var(--c-ink-soft)
+    }
+
+    .offer-grid::-webkit-scrollbar {
+        display: none
+    }
+
+    .offer-cardg {
+        flex: 0 0 85%;
+        min-width: 85%;
+        scroll-snap-align: center
+    }
+
+    .offer-title {
+        font-size: 20px;
+        line-height: 1.3;
+        color: #000;
+        text-align: center
+    }
+
+    .offer-icon {
+        margin-top: 4%;
+        font-size: 55px;
+        color: var(--c-gold-ink);
+        margin-bottom: 12px
+    }
+
+    .offer-small-title {
+        margin-top: -3%;
+        font-size: 13px;
+        font-weight: 600
+    }
+
+    .about-heading-line img {
+        max-width: 180px;
+        height: auto
+    }
+
+    .offer-cardg h2 {
+        color: var(--c-navy-2);
+        font-size: 19px;
+        font-family: "Cormorant Garamond", serif;
+        margin-bottom: 19px;
+        font-weight: 800
+    }
+
+    .offer-cardg p {
+        margin-left: 5%;
+        width: 220px;
+        color: var(--c-ink-soft);
+        line-height: 1.8;
+        font-family: Mulish;
+        font-size: 15px;
+        margin-bottom: 24px
+    }
+}
+
+.cardBody h4,
+.viewAll {
+    font-size: 14px;
+    color: var(--c-navy-2)
+}
+
+.bestSelling {
+    padding: 40px 8%;
+    background: url("https://res.cloudinary.com/dbb2hkjri/image/upload/v1786189311/d0fc36b2-850a-46e6-b39f-63a036b4047e_mcllm3.png") 0 0/cover no-repeat;
+    overflow: hidden
+}
+
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px
+}
+
+.titleArea,
+.viewAll {
+    display: flex;
+    align-items: center
+}
+
+.titleArea {
+    gap: 20px;
+    margin-bottom: -23px;
+    margin-left: 36%
+}
+
+.titleArea h2 {
+    font-weight: 400;
+    color: var(--c-navy-2);
+    margin: 0;
+    text-align: center
+}
+
+.cardBody h4,
+.offer-small-title,
+.viewAll {
+    font-weight: 600
+}
+
+.titleArea span {
+    width: 90px;
+    height: 2px;
+    background: var(--c-line)
+}
+
+.viewAll {
+    border-radius: 23px;
+    padding: 5px;
+    border: 1px solid var(--c-gold);
+    gap: 8px;
+    transition: .3s
+}
+
+.productGrid {
+    display: grid;
+    gap: 18px
+}
+
+.productCard {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: .35s;
+    border: 1px solid var(--c-line-soft)
+}
+
+.productCard:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, .12)
+}
+
+.productCard img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover
+}
+
+.cardBody {
+    padding: 15px
+}
+
+.cardBody h4 {
+    margin-bottom: 8px
+}
+
+.cardBody h5 {
+    color: var(--c-ink);
+    font-size: 13px;
+    margin-bottom: 10px
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    color: var(--c-gold);
+    font-size: 12px
+}
+
+.rating span {
+    color: var(--c-muted);
+    margin-left: 5px;
+    font-size: 12px
+}
+
+@media (max-width:1200px) {
+    .productGrid {
+        display: flex !important;
+        gap: 20px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 10px 5px 20px;
+        scroll-behavior: smooth;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        -ms-overflow-style: none
+    }
+
+    .productGrid::-webkit-scrollbar {
+        display: none
+    }
+
+    .productCard {
+        flex: 0 0 calc(33.333% - 14px);
+        min-width: calc(33.333% - 14px);
+        scroll-snap-align: start
+    }
+}
+
+@media (max-width:768px) {
+    .contact-map iframe {
+        height: 350px
+    }
+
+    .bestSelling {
+        padding: 50px 20px;
+        overflow: hidden
+    }
+
+    .viewAll {
+        margin-top: 42px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: -34px;
+        font-size: 13px;
+        color: var(--c-navy-2);
+        text-decoration: none;
+        font-weight: 600;
+        transition: .3s
+    }
+
+    .sectionHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        margin-left: -44%
+    }
+
+    .titleArea h2 {
+        font-size: 32px;
+        margin-left: -22%;
+        line-height: 1.3
+    }
+
+    .productGrid {
+        display: flex !important;
+        gap: 18px;
+        overflow-x: auto;
+        padding: 10px 5px 20px;
+        scroll-snap-type: x mandatory
+    }
+
+    .productCard {
+        flex: 0 0 calc(50% - 9px);
+        min-width: calc(50% - 9px);
+        scroll-snap-align: start
+    }
+}
+
+@media (max-width:480px) {
+    .contact-banner {
+        height: 185px;
+        background-size: cover;
+        background-position: 90% center;
+        background-repeat: no-repeat
+    }
+
+    .banner-content h1 {
+        font-size: 34px
+    }
+
+    .banner-content p {
+        font-size: 15px
+    }
+
+    .contact-map iframe {
+        height: 280px
+    }
+
+    .contact-page {
+        width: 100%;
+        margin-left: -1px;
+        margin-bottom: 7px;
+        border-radius: 24px;
+        margin-top: 13px;
+        padding: 14px
+    }
+
+    .bestSelling {
+        padding: 40px 15px
+    }
+
+    .viewAll {
+        display: none
+    }
+
+    .titleArea {
+        display: contents;
+        align-items: center;
+        gap: 14px;
+        width: 75%;
+        margin-bottom: -12px;
+        margin-left: -1%
+    }
+
+    .titleArea h2 {
+        margin-left: 37%;
+        font-size: 24px
+    }
+
+    .productGrid {
+        gap: 15px;
+        padding-left: 3px;
+        padding-right: 3px
+    }
+
+    .productCard {
+        flex: 0 0 50%;
+        min-width: 50%;
+        scroll-snap-align: center
+    }
+
+    .productCard img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover
+    }
+}
+
+.sectionHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px
+}
+
+.titleArea h2 {
+    font-size: 28px;
+    margin-bottom: -9%;
+    font-family: Georgia, "Times New Roman", serif
+}
+
+@media(max-width:500px) {
+    .titleArea h2 {
+        margin-left: 45%;
+        font-family: Georgia, Times New Roman, serif;
+        font-size: 22px;
+        margin-bottom: -9%
+    }
+
+    .productGrid {
+        grid-template-columns: 1fr
+    }
+
+    .productCard img {
+        height: 220px
+    }
+}
+
+.productCard {
+    color: inherit;
+    display: block;
+    cursor: pointer
+}
+
+.num,
+.number {
+    color: #fff
+}
+
+.num {
+    display: block;
+    font-family: system-ui;
+    margin-top: 8px;
+    transition: color .3s
+}
+
+.contact-info a:hover {
+    color: #c49a45
+}
+
+@media (max-width:1024px) {
+
+    .bestSelling,
+    .contact-section,
+    .offer-section {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden
+    }
+
+    .contact-container {
+        width: 94%;
+        max-width: 100%;
+        gap: 30px
+    }
+
+    .contact-left,
+    .contact-right,
+    .info-item {
+        min-width: 0
+    }
+
+    .info-item span {
+        overflow-wrap: anywhere
+    }
+
+    .contact-map,
+    .contact-map iframe,
+    .offer-grid,
+    .productGrid {
+        max-width: 100%
+    }
+}
+
+@media (min-width:769px) and (max-width:1024px) {
+    .contact-banner {
+        width: 100%;
+        height: 420px;
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat
+    }
+
+    .banner-content {
+        max-width: 85%;
+        padding: 25px 20px;
+        margin: auto
+    }
+
+    .banner-content h1 {
+        font-size: 42px;
+        line-height: 1.2
+    }
+
+    .banner-content p {
+        font-size: 16px;
+        max-width: 650px;
+        margin: 0 auto
+    }
+
+    .contact-section {
+        padding: 35px 25px
+    }
+
+    .contact-container {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 35px
+    }
+
+    .contact-left,
+    .contact-right {
+        width: 100%
+    }
+
+    .contact-left h2 {
+        font-size: 34px
+    }
+
+    .contact-left p {
+        font-size: 15px;
+        line-height: 1.8
+    }
+
+    .contact-info-box {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .info-item {
+        padding: 22px 18px;
+        gap: 14px
+    }
+
+    .info-item:nth-child(2) {
+        grid-column: 1/-1
+    }
+
+    .social-section {
+        margin-top: 10px;
+        padding: 20px 10px;
+        flex-wrap: wrap;
+        gap: 15px
+    }
+
+    .social-section span {
+        margin-left: 0;
+        font-size: 20px
+    }
+
+    .contact-right {
+        padding: 30px;
+        border-radius: 22px
+    }
+
+    .contact-right h3 {
+        font-size: 29px
+    }
+
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px
+    }
+
+    .offer-grid,
+    .productGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        overflow: visible
+    }
+
+    .contact-right select,
+    .contact-right textarea,
+    .form-grid input {
+        width: 100%;
+        font-size: 14px
+    }
+
+    .contact-page {
+        width: 96%;
+        margin: 15px auto;
+        padding: 15px
+    }
+
+    .contact-map iframe {
+        height: 320px
+    }
+
+    .offer-section {
+        padding: 40px 25px
+    }
+
+    .offer-title {
+        font-size: 27px
+    }
+
+    .offer-grid {
+        display: grid !important;
+        gap: 25px 18px;
+        height: auto;
+        padding: 35px 5px 15px
+    }
+
+    .offer-cardg {
+        min-width: 0;
+        width: 100%;
+        flex: unset;
+        padding: 20px 12px
+    }
+
+    .offer-icon {
+        margin-top: -15px;
+        font-size: 45px
+    }
+
+    .offer-cardg h3 {
+        font-size: 18px
+    }
+
+    .offer-cardg p {
+        width: 100%;
+        margin-left: 0;
+        font-size: 13px
+    }
+
+    .bestSelling {
+        padding: 45px 25px
+    }
+
+    .sectionHeader {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin: 0 0 30px
+    }
+
+    .titleArea {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        width: auto;
+        margin: 0
+    }
+
+    .titleArea h2 {
+        font-size: 26px;
+        margin: 0;
+        line-height: 1.3
+    }
+
+    .titleArea span {
+        width: 35px
+    }
+
+    .viewAll {
+        margin: 0;
+        font-size: 13px
+    }
+
+    .productGrid {
+        display: grid !important;
+        gap: 18px;
+        padding: 10px 0 20px
+    }
+
+    .productCard {
+        width: 100%;
+        min-width: 0;
+        flex: unset
+    }
+
+    .productCard img {
+        width: 100%;
+        height: 190px;
+        object-fit: cover
+    }
+
+    .cardBody {
+        padding: 12px
+    }
+}
+
+@media (min-width:481px) and (max-width:768px) {
+
+    .contact-info-box,
+    .form-grid,
+    .offer-grid,
+    .productGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .contact-banner {
+        width: 100%;
+        height: 380px;
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat
+    }
+
+    .banner-content {
+        max-width: 95%;
+        padding: 20px 15px
+    }
+
+    .banner-content h1 {
+        font-size: 34px;
+        line-height: 1.2
+    }
+
+    .banner-content p {
+        font-size: 14px;
+        margin: 0 auto;
+        line-height: 1.6
+    }
+
+    .breadcrumb {
+        padding: 8px 15px;
+        gap: 8px
+    }
+
+    .breadcrumb a,
+    .breadcrumb span,
+    .cardBody h4 {
+        font-size: 13px
+    }
+
+    .contact-section {
+        padding: 30px 18px
+    }
+
+    .contact-container {
+        width: 100%;
+        flex-direction: column;
+        gap: 30px
+    }
+
+    .contact-left,
+    .contact-right {
+        width: 100%
+    }
+
+    .contact-left h2 {
+        font-size: 30px;
+        line-height: 1.3
+    }
+
+    .contact-left p {
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 22px
+    }
+
+    .contact-subtitle {
+        font-size: 11px
+    }
+
+    .info-item {
+        padding: 18px 12px;
+        gap: 10px
+    }
+
+    .info-item:nth-child(2) {
+        grid-column: 1/-1
+    }
+
+    .icon {
+        width: 35px;
+        height: 35px;
+        font-size: 15px
+    }
+
+    .info-item h3 {
+        font-size: 14px
+    }
+
+    .cardBody h5,
+    .info-item span,
+    .viewAll {
+        font-size: 12px
+    }
+
+    .social-section {
+        padding: 20px 5px;
+        margin: 0;
+        flex-wrap: wrap;
+        gap: 12px
+    }
+
+    .social-section span {
+        margin-left: 0;
+        font-size: 19px
+    }
+
+    .social-icons {
+        gap: 10px;
+        margin-left: 0;
+        flex-wrap: wrap
+    }
+
+    .social-icons a {
+        width: 37px;
+        height: 37px
+    }
+
+    .contact-right {
+        padding: 25px 20px;
+        margin: 0;
+        border-radius: 20px
+    }
+
+    .contact-right h3 {
+        font-size: 26px;
+        margin-bottom: 20px
+    }
+
+    .form-grid {
+        gap: 12px
+    }
+
+    .contact-right select,
+    .contact-right textarea,
+    .form-grid input {
+        width: 100%;
+        padding: 11px;
+        font-size: 13px;
+        margin-bottom: 12px
+    }
+
+    .contact-right button {
+        width: auto;
+        min-width: 150px;
+        padding: 12px 22px
+    }
+
+    .contact-page {
+        width: 100%;
+        margin: 10px auto;
+        padding: 12px
+    }
+
+    .contact-map iframe {
+        height: 280px;
+        border-radius: 15px
+    }
+
+    .offer-section {
+        padding: 35px 18px;
+        overflow: hidden
+    }
+
+    .offer-grid,
+    .productGrid {
+        overflow: visible
+    }
+
+    .offer-title {
+        font-size: 24px;
+        line-height: 1.3
+    }
+
+    .offer-grid {
+        display: grid !important;
+        gap: 25px 15px;
+        width: 100%;
+        height: auto;
+        padding: 25px 0
+    }
+
+    .titleArea,
+    .viewAll {
+        display: flex;
+        margin: 0
+    }
+
+    .offer-cardg {
+        width: 100%;
+        min-width: 0;
+        flex: unset;
+        padding: 15px 12px
+    }
+
+    .offer-icon {
+        margin-top: 0;
+        font-size: 42px
+    }
+
+    .offer-cardg h3 {
+        font-size: 17px;
+        margin-bottom: 12px
+    }
+
+    .offer-cardg p {
+        width: 100%;
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.7
+    }
+
+    .bestSelling {
+        padding: 35px 18px
+    }
+
+    .sectionHeader {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 25px
+    }
+
+    .titleArea {
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        width: auto
+    }
+
+    .titleArea h2 {
+        font-size: 23px;
+        margin: 0;
+        line-height: 1.3
+    }
+
+    .titleArea span {
+        width: 20px
+    }
+
+    .productGrid {
+        display: grid !important;
+        gap: 15px;
+        width: 100%;
+        padding: 5px 0 15px
+    }
+
+    .productCard {
+        width: 100%;
+        min-width: 0;
+        flex: unset
+    }
+
+    .productCard img {
+        width: 100%;
+        height: 190px;
+        object-fit: cover
+    }
+
+    .cardBody {
+        padding: 12px
+    }
+}
+
+@media (max-width:480px) {
+    .contact-banner {
+        width: 100%;
+        height: auto;
+        min-height: 201px;
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat
+    }
+
+    .banner-content {
+        max-width: 100%;
+        padding: 12px 10px;
+        border-radius: 15px
+    }
+
+    .banner-content h1 {
+        font-size: clamp(22px, 6vw, 30px);
+        line-height: 1.2;
+        margin-bottom: 10px
+    }
+
+    .banner-content p {
+        font-size: 12px;
+        line-height: 1.5;
+        margin: 0 auto
+    }
+
+    .breadcrumb {
+        padding: 7px 12px;
+        gap: 6px;
+        margin-top: 5px
+    }
+
+    .breadcrumb a,
+    .breadcrumb span {
+        font-size: 11px
+    }
+
+    .contact-section {
+        width: 100%;
+        padding: 25px 14px
+    }
+
+    .contact-container {
+        width: 100%;
+        flex-direction: column;
+        gap: 25px
+    }
+
+    .contact-left,
+    .contact-right {
+        width: 100%;
+        min-width: 0
+    }
+
+    .contact-subtitle {
+        font-size: 10px;
+        letter-spacing: 2px;
+        margin-bottom: 8px
+    }
+
+    .contact-left h2 {
+        font-size: 23px;
+        line-height: 1.35;
+        margin-bottom: 12px
+    }
+
+    .contact-left p {
+        font-size: 13px;
+        line-height: 1.7;
+        margin: 0 0 20px
+    }
+
+    .contact-info-box {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: 100%
+    }
+
+    .info-item {
+        width: 100%;
+        padding: 16px;
+        gap: 12px
+    }
+
+    .info-item:nth-child(2) {
+        grid-column: auto;
+        order: 0
+    }
+
+    .icon {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+        flex-shrink: 0
+    }
+
+    .info-item h3 {
+        font-size: 13px;
+        margin-bottom: 5px
+    }
+
+    .info-item span {
+        font-size: 12px;
+        line-height: 1.6;
+        overflow-wrap: anywhere
+    }
+
+    .social-section {
+        width: 100%;
+        padding: 18px 0;
+        margin: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px
+    }
+
+    .social-section span {
+        margin: 0;
+        font-size: 18px
+    }
+
+    .social-icons {
+        margin: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px
+    }
+
+    .social-icons a {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+        margin: 0
+    }
+
+    .contact-right {
+        padding: 22px 16px;
+        margin: 0 0 10px;
+        border-radius: 18px
+    }
+
+    .contact-right h3 {
+        font-size: 22px;
+        line-height: 1.3;
+        margin-bottom: 18px
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0
+    }
+
+    .contact-right select,
+    .contact-right textarea,
+    .form-grid input {
+        width: 100%;
+        padding: 11px 13px;
+        font-size: 13px;
+        margin-bottom: 12px;
+        border-radius: 18px
+    }
+
+    .contact-right textarea {
+        min-height: 100px
+    }
+
+    .contact-right button {
+        width: 100%;
+        padding: 12px;
+        font-size: 14px
+    }
+
+    .contact-form-error,
+    .contact-form-success {
+        font-size: 12px;
+        padding: 10px
+    }
+
+    .contact-page {
+        width: 100%;
+        margin: 10px auto;
+        padding: 10px;
+        border-radius: 15px
+    }
+
+    .contact-map iframe {
+        width: 100%;
+        height: 250px;
+        border-radius: 15px
+    }
+
+    .bestSelling,
+    .offer-section {
+        width: 100%;
+        padding: 30px 14px;
+        overflow: hidden
+    }
+
+    .offer-grid,
+    .productGrid {
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        -ms-overflow-style: none
+    }
+
+    .offer-small-title {
+        font-size: 10px;
+        letter-spacing: 2px;
+        margin: 0 0 8px
+    }
+
+    .offer-title {
+        font-size: 21px;
+        line-height: 1.35;
+        text-align: center
+    }
+
+    .offer-grid {
+        display: flex !important;
+        width: 100%;
+        height: auto;
+        gap: 14px;
+        padding: 2px 3px 15px
+    }
+
+    .titleArea,
+    .viewAll {
+        display: flex;
+        margin: 0
+    }
+
+    .offer-grid::-webkit-scrollbar {
+        display: none
+    }
+
+    .offer-cardg {
+        flex: 0 0 82%;
+        width: 82%;
+        min-width: 82%;
+        padding: 18px 14px;
+        scroll-snap-align: center;
+        border-radius: 18px
+    }
+
+    .offer-icon {
+        margin-top: 0;
+        font-size: 42px;
+        margin-bottom: 10px
+    }
+
+    .offer-cardg h3 {
+        font-size: 18px;
+        margin-bottom: 12px
+    }
+
+    .offer-cardg p {
+        width: 100%;
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.7
+    }
+
+    .about-heading-line {
+        margin-top: 20px
+    }
+
+    .about-heading-line img {
+        max-width: 150px;
+        height: auto
+    }
+
+    .sectionHeader {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 0 0 20px
+    }
+
+    .titleArea {
+        align-items: center;
+        justify-content: flex-start;
+        gap: 6px;
+        width: auto
+    }
+
+    .titleArea h2 {
+        font-size: 20px;
+        line-height: 1.3;
+        margin: 0;
+        white-space: normal
+    }
+
+    .titleArea span {
+        width: 15px;
+        height: 1px;
+        flex-shrink: 0
+    }
+
+    .viewAll {
+        align-items: center;
+        justify-content: center;
+        padding: 6px 9px;
+        font-size: 11px;
+        white-space: nowrap;
+        flex-shrink: 0
+    }
+
+    .productGrid {
+        display: flex !important;
+        width: 100%;
+        gap: 12px;
+        padding: 5px 2px 15px
+    }
+
+    .productGrid::-webkit-scrollbar {
+        display: none
+    }
+
+    .productCard {
+        flex: 0 0 calc(50% - 6px);
+        width: calc(50% - 6px);
+        min-width: calc(50% - 6px);
+        scroll-snap-align: start;
+        border-radius: 12px
+    }
+
+    .productCard img {
+        width: 100%;
+        height: 165px;
+        object-fit: cover
+    }
+
+    .cardBody {
+        padding: 10px
+    }
+
+    .cardBody h4 {
+        font-size: 12px;
+        line-height: 1.5;
+        margin-bottom: 6px
+    }
+
+    .cardBody h5 {
+        font-size: 11px;
+        margin-bottom: 8px
+    }
+
+    .rating {
+        font-size: 11px;
+        flex-wrap: wrap
+    }
+
+    .rating span {
+        font-size: 10px
+    }
+}
+
+@media (max-width:360px) {
+    .contact-section {
+        padding-left: 10px;
+        padding-right: 10px
+    }
+
+    .contact-left h2 {
+        font-size: 21px
+    }
+
+    .contact-right {
+        padding: 18px 12px
+    }
+
+    .offer-cardg {
+        flex-basis: 90%;
+        min-width: 90%
+    }
+
+    .titleArea h2 {
+        font-size: 18px
+    }
+
+    .titleArea span {
+        width: 8px
+    }
+
+    .viewAll {
+        font-size: 10px;
+        padding: 5px 7px
+    }
+
+    .productCard {
+        flex: 0 0 calc(50% - 6px);
+        min-width: calc(50% - 6px)
+    }
+
+    .productCard img {
+        height: 145px
+    }
+}
+
+.sr-only {
+    margin-bottom: 7px;
+    font-size: 15px;
+    font-family: Mulish;
+    position: relative;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0
+}
+
+.contact-section,
+.offer-section {
+    background-color: #fff;
+    color: #18303f
+}
+
+.contact-subtitle,
+.offer-small-title {
+    background-color: transparent;
+    color: #18303f !important
+}
+
+.contact-subtitle {
+    font-weight: 500
+}
+
+.contact-section button[type=submit] {
+    background-color: #18303f;
+    color: #fff !important;
+    border: 2px solid #18303f;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s
+}
+
+.contact-section button[type=submit]:hover {
+    background-color: #fff;
+    color: #18303f !important;
+    border: 2px solid #18303f
+}
+
+.contact-section button[type=submit]:focus-visible {
+    outline: #B69A5B solid 3px;
+    outline-offset: 3px
+}
+
+

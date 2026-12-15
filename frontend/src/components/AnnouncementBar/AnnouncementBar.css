@@ -1,0 +1,125 @@
+/* Running offers strip */
+
+.ab-bar {
+  width: 70%;
+  overflow: hidden;
+  background: var(--c-gold);
+  color: var(--c-navy);
+  border-bottom: 1px solid var(--c-gold-dark);
+  border-radius: 24px 0 0 24px;    height: 34px;
+
+}
+
+.ab-track {
+  display: flex;
+  width: max-content;
+
+  /* Slider speed */
+  animation: ab-scroll 30s linear infinite;
+
+  will-change: transform;
+}
+
+/* Pause on hover */
+.ab-bar:hover .ab-track,
+.ab-bar:focus-within .ab-track,
+.ab-bar:active .ab-track {
+  animation-play-state: paused;
+}
+
+
+/* Slider group */
+
+.ab-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  flex: none;
+
+  /* Bar ke according */
+  min-width: 70vw;
+}
+
+
+/* Slider text */
+
+.ab-item {
+  display: inline-block;
+
+  font-family: Mulish, sans-serif;
+
+  padding: 7px 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.2px;
+
+  white-space: nowrap;
+
+  color: white;
+  text-decoration: none;
+}
+
+.ab-link:hover,
+.ab-link:focus-visible {
+  text-decoration: underline;
+}
+
+
+/* Separator */
+
+.ab-sep {
+  padding: 0 28px;
+  color: var(--c-navy-2);
+  font-size: 12px;
+}
+
+
+/* =================================
+   RIGHT → LEFT SLIDER
+================================= */
+@keyframes ab-scroll {
+  0% {
+    transform: translateX(10%);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+  .ab-bar {
+    width: 70%;
+  }
+
+  .ab-item {
+    font-size: 13px;
+    padding: 8px 0;
+  }
+
+  .ab-sep {
+    padding: 0 20px;
+  }
+
+  .ab-group {
+    min-width: 70vw;
+  }
+
+}
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ab-track {
+    animation-duration: 30s;
+  }
+
+}

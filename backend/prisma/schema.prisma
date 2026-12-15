@@ -1,0 +1,824 @@
+generator client {
+  provider      = "prisma-client-js"
+  // Production runs on RHEL 9 (el9 kernel, OpenSSL 3)
+  binaryTargets = ["native", "debian-openssl-1.1.x", "rhel-openssl-3.0.x"]
+  // "library" runs the engine in-process (no child process, no localhost
+  // port). History on this host (64-core shared server):
+  // - library, uncapped: "PANIC: timer has gone away" — the engine's tokio
+  //   runtime starts one worker thread per core (64+) inside Node, which
+  //   hits the account's thread/process limit.
+  // - binary: the engine child process starts, but connections to it on
+  //   127.0.0.1:<port> are refused by the host (ECONNREFUSED, engine alive,
+  //   no stderr) — it can't work there at all.
+  // So: library, with TOKIO_WORKER_THREADS capped in src/config/db.js.
+  engineType    = "library"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ASTROLOGER
+  ADMIN
+}
+
+enum OrderStatus {
+  pending
+  paid
+  packed
+  shipped
+  delivered
+  cancelled
+}
+
+enum ProductStatus {
+  active
+  draft
+  out_of_stock
+}
+
+enum PaymentMethod {
+  payu
+  cod
+}
+
+enum OptionSelectionType {
+  single
+  multiple
+}
+
+enum BlogStatus {
+  draft
+  published
+}
+
+enum CouponDiscountType {
+  percentage
+  fixed
+}
+
+enum CouponApplicability {
+  all
+  category
+  product
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  password      String
+  name          String
+  phone         String?
+  // True once the number has been confirmed with an SMS OTP. Customers can
+  // only sign in after this (admin/astrologer accounts are exempt).
+  phoneVerified Boolean        @default(false) @map("phone_verified")
+  role          Role           @default(USER)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  astrologer    Astrologer?
+  orders        Order[]
+  addresses     Address[]
+  refreshTokens RefreshToken[]
+  reviews       Review[]
+  consultationBookings ConsultationBooking[]
+  mobileNumerologyReports MobileNumerologyReport[]
+  rudrakshaReports RudrakshaReport[]
+}
+
+// One row per issued refresh token. We store a SHA-256 hash (not the raw
+// token) so a DB read/leak alone can't be replayed as a valid credential.
+model RefreshToken {
+  id                  String    @id @default(uuid())
+  userId              String    @map("user_id")
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash           String    @unique @map("token_hash") @db.VarChar(64)
+  expiresAt           DateTime  @map("expires_at")
+  revokedAt           DateTime? @map("revoked_at")
+  replacedByTokenHash String?   @map("replaced_by_token_hash") @db.VarChar(64)
+  userAgent           String?   @map("user_agent") @db.VarChar(255)
+  ipAddress           String?   @map("ip_address") @db.VarChar(64)
+  createdAt           DateTime  @default(now()) @map("created_at")
+
+  @@index([userId])
+  @@map("refresh_tokens")
+}
+
+model Astrologer {
+  id             String   @id @default(uuid())
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  specialization Json     @default("[]")
+  experienceYrs  Int
+  hourlyRate     Float
+  rating         Float    @default(0.0)
+  isApproved     Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Order {
+  id             String          @id @default(uuid())
+  userId         String?         @map("user_id")
+  user           User?           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  guestName      String?         @map("guest_name") @db.VarChar(150)
+  guestEmail     String?         @map("guest_email") @db.VarChar(150)
+  guestPhone     String?         @map("guest_phone") @db.VarChar(20)
+  addressId      String          @map("address_id")
+  address        Address         @relation(fields: [addressId], references: [uuid])
+  orderNumber    String          @unique @map("order_number") @db.VarChar(30)
+  subtotal       Decimal         @db.Decimal(10, 2)
+  discountAmount Decimal         @default(0) @map("discount_amount") @db.Decimal(10, 2)
+  couponId       String?         @map("coupon_id")
+  coupon         Coupon?         @relation(fields: [couponId], references: [id], onDelete: SetNull)
+  shippingFee    Decimal         @map("shipping_fee") @db.Decimal(10, 2)
+  codFee         Decimal         @default(0) @map("cod_fee") @db.Decimal(10, 2)
+  // Part of a COD order paid online up front (PayU) to confirm it; the rest is collected on delivery.
+  advanceAmount  Decimal         @default(0) @map("advance_amount") @db.Decimal(10, 2)
+  // Cash discount given for paying online (part of the amount taken off the total).
+  prepaidDiscount Decimal        @default(0) @map("prepaid_discount") @db.Decimal(10, 2)
+  total          Decimal         @db.Decimal(10, 2)
+  currency       String          @default("INR")
+  status         OrderStatus     @default(pending)
+  paymentMethod  PaymentMethod   @default(payu) @map("payment_method")
+  payuTxnId      String?         @unique @map("payu_txn_id")
+  shiprocketOrderId    String?   @unique @map("shiprocket_order_id")
+  shiprocketShipmentId String?   @unique @map("shiprocket_shipment_id")
+  awbCode              String?   @map("awb_code") @db.VarChar(50)
+  // Customer self-service: delivery preference, cancellation record.
+  // Promised delivery window shown at checkout ("Delivery by 4-6 Oct").
+  estimatedDeliveryFrom DateTime? @map("estimated_delivery_from")
+  estimatedDeliveryTo   DateTime? @map("estimated_delivery_to")
+  // COD orders: the customer confirms with one click on a link sent to them.
+  codConfirmToken       String?   @unique @map("cod_confirm_token") @db.VarChar(64)
+  codConfirmedAt        DateTime? @map("cod_confirmed_at")
+  deliveryPreferredDate DateTime? @map("delivery_preferred_date")
+  deliveryNote          String?   @map("delivery_note") @db.VarChar(300)
+  cancelledAt           DateTime? @map("cancelled_at")
+  cancelReason          String?   @map("cancel_reason") @db.VarChar(300)
+  // A paid online order was cancelled, so the money has to go back to the buyer.
+  refundRequired        Boolean   @default(false) @map("refund_required")
+  createdAt      DateTime        @default(now()) @map("created_at")
+  updatedAt      DateTime        @updatedAt @map("updated_at")
+  payment        Payment?
+  trackings      OrderTracking[]
+  orderItems     OrderItem[]
+  emailLogs      EmailLog[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id          String            @id @default(uuid())
+  orderId     String            @map("order_id")
+  order       Order             @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   String            @map("product_id")
+  product     Product           @relation(fields: [productId], references: [id])
+  productName String            @map("product_name") @db.VarChar(200)
+  quantity    Int
+  unitPrice   Decimal           @map("unit_price") @db.Decimal(10, 2)
+  lineTotal   Decimal           @map("line_total") @db.Decimal(10, 2)
+  createdAt   DateTime          @default(now()) @map("created_at")
+  options     OrderItemOption[]
+
+  @@map("order_items")
+}
+
+model OrderItemOption {
+  id          String    @id @default(uuid())
+  orderItemId String    @map("order_item_id")
+  orderItem   OrderItem @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+  groupName   String    @map("group_name") @db.VarChar(100)
+  choiceLabel String    @map("choice_label") @db.VarChar(150)
+  priceDelta  Decimal   @map("price_delta") @db.Decimal(10, 2)
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@map("order_item_options")
+}
+
+enum PaymentStatus {
+  created
+  authorized
+  captured
+  failed
+  refunded
+}
+
+model Payment {
+  id            String        @id @default(uuid())
+  orderId       String        @unique @map("order_id")
+  order         Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  payuTxnId     String        @map("payu_txn_id") @db.VarChar(100)
+  payuPaymentId String        @unique @map("payu_payment_id") @db.VarChar(100)
+  payuHash      String        @map("payu_hash") @db.VarChar(255)
+  amount        Decimal       @db.Decimal(10, 2)
+  status        PaymentStatus
+  paidAt        DateTime?     @map("paid_at")
+  createdAt     DateTime      @default(now()) @map("created_at")
+
+  @@map("payments")
+}
+
+model Category {
+  id            String        @id @default(uuid())
+  name          String        @db.VarChar(100)
+  slug          String        @unique @db.VarChar(100)
+  description   String?       @db.Text
+  // Admin "hide" switch: false removes the category (and its products) from
+  // the public site and shop without deleting anything.
+  isActive      Boolean       @default(true) @map("is_active")
+  subcategories Subcategory[]
+  products      Product[]
+  coupons       Coupon[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model Subcategory {
+  id          String    @id @default(uuid())
+  name        String    @db.VarChar(100)
+  slug        String    @unique @db.VarChar(100)
+  description String?   @db.Text
+  // Optional banner/thumbnail uploaded by the admin when creating the subcategory.
+  imageUrl    String?   @map("image_url") @db.VarChar(500)
+  isActive    Boolean   @default(true) @map("is_active")
+  categoryId  String    @map("category_id")
+  category    Category  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@map("subcategories")
+}
+
+model Product {
+  id               String               @id @default(uuid())
+  categoryId       String               @map("category_id")
+  category         Category             @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  subcategoryId    String?              @map("subcategory_id")
+  subcategory      Subcategory?         @relation(fields: [subcategoryId], references: [id], onDelete: Cascade)
+  name             String               @db.VarChar(200)
+  slug             String               @unique @db.VarChar(200)
+  description      String?              @db.Text
+  price            Decimal              @db.Decimal(10, 2)
+  // Optional list price shown struck-through next to `price` (discount = mrp vs price).
+  mrp              Decimal?             @db.Decimal(10, 2)
+  mukhiCount       Int?                 @map("mukhi_count")
+  origin           String?              @db.VarChar(100)
+  isCertified      Boolean              @default(false) @map("is_certified")
+  certificationUrl String?              @map("certification_url") @db.VarChar(255)
+  beadSizeMm       String?              @map("bead_size_mm") @db.VarChar(20)
+  stockQuantity    Int                  @default(0) @map("stock_quantity")
+  status           ProductStatus        @default(draft)
+  createdAt        DateTime             @default(now()) @map("created_at")
+  updatedAt        DateTime             @updatedAt @map("updated_at")
+  images           ProductImage[]
+  orderItems       OrderItem[]
+  optionGroups     ProductOptionGroup[]
+  reviews          Review[]
+  coupons          Coupon[]
+  faqs             ProductFaq[]
+  video            ProductVideo?
+
+  @@map("products")
+}
+
+// The one video a product may show beside its photos. It has its own table (not columns on
+// `products`) so the unique key allows only one per product, and so ordinary product queries
+// keep working even before this table's migration has been run on the database.
+model ProductVideo {
+  id        String   @id @default(uuid())
+  productId String   @unique @map("product_id")
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  videoUrl  String   @map("video_url") @db.VarChar(255)
+  mimeType  String   @map("mime_type") @db.VarChar(50)
+  sizeBytes Int      @map("size_bytes")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("product_videos")
+}
+
+// One question/answer shown on a single product's page. Each product has its own
+// list, ordered by `displayOrder`; the admin saves the whole list at once.
+model ProductFaq {
+  id           String   @id @default(uuid())
+  productId    String   @map("product_id")
+  product      Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  question     String   @db.VarChar(300)
+  answer       String   @db.Text
+  displayOrder Int      @default(0) @map("display_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@index([productId, displayOrder])
+  @@map("product_faqs")
+}
+
+// A discount code the admin creates and manages. `applicability` decides
+// what a coupon can be redeemed against: the whole order ("all"), only
+// products in `categories`, or only the specific `products` listed.
+// `isSingleUse` + `usedCount` implement a coupon that, once redeemed by
+// anyone, can never be redeemed again (not a per-user limit).
+model Coupon {
+  id                String              @id @default(uuid())
+  code              String              @unique @db.VarChar(50)
+  description       String?             @db.Text
+  discountType      CouponDiscountType  @map("discount_type")
+  discountValue     Decimal             @map("discount_value") @db.Decimal(10, 2)
+  maxDiscountAmount Decimal?            @map("max_discount_amount") @db.Decimal(10, 2)
+  minOrderAmount    Decimal             @default(0) @map("min_order_amount") @db.Decimal(10, 2)
+  applicability     CouponApplicability @default(all)
+  isSingleUse       Boolean             @default(false) @map("is_single_use")
+  // Login reward: only a signed-in customer with a verified phone may use it.
+  requiresLogin     Boolean             @default(false) @map("requires_login")
+  usedCount         Int                 @default(0) @map("used_count")
+  isActive          Boolean             @default(true) @map("is_active")
+  expiresAt         DateTime?           @map("expires_at")
+  createdAt         DateTime            @default(now()) @map("created_at")
+  updatedAt         DateTime            @updatedAt @map("updated_at")
+  categories        Category[]
+  products          Product[]
+  orders            Order[]
+
+  @@map("coupons")
+}
+
+// A user's rating + written feedback for a product. One review per user
+// per product — enforced at the DB level, not just in application code.
+model Review {
+  id        String   @id @default(uuid())
+  productId String   @map("product_id")
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId    String   @map("user_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rating    Int
+  comment   String   @db.Text
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([productId, userId])
+  @@index([productId])
+  @@map("reviews")
+}
+
+model ProductOptionGroup {
+  id            String                @id @default(uuid())
+  productId     String                @map("product_id")
+  product       Product               @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name          String                @db.VarChar(100)
+  selectionType OptionSelectionType   @default(single) @map("selection_type")
+  isRequired    Boolean               @default(false) @map("is_required")
+  displayOrder  Int                   @default(0) @map("display_order")
+  // Optional condition: this group applies only when the selected choice of the group
+  // named `showWhenGroup` is `showWhenPath` or sits under it ("Ring" matches "Ring › Silver › RD1").
+  // Matched by name/label, not by id, because editing a group recreates its choices.
+  showWhenGroup String?               @map("show_when_group") @db.VarChar(100)
+  showWhenPath  String?               @map("show_when_path") @db.VarChar(150)
+  createdAt     DateTime              @default(now()) @map("created_at")
+  updatedAt     DateTime              @updatedAt @map("updated_at")
+  choices       ProductOptionChoice[]
+
+  @@map("product_option_groups")
+}
+
+model ProductOptionChoice {
+  id           String             @id @default(uuid())
+  groupId      String             @map("group_id")
+  group        ProductOptionGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  label        String             @db.VarChar(150)
+  priceDelta   Decimal            @default(0) @map("price_delta") @db.Decimal(10, 2)
+  imageUrl     String?            @map("image_url") @db.VarChar(255)
+  displayOrder Int                @default(0) @map("display_order")
+  createdAt    DateTime           @default(now()) @map("created_at")
+
+  @@map("product_option_choices")
+}
+
+model ProductImage {
+  id           String   @id @default(uuid())
+  productId    String   @map("product_id")
+  product      Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  imageUrl     String   @map("image_url") @db.VarChar(255)
+  thumbUrl     String?  @map("thumb_url") @db.VarChar(255)
+  isPrimary    Boolean  @default(false) @map("is_primary")
+  displayOrder Int      @default(0) @map("display_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("product_images")
+}
+
+model Address {
+  uuid      String   @id @default(uuid())
+  userId    String?  @map("user_id")
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fullName  String   @map("full_name") @db.VarChar(150)
+  phone     String   @db.VarChar(20)
+  // line1 = house / flat no.; line2 = street / area; landmark is optional. Older addresses keep
+  // everything in line1, which still works.
+  line1     String   @db.VarChar(255)
+  line2     String?  @db.VarChar(255)
+  landmark  String?  @db.VarChar(150)
+  city      String   @db.VarChar(100)
+  state     String   @db.VarChar(100)
+  pincode   String   @db.VarChar(10)
+  isDefault Boolean  @default(false) @map("is_default")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  orders    Order[]
+
+  @@map("addresses")
+}
+
+// One row per order-status email attempt (customer + admin are logged
+// separately), so delivery/failure can be audited without depending on the
+// SMTP provider's own logs.
+model EmailLog {
+  id            String   @id @default(uuid())
+  orderId       String?  @map("order_id")
+  order         Order?   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  recipient     String   @db.VarChar(150)
+  recipientType String   @map("recipient_type") @db.VarChar(20)
+  subject       String   @db.VarChar(255)
+  statusLabel   String?  @map("status_label") @db.VarChar(100)
+  status        String   @default("sent") @db.VarChar(20)
+  errorMessage  String?  @map("error_message") @db.Text
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  @@index([orderId])
+  @@map("email_logs")
+}
+
+// A blog article, managed entirely from the admin panel.
+model Blog {
+  id        String     @id @default(uuid())
+  title     String     @db.VarChar(200)
+  slug      String     @unique @db.VarChar(200)
+  category  String?    @db.VarChar(100)
+  image     String?    @db.VarChar(500)
+  excerpt   String?    @db.Text
+  content   String     @db.Text
+  author    String?    @db.VarChar(150)
+  status    BlogStatus @default(draft)
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
+
+  @@map("blogs")
+}
+
+// A Vaidik Vidhya intake submission — customer's birth details, collected
+// for astrological/numerological alignment before a personalized order is
+// prepared and shipped.
+model VaidikVidhyaSubmission {
+  id              String   @id @default(uuid())
+  fullName        String   @map("full_name") @db.VarChar(150)
+  dateOfBirth     DateTime @map("date_of_birth")
+  timeOfBirth     String   @map("time_of_birth") @db.VarChar(50)
+  placeOfBirth    String   @map("place_of_birth") @db.VarChar(150)
+  deliveryAddress String   @map("delivery_address") @db.Text
+  pincode         String   @db.VarChar(10)
+  mobileNumber    String   @map("mobile_number") @db.VarChar(20)
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  @@map("vaidik_vidhya_submissions")
+}
+
+// A "Contact Us" form submission from the public website.
+model ContactSubmission {
+  id        String   @id @default(uuid())
+  name      String   @db.VarChar(150)
+  age       Int?
+  phone     String   @db.VarChar(20)
+  email     String   @db.VarChar(150)
+  category  String?  @db.VarChar(100)
+  message   String   @db.Text
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("contact_submissions")
+}
+
+model OrderTracking {
+  id          String   @id @default(uuid())
+  orderId     String   @map("order_id")
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  statusLabel String   @map("status_label") @db.VarChar(100)
+  courierName String?  @map("courier_name") @db.VarChar(100)
+  awbNumber   String?  @map("awb_number") @db.VarChar(100)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("order_tracking")
+}
+
+
+// A Product On Demand request submission from the website.
+model ProductOnDemandSubmission {
+  id              String   @id @default(uuid())
+  ref             String   @unique @db.VarChar(50)
+  fullName        String   @map("full_name") @db.VarChar(150)
+  phone           String   @db.VarChar(50)
+  email           String?  @db.VarChar(150)
+  category        String   @db.VarChar(100)
+  metalPreference String?  @map("metal_preference") @db.VarChar(100)
+  budget          String?  @db.VarChar(100)
+  dob             String?  @db.VarChar(50)
+  rashi           String?  @db.VarChar(100)
+  description     String?  @db.Text
+  imageUrl        String?  @map("image_url") @db.VarChar(500)
+  status          String   @default("pending") @db.VarChar(50)
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  @@map("product_on_demand_submissions")
+}
+
+// ---------------------------------------------------------------------------
+// Consultation funnel: services -> consultants -> weekly slots -> paid booking
+// ---------------------------------------------------------------------------
+
+enum ConsultationCategory {
+  astrology
+  numerology
+  vastu
+}
+
+enum ConsultationBookingStatus {
+  pending_payment
+  paid
+  cancelled
+  completed
+}
+
+// One bookable consultation type (e.g. "Birth Chart Analysis"). `content` is
+// the editable long-form page copy (intro, what we provide, steps, ...).
+model ConsultationService {
+  id               String               @id @default(uuid())
+  category         ConsultationCategory
+  slug             String               @unique @db.VarChar(120)
+  title            String               @db.VarChar(200)
+  tagline          String?              @db.VarChar(300)
+  shortDescription String?              @map("short_description") @db.VarChar(500)
+  content          Json?
+  imageUrl         String?              @map("image_url") @db.VarChar(500)
+  sortOrder        Int                  @default(0) @map("sort_order")
+  isActive         Boolean              @default(true) @map("is_active")
+  createdAt        DateTime             @default(now()) @map("created_at")
+  updatedAt        DateTime             @updatedAt @map("updated_at")
+  consultants      ConsultantService[]
+  bookings         ConsultationBooking[]
+
+  @@index([category, sortOrder])
+  @@map("consultation_services")
+}
+
+// A consultant profile, fully managed from the admin panel.
+model Consultant {
+  id              String                   @id @default(uuid())
+  name            String                   @db.VarChar(150)
+  slug            String                   @unique @db.VarChar(160)
+  photoUrl        String?                  @map("photo_url") @db.VarChar(500)
+  headline        String?                  @db.VarChar(200)
+  bio             String?                  @db.Text
+  experienceYears Int                      @default(0) @map("experience_years")
+  specialisations Json                     @default("[]")
+  languages       Json                     @default("[]")
+  defaultFee      Decimal                  @map("default_fee") @db.Decimal(10, 2)
+  durationMinutes Int                      @default(15) @map("duration_minutes")
+  isActive        Boolean                  @default(true) @map("is_active")
+  sortOrder       Int                      @default(0) @map("sort_order")
+  createdAt       DateTime                 @default(now()) @map("created_at")
+  updatedAt       DateTime                 @updatedAt @map("updated_at")
+  availability    ConsultantAvailability[]
+  services        ConsultantService[]
+  bookings        ConsultationBooking[]
+
+  @@map("consultants")
+}
+
+// Weekly recurring working window, in IST. weekday: 0 = Sunday ... 6 = Saturday.
+model ConsultantAvailability {
+  id           String     @id @default(uuid())
+  consultantId String     @map("consultant_id")
+  consultant   Consultant @relation(fields: [consultantId], references: [id], onDelete: Cascade)
+  weekday      Int
+  startTime    String     @map("start_time") @db.VarChar(5)
+  endTime      String     @map("end_time") @db.VarChar(5)
+
+  @@index([consultantId, weekday])
+  @@map("consultant_availability")
+}
+
+// Which services a consultant offers, with an optional per-service fee that
+// overrides the consultant's default fee.
+model ConsultantService {
+  consultantId String              @map("consultant_id")
+  consultant   Consultant          @relation(fields: [consultantId], references: [id], onDelete: Cascade)
+  serviceId    String              @map("service_id")
+  service      ConsultationService @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  fee          Decimal?            @db.Decimal(10, 2)
+
+  @@id([consultantId, serviceId])
+  @@map("consultant_services")
+}
+
+model ConsultationBooking {
+  id              String                    @id @default(uuid())
+  ref             String                    @unique @db.VarChar(20)
+  serviceId       String                    @map("service_id")
+  service         ConsultationService       @relation(fields: [serviceId], references: [id])
+  consultantId    String                    @map("consultant_id")
+  consultant      Consultant                @relation(fields: [consultantId], references: [id])
+  userId          String?                   @map("user_id")
+  user            User?                     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerName    String                    @map("customer_name") @db.VarChar(150)
+  customerEmail   String                    @map("customer_email") @db.VarChar(150)
+  customerPhone   String                    @map("customer_phone") @db.VarChar(20)
+  dateOfBirth     String?                   @map("date_of_birth") @db.VarChar(20)
+  timeOfBirth     String?                   @map("time_of_birth") @db.VarChar(20)
+  placeOfBirth    String?                   @map("place_of_birth") @db.VarChar(200)
+  concerns        Json                      @default("[]")
+  concernNote     String?                   @map("concern_note") @db.Text
+  slotStart       DateTime                  @map("slot_start")
+  slotEnd         DateTime                  @map("slot_end")
+  durationMinutes Int                       @map("duration_minutes")
+  amount          Decimal                   @db.Decimal(10, 2)
+  status          ConsultationBookingStatus @default(pending_payment)
+  // `${consultantId}|${slotStart ISO}` while the booking holds its slot
+  // (pending_payment / paid), NULL once released. UNIQUE, so the database
+  // itself rejects a double-booking even under concurrent requests.
+  activeSlot      String?                   @unique @map("active_slot") @db.VarChar(100)
+  payuTxnId       String                    @unique @map("payu_txn_id") @db.VarChar(40)
+  payuPaymentId   String?                   @map("payu_payment_id") @db.VarChar(100)
+  paidAt          DateTime?                 @map("paid_at")
+  adminNote       String?                   @map("admin_note") @db.Text
+  createdAt       DateTime                  @default(now()) @map("created_at")
+  updatedAt       DateTime                  @updatedAt @map("updated_at")
+
+  @@index([consultantId, slotStart])
+  @@index([status, createdAt])
+  @@map("consultation_bookings")
+}
+
+// One message in the scrolling bar at the very top of the website. The admin
+// panel edits these to announce discounts and offers; only active messages
+// inside their optional start/end window are shown.
+model Announcement {
+  id        String    @id @default(uuid())
+  text      String    @db.VarChar(300)
+  linkUrl   String?   @map("link_url") @db.VarChar(300)
+  isActive  Boolean   @default(true) @map("is_active")
+  sortOrder Int       @default(0) @map("sort_order")
+  startsAt  DateTime? @map("starts_at")
+  endsAt    DateTime? @map("ends_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  @@index([isActive, sortOrder])
+  @@map("announcements")
+}
+
+// One-time passcode sent by SMS to verify a customer's phone number. Only a
+// keyed hash of the code is stored, never the code itself.
+model PhoneOtp {
+  id         String    @id @default(uuid())
+  phone      String    @db.VarChar(20)
+  codeHash   String    @map("code_hash") @db.VarChar(64)
+  attempts   Int       @default(0)
+  expiresAt  DateTime  @map("expires_at")
+  consumedAt DateTime? @map("consumed_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  @@index([phone, createdAt])
+  @@map("phone_otps")
+}
+
+// Single-row store settings (id is always 1): what the checkout charges.
+// Edited from Admin -> Checkout Charges; all amounts are INR.
+model StoreSettings {
+  id                Int       @id @default(1)
+  shippingFee       Decimal   @default(0) @map("shipping_fee") @db.Decimal(10, 2)
+  // Orders with a subtotal at or above this ship free (null = no free-shipping rule).
+  freeShippingAbove Decimal?  @map("free_shipping_above") @db.Decimal(10, 2)
+  codFee            Decimal   @default(0) @map("cod_fee") @db.Decimal(10, 2)
+  codEnabled        Boolean   @default(true) @map("cod_enabled")
+  // High-risk COD: orders at or above this total must pay a small advance online.
+  codAdvanceEnabled   Boolean  @default(false) @map("cod_advance_enabled")
+  codAdvanceAbove     Decimal  @default(1500) @map("cod_advance_above") @db.Decimal(10, 2)
+  codAdvanceAmount    Decimal  @default(49) @map("cod_advance_amount") @db.Decimal(10, 2)
+  // Bigger orders pay a bigger advance (null = no second tier).
+  codAdvanceHighAbove  Decimal? @map("cod_advance_high_above") @db.Decimal(10, 2)
+  codAdvanceHighAmount Decimal  @default(99) @map("cod_advance_high_amount") @db.Decimal(10, 2)
+  // Partial COD: every COD order pays its delivery charge online up front; the rest is cash on delivery.
+  codAdvanceCoversDelivery Boolean @default(false) @map("cod_advance_covers_delivery")
+  // COD needs a logged-in customer (guests can still pay online).
+  codRequiresAccount Boolean @default(true) @map("cod_requires_account")
+  // Cash discount for paying online: none | flat (rupees) | percent (capped by prepaidDiscountMax).
+  prepaidDiscountType  String   @default("none") @map("prepaid_discount_type") @db.VarChar(10)
+  prepaidDiscountValue Decimal  @default(0) @map("prepaid_discount_value") @db.Decimal(10, 2)
+  prepaidDiscountMax   Decimal? @map("prepaid_discount_max") @db.Decimal(10, 2)
+  // "Delivery by" window, in days from the order.
+  deliveryMinDays Int @default(4) @map("delivery_min_days")
+  deliveryMaxDays Int @default(6) @map("delivery_max_days")
+  // PIN codes we do not deliver to (comma, space or new-line separated).
+  unserviceablePincodes String? @map("unserviceable_pincodes") @db.Text
+  // Products priced at or below this are offered as add-ons at checkout (0 = no add-ons).
+  addOnMaxPrice Decimal @default(0) @map("add_on_max_price") @db.Decimal(10, 2)
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  @@map("store_settings")
+}
+
+// One editable rule of the mobile-number numerology engine (lucky tables,
+// pair meanings, grid patterns...). Seeded from
+// src/services/mobileNumerology/rules.defaults.js and editable by admins.
+model MobileNumerologyRule {
+  id        String   @id @default(uuid())
+  type      String   @db.VarChar(40)
+  key       String   @db.VarChar(60)
+  title     String   @db.VarChar(200)
+  // excellent | good | mixed | caution | avoid
+  rating    String   @db.VarChar(20)
+  summary   String   @db.Text
+  data      Json?
+  isActive  Boolean  @default(true) @map("is_active")
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([type, key])
+  @@index([type, isActive])
+  @@map("mobile_numerology_rules")
+}
+
+// Every analysis a signed-in customer runs - doubles as a lead log.
+// (PIN checks are never stored: a PIN is a secret.)
+model MobileNumerologyReport {
+  id         String   @id @default(uuid())
+  userId     String   @map("user_id")
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mobile     String   @db.VarChar(15)
+  dob        String?  @db.VarChar(10)
+  profession String?  @db.VarChar(60)
+  verdict    String   @db.VarChar(20)
+  score      Int
+  birthNumber   Int?  @map("birth_number")
+  destinyNumber Int?  @map("destiny_number")
+  total      Int
+  result     Json
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([userId, createdAt])
+  @@index([mobile])
+  @@map("mobile_numerology_reports")
+}
+
+// Every Rudraksha-calculator run by a signed-in customer - doubles as a lead log.
+// `picks` is the top-picks list ("5,3,12") so the admin list needs no JSON parsing.
+model RudrakshaReport {
+  id           String   @id @default(uuid())
+  userId       String   @map("user_id")
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name         String   @db.VarChar(100)
+  dob          String   @db.VarChar(10)
+  timeOfBirth  String?  @map("time_of_birth") @db.VarChar(5)
+  placeOfBirth String?  @map("place_of_birth") @db.VarChar(150)
+  concern      String?  @db.VarChar(40)
+  mulank       Int
+  bhagyank     Int
+  rashi        String?  @db.VarChar(20)
+  picks        String   @db.VarChar(40)
+  result       Json
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@index([userId, createdAt])
+  @@index([createdAt])
+  @@map("rudraksha_reports")
+}
+
+// A "Mobile Number Customization" request from the public consultation page.
+// `ref` (MN-XXXXXX) is shown to the customer to quote when they pay and chat.
+model MobileNumberRequest {
+  id               String   @id @default(uuid())
+  ref              String   @unique @db.VarChar(20)
+  fullName         String   @map("full_name") @db.VarChar(150)
+  dateOfBirth      DateTime @map("date_of_birth") @db.Date
+  timeOfBirth      String   @map("time_of_birth") @db.VarChar(50)
+  placeOfBirth     String   @map("place_of_birth") @db.VarChar(150)
+  currentCityState String   @map("current_city_state") @db.VarChar(150)
+  whatsapp         String   @db.VarChar(15)
+  email            String   @db.VarChar(150)
+  objective        String   @db.VarChar(100)
+  objectiveOther   String?  @map("objective_other") @db.VarChar(300)
+  consentAt        DateTime @map("consent_at")
+  // new | contacted | payment_received | in_progress | number_shared | delivered | cancelled
+  status           String   @default("new") @db.VarChar(30)
+  adminNote        String?  @map("admin_note") @db.Text
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  @@index([status, createdAt])
+  @@index([whatsapp])
+  @@map("mobile_number_requests")
+}

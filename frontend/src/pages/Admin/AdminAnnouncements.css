@@ -1,0 +1,8 @@
+.an-list { display: grid; gap: 10px; }
+.an-row { display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 14px; border: 1px solid rgba(201, 162, 39, .3); border-radius: 12px; }
+.an-row.is-off { opacity: .6; }
+.an-main { display: grid; gap: 4px; min-width: 0; flex: 1 1 280px; word-break: break-word; }
+.an-status { justify-self: start; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(245, 158, 11, .15); color: #f59e0b; }
+.an-status.is-live { background: rgba(52, 211, 153, .15); color: #34d399; }
+.an-count { font-weight: 400; opacity: .7; }
+.an-preview { padding: 10px 14px; border-radius: 8px; background: var(--c-gold); color: var(--c-navy); font-weight: 700; font-size: 14px; text-align: center; overflow: hidden; }

@@ -1,0 +1,242 @@
+const { StoreSettings } = require('../models');
+
+const DEFAULTS = {
+  shippingFee: 0,
+  freeShippingAbove: null,
+  codFee: 0,
+  codEnabled: true,
+  codAdvanceEnabled: false,
+  codAdvanceAbove: 1500,
+  codAdvanceAmount: 49,
+  codAdvanceHighAbove: null,
+  codAdvanceHighAmount: 99,
+  codAdvanceCoversDelivery: false,
+  codRequiresAccount: true,
+  prepaidDiscountType: 'none',
+  prepaidDiscountValue: 0,
+  prepaidDiscountMax: null,
+  deliveryMinDays: 4,
+  deliveryMaxDays: 6,
+  unserviceablePincodes: [],
+  addOnMaxPrice: 0
+};
+
+const PREPAID_TYPES = ['none', 'flat', 'percent'];
+
+const round2 = (n) => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+
+/** "110001, 560001\n400001" -> ['110001','560001','400001'] (valid 6-digit PINs only, no repeats). */
+const parsePincodeList = (text) => [
+  ...new Set(
+    String(text || '')
+      .split(/[\s,;]+/)
+      .map((p) => p.trim())
+      .filter((p) => /^[1-9]\d{5}$/.test(p))
+  )
+];
+
+const toSettings = (row) =>
+  row
+    ? {
+        shippingFee: Number(row.shippingFee),
+        freeShippingAbove: row.freeShippingAbove == null ? null : Number(row.freeShippingAbove),
+        codFee: Number(row.codFee),
+        codEnabled: Boolean(row.codEnabled),
+        codAdvanceEnabled: Boolean(row.codAdvanceEnabled),
+        codAdvanceAbove: Number(row.codAdvanceAbove),
+        codAdvanceAmount: Number(row.codAdvanceAmount),
+        codAdvanceHighAbove: row.codAdvanceHighAbove == null ? null : Number(row.codAdvanceHighAbove),
+        codAdvanceHighAmount: Number(row.codAdvanceHighAmount),
+        codAdvanceCoversDelivery: Boolean(row.codAdvanceCoversDelivery),
+        codRequiresAccount: row.codRequiresAccount === undefined ? true : Boolean(row.codRequiresAccount),
+        prepaidDiscountType: PREPAID_TYPES.includes(row.prepaidDiscountType) ? row.prepaidDiscountType : 'none',
+        prepaidDiscountValue: Number(row.prepaidDiscountValue || 0),
+        prepaidDiscountMax: row.prepaidDiscountMax == null ? null : Number(row.prepaidDiscountMax),
+        deliveryMinDays: Number(row.deliveryMinDays ?? DEFAULTS.deliveryMinDays),
+        deliveryMaxDays: Number(row.deliveryMaxDays ?? DEFAULTS.deliveryMaxDays),
+        unserviceablePincodes: parsePincodeList(row.unserviceablePincodes),
+        addOnMaxPrice: Number(row.addOnMaxPrice || 0)
+      }
+    : { ...DEFAULTS };
+
+/** Current checkout charges. Falls back to "everything free" until an admin saves some. */
+const getCheckoutSettings = async () => toSettings(await StoreSettings.findUnique({ where: { id: 1 } }));
+
+/**
+ * What the storefront may see: everything except the list of PIN codes we do not deliver to
+ * (that is checked per PIN, on request, instead of being published).
+ */
+const publicSettings = (settings) => {
+  const { unserviceablePincodes, ...rest } = settings;
+  return rest;
+};
+
+/**
+ * The only place shipping and COD charges are worked out. Used by order
+ * creation (authoritative) and mirrored by the checkout page for display, so
+ * the number shown before "Place order" is the number charged.
+ *
+ * Shipping is judged on the subtotal before any coupon, and COD adds its fee
+ * on top of that - neither changes after the buyer picks a payment method.
+ */
+const computeCharges = (settings, subtotal, paymentMethod) => {
+  const free = settings.freeShippingAbove != null && subtotal >= settings.freeShippingAbove;
+  return {
+    shippingFee: free ? 0 : settings.shippingFee,
+    codFee: paymentMethod === 'cod' ? settings.codFee : 0
+  };
+};
+
+/**
+ * Cash discount for paying online (never for COD). `base` is what the buyer owes for the goods
+ * after any coupon. The discount can never take the goods below zero.
+ */
+const computePrepaidDiscount = (settings, base, paymentMethod) => {
+  if (paymentMethod !== 'payu') return 0;
+  const type = settings.prepaidDiscountType;
+  const value = Number(settings.prepaidDiscountValue) || 0;
+  if (!['flat', 'percent'].includes(type) || value <= 0 || base <= 0) return 0;
+
+  let discount = type === 'flat' ? value : (base * value) / 100;
+  if (type === 'percent' && settings.prepaidDiscountMax != null && settings.prepaidDiscountMax > 0) {
+    discount = Math.min(discount, settings.prepaidDiscountMax);
+  }
+  return round2(Math.min(discount, base));
+};
+
+/**
+ * COD advance: the part of a COD order paid online up front; the rest is cash on delivery.
+ *  - high-risk rule: an order whose total reaches the threshold pays a small fixed advance
+ *    (two tiers, e.g. 49 / 99);
+ *  - "covers delivery": every COD order pays at least its delivery charge up front (partial COD).
+ * The larger of the two applies. The advance never swallows the whole order - some balance
+ * must always remain for delivery. `shippingFee` is the delivery charge of this order.
+ */
+const computeAdvance = (settings, total, paymentMethod, shippingFee = 0) => {
+  if (paymentMethod !== 'cod') return 0;
+
+  let advance = 0;
+  if (settings.codAdvanceEnabled && total >= settings.codAdvanceAbove) {
+    const high = settings.codAdvanceHighAbove != null && total >= settings.codAdvanceHighAbove;
+    advance = high ? settings.codAdvanceHighAmount : settings.codAdvanceAmount;
+  }
+  if (settings.codAdvanceCoversDelivery) {
+    advance = Math.max(advance, Number(shippingFee) || 0);
+  }
+  return advance > 0 && advance < total ? round2(advance) : 0;
+};
+
+/** True when we do not deliver to this PIN code. */
+const isPincodeBlocked = (settings, pincode) => (settings.unserviceablePincodes || []).includes(String(pincode || '').trim());
+
+/** The "Delivery by" window as calendar days from `from` (inclusive of both ends). */
+const deliveryWindow = (settings, from = new Date(), days) => {
+  const min = days ? days.min : settings.deliveryMinDays;
+  const max = days ? days.max : settings.deliveryMaxDays;
+  const add = (n) => new Date(from.getTime() + n * 24 * 60 * 60 * 1000);
+  return { from: add(min), to: add(Math.max(max, min)), minDays: min, maxDays: Math.max(max, min) };
+};
+
+const saveCheckoutSettings = async (input) => {
+  const data = {};
+
+  const fail = (message) => {
+    const error = new Error(message);
+    error.statusCode = 400;
+    return error;
+  };
+
+  const money = (value, label) => {
+    const n = Number(value);
+    if (!Number.isFinite(n) || n < 0 || n > 100000) {
+      throw fail(`${label} must be a number between 0 and 100000`);
+    }
+    return Math.round(n * 100) / 100;
+  };
+  const flag = (v) => v === true || v === 'true';
+
+  if (input.shippingFee !== undefined) data.shippingFee = money(input.shippingFee, 'Shipping fee');
+  if (input.codFee !== undefined) data.codFee = money(input.codFee, 'COD fee');
+  if (input.freeShippingAbove !== undefined) {
+    data.freeShippingAbove =
+      input.freeShippingAbove === null || input.freeShippingAbove === ''
+        ? null
+        : money(input.freeShippingAbove, 'Free-shipping threshold');
+  }
+  if (input.codEnabled !== undefined) data.codEnabled = flag(input.codEnabled);
+  if (input.codAdvanceEnabled !== undefined) data.codAdvanceEnabled = flag(input.codAdvanceEnabled);
+  if (input.codAdvanceAbove !== undefined) data.codAdvanceAbove = money(input.codAdvanceAbove, 'Advance threshold');
+  if (input.codAdvanceAmount !== undefined) data.codAdvanceAmount = money(input.codAdvanceAmount, 'Advance amount');
+  if (input.codAdvanceHighAmount !== undefined) {
+    data.codAdvanceHighAmount = money(input.codAdvanceHighAmount, 'Higher advance amount');
+  }
+  if (input.codAdvanceHighAbove !== undefined) {
+    data.codAdvanceHighAbove =
+      input.codAdvanceHighAbove === null || input.codAdvanceHighAbove === ''
+        ? null
+        : money(input.codAdvanceHighAbove, 'Higher-advance threshold');
+  }
+  if (input.codAdvanceCoversDelivery !== undefined) data.codAdvanceCoversDelivery = flag(input.codAdvanceCoversDelivery);
+  if (input.codRequiresAccount !== undefined) data.codRequiresAccount = flag(input.codRequiresAccount);
+
+  if (input.prepaidDiscountType !== undefined) {
+    if (!PREPAID_TYPES.includes(input.prepaidDiscountType)) {
+      throw fail(`Prepaid discount type must be one of: ${PREPAID_TYPES.join(', ')}`);
+    }
+    data.prepaidDiscountType = input.prepaidDiscountType;
+  }
+  if (input.prepaidDiscountValue !== undefined) data.prepaidDiscountValue = money(input.prepaidDiscountValue, 'Prepaid discount');
+  if (input.prepaidDiscountMax !== undefined) {
+    data.prepaidDiscountMax =
+      input.prepaidDiscountMax === null || input.prepaidDiscountMax === ''
+        ? null
+        : money(input.prepaidDiscountMax, 'Prepaid discount cap');
+  }
+  if (data.prepaidDiscountType !== undefined || data.prepaidDiscountValue !== undefined) {
+    // judged on the result, so changing only the value (or only the type) is checked too
+    const current = await getCheckoutSettings();
+    const type = data.prepaidDiscountType ?? current.prepaidDiscountType;
+    const value = data.prepaidDiscountValue ?? current.prepaidDiscountValue;
+    if (type === 'percent' && value > 100) throw fail('A percentage discount cannot be more than 100');
+  }
+
+  const days = (value, label) => {
+    const n = Number(value);
+    if (!Number.isInteger(n) || n < 0 || n > 60) throw fail(`${label} must be a whole number of days between 0 and 60`);
+    return n;
+  };
+  if (input.deliveryMinDays !== undefined) data.deliveryMinDays = days(input.deliveryMinDays, 'Earliest delivery');
+  if (input.deliveryMaxDays !== undefined) data.deliveryMaxDays = days(input.deliveryMaxDays, 'Latest delivery');
+  if (data.deliveryMinDays !== undefined && data.deliveryMaxDays !== undefined && data.deliveryMaxDays < data.deliveryMinDays) {
+    throw fail('Latest delivery cannot be earlier than the earliest delivery');
+  }
+
+  if (input.unserviceablePincodes !== undefined) {
+    const raw = Array.isArray(input.unserviceablePincodes) ? input.unserviceablePincodes.join(',') : String(input.unserviceablePincodes || '');
+    const list = parsePincodeList(raw);
+    const bad = raw
+      .split(/[\s,;]+/)
+      .map((p) => p.trim())
+      .filter(Boolean)
+      .filter((p) => !/^[1-9]\d{5}$/.test(p));
+    if (bad.length) throw fail(`These are not valid 6-digit PIN codes: ${bad.slice(0, 5).join(', ')}`);
+    if (list.length > 5000) throw fail('At most 5000 PIN codes can be blocked');
+    data.unserviceablePincodes = list.length ? list.join(',') : null;
+  }
+  if (input.addOnMaxPrice !== undefined) data.addOnMaxPrice = money(input.addOnMaxPrice, 'Add-on price limit');
+
+  const row = await StoreSettings.upsert({ where: { id: 1 }, create: { id: 1, ...data }, update: data });
+  return toSettings(row);
+};
+
+module.exports = {
+  getCheckoutSettings,
+  publicSettings,
+  computeCharges,
+  computePrepaidDiscount,
+  computeAdvance,
+  isPincodeBlocked,
+  deliveryWindow,
+  parsePincodeList,
+  saveCheckoutSettings
+};

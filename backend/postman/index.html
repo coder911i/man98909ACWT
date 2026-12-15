@@ -1,0 +1,3777 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astro API Client - Custom Postman & Swagger Suite</title>
+  <meta name="description"
+    content="A powerful API testing client custom-tailored for the Astrologer Web backend application. Paste CURL, build queries, and run API requests directly.">
+
+  <!-- Font and Icon imports -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-main: #F9FAFB;
+      --bg-sidebar: #F3F4F6;
+      --bg-panel: #FFFFFF;
+      --bg-panel-alt: #E5E7EB;
+      --border-color: #E5E7EB;
+      --border-hover: #D1D5DB;
+
+      --text-primary: #1F2937;
+      --text-secondary: #4B5563;
+      --text-muted: #9CA3AF;
+
+      --color-get: #0284C7;
+      --color-post: #059669;
+      --color-patch: #D97706;
+      --color-put: #2563EB;
+      --color-delete: #DC2626;
+
+      --accent: #4F46E5;
+      --accent-hover: #4338CA;
+      --accent-glow: rgba(79, 70, 229, 0.15);
+
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Courier New', Courier, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-main);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--border-hover);
+    }
+
+    /* Top Navigation bar */
+    header {
+      background-color: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      height: 64px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      font-size: 24px;
+      color: var(--accent);
+      background: linear-gradient(135deg, #818CF8, #6366F1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: spin 8s linear infinite;
+    }
+
+    @keyframes spin {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+      background: linear-gradient(to right, #111827, #4B5563);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-tag {
+      font-size: 10px;
+      background-color: var(--border-color);
+      color: var(--text-secondary);
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      border: 1px solid var(--border-hover);
+    }
+
+    .env-config {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-grow: 1;
+      max-width: 500px;
+      margin: 0 40px;
+    }
+
+    .input-base-url {
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      width: 100%;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .input-base-url:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-glow);
+    }
+
+    .token-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-color);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .token-badge {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--text-muted);
+    }
+
+    .token-badge.active {
+      background-color: var(--color-post);
+      box-shadow: 0 0 8px var(--color-post);
+    }
+
+    .token-btn-clear {
+      background: none;
+      border: none;
+      color: var(--color-delete);
+      cursor: pointer;
+      font-weight: 600;
+      padding: 0 2px;
+      display: none;
+    }
+
+    .token-btn-clear:hover {
+      text-decoration: underline;
+    }
+
+    /* Main Container (Sidebar + Builder + Response) */
+    .app-body {
+      display: flex;
+      flex-grow: 1;
+      overflow: hidden;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      width: 320px;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .search-box {
+      padding: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .search-wrapper {
+      position: relative;
+    }
+
+    .search-wrapper i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .input-search {
+      width: 100%;
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 8px 12px 8px 36px;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .input-search:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-glow);
+    }
+
+    .endpoints-list {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 12px 0;
+    }
+
+    .group-header {
+      padding: 8px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.75px;
+    }
+
+    .endpoint-item {
+      display: flex;
+      align-items: center;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      gap: 10px;
+      border-left: 3px solid transparent;
+    }
+
+    .endpoint-item:hover {
+      background-color: var(--bg-panel);
+      border-left-color: var(--border-hover);
+    }
+
+    .endpoint-item.active {
+      background-color: var(--bg-panel-alt);
+      border-left-color: var(--accent);
+    }
+
+    .method-badge {
+      font-size: 10px;
+      font-weight: 800;
+      width: 54px;
+      text-align: center;
+      padding: 2px 4px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .method-GET {
+      background-color: rgba(14, 165, 233, 0.15);
+      color: var(--color-get);
+      border: 1px solid rgba(14, 165, 233, 0.3);
+    }
+
+    .method-POST {
+      background-color: rgba(16, 185, 129, 0.15);
+      color: var(--color-post);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .method-PATCH {
+      background-color: rgba(245, 158, 11, 0.15);
+      color: var(--color-patch);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .method-PUT {
+      background-color: rgba(59, 130, 246, 0.15);
+      color: var(--color-put);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .method-DELETE {
+      background-color: rgba(239, 68, 68, 0.15);
+      color: var(--color-delete);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .endpoint-path {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Main Workspace (Builder & Response) */
+    .workspace {
+      display: flex;
+      flex-grow: 1;
+      overflow: hidden;
+    }
+
+    /* Central Request Builder */
+    .builder-panel {
+      flex: 1;
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      background-color: var(--bg-main);
+    }
+
+    /* Top Info Details */
+    .api-info-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-color);
+      background-color: var(--bg-sidebar);
+    }
+
+    .api-info-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .api-info-desc {
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    /* URL / Execution Bar */
+    .url-bar {
+      display: flex;
+      padding: 16px 24px;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-color);
+      background-color: var(--bg-sidebar);
+    }
+
+    .select-method {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 8px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .select-method option {
+      background-color: var(--bg-panel);
+      color: var(--text-primary);
+    }
+
+    .input-url {
+      flex-grow: 1;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .input-url:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-send {
+      background-color: var(--accent);
+      color: white;
+      border: none;
+      font-weight: 600;
+      padding: 0 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-send:hover {
+      background-color: var(--accent-hover);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    /* Tabs Component */
+    .tabs-header {
+      display: flex;
+      border-bottom: 1px solid var(--border-color);
+      padding: 0 24px;
+      background-color: var(--bg-sidebar);
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 12px 16px;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .tabs-content {
+      padding: 24px;
+      flex-grow: 1;
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    /* Key-Value Editor Grid */
+    .kv-container {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .kv-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .kv-input {
+      flex: 1;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .kv-input:focus {
+      border-color: var(--accent);
+    }
+
+    .kv-checkbox {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .kv-delete {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 8px;
+      font-size: 14px;
+    }
+
+    .kv-delete:hover {
+      color: var(--color-delete);
+    }
+
+    .btn-add-row {
+      background: none;
+      border: 1px dashed var(--border-color);
+      color: var(--text-secondary);
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+    }
+
+    .btn-add-row:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    /* Body Tab */
+    .body-type-selector {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+
+    .body-type-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .body-type-label input {
+      accent-color: var(--accent);
+    }
+
+    .textarea-body {
+      width: 100%;
+      height: 250px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 12px;
+      border-radius: 8px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .textarea-body:focus {
+      border-color: var(--accent);
+    }
+
+    /* Form-data file list */
+    .form-data-files {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      background-color: var(--bg-panel);
+    }
+
+    .form-data-files h4 {
+      font-size: 13px;
+      margin-bottom: 12px;
+      color: var(--text-secondary);
+    }
+
+    .file-input-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* CURL tools container */
+    .curl-io-section {
+      margin-top: auto;
+      border-top: 1px solid var(--border-color);
+      padding: 20px 24px;
+      background-color: var(--bg-sidebar);
+    }
+
+    .curl-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .curl-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-copy-curl {
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 500;
+    }
+
+    .btn-copy-curl:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .curl-preview {
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-color);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #1E3A8A;
+      overflow-x: auto;
+      white-space: pre;
+      max-height: 80px;
+    }
+
+    /* Importer Drawer / Popup */
+    .importer-bar {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .input-import-curl {
+      flex-grow: 1;
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .btn-import {
+      background-color: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-import:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* Right Panel - Response */
+    .response-panel {
+      width: 480px;
+      background-color: var(--bg-sidebar);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .response-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+      flex-shrink: 0;
+    }
+
+    .response-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .response-meta {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .resp-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .resp-badge-success {
+      background-color: rgba(16, 185, 129, 0.15);
+      color: var(--color-post);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .resp-badge-error {
+      background-color: rgba(239, 68, 68, 0.15);
+      color: var(--color-delete);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .resp-time {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+
+    .response-body-wrapper {
+      flex-grow: 1;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .response-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+
+    .btn-copy-response {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-copy-response:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .response-display {
+      flex-grow: 1;
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      color: var(--text-primary);
+    }
+
+    /* Pretty Print Syntax Highlighting styles */
+    .json-key {
+      color: #B80053;
+      font-weight: 600;
+    }
+
+    .json-value-string {
+      color: #047857;
+    }
+
+    .json-value-number {
+      color: #1D4ED8;
+    }
+
+    .json-value-boolean {
+      color: #B45309;
+    }
+
+    .json-value-null {
+      color: #6B7280;
+    }
+
+    /* Custom Alert popup */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: var(--accent);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      font-weight: 600;
+      font-size: 14px;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive scaling */
+    @media (max-width: 1200px) {
+      .app-body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: 250px;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .workspace {
+        flex-direction: column;
+        height: calc(100vh - 314px);
+      }
+
+      .response-panel {
+        width: 100%;
+        height: 350px;
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top bar -->
+  <header>
+    <div class="brand">
+      <i class="fa-solid fa-circle-nodes brand-logo"></i>
+      <span class="brand-title">Astro API Hub</span>
+      <span class="brand-tag">v1.0.0</span>
+    </div>
+
+    <div class="env-config">
+      <span style="font-size: 12px; color: var(--text-secondary); font-weight: 600;">SERVER:</span>
+      <input type="text" id="baseUrlInput" class="input-base-url" placeholder="http://localhost:5000">
+    </div>
+
+    <div class="token-status">
+      <span id="tokenStatusBadge" class="token-badge"></span>
+      <span id="tokenStatusText">No token active</span>
+      <button id="tokenClearBtn" class="token-btn-clear" onclick="clearSavedToken()">Clear</button>
+    </div>
+  </header>
+
+  <!-- Main app -->
+  <div class="app-body">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="search-box">
+        <div class="search-wrapper">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="endpointSearch" class="input-search" placeholder="Search routes...">
+        </div>
+      </div>
+
+      <div class="endpoints-list" id="sidebarList">
+        <!-- Generated dynamically via JS -->
+      </div>
+    </aside>
+
+    <!-- Workspace -->
+    <main class="workspace">
+      <!-- Request Builder -->
+      <section class="builder-panel">
+        <div class="api-info-header">
+          <h2 class="api-info-title" id="apiTitle">Welcome to Astro API Hub</h2>
+          <p class="api-info-desc" id="apiDesc">Select an API from the sidebar on the left or paste a CURL command to
+            begin testing. Keep the backend server running locally.</p>
+        </div>
+
+        <div class="url-bar">
+          <select id="requestMethod" class="select-method" onchange="onMethodChange()">
+            <option value="GET">GET</option>
+            <option value="POST">POST</option>
+            <option value="PUT">PUT</option>
+            <option value="PATCH">PATCH</option>
+            <option value="DELETE">DELETE</option>
+          </select>
+          <input type="text" id="requestUrl" class="input-url" placeholder="/api/v1/health">
+          <button class="btn-send" onclick="sendRequest()">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Send</span>
+          </button>
+        </div>
+
+        <!-- Request Tabs -->
+        <div class="tabs-header">
+          <button class="tab-btn active" onclick="switchTab('params')">Params</button>
+          <button class="tab-btn" onclick="switchTab('headers')">Headers</button>
+          <button class="tab-btn" id="bodyTabBtn" onclick="switchTab('body')">Body</button>
+        </div>
+
+        <div class="tabs-content">
+          <!-- Params Pane -->
+          <div id="pane-params" class="tab-pane active">
+            <!-- Path Variables Container -->
+            <div id="pathParamsContainer" style="display: none; margin-bottom: 20px;">
+              <h3 style="font-size: 13px; margin-bottom: 12px; color: var(--text-secondary);">Path Variables</h3>
+              <div class="kv-container" id="pathParamsGrid" style="margin-bottom: 16px;">
+                <!-- Generated dynamically -->
+              </div>
+              <hr style="border: none; border-top: 1px solid var(--border-color); margin-bottom: 16px;">
+            </div>
+
+            <h3 style="font-size: 13px; margin-bottom: 12px; color: var(--text-secondary);">Query Parameters</h3>
+            <div class="kv-container" id="paramsGrid">
+              <!-- Dynamically populated key-value rows -->
+            </div>
+            <button class="btn-add-row" onclick="addKvRow('paramsGrid')">
+              <i class="fa-solid fa-plus"></i> Add Query Param
+            </button>
+          </div>
+
+          <!-- Headers Pane -->
+          <div id="pane-headers" class="tab-pane">
+            <h3 style="font-size: 13px; margin-bottom: 12px; color: var(--text-secondary);">Request Headers</h3>
+            <div class="kv-container" id="headersGrid">
+              <!-- Dynamically populated key-value rows -->
+            </div>
+            <button class="btn-add-row" onclick="addKvRow('headersGrid')">
+              <i class="fa-solid fa-plus"></i> Add Header
+            </button>
+          </div>
+
+          <!-- Body Pane -->
+          <div id="pane-body" class="tab-pane">
+            <div class="body-type-selector">
+              <label class="body-type-label">
+                <input type="radio" name="bodyType" value="none" checked onchange="toggleBodyType()">
+                None
+              </label>
+              <label class="body-type-label">
+                <input type="radio" name="bodyType" value="json" onchange="toggleBodyType()">
+                JSON
+              </label>
+              <label class="body-type-label">
+                <input type="radio" name="bodyType" value="formdata" onchange="toggleBodyType()">
+                Multipart Form-Data (Files)
+              </label>
+            </div>
+
+            <div id="bodyJsonContainer" style="display: none;">
+              <textarea class="textarea-body" id="requestBodyJson" placeholder="{}"></textarea>
+            </div>
+
+            <div id="bodyFormDataContainer" style="display: none;" class="form-data-files">
+              <h4>Upload Files</h4>
+              <div class="file-input-wrapper">
+                <div id="formDataFilesHint" style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">
+                  Select images to upload for fields like <code>images</code> (Max 10 files):
+                </div>
+                <input type="file" id="formDataFiles" name="images" multiple class="input-url"
+                  style="padding: 6px 12px;">
+              </div>
+              <div class="file-input-wrapper" style="margin-top: 12px;">
+                <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">
+                  Optional text fields sent with the file, as a flat JSON object:
+                </div>
+                <textarea class="textarea-body" id="formDataFields" placeholder="{}" style="min-height: 110px;"
+                  oninput="triggerCurlGeneration()"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CURL Section -->
+        <div class="curl-io-section">
+          <div class="curl-header">
+            <span class="curl-title"><i class="fa-solid fa-terminal"></i> Generated CURL</span>
+            <button class="btn-copy-curl" onclick="copyGeneratedCurl()">
+              <i class="fa-solid fa-copy"></i> Copy
+            </button>
+          </div>
+          <div class="curl-preview" id="curlPreview">curl -X GET ...</div>
+
+          <div class="importer-bar">
+            <input type="text" id="curlImportInput" class="input-import-curl"
+              placeholder="Paste raw curl command here to import...">
+            <button class="btn-import" onclick="importCurl()">Import CURL</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Response Panel -->
+      <section class="response-panel">
+        <div class="response-header">
+          <span class="response-title">Response</span>
+          <div class="response-meta" id="responseMeta" style="display: none;">
+            <span id="responseStatus" class="resp-badge">200 OK</span>
+            <span id="responseTime" class="resp-time">120 ms</span>
+          </div>
+        </div>
+
+        <div class="response-body-wrapper">
+          <div class="response-actions" id="responseActions" style="display: none;">
+            <button class="btn-copy-response" onclick="copyResponse()">
+              <i class="fa-solid fa-copy"></i> Copy Output
+            </button>
+          </div>
+          <div class="response-display" id="responseDisplay">No response generated. Fill in the details and click Send.
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMessage">Action completed successfully</span>
+  </div>
+
+  <script>
+    // ----------------------------------------------------
+    // PRELOADED ENDPOINTS DEFINITIONS
+    // ----------------------------------------------------
+    const ENDPOINTS = [
+      {
+        group: 'Authentication',
+        id: 'auth-config',
+        method: 'GET',
+        path: '/api/v1/auth/config',
+        description: 'Public. Whether sign-in currently includes the mobile OTP step: { phoneOtpRequired }. The storefront uses it to word its login and checkout screens. While it is false, POST /auth/otp/send and /auth/otp/verify answer 404.',
+        headers: [],
+        body: ''
+      },
+      {
+        group: 'Authentication',
+        id: 'auth-signup',
+        method: 'POST',
+        path: '/api/v1/auth/signup',
+        description: 'Register a new user. Forced to role USER. Admin/Astrologer roles must be assigned directly via database query. A valid mobile number is required. With the mobile OTP step switched off (the default, PHONE_OTP_REQUIRED unset or false) the response is a session like a login: { user, token } plus the refresh cookie. With it switched on (PHONE_OTP_REQUIRED=true) there is no session yet: the response is { requiresPhoneVerification, challengeToken, phoneMasked, hasPhone } and the customer finishes with POST /auth/otp/send and /auth/otp/verify.',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' }
+        ],
+        body: JSON.stringify({
+          email: "astrouser@example.com",
+          password: "password123",
+          name: "Vickey Chouhan",
+          phone: "9876543210"
+        }, null, 2)
+      },
+      {
+        group: 'Authentication',
+        id: 'auth-login',
+        method: 'POST',
+        path: '/api/v1/auth/login',
+        description: 'Authenticate user and receive JWT. The token will be saved automatically. With the mobile OTP step switched on, a customer whose phone is not verified yet gets a challenge instead of a token (see signup); with it switched off every customer gets a token. Admin accounts never have an OTP step.',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' }
+        ],
+        body: JSON.stringify({
+          email: "astrouser@example.com",
+          password: "password123"
+        }, null, 2)
+      },
+      {
+        group: 'Authentication',
+        id: 'auth-me',
+        method: 'GET',
+        path: '/api/v1/auth/me',
+        description: 'Fetch profile of current authenticated user.',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Authentication',
+        id: 'auth-change-password',
+        method: 'POST',
+        path: '/api/v1/auth/change-password',
+        description: 'Change your own password (at least 8 characters). Needs the current password. Signs out every saved session, so log in again afterwards.',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' },
+          { key: 'Content-Type', value: 'application/json' }
+        ],
+        body: JSON.stringify({
+          currentPassword: "your-current-password",
+          newPassword: "your-new-password"
+        }, null, 2)
+      },
+      {
+        group: 'Authentication',
+        id: 'auth-change-login',
+        method: 'POST',
+        path: '/api/v1/auth/change-login',
+        description: 'Admin only. Change the email you sign in with, your password, or both in one step. Needs the current password (400 if wrong). Leave newEmail or newPassword empty to keep it; the new password needs at least 8 characters. 409 if another account uses the address, and then nothing changes. Signs out every saved session. It does not change ADMIN_EMAIL, the inbox that receives notification emails.',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' },
+          { key: 'Content-Type', value: 'application/json' }
+        ],
+        body: JSON.stringify({
+          currentPassword: "your-current-password",
+          newEmail: "new-admin@example.com",
+          newPassword: "your-new-password"
+        }, null, 2)
+      },
+      {
+        group: 'Categories',
+        id: 'get-categories',
+        method: 'GET',
+        path: '/api/v1/categories',
+        description: 'Fetch all root categories and subcategories (Public). Each subcategory includes its imageUrl (null when no image was uploaded).',
+        headers: [],
+        body: ''
+      },
+      {
+        group: 'Categories',
+        id: 'get-subcategories',
+        method: 'GET',
+        path: '/api/v1/categories/:parentId/subcategories',
+        description: 'Fetch subcategories belonging to a parent category (Public). Replace :parentId with category uuid. Each subcategory includes its imageUrl (null when no image was uploaded).',
+        headers: [],
+        body: ''
+      },
+      {
+        group: 'Categories',
+        id: 'create-category',
+        method: 'POST',
+        path: '/api/v1/categories',
+        description: 'Create a primary product category (Admin only).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          name: "Rudraksha Beads",
+          slug: "rudraksha-beads",
+          description: "Authentic holy beads imported from Nepal and Indonesia."
+        }, null, 2)
+      },
+      {
+        group: 'Categories',
+        id: 'create-subcategory',
+        method: 'POST',
+        path: '/api/v1/categories/:parentId/subcategories',
+        description: 'Create a subcategory under parent category (Admin only). Replace :parentId in URL path. Sent as multipart/form-data: name (required), slug, description and isActive go in the text fields; choose the optional "image" file (JPEG/PNG/WebP, max 5 MB) in the Body tab. The image is stored as WebP and returned as imageUrl. Plain JSON without an image also works.',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: '',
+        isMultipart: true,
+        fileField: 'image',
+        formFields: JSON.stringify({
+          name: "5 Mukhi Nepal",
+          slug: "5-mukhi-nepal",
+          description: "Five mukhi Rudraksha beads with certificate of authenticity."
+        }, null, 2)
+      },
+      {
+        group: 'Categories',
+        id: 'update-category',
+        method: 'PUT',
+        path: '/api/v1/categories/:id',
+        description: 'Update a category name, slug, or description (Admin only). Replace :id with the category UUID. All fields optional — only send what you want to change.',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          name: "Rudraksha Beads Updated",
+          slug: "rudraksha-beads",
+          description: "Updated description text."
+        }, null, 2)
+      },
+      {
+        group: 'Categories',
+        id: 'delete-category',
+        method: 'DELETE',
+        path: '/api/v1/categories/:id',
+        description: 'Delete a category permanently (Admin only). Replace :id in URL with the category UUID. WARNING: Deleting a category will cascade delete all of its subcategories and associated products. Blocked with 400 if any of its products already have orders placed against them.',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Categories',
+        id: 'update-subcategory',
+        method: 'PUT',
+        path: '/api/v1/categories/subcategories/:id',
+        description: 'Update a subcategory name, slug, description, or re-parent it to a different category (Admin only). Replace :id with the subcategory UUID. All fields optional. Sent as multipart/form-data: choose an "image" file to replace the current image (the old file is deleted), or send removeImage=true to clear it. Plain JSON without an image also works.',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: '',
+        isMultipart: true,
+        fileField: 'image',
+        formFields: JSON.stringify({
+          name: "5 Mukhi Nepal Updated",
+          slug: "5-mukhi-nepal",
+          description: "Updated description text.",
+          categoryId: "CAT-UUID-HERE"
+        }, null, 2)
+      },
+      {
+        group: 'Categories',
+        id: 'delete-subcategory',
+        method: 'DELETE',
+        path: '/api/v1/categories/subcategories/:id',
+        description: 'Delete a subcategory permanently (Admin only). Replace :id in URL with the subcategory UUID. WARNING: Deleting a subcategory will cascade delete all of its products. Blocked with 400 if any of its products already have orders placed against them.',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Products',
+        id: 'get-products',
+        method: 'GET',
+        path: '/api/v1/products',
+        description: 'Fetch all products with pagination and filters (Public).',
+        headers: [],
+        query: [
+          { key: 'search', value: '' },
+          { key: 'categoryId', value: '' },
+          { key: 'subcategoryId', value: '' },
+          { key: 'minPrice', value: '' },
+          { key: 'maxPrice', value: '' },
+          { key: 'origin', value: '' },
+          { key: 'status', value: 'active' },
+          { key: 'page', value: '1' },
+          { key: 'limit', value: '12' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Products',
+        id: 'get-top-rated-products',
+        method: 'GET',
+        path: '/api/v1/products/top-rated',
+        description: 'Highly rated products across all categories and subcategories (Public): average review rating above minRating (default 3, strictly greater). Drafts and products under hidden categories/subcategories are excluded. Sorted by rating, then review count. Returns { products, pagination } with each product\'s reviewSummary.',
+        headers: [],
+        query: [
+          { key: 'minRating', value: '3' },
+          { key: 'page', value: '1' },
+          { key: 'limit', value: '10' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Products',
+        id: 'get-checkout-addons',
+        method: 'GET',
+        path: '/api/v1/products/addons',
+        description: 'Cheap products offered as add-ons just before payment (Public): active, in stock, no required options, priced at or below the admin add-on limit. Returns an empty list when add-ons are off.',
+        headers: [],
+        body: ''
+      },
+      {
+        group: 'Products',
+        id: 'get-product-by-id',
+        method: 'GET',
+        path: '/api/v1/products/:id',
+        description: 'Retrieve a single product by UUID (Public). Replace :id with product uuid.',
+        headers: [],
+        body: ''
+      },
+      {
+        group: 'Products',
+        id: 'create-product',
+        method: 'POST',
+        path: '/api/v1/products',
+        description: 'Publish a new product to store catalog (Admin only). Replace categoryId with valid Category UUID.',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          categoryId: "CAT-UUID-HERE",
+          subcategoryId: "SUBCAT-UUID-HERE",
+          name: "Siddha Mala Nepal",
+          slug: "siddha-mala-nepal",
+          description: "A combination of 1 to 14 Mukhi Rudraksha beads of Nepali origin.",
+          price: 25000.00,
+          mukhiCount: 14,
+          origin: "Nepal",
+          isCertified: true,
+          certificationUrl: "http://example.com/siddha-mala-cert.pdf",
+          beadSizeMm: "20mm-24mm",
+          stockQuantity: 5,
+          status: "active"
+        }, null, 2)
+      },
+      {
+        group: 'Products',
+        id: 'update-product',
+        method: 'PUT',
+        path: '/api/v1/products/:id',
+        description: 'Update a product (Admin only). Replace :id with the product UUID. All fields optional — only send what you want to change. If categoryId is changed, any existing subcategoryId must still belong to the new category.',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          name: "Siddha Mala Nepal Updated",
+          price: 27500.00,
+          stockQuantity: 8,
+          status: "active"
+        }, null, 2)
+      },
+      {
+        group: 'Products',
+        id: 'delete-product',
+        method: 'DELETE',
+        path: '/api/v1/products/:id',
+        description: 'Delete a product permanently (Admin only). Replace :id in URL. Blocked with 400 if the product already has orders placed against it.',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Product Images',
+        id: 'upload-images',
+        method: 'POST',
+        path: '/api/v1/products/:productId/images',
+        description: 'Upload up to 10 images for a product (Admin only). Choose Files in the Body tab.',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: '',
+        isMultipart: true
+      },
+      {
+        group: 'Product Images',
+        id: 'get-images',
+        method: 'GET',
+        path: '/api/v1/products/:productId/images',
+        description: 'Get list of images for a product (Public).',
+        headers: [],
+        body: ''
+      },
+      {
+        group: 'Product Images',
+        id: 'set-primary-image',
+        method: 'PATCH',
+        path: '/api/v1/products/:productId/images/:imageId/primary',
+        description: 'Mark a product image as the primary view (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Product Images',
+        id: 'reorder-images',
+        method: 'PATCH',
+        path: '/api/v1/products/:productId/images/reorder',
+        description: 'Modify display orders of images (Admin only).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          orders: [
+            { imageId: "IMAGE-UUID-1", displayOrder: 1 },
+            { imageId: "IMAGE-UUID-2", displayOrder: 2 }
+          ]
+        }, null, 2)
+      },
+      {
+        group: 'Product Images',
+        id: 'delete-image',
+        method: 'DELETE',
+        path: '/api/v1/products/:productId/images/:imageId',
+        description: 'Remove a product image from the backend (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Product Video',
+        id: 'upload-product-video',
+        method: 'POST',
+        path: '/api/v1/products/:productId/video',
+        description: 'Upload the one video of a product (Admin only); if it already has one it is replaced and the old file deleted. Sent as multipart/form-data with a single file in the "video" field: MP4 or WebM, max 50 MB. The file contents are checked, not just its name. 201 when added, 200 when replaced, 400 for a wrong file, 413 when too large, 503 if the product_videos table has not been created yet.',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: '',
+        isMultipart: true,
+        fileField: 'video'
+      },
+      {
+        group: 'Product Video',
+        id: 'get-product-video',
+        method: 'GET',
+        path: '/api/v1/products/:productId/video',
+        description: 'The video of a product (Public). data is null when it has none.',
+        headers: [],
+        body: ''
+      },
+      {
+        group: 'Product Video',
+        id: 'delete-product-video',
+        method: 'DELETE',
+        path: '/api/v1/products/:productId/video',
+        description: 'Delete the video of a product - the record and the file (Admin only). 404 if it has none.',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Orders',
+        id: 'create-order',
+        method: 'POST',
+        path: '/api/v1/orders',
+        description: 'Place a new pending order. For paymentMethod "payu", the response includes a payuPayment.action URL and hidden-form params to auto-submit to the PayU hosted checkout. Optional auth (Bearer token optional for guest checkouts). Prices are always worked out on the server as (product price + the chosen options) x quantity. selectedChoiceIds lists the option choice ids for the line (see GET /products/:id or /products/:productId/options): a required group that applies must have a choice, a single-choice group takes one, and a group with a showWhen condition applies only when its condition is met. The server also works out shipping, COD fee, the prepaid discount (payu only) and any COD advance from the admin checkout settings; amounts sent by the client are not trusted. Cash on Delivery needs a logged-in account when the admin has switched that on, the delivery PIN code must be serviceable (blocked PIN codes and, when Shiprocket is set up, unserviceable ones are refused with 400), and the order stores its promised delivery window (estimatedDeliveryFrom / estimatedDeliveryTo). A COD order also gets a one-click confirmation link sent to the customer by e-mail / WhatsApp; the token is never returned in this response.',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          addressId: "YOUR-ADDRESS-UUID",
+          items: [{ productId: "YOUR-PRODUCT-UUID", quantity: 1, selectedChoiceIds: ["OPTION-CHOICE-UUID"] }],
+          discountAmount: 100.00,
+          couponId: "COUPON-UUID-OR-CODE",
+          shippingFee: 50.00,
+          paymentMethod: "payu",
+          guestName: "Guest John Doe",
+          guestEmail: "guest@example.com",
+          guestPhone: "9876543210"
+        }, null, 2)
+      },
+      {
+        group: 'Orders',
+        id: 'get-cod-confirmation',
+        method: 'GET',
+        path: '/api/v1/orders/confirm/:token',
+        description: 'Show the order behind a one-click COD confirmation link (Public, rate limited). The 48-character token is sent only to the customer by e-mail / WhatsApp. Returns the order number, items, amounts, delivery window and whether it is already confirmed or cancelled. An unknown token returns 404.',
+        headers: [],
+        body: ''
+      },
+      {
+        group: 'Orders',
+        id: 'confirm-cod-order',
+        method: 'POST',
+        path: '/api/v1/orders/confirm/:token',
+        description: 'Confirm a Cash on Delivery order with one tap (Public, rate limited). Safe to repeat: a second call returns the order as already confirmed. A cancelled or delivered order is refused.',
+        headers: [],
+        body: ''
+      },
+      {
+        group: 'Orders',
+        id: 'get-my-orders',
+        method: 'GET',
+        path: '/api/v1/orders/my-orders',
+        description: 'Fetch order history of the logged in user (requires Auth).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Orders',
+        id: 'add-order-tracking',
+        method: 'POST',
+        path: '/api/v1/orders/:orderId/tracking',
+        description: 'Add a new tracking history event and optionally update order status (Admin only). Replace :orderId in URL path.',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          statusLabel: "Shipped via Delhivery",
+          courierName: "Delhivery",
+          awbNumber: "DLV123456789",
+          status: "shipped"
+        }, null, 2)
+      },
+      {
+        group: 'Orders',
+        id: 'get-order-tracking',
+        method: 'GET',
+        path: '/api/v1/orders/:orderId/tracking',
+        description: 'Retrieve tracking history events sequence for an order (Public / Guest / User). Also returns the amounts (prepaidDiscount, advanceAmount), the promised delivery window and, for a COD order, codConfirmed. Replace :orderId in URL path.',
+        headers: [],
+        body: ''
+      },
+      {
+        group: 'Payments',
+        id: 'payu-success',
+        method: 'POST',
+        path: '/api/v1/payments/payu/success',
+        description: 'PayU posts here (surl) after a successful payment attempt — this is hit by PayU\'s server via the buyer\'s browser, not called directly by the frontend. Public, unauthenticated; the hash is what authenticates it as genuinely from PayU. Redirects the browser to the frontend order-confirmation page.',
+        headers: [
+          { key: 'Content-Type', value: 'application/x-www-form-urlencoded' }
+        ],
+        body: 'txnid=TESTTXN123&status=success&amount=482.98&productinfo=Order+AST-2026-00012&firstname=Test+Guest&email=guest%40example.com&mihpayid=TESTMIHPAYID&hash=<sha512-hash-from-payu>'
+      },
+      {
+        group: 'Payments',
+        id: 'payu-failure',
+        method: 'POST',
+        path: '/api/v1/payments/payu/failure',
+        description: 'PayU posts here (furl) after a failed/cancelled payment attempt. Same authentication model as the success endpoint.',
+        headers: [
+          { key: 'Content-Type', value: 'application/x-www-form-urlencoded' }
+        ],
+        body: 'txnid=TESTTXN123&status=failure&amount=482.98&productinfo=Order+AST-2026-00012&firstname=Test+Guest&email=guest%40example.com&hash=<sha512-hash-from-payu>'
+      },
+      {
+        group: 'Addresses',
+        id: 'create-address',
+        method: 'POST',
+        path: '/api/v1/addresses',
+        description: 'Create a new address. Authenticated users will have the address linked to their account. Guests can create addresses anonymously (Bearer token optional). line1 is the house / flat number, line2 the street / area and landmark is optional; city and state can be auto-filled from the PIN code (GET /settings/pincode/:pin).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          fullName: "John Doe",
+          phone: "9876543210",
+          line1: "Flat 101, A-Wing, Sunrise Apartments",
+          line2: "Linking Road, Bandra West",
+          landmark: "Near the metro station",
+          city: "Mumbai",
+          state: "Maharashtra",
+          pincode: "400001",
+          isDefault: true
+        }, null, 2)
+      },
+      {
+        group: 'Addresses',
+        id: 'get-my-addresses',
+        method: 'GET',
+        path: '/api/v1/addresses',
+        description: 'Retrieve all saved addresses for the logged-in user (requires Auth).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Addresses',
+        id: 'get-address-by-id',
+        method: 'GET',
+        path: '/api/v1/addresses/:uuid',
+        description: 'Get details of a specific address. If linked to an account, verified ownership is checked. If guest address, anyone can view it.',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Addresses',
+        id: 'update-address',
+        method: 'PUT',
+        path: '/api/v1/addresses/:uuid',
+        description: 'Update address parameters (Bearer token optional for guest addresses).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          fullName: "Johnathan Doe",
+          phone: "9876543211",
+          line1: "Flat 102, Sunrise Apartments",
+          isDefault: false
+        }, null, 2)
+      },
+      {
+        group: 'Addresses',
+        id: 'delete-address',
+        method: 'DELETE',
+        path: '/api/v1/addresses/:uuid',
+        description: 'Delete an address permanently (Bearer token optional for guest addresses).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Orders',
+        id: 'get-all-orders',
+        method: 'GET',
+        path: '/api/v1/orders',
+        description: 'List every order, newest first, with optional search/status filter and pagination (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        query: [
+          { key: 'page', value: '1' },
+          { key: 'limit', value: '10' },
+          { key: 'status', value: 'ALL' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Orders',
+        id: 'delete-order',
+        method: 'DELETE',
+        path: '/api/v1/orders/:orderId',
+        description: 'Permanently delete one order (Admin only). Its items, payment record, tracking timeline and email log go with it; users, addresses, coupons and products are untouched. This frees any products the order was holding, so they can be deleted afterwards. It is a hard delete, not a cancellation: stock and coupon usage are not handed back. 404 if the order does not exist.',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Orders',
+        id: 'bulk-delete-orders',
+        method: 'POST',
+        path: '/api/v1/orders/bulk-delete',
+        description: 'Permanently delete several orders at once (Admin only), up to 200 per request. Same effect as deleting each one individually. Ids that no longer exist are skipped; data.deletedCount says how many were actually removed.',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          orderIds: ["ORDER-UUID-1", "ORDER-UUID-2"]
+        }, null, 2)
+      },
+      {
+        group: 'Orders',
+        id: 'cancel-my-order',
+        method: 'POST',
+        path: '/api/v1/orders/:orderId/cancel',
+        description: 'Cancel one of your own orders (logged-in owner only, before dispatch).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          reason: "Ordered by mistake"
+        }, null, 2)
+      },
+      {
+        group: 'Orders',
+        id: 'update-my-order-address',
+        method: 'PUT',
+        path: '/api/v1/orders/:orderId/address',
+        description: 'Change the delivery address on one of your own orders (logged-in owner only, before dispatch).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          fullName: "John Doe",
+          phone: "9876543210",
+          line1: "Flat 101, A-Wing, Sunrise Apartments",
+          line2: "Linking Road, Bandra West",
+          landmark: "Near the metro station",
+          city: "Mumbai",
+          state: "Maharashtra",
+          pincode: "400001"
+        }, null, 2)
+      },
+      {
+        group: 'Orders',
+        id: 'reschedule-my-order',
+        method: 'POST',
+        path: '/api/v1/orders/:orderId/reschedule',
+        description: 'Choose a new delivery date (logged-in owner only). Date must be tomorrow up to 14 days ahead, format YYYY-MM-DD.',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          date: "2026-10-20"
+        }, null, 2)
+      },
+      {
+        group: 'Orders',
+        id: 'create-shipment',
+        method: 'POST',
+        path: '/api/v1/orders/:orderId/shiprocket/create',
+        description: 'Create a Shiprocket shipment for an order (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Orders',
+        id: 'get-order-email-logs',
+        method: 'GET',
+        path: '/api/v1/orders/:orderId/email-logs',
+        description: 'List the emails sent for an order (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Products',
+        id: 'suggest-products',
+        method: 'GET',
+        path: '/api/v1/products/suggest',
+        description: 'Search-box suggestions for products (Public).',
+        headers: [],
+        query: [
+          { key: 'q', value: 'rudraksha' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Products',
+        id: 'get-related-products',
+        method: 'GET',
+        path: '/api/v1/products/:id/related',
+        description: 'Products related to the given product (Public, Bearer token optional).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Product Options',
+        id: 'create-option-group',
+        method: 'POST',
+        path: '/api/v1/products/:productId/options',
+        description: 'Create an option group with its choices for a product (Admin only). selectionType is "single" or "multiple". Each choice is a complete configuration with its exact priceDelta; a label can be a path with " › " ("Ring › Silver › RD1") and the product page turns it into step-by-step selection, with the group name giving the step titles ("Style › Metal › Design"). Optional showWhenGroup + showWhenPath (give both) make the group apply only when the choice selected in the group with that name is that path or under it, for example Ring size with showWhenGroup "Style › Metal › Design" and showWhenPath "Ring". Every priceDelta must be a number.',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          name: "Mala Size",
+          selectionType: "single",
+          isRequired: true,
+          displayOrder: 0,
+          showWhenGroup: "",
+          showWhenPath: "",
+          choices: [
+            {
+              label: "54 beads",
+              priceDelta: 0
+            },
+            {
+              label: "108 beads",
+              priceDelta: 500
+            }
+          ]
+        }, null, 2)
+      },
+      {
+        group: 'Product FAQs',
+        id: 'get-product-faqs',
+        method: 'GET',
+        path: '/api/v1/products/:productId/faqs',
+        description: 'The FAQs of one product, in display order (Public). :productId is the product id or its slug. The same list is also returned as faqs inside GET /api/v1/products/:id.',
+        headers: [],
+        body: ''
+      },
+      {
+        group: 'Product FAQs',
+        id: 'replace-product-faqs',
+        method: 'PUT',
+        path: '/api/v1/products/:productId/faqs',
+        description: 'Replace the whole FAQ list of a product (Admin only). The order of the array is the display order and an empty array removes every FAQ. Completely blank rows are ignored; a row with only a question or only an answer is rejected. Limits: 50 FAQs, question 300 characters, answer 5000 characters.',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          faqs: [
+            {
+              question: "Is this Rudraksha original?",
+              answer: "Yes. Every bead is natural and lab certified."
+            },
+            {
+              question: "On which day should I start wearing it?",
+              answer: "Traditionally on a Monday, after energizing it."
+            }
+          ]
+        }, null, 2)
+      },
+      {
+        group: 'Product Options',
+        id: 'get-option-groups',
+        method: 'GET',
+        path: '/api/v1/products/:productId/options',
+        description: 'List the option groups and choices of a product (Public).',
+        headers: [],
+        body: ''
+      },
+      {
+        group: 'Product Options',
+        id: 'update-option-group',
+        method: 'PUT',
+        path: '/api/v1/options/:groupId',
+        description: 'Update an option group and/or its choices (Admin only). Sending choices replaces all of them (their ids change). showWhenGroup + showWhenPath set the condition; send both empty to remove it; leave both out to keep it.',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          name: "Mala Size",
+          selectionType: "single",
+          isRequired: false,
+          displayOrder: 1,
+          choices: [
+            {
+              label: "54 beads",
+              priceDelta: 0
+            },
+            {
+              label: "108 beads",
+              priceDelta: 600
+            }
+          ]
+        }, null, 2)
+      },
+      {
+        group: 'Product Options',
+        id: 'delete-option-group',
+        method: 'DELETE',
+        path: '/api/v1/options/:groupId',
+        description: 'Delete an option group (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Reviews',
+        id: 'get-product-reviews',
+        method: 'GET',
+        path: '/api/v1/products/:productId/reviews',
+        description: 'Paginated reviews for a product (Public).',
+        headers: [],
+        query: [
+          { key: 'page', value: '1' },
+          { key: 'limit', value: '10' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Reviews',
+        id: 'get-my-review',
+        method: 'GET',
+        path: '/api/v1/products/:productId/reviews/me',
+        description: 'Fetch your own review of a product (requires Auth).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Reviews',
+        id: 'create-review',
+        method: 'POST',
+        path: '/api/v1/products/:productId/reviews',
+        description: 'Post a review for a product (requires Auth).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          rating: 5,
+          comment: "Authentic and well packed."
+        }, null, 2)
+      },
+      {
+        group: 'Reviews',
+        id: 'get-all-reviews',
+        method: 'GET',
+        path: '/api/v1/reviews',
+        description: 'List all reviews, optional filters productId, rating, search (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        query: [
+          { key: 'page', value: '1' },
+          { key: 'limit', value: '10' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Reviews',
+        id: 'update-review',
+        method: 'PUT',
+        path: '/api/v1/reviews/:id',
+        description: 'Update a review (requires Auth).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          rating: 4,
+          comment: "Updated my review."
+        }, null, 2)
+      },
+      {
+        group: 'Reviews',
+        id: 'delete-review',
+        method: 'DELETE',
+        path: '/api/v1/reviews/:id',
+        description: 'Delete a review (requires Auth).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Coupons',
+        id: 'get-product-coupons',
+        method: 'GET',
+        path: '/api/v1/coupons/product/:productId',
+        description: 'Coupons applicable to a product (Public).',
+        headers: [],
+        body: ''
+      },
+      {
+        group: 'Coupons',
+        id: 'validate-coupon',
+        method: 'POST',
+        path: '/api/v1/coupons/validate',
+        description: 'Validate a coupon code against a cart (Bearer token optional; some coupons require login). Lines are priced like the order: (product price + the chosen options) x quantity. Pass selectedChoiceIds so the discount is worked out on the same amount that will be charged; required options are not insisted on here, since a coupon can be checked before every option is chosen.',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          code: "WELCOME10",
+          items: [
+            {
+              productId: "PRODUCT_UUID",
+              quantity: 1,
+              selectedChoiceIds: ["OPTION-CHOICE-UUID"]
+            }
+          ]
+        }, null, 2)
+      },
+      {
+        group: 'Coupons',
+        id: 'get-login-offer',
+        method: 'GET',
+        path: '/api/v1/coupons/login-offer',
+        description: 'The coupon offered to users who log in (Public).',
+        headers: [],
+        body: ''
+      },
+      {
+        group: 'Coupons',
+        id: 'create-coupon',
+        method: 'POST',
+        path: '/api/v1/coupons',
+        description: 'Create a coupon (Admin only). discountType: percentage | fixed. applicability: all | category | product.',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          code: "WELCOME10",
+          description: "10% off your first order",
+          discountType: "percentage",
+          discountValue: 10,
+          maxDiscountAmount: 500,
+          minOrderAmount: 999,
+          applicability: "all",
+          categoryIds: [],
+          productIds: [],
+          isSingleUse: true,
+          requiresLogin: false,
+          isActive: true,
+          expiresAt: "2026-12-31T23:59:59.000Z"
+        }, null, 2)
+      },
+      {
+        group: 'Coupons',
+        id: 'get-coupons',
+        method: 'GET',
+        path: '/api/v1/coupons',
+        description: 'List coupons, optional filters search, isActive, applicability (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        query: [
+          { key: 'page', value: '1' },
+          { key: 'limit', value: '10' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Coupons',
+        id: 'get-coupon-by-id',
+        method: 'GET',
+        path: '/api/v1/coupons/:id',
+        description: 'Get a coupon by id (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Coupons',
+        id: 'update-coupon',
+        method: 'PUT',
+        path: '/api/v1/coupons/:id',
+        description: 'Update a coupon (Admin only).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          discountValue: 15,
+          isActive: true
+        }, null, 2)
+      },
+      {
+        group: 'Coupons',
+        id: 'delete-coupon',
+        method: 'DELETE',
+        path: '/api/v1/coupons/:id',
+        description: 'Delete a coupon (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Users',
+        id: 'get-users',
+        method: 'GET',
+        path: '/api/v1/users',
+        description: 'List all users (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Users',
+        id: 'delete-user',
+        method: 'DELETE',
+        path: '/api/v1/users/:id',
+        description: 'Delete a user (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Blogs',
+        id: 'create-blog',
+        method: 'POST',
+        path: '/api/v1/blogs',
+        description: 'Create a blog post (Admin only). Sent as multipart/form-data: title and content are required; slug, category, excerpt, author and status ("draft" default, or "published") go in the text fields; choose the optional cover "image" file (JPEG/PNG/WebP, max 5 MB) in the Body tab. It is stored as WebP and returned as image. An image address sent as text is ignored. Plain JSON without an image also works.',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: '',
+        isMultipart: true,
+        fileField: 'image',
+        formFields: JSON.stringify({
+          title: "Benefits of Rudraksha",
+          slug: "benefits-of-rudraksha",
+          category: "Spirituality",
+          excerpt: "A short summary shown on the blog listing.",
+          content: "<p>Full blog content goes here.</p>",
+          author: "Astro Team",
+          status: "draft"
+        }, null, 2)
+      },
+      {
+        group: 'Blogs',
+        id: 'get-blogs',
+        method: 'GET',
+        path: '/api/v1/blogs',
+        description: 'List blog posts, newest first. status: ALL | draft | published; search matches title or category (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        query: [
+          { key: 'page', value: '1' },
+          { key: 'limit', value: '10' },
+          { key: 'status', value: 'ALL' },
+          { key: 'search', value: '' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Blogs',
+        id: 'get-blog-by-id',
+        method: 'GET',
+        path: '/api/v1/blogs/:id',
+        description: 'Get a blog post by id (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Blogs',
+        id: 'update-blog',
+        method: 'PUT',
+        path: '/api/v1/blogs/:id',
+        description: 'Update a blog post; send only the fields to change (Admin only). Sent as multipart/form-data. Choose a new "image" file (JPEG/PNG/WebP, max 5 MB) in the Body tab to replace the cover, or send removeImage = true to clear it. With neither, the cover is kept.',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: '',
+        isMultipart: true,
+        fileField: 'image',
+        formFields: JSON.stringify({
+          title: "Benefits of Rudraksha Beads",
+          status: "published",
+          excerpt: "Updated summary."
+        }, null, 2)
+      },
+      {
+        group: 'Blogs',
+        id: 'delete-blog',
+        method: 'DELETE',
+        path: '/api/v1/blogs/:id',
+        description: 'Delete a blog post (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Contact',
+        id: 'submit-contact',
+        method: 'POST',
+        path: '/api/v1/contact',
+        description: 'Submit the contact form (Public, rate limited).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' }
+        ],
+        body: JSON.stringify({
+          name: "John Doe",
+          age: 30,
+          phone: "9876543210",
+          email: "john@example.com",
+          category: "General",
+          message: "I would like to know more about your services."
+        }, null, 2)
+      },
+      {
+        group: 'Contact',
+        id: 'get-contact-submissions',
+        method: 'GET',
+        path: '/api/v1/contact',
+        description: 'List contact form submissions (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        query: [
+          { key: 'page', value: '1' },
+          { key: 'limit', value: '20' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Vaidik Vidhya',
+        id: 'submit-vaidik-vidhya',
+        method: 'POST',
+        path: '/api/v1/vaidik-vidhya',
+        description: 'Submit the Vaidik Vidhya form (Public, rate limited).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' }
+        ],
+        body: JSON.stringify({
+          fullName: "John Doe",
+          dateOfBirth: "1990-05-15",
+          timeOfBirth: "10:30",
+          placeOfBirth: "Mumbai",
+          deliveryAddress: "Flat 101, Sunrise Apartments, Mumbai",
+          pincode: "400001",
+          mobileNumber: "9876543210"
+        }, null, 2)
+      },
+      {
+        group: 'Vaidik Vidhya',
+        id: 'get-vaidik-vidhya',
+        method: 'GET',
+        path: '/api/v1/vaidik-vidhya',
+        description: 'List Vaidik Vidhya submissions (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        query: [
+          { key: 'page', value: '1' },
+          { key: 'limit', value: '20' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Product On Demand',
+        id: 'submit-product-on-demand',
+        method: 'POST',
+        path: '/api/v1/product-on-demand',
+        description: 'Submit a custom product request (Public). Accepts JSON, or multipart/form-data with an optional "image" file (use cURL import for the file upload).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' }
+        ],
+        body: JSON.stringify({
+          fullName: "John Doe",
+          phone: "9876543210",
+          email: "john@example.com",
+          category: "Gemstone Ring",
+          metalPreference: "Silver",
+          budget: "10000",
+          dob: "1990-05-15",
+          rashi: "Leo",
+          description: "Looking for a Yellow Sapphire ring."
+        }, null, 2)
+      },
+      {
+        group: 'Product On Demand',
+        id: 'get-product-on-demand',
+        method: 'GET',
+        path: '/api/v1/product-on-demand',
+        description: 'List custom product requests (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        query: [
+          { key: 'page', value: '1' },
+          { key: 'limit', value: '20' },
+          { key: 'search', value: '' },
+          { key: 'category', value: '' },
+          { key: 'status', value: '' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Product On Demand',
+        id: 'update-product-on-demand-status',
+        method: 'PATCH',
+        path: '/api/v1/product-on-demand/:id/status',
+        description: 'Update the status of a request (default is "pending") (Admin only).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          status: "contacted"
+        }, null, 2)
+      },
+      {
+        group: 'Product On Demand',
+        id: 'delete-product-on-demand',
+        method: 'DELETE',
+        path: '/api/v1/product-on-demand/:id',
+        description: 'Delete a request (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Consultations',
+        id: 'list-consultation-services',
+        method: 'GET',
+        path: '/api/v1/consultations/services',
+        description: 'List active consultation services (Public).',
+        headers: [],
+        query: [
+          { key: 'category', value: '' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Consultations',
+        id: 'get-consultation-service',
+        method: 'GET',
+        path: '/api/v1/consultations/services/:slug',
+        description: 'Get a consultation service by slug (Public).',
+        headers: [],
+        body: ''
+      },
+      {
+        group: 'Consultations',
+        id: 'get-consultant-slots',
+        method: 'GET',
+        path: '/api/v1/consultations/consultants/:id/slots',
+        description: 'Available booking slots for a consultant (Public).',
+        headers: [],
+        query: [
+          { key: 'days', value: '7' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Consultations',
+        id: 'create-consultation-booking',
+        method: 'POST',
+        path: '/api/v1/consultations/bookings',
+        description: 'Book a consultation slot and start payment (Public, Bearer token optional, rate limited).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          serviceId: "SERVICE_UUID",
+          consultantId: "CONSULTANT_UUID",
+          slotStart: "2026-10-20T10:00:00+05:30",
+          name: "John Doe",
+          email: "john@example.com",
+          phone: "9876543210"
+        }, null, 2)
+      },
+      {
+        group: 'Consultations',
+        id: 'get-consultation-booking',
+        method: 'GET',
+        path: '/api/v1/consultations/bookings/:id',
+        description: 'Get a booking by id (Public).',
+        headers: [],
+        body: ''
+      },
+      {
+        group: 'Consultations',
+        id: 'admin-list-consultants',
+        method: 'GET',
+        path: '/api/v1/consultations/admin/consultants',
+        description: 'List all consultants (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Consultations',
+        id: 'admin-create-consultant',
+        method: 'POST',
+        path: '/api/v1/consultations/admin/consultants',
+        description: 'Create a consultant (Admin only). Sent as JSON here; use multipart/form-data (via cURL import) to upload a "photo". weekday is 0 (Sunday) to 6 (Saturday).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          name: "Pandit Sharma",
+          headline: "Vedic astrologer",
+          bio: "20 years of experience.",
+          experienceYears: 20,
+          specialisations: [
+            "Vedic Astrology",
+            "Numerology"
+          ],
+          languages: [
+            "Hindi",
+            "English"
+          ],
+          defaultFee: 999,
+          durationMinutes: 15,
+          isActive: true,
+          sortOrder: 0,
+          availability: [
+            {
+              weekday: 1,
+              startTime: "10:00",
+              endTime: "17:00"
+            }
+          ],
+          services: [
+            {
+              serviceId: "SERVICE_UUID",
+              fee: null
+            }
+          ]
+        }, null, 2)
+      },
+      {
+        group: 'Consultations',
+        id: 'admin-update-consultant',
+        method: 'PUT',
+        path: '/api/v1/consultations/admin/consultants/:id',
+        description: 'Update a consultant (Admin only). Same fields as create; set removePhoto to true to clear the photo.',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          name: "Pandit Sharma",
+          defaultFee: 1199,
+          durationMinutes: 30,
+          isActive: true,
+          removePhoto: false,
+          availability: [
+            {
+              weekday: 1,
+              startTime: "10:00",
+              endTime: "17:00"
+            }
+          ],
+          services: []
+        }, null, 2)
+      },
+      {
+        group: 'Consultations',
+        id: 'admin-delete-consultant',
+        method: 'DELETE',
+        path: '/api/v1/consultations/admin/consultants/:id',
+        description: 'Delete a consultant (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Consultations',
+        id: 'admin-list-consultation-services',
+        method: 'GET',
+        path: '/api/v1/consultations/admin/services',
+        description: 'List all consultation services, including inactive (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Consultations',
+        id: 'admin-create-consultation-service',
+        method: 'POST',
+        path: '/api/v1/consultations/admin/services',
+        description: 'Add a consultation service (Admin only). category (astrology | numerology | vastu) and title are required. The slug is generated from the title and never changes. content is a JSON object (intro, provide, analysisSteps, receive, concernOptions, closingHeading, closingText); a default page is used when omitted. sortOrder defaults to last in its category. To attach an image, send multipart/form-data instead, with content as a JSON string and the file in the image field (JPEG, PNG or WebP, max 5 MB).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          category: "astrology",
+          title: "Palm Reading",
+          tagline: "Know your hands",
+          shortDescription: "A guided palm reading consultation.",
+          isActive: true,
+          content: {
+            intro: ["Palm reading is a traditional practice."],
+            receive: ["One-to-one consultation with the selected consultant"]
+          }
+        }, null, 2)
+      },
+      {
+        group: 'Consultations',
+        id: 'admin-update-consultation-service',
+        method: 'PUT',
+        path: '/api/v1/consultations/admin/services/:id',
+        description: 'Update a consultation service; send only the fields to change (Admin only). category moves it to another category. content must be a JSON object. Send multipart/form-data with an image file to replace the image, or removeImage=true to clear it.',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          title: "Kundli Reading",
+          category: "astrology",
+          tagline: "Know your chart",
+          shortDescription: "A detailed birth chart reading.",
+          isActive: true,
+          sortOrder: 0,
+          content: {
+            intro: ["Service details."]
+          }
+        }, null, 2)
+      },
+      {
+        group: 'Consultations',
+        id: 'admin-delete-consultation-service',
+        method: 'DELETE',
+        path: '/api/v1/consultations/admin/services/:id',
+        description: 'Delete a service (Admin only). A service that already has bookings is hidden instead, so booking history is kept.',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Consultations',
+        id: 'admin-list-consultation-bookings',
+        method: 'GET',
+        path: '/api/v1/consultations/admin/bookings',
+        description: 'List bookings; status: pending_payment | paid | cancelled | completed (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        query: [
+          { key: 'page', value: '1' },
+          { key: 'limit', value: '20' },
+          { key: 'status', value: '' },
+          { key: 'search', value: '' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Consultations',
+        id: 'admin-update-consultation-booking',
+        method: 'PATCH',
+        path: '/api/v1/consultations/admin/bookings/:id',
+        description: 'Update a booking status and/or admin note (Admin only).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          status: "completed",
+          adminNote: "Session completed."
+        }, null, 2)
+      },
+      {
+        group: 'Announcements',
+        id: 'get-active-announcements',
+        method: 'GET',
+        path: '/api/v1/announcements',
+        description: 'Active announcements for the site banner (Public).',
+        headers: [],
+        body: ''
+      },
+      {
+        group: 'Announcements',
+        id: 'admin-list-announcements',
+        method: 'GET',
+        path: '/api/v1/announcements/admin',
+        description: 'List all announcements (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Announcements',
+        id: 'admin-create-announcement',
+        method: 'POST',
+        path: '/api/v1/announcements/admin',
+        description: 'Create an announcement (Admin only). text max 300 chars; linkUrl must start with / or http(s)://.',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          text: "Free shipping on all orders this week!",
+          linkUrl: "/products",
+          isActive: true,
+          sortOrder: 0,
+          startsAt: "2026-10-13T00:00:00.000Z",
+          endsAt: "2026-10-20T00:00:00.000Z"
+        }, null, 2)
+      },
+      {
+        group: 'Announcements',
+        id: 'admin-update-announcement',
+        method: 'PUT',
+        path: '/api/v1/announcements/admin/:id',
+        description: 'Update an announcement; send only the fields to change (Admin only).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          text: "Updated announcement text",
+          isActive: false
+        }, null, 2)
+      },
+      {
+        group: 'Announcements',
+        id: 'admin-delete-announcement',
+        method: 'DELETE',
+        path: '/api/v1/announcements/admin/:id',
+        description: 'Delete an announcement (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Settings',
+        id: 'get-checkout-settings',
+        method: 'GET',
+        path: '/api/v1/settings/checkout',
+        description: 'Shipping / COD charges shown at checkout (Public).',
+        headers: [],
+        body: ''
+      },
+      {
+        group: 'Settings',
+        id: 'check-pincode',
+        method: 'GET',
+        path: '/api/v1/settings/pincode/:pin',
+        description: 'Check a PIN code for the address form (Public, rate limited). Always returns 200 with status valid | invalid | unverified, plus city / state, serviceable (false for a PIN code the admin blocked or the courier cannot reach) and the delivery window (deliveryFrom / deliveryTo, minDays / maxDays) for the "Delivery by ..." line. Add ?cod=1 to ask whether Cash on Delivery is available there. Replace :pin, e.g. 400001.',
+        headers: [],
+        body: ''
+      },
+      {
+        group: 'Settings',
+        id: 'update-checkout-settings',
+        method: 'PUT',
+        path: '/api/v1/settings/admin/checkout',
+        description: 'Save checkout charges (Admin only). Send only the fields to change. prepaidDiscountType is none | flat | percent (prepaidDiscountMax caps a percentage); codAdvanceCoversDelivery makes every COD order pay its delivery charge online first; codRequiresAccount stops guests using COD; unserviceablePincodes is a list of 6-digit PIN codes (array or comma / space separated text); addOnMaxPrice is the price limit for checkout add-ons (0 = off).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          shippingFee: 49,
+          freeShippingAbove: 999,
+          codFee: 30,
+          codEnabled: true,
+          codAdvanceEnabled: false,
+          codAdvanceAbove: 1500,
+          codAdvanceAmount: 49,
+          codAdvanceHighAbove: null,
+          codAdvanceHighAmount: 99,
+          codAdvanceCoversDelivery: true,
+          codRequiresAccount: true,
+          prepaidDiscountType: "percent",
+          prepaidDiscountValue: 5,
+          prepaidDiscountMax: 150,
+          deliveryMinDays: 4,
+          deliveryMaxDays: 6,
+          unserviceablePincodes: "190001, 744101",
+          addOnMaxPrice: 299
+        }, null, 2)
+      },
+      {
+        group: 'Settings',
+        id: 'get-admin-checkout-settings',
+        method: 'GET',
+        path: '/api/v1/settings/admin/checkout',
+        description: 'Full checkout settings for the admin form, including the blocked PIN code list that the public endpoint leaves out (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Numerology',
+        id: 'numerology-options',
+        method: 'GET',
+        path: '/api/v1/numerology/options',
+        description: 'Professions available for the mobile number analysis (requires Auth).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Numerology',
+        id: 'numerology-analyze-mobile',
+        method: 'POST',
+        path: '/api/v1/numerology/mobile/analyze',
+        description: 'Analyse a mobile number against a date of birth (requires Auth, rate limited). dob and profession are optional; originalMobile is the number being replaced.',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          mobile: "9876543210",
+          dob: "15/05/1990",
+          profession: "PROFESSION_KEY"
+        }, null, 2)
+      },
+      {
+        group: 'Numerology',
+        id: 'numerology-analyze-pin',
+        method: 'POST',
+        path: '/api/v1/numerology/pin/analyze',
+        description: 'Analyse a 4 or 6 digit PIN against a date of birth (requires Auth, rate limited). Never saved.',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          pin: "1234",
+          dob: "15/05/1990"
+        }, null, 2)
+      },
+      {
+        group: 'Numerology',
+        id: 'numerology-my-reports',
+        method: 'GET',
+        path: '/api/v1/numerology/reports',
+        description: 'Your saved mobile number reports (requires Auth).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Numerology',
+        id: 'numerology-my-report',
+        method: 'GET',
+        path: '/api/v1/numerology/reports/:id',
+        description: 'One of your saved reports (requires Auth).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Numerology',
+        id: 'numerology-admin-list-rules',
+        method: 'GET',
+        path: '/api/v1/numerology/admin/rules',
+        description: 'List numerology rules, optionally filtered by type (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        query: [
+          { key: 'type', value: '' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Numerology',
+        id: 'numerology-admin-create-rule',
+        method: 'POST',
+        path: '/api/v1/numerology/admin/rules',
+        description: 'Create a rule (Admin only). rating: excellent | good | mixed | caution | avoid. The shape of "data" depends on type (e.g. PAIR needs data.pairs).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          type: "PAIR",
+          key: "13-31",
+          title: "Pair 13 / 31",
+          rating: "good",
+          summary: "Meaning of this pair.",
+          data: {
+            pairs: [
+              "13",
+              "31"
+            ]
+          },
+          isActive: true,
+          sortOrder: 0
+        }, null, 2)
+      },
+      {
+        group: 'Numerology',
+        id: 'numerology-admin-update-rule',
+        method: 'PUT',
+        path: '/api/v1/numerology/admin/rules/:id',
+        description: 'Update a rule; send only the fields to change (Admin only).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          rating: "mixed",
+          summary: "Updated meaning.",
+          isActive: true
+        }, null, 2)
+      },
+      {
+        group: 'Numerology',
+        id: 'numerology-admin-delete-rule',
+        method: 'DELETE',
+        path: '/api/v1/numerology/admin/rules/:id',
+        description: 'Delete a rule (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Numerology',
+        id: 'numerology-admin-list-reports',
+        method: 'GET',
+        path: '/api/v1/numerology/admin/reports',
+        description: 'List all customers\' analysis reports (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        query: [
+          { key: 'page', value: '1' },
+          { key: 'limit', value: '25' },
+          { key: 'mobile', value: '' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Mobile Number Requests',
+        id: 'submit-mobile-number-request',
+        method: 'POST',
+        path: '/api/v1/mobile-number-requests',
+        description: 'Submit the Mobile Number Customization form (Public, rate limited). All three consents must be true. objective must be one of the form options, e.g. "Career and Professional Growth"; "Other" also needs objectiveOther.',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' }
+        ],
+        body: JSON.stringify({
+          fullName: "John Doe",
+          dateOfBirth: "1990-05-15",
+          timeOfBirth: "10:30 AM",
+          placeOfBirth: "Mumbai",
+          currentCityState: "Pune, Maharashtra",
+          whatsapp: "9876543210",
+          email: "john@example.com",
+          objective: "Career and Professional Growth",
+          consentData: true,
+          consentPolicy: true,
+          consentNoGuarantee: true
+        }, null, 2)
+      },
+      {
+        group: 'Mobile Number Requests',
+        id: 'list-mobile-number-requests',
+        method: 'GET',
+        path: '/api/v1/mobile-number-requests',
+        description: 'List requests; status: new | contacted | payment_received | in_progress | number_shared | delivered | cancelled (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        query: [
+          { key: 'page', value: '1' },
+          { key: 'limit', value: '20' },
+          { key: 'status', value: '' },
+          { key: 'search', value: '' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Mobile Number Requests',
+        id: 'update-mobile-number-request',
+        method: 'PATCH',
+        path: '/api/v1/mobile-number-requests/:id',
+        description: 'Update status and/or admin note (Admin only).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          status: "contacted",
+          adminNote: "Called on WhatsApp."
+        }, null, 2)
+      },
+      {
+        group: 'Rudraksha Calculator',
+        id: 'rudraksha-options',
+        method: 'GET',
+        path: '/api/v1/rudraksha/options',
+        description: 'The goals (key, English and Hindi title) for the goal drop-down of the calculator form (Public).',
+        body: ''
+      },
+      {
+        group: 'Rudraksha Calculator',
+        id: 'rudraksha-calculate',
+        method: 'POST',
+        path: '/api/v1/rudraksha/calculate',
+        description: 'Suggest rudraksha from the date of birth (Mulank + Bhagyank, common friendly numbers), plus the optional goal and Moon sign (requires Auth, rate limited, saved to the lead log). name and dob are required; dob is DD/MM/YYYY, DD/MM/YY or YYYY-MM-DD. timeOfBirth is 24-hour HH:MM in Indian Standard Time; with it the Moon sign (rashi) is exact, without it the sign is given only if the Moon stays in one sign all day. placeOfBirth is stored for reference only. concern is a key from /rudraksha/options (e.g. career, marriage, education, spiritual).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: JSON.stringify({
+          name: "Asha Rao",
+          dob: "26/01/1990",
+          timeOfBirth: "14:30",
+          placeOfBirth: "Delhi",
+          concern: "career"
+        }, null, 2)
+      },
+      {
+        group: 'Rudraksha Calculator',
+        id: 'rudraksha-my-reports',
+        method: 'GET',
+        path: '/api/v1/rudraksha/reports',
+        description: 'Your last 20 calculator reports (requires Auth).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Rudraksha Calculator',
+        id: 'rudraksha-my-report',
+        method: 'GET',
+        path: '/api/v1/rudraksha/reports/:id',
+        description: 'One of your saved reports, including the full result (requires Auth).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Rudraksha Calculator',
+        id: 'rudraksha-admin-list-reports',
+        method: 'GET',
+        path: '/api/v1/rudraksha/admin/reports',
+        description: 'List the calculator reports of all customers; q searches by name (Admin only).',
+        headers: [
+          { key: 'Authorization', value: 'Bearer {{token}}' }
+        ],
+        query: [
+          { key: 'page', value: '1' },
+          { key: 'limit', value: '25' },
+          { key: 'q', value: '' }
+        ],
+        body: ''
+      },
+      {
+        group: 'Courier',
+        id: 'courier-webhook',
+        method: 'POST',
+        path: '/api/v1/courier/webhook',
+        description: 'Shiprocket posts shipment status updates here (called by Shiprocket, not the frontend).',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' }
+        ],
+        body: JSON.stringify({
+          order_id: "SHIPROCKET_ORDER_ID",
+          awb: "AWB123456789",
+          current_status: "DELIVERED",
+          courier_name: "Delhivery"
+        }, null, 2)
+      },
+      {
+        group: 'System',
+        id: 'health-check',
+        method: 'GET',
+        path: '/api/v1/health',
+        description: 'Verify service status and health uptime checks.',
+        headers: [],
+        body: ''
+      }
+    ];
+
+    // State Variables
+    let savedToken = localStorage.getItem('astro_api_token') || '';
+    let selectedEndpointId = null;
+    let currentTab = 'params';
+
+    // Elements
+    const baseUrlInput = document.getElementById('baseUrlInput');
+    const tokenStatusBadge = document.getElementById('tokenStatusBadge');
+    const tokenStatusText = document.getElementById('tokenStatusText');
+    const tokenClearBtn = document.getElementById('tokenClearBtn');
+    const sidebarList = document.getElementById('sidebarList');
+    const endpointSearchInput = document.getElementById('endpointSearch');
+
+    const apiTitle = document.getElementById('apiTitle');
+    const apiDesc = document.getElementById('apiDesc');
+    const requestMethod = document.getElementById('requestMethod');
+    const requestUrl = document.getElementById('requestUrl');
+    const requestBodyJson = document.getElementById('requestBodyJson');
+    const bodyJsonContainer = document.getElementById('bodyJsonContainer');
+    const bodyFormDataContainer = document.getElementById('bodyFormDataContainer');
+    const bodyTabBtn = document.getElementById('bodyTabBtn');
+    let currentFileField = 'images';
+
+    // Text fields typed in the multipart panel, or null when they aren't a flat JSON object.
+    function readFormDataFields() {
+      const raw = document.getElementById('formDataFields').value.trim();
+      if (!raw) return {};
+      try {
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    const curlPreview = document.getElementById('curlPreview');
+    const curlImportInput = document.getElementById('curlImportInput');
+    const responseMeta = document.getElementById('responseMeta');
+    const responseStatus = document.getElementById('responseStatus');
+    const responseTime = document.getElementById('responseTime');
+    const responseActions = document.getElementById('responseActions');
+    const responseDisplay = document.getElementById('responseDisplay');
+
+    // ----------------------------------------------------
+    // INITIALIZATION & EVENT LISTENERS
+    // ----------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      // Set Base URL to current origin, default to localhost:5000 if not served by express
+      const currentOrigin = window.location.origin;
+      if (currentOrigin && currentOrigin.includes(':')) {
+        baseUrlInput.value = currentOrigin;
+      } else {
+        baseUrlInput.value = 'http://localhost:5000';
+      }
+
+      updateTokenState();
+      renderSidebar();
+      setupLiveCurlGenerator();
+
+      // Search event
+      endpointSearchInput.addEventListener('input', renderSidebar);
+    });
+
+    // Handle token visual states
+    function updateTokenState() {
+      if (savedToken) {
+        tokenStatusBadge.className = 'token-badge active';
+        // Truncate token for preview
+        tokenStatusText.innerText = 'Token Active: ' + savedToken.substring(0, 10) + '...';
+        tokenClearBtn.style.display = 'inline-block';
+      } else {
+        tokenStatusBadge.className = 'token-badge';
+        tokenStatusText.innerText = 'No token active';
+        tokenClearBtn.style.display = 'none';
+      }
+      // Re-trigger curl generation to reflect auth changes
+      triggerCurlGeneration();
+    }
+
+    function saveToken(token) {
+      if (token) {
+        savedToken = token;
+        localStorage.setItem('astro_api_token', token);
+        updateTokenState();
+        showToast('Token automatically saved to local storage!');
+
+        // Auto-update any headers in current view that contains Bearer token
+        const headerRows = document.querySelectorAll('#headersGrid .kv-row');
+        headerRows.forEach(row => {
+          const keyInp = row.querySelector('.key-input');
+          const valInp = row.querySelector('.val-input');
+          if (keyInp && keyInp.value.toLowerCase() === 'authorization') {
+            valInp.value = 'Bearer ' + token;
+          }
+        });
+        triggerCurlGeneration();
+      }
+    }
+
+    function clearSavedToken() {
+      savedToken = '';
+      localStorage.removeItem('astro_api_token');
+      updateTokenState();
+      showToast('JWT authentication token cleared.');
+
+      // Update fields using Token placeholder
+      const headerRows = document.querySelectorAll('#headersGrid .kv-row');
+      headerRows.forEach(row => {
+        const keyInp = row.querySelector('.key-input');
+        const valInp = row.querySelector('.val-input');
+        if (keyInp && keyInp.value.toLowerCase() === 'authorization') {
+          valInp.value = 'Bearer ';
+        }
+      });
+      triggerCurlGeneration();
+    }
+
+    // ----------------------------------------------------
+    // SIDEBAR RENDERING
+    // ----------------------------------------------------
+    function renderSidebar() {
+      const searchTerm = endpointSearchInput.value.toLowerCase().trim();
+      sidebarList.innerHTML = '';
+
+      // Group endpoints
+      const groups = {};
+      ENDPOINTS.forEach(ep => {
+        const matchesSearch = ep.path.toLowerCase().includes(searchTerm) ||
+          ep.group.toLowerCase().includes(searchTerm) ||
+          ep.description.toLowerCase().includes(searchTerm);
+        if (!matchesSearch) return;
+
+        if (!groups[ep.group]) {
+          groups[ep.group] = [];
+        }
+        groups[ep.group].push(ep);
+      });
+
+      // Render groups
+      Object.keys(groups).forEach(groupName => {
+        const header = document.createElement('div');
+        header.className = 'group-header';
+        header.innerText = groupName;
+        sidebarList.appendChild(header);
+
+        groups[groupName].forEach(ep => {
+          const item = document.createElement('div');
+          item.className = 'endpoint-item' + (selectedEndpointId === ep.id ? ' active' : '');
+          item.innerHTML = `
+            <span class="method-badge method-${ep.method}">${ep.method}</span>
+            <span class="endpoint-path">${ep.path}</span>
+          `;
+          item.onclick = () => selectEndpoint(ep);
+          sidebarList.appendChild(item);
+        });
+      });
+
+      if (Object.keys(groups).length === 0) {
+        sidebarList.innerHTML = '<div style="padding: 24px; text-align: center; color: var(--text-muted); font-size: 13px;">No APIs found matching search query.</div>';
+      }
+    }
+
+    // Load selected API into builder
+    function selectEndpoint(ep) {
+      selectedEndpointId = ep.id;
+
+      // Highlight sidebar item
+      const items = document.querySelectorAll('.endpoint-item');
+      items.forEach(el => el.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+
+      // Populate core details
+      apiTitle.innerText = ep.group + ' — ' + ep.id.replace('-', ' ').toUpperCase();
+      apiDesc.innerText = ep.description;
+      requestMethod.value = ep.method;
+      requestUrl.value = ep.path;
+
+      // Populate Path parameters
+      const pathParamsGrid = document.getElementById('pathParamsGrid');
+      const pathParamsContainer = document.getElementById('pathParamsContainer');
+      pathParamsGrid.innerHTML = '';
+
+      const pathMatches = ep.path.match(/:[a-zA-Z0-9_]+/g);
+      if (pathMatches && pathMatches.length > 0) {
+        pathParamsContainer.style.display = 'block';
+        pathMatches.forEach(m => {
+          const varName = m.substring(1);
+          const row = document.createElement('div');
+          row.className = 'kv-row';
+          row.innerHTML = `
+            <span style="font-family: var(--font-mono); font-size: 12px; width: 100px; color: var(--text-secondary); font-weight: 600; padding-left: 8px;">:${varName}</span>
+            <input type="text" class="kv-input path-var-input" data-var="${varName}" placeholder="Enter ${varName}" value="" oninput="triggerCurlGeneration()">
+          `;
+          pathParamsGrid.appendChild(row);
+        });
+      } else {
+        pathParamsContainer.style.display = 'none';
+      }
+
+      // Populate Query parameters
+      const paramsGrid = document.getElementById('paramsGrid');
+      paramsGrid.innerHTML = '';
+      if (ep.query && ep.query.length > 0) {
+        ep.query.forEach(p => {
+          addKvRow('paramsGrid', p.key, p.value, true);
+        });
+      } else {
+        addKvRow('paramsGrid', '', '', true); // Single empty row to start
+      }
+
+      // Populate Headers (Auto inject saved token if token exists)
+      const headersGrid = document.getElementById('headersGrid');
+      headersGrid.innerHTML = '';
+
+      // If endpoint requires auth, make sure we prefill or offer token
+      let hasAuthHeader = false;
+
+      if (ep.headers && ep.headers.length > 0) {
+        ep.headers.forEach(h => {
+          let value = h.value;
+          if (h.key.toLowerCase() === 'authorization') {
+            hasAuthHeader = true;
+            if (savedToken) {
+              value = 'Bearer ' + savedToken;
+            } else {
+              value = 'Bearer ';
+            }
+          }
+          addKvRow('headersGrid', h.key, value, true);
+        });
+      }
+
+      if (!hasAuthHeader && (ep.description.toLowerCase().includes('requires auth') || ep.description.toLowerCase().includes('admin only') || ep.description.toLowerCase().includes('jwt'))) {
+        const val = savedToken ? 'Bearer ' + savedToken : 'Bearer ';
+        addKvRow('headersGrid', 'Authorization', val, true);
+      }
+
+      if (headersGrid.children.length === 0) {
+        addKvRow('headersGrid', '', '', true);
+      }
+
+      // Configure body layout
+      const bodyRadioNone = document.querySelector('input[name="bodyType"][value="none"]');
+      const bodyRadioJson = document.querySelector('input[name="bodyType"][value="json"]');
+      const bodyRadioFormData = document.querySelector('input[name="bodyType"][value="formdata"]');
+
+      // Multipart endpoints can name their file field (default "images") and
+      // prefill extra text fields; only "images" accepts several files.
+      currentFileField = ep.fileField || 'images';
+      const formFilesInput = document.getElementById('formDataFiles');
+      formFilesInput.name = currentFileField;
+      formFilesInput.multiple = currentFileField === 'images';
+      formFilesInput.value = '';
+      document.getElementById('formDataFilesHint').innerHTML = currentFileField === 'images'
+        ? 'Select images to upload for fields like <code>images</code> (Max 10 files):'
+        : `Select the file for the <code>${currentFileField}</code> field:`;
+      document.getElementById('formDataFields').value = ep.formFields || '';
+
+      if (ep.isMultipart) {
+        bodyRadioFormData.checked = true;
+        requestBodyJson.value = '';
+        switchTab('body');
+      } else if (ep.body) {
+        bodyRadioJson.checked = true;
+        requestBodyJson.value = ep.body;
+        switchTab('body');
+      } else {
+        bodyRadioNone.checked = true;
+        requestBodyJson.value = '';
+        switchTab('params'); // Default to params if body is empty
+      }
+
+      toggleBodyType();
+      onMethodChange();
+      triggerCurlGeneration();
+    }
+
+    // ----------------------------------------------------
+    // TAB MANAGEMENT & DYNAMIC FIELDS
+    // ----------------------------------------------------
+    function switchTab(tabId) {
+      currentTab = tabId;
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      tabBtns.forEach(btn => btn.classList.remove('active'));
+
+      // Find button corresponding to tabId
+      const targetBtn = Array.from(tabBtns).find(btn => btn.innerText.toLowerCase().includes(tabId));
+      if (targetBtn) targetBtn.classList.add('active');
+
+      const panes = document.querySelectorAll('.tab-pane');
+      panes.forEach(pane => pane.classList.remove('active'));
+      document.getElementById('pane-' + tabId).classList.add('active');
+    }
+
+    function toggleBodyType() {
+      const type = document.querySelector('input[name="bodyType"]:checked').value;
+      if (type === 'none') {
+        bodyJsonContainer.style.display = 'none';
+        bodyFormDataContainer.style.display = 'none';
+      } else if (type === 'json') {
+        bodyJsonContainer.style.display = 'block';
+        bodyFormDataContainer.style.display = 'none';
+      } else if (type === 'formdata') {
+        bodyJsonContainer.style.display = 'none';
+        bodyFormDataContainer.style.display = 'block';
+      }
+      triggerCurlGeneration();
+    }
+
+    function onMethodChange() {
+      const method = requestMethod.value;
+      if (method === 'GET') {
+        bodyTabBtn.style.opacity = '0.5';
+        bodyTabBtn.style.pointerEvents = 'none';
+        if (currentTab === 'body') {
+          switchTab('params');
+        }
+      } else {
+        bodyTabBtn.style.opacity = '1';
+        bodyTabBtn.style.pointerEvents = 'auto';
+      }
+      triggerCurlGeneration();
+    }
+
+    // Grid Key Value logic
+    function addKvRow(gridId, key = '', value = '', isChecked = true) {
+      const grid = document.getElementById(gridId);
+      const row = document.createElement('div');
+      row.className = 'kv-row';
+      row.innerHTML = `
+        <input type="checkbox" class="kv-checkbox" ${isChecked ? 'checked' : ''} onchange="triggerCurlGeneration()">
+        <input type="text" class="kv-input key-input" placeholder="Key" value="${key}" oninput="triggerCurlGeneration()">
+        <input type="text" class="kv-input val-input" placeholder="Value" value="${value}" oninput="triggerCurlGeneration()">
+        <button class="kv-delete" onclick="deleteKvRow(this)"><i class="fa-solid fa-trash-can"></i></button>
+      `;
+      grid.appendChild(row);
+
+      // Setup focusout listeners for auto-adding empty rows if typed
+      const keyInput = row.querySelector('.key-input');
+      const valInput = row.querySelector('.val-input');
+      const setupAutoAdd = (inp) => {
+        inp.addEventListener('keydown', () => {
+          // If this is the last row, append a new empty row
+          if (row === grid.lastElementChild && (keyInput.value || valInput.value)) {
+            addKvRow(gridId, '', '', false);
+          }
+        });
+      };
+      setupAutoAdd(keyInput);
+      setupAutoAdd(valInput);
+
+      triggerCurlGeneration();
+    }
+
+    function deleteKvRow(btn) {
+      const row = btn.parentElement;
+      const grid = row.parentElement;
+      if (grid.children.length > 1) {
+        row.remove();
+      } else {
+        // Just clear the inputs if only one row left
+        row.querySelector('.key-input').value = '';
+        row.querySelector('.val-input').value = '';
+        row.querySelector('.kv-checkbox').checked = false;
+      }
+      triggerCurlGeneration();
+    }
+
+    function getKvData(gridId) {
+      const grid = document.getElementById(gridId);
+      const rows = grid.querySelectorAll('.kv-row');
+      const data = {};
+      rows.forEach(row => {
+        const checkbox = row.querySelector('.kv-checkbox');
+        const key = row.querySelector('.key-input').value.trim();
+        const value = row.querySelector('.val-input').value.trim();
+        if (checkbox.checked && key) {
+          data[key] = value;
+        }
+      });
+      return data;
+    }
+
+    // ----------------------------------------------------
+    // CURL GENERATION / INTERACTION
+    // ----------------------------------------------------
+    function setupLiveCurlGenerator() {
+      // Monitor text area and input URLs
+      requestUrl.addEventListener('input', triggerCurlGeneration);
+      requestBodyJson.addEventListener('input', triggerCurlGeneration);
+      baseUrlInput.addEventListener('input', triggerCurlGeneration);
+    }
+
+    function getResolvedUrl() {
+      const baseUrl = baseUrlInput.value.trim();
+      let path = requestUrl.value.trim();
+
+      // Resolve path variables
+      const pathRows = document.querySelectorAll('#pathParamsGrid .path-var-input');
+      pathRows.forEach(input => {
+        const varName = input.getAttribute('data-var');
+        const value = input.value.trim();
+        if (value) {
+          path = path.replace(':' + varName, encodeURIComponent(value));
+        }
+      });
+
+      let fullUrl = baseUrl;
+      if (path) {
+        if (path.startsWith('http://') || path.startsWith('https://')) {
+          fullUrl = path;
+        } else {
+          fullUrl = baseUrl + (path.startsWith('/') ? '' : '/') + path;
+        }
+      }
+
+      // Add query parameters to URL
+      const queryParams = getKvData('paramsGrid');
+      const queryKeys = Object.keys(queryParams);
+      if (queryKeys.length > 0) {
+        const qStr = queryKeys.map(k => `${encodeURIComponent(k)}=${encodeURIComponent(queryParams[k])}`).join('&');
+        fullUrl += (fullUrl.includes('?') ? '&' : '?') + qStr;
+      }
+      return fullUrl;
+    }
+
+    function triggerCurlGeneration() {
+      const method = requestMethod.value;
+      const fullUrl = getResolvedUrl();
+
+      // Headers
+      const headers = [];
+      const headerObj = getKvData('headersGrid');
+      Object.keys(headerObj).forEach(k => {
+        headers.push({ key: k, value: headerObj[k] });
+      });
+
+      // Body configuration
+      const bodyType = document.querySelector('input[name="bodyType"]:checked').value;
+      const isMultipart = (bodyType === 'formdata');
+      let bodyText = '';
+      if (bodyType === 'json') {
+        bodyText = requestBodyJson.value.trim();
+      }
+
+      let multipartFields = [];
+      if (isMultipart) {
+        multipartFields = [{ key: currentFileField, file: true }];
+        const textFields = readFormDataFields() || {};
+        Object.keys(textFields).forEach(k => multipartFields.push({ key: k, value: String(textFields[k]) }));
+      }
+
+      // Generate curl command
+      let curl = `curl -X ${method} "${fullUrl}"`;
+
+      headers.forEach(h => {
+        curl += ` \\\n  -H "${h.key}: ${h.value}"`;
+      });
+
+      if (method !== 'GET') {
+        if (isMultipart) {
+          curl += ` \\\n  -H "Content-Type: multipart/form-data"`;
+          multipartFields.forEach(f => {
+            curl += f.file
+              ? ` \\\n  -F "${f.key}=@file"`
+              : ` \\\n  -F "${f.key}=${f.value.replace(/"/g, '\\"')}"`;
+          });
+        } else if (bodyText) {
+          // Escape single/double quotes safely for copy-paste
+          const escaped = bodyText.replace(/"/g, '\\"').replace(/\n/g, '');
+          curl += ` \\\n  -d "${escaped}"`;
+        }
+      }
+
+      curlPreview.innerText = curl;
+    }
+
+    function copyGeneratedCurl() {
+      const curl = curlPreview.innerText;
+      navigator.clipboard.writeText(curl).then(() => {
+        showToast('CURL command copied to clipboard!');
+      });
+    }
+
+    // ----------------------------------------------------
+    // CURL PARSER / IMPORTER
+    // ----------------------------------------------------
+    function importCurl() {
+      const curlInput = curlImportInput.value.trim();
+      if (!curlInput) {
+        alert('Please paste a valid curl command first.');
+        return;
+      }
+
+      try {
+        // Clean up escaped newlines
+        const cleanCmd = curlInput.replace(/\\\s*\n/g, ' ').replace(/\s+/g, ' ');
+
+        // Parse Method
+        let method = 'GET';
+        const methodMatch = cleanCmd.match(/(?:-X|--request)\s+([A-Za-z]+)/);
+        if (methodMatch) {
+          method = methodMatch[1].toUpperCase();
+        } else if (cleanCmd.includes('-d ') || cleanCmd.includes('--data ') || cleanCmd.includes('--data-raw ')) {
+          method = 'POST';
+        }
+
+        // Parse URL
+        let url = '';
+        // Extract words, looking for website links or localhost
+        const tokens = cleanCmd.split(' ');
+        for (let i = 0; i < tokens.length; i++) {
+          const t = tokens[i].replace(/^['"]|['"]$/g, ''); // strip quotes
+          if (t.startsWith('http://') || t.startsWith('https://') || t.startsWith('localhost:')) {
+            url = t;
+            break;
+          }
+        }
+
+        if (!url) {
+          // Alternative parser: find first positional arg that isn't curl or flag value
+          for (let i = 1; i < tokens.length; i++) {
+            const prev = tokens[i - 1];
+            const curr = tokens[i];
+            if (curr.startsWith('-')) continue;
+            if (['-X', '--request', '-H', '--header', '-d', '--data', '--data-raw'].includes(prev)) continue;
+            if (curr.includes('/') || curr.includes('.') || curr.includes(':')) {
+              url = curr.replace(/^['"]|['"]$/g, '');
+              break;
+            }
+          }
+        }
+
+        if (!url) {
+          throw new Error('Could not identify a URL inside the curl command.');
+        }
+
+        // Load into inputs
+        requestMethod.value = method;
+
+        // Separate URL query parameters
+        let pathOnly = url;
+        let queryParamsList = [];
+        if (url.includes('?')) {
+          const parts = url.split('?');
+          pathOnly = parts[0];
+          const queryStr = parts[1];
+          queryStr.split('&').forEach(pair => {
+            const kv = pair.split('=');
+            if (kv[0]) {
+              queryParamsList.push({ key: decodeURIComponent(kv[0]), value: decodeURIComponent(kv[1] || '') });
+            }
+          });
+        }
+
+        // Map URL back to base and relative path
+        const serverOriginMatch = pathOnly.match(/^(https?:\/\/[^\/]+)/);
+        if (serverOriginMatch) {
+          baseUrlInput.value = serverOriginMatch[1];
+          requestUrl.value = pathOnly.replace(serverOriginMatch[1], '');
+        } else {
+          requestUrl.value = pathOnly;
+        }
+
+        // Populate Params Tab
+        const paramsGrid = document.getElementById('paramsGrid');
+        paramsGrid.innerHTML = '';
+        if (queryParamsList.length > 0) {
+          queryParamsList.forEach(q => addKvRow('paramsGrid', q.key, q.value, true));
+        } else {
+          addKvRow('paramsGrid', '', '', false);
+        }
+
+        // Parse Headers
+        const headersGrid = document.getElementById('headersGrid');
+        headersGrid.innerHTML = '';
+
+        const headerMatches = cleanCmd.matchAll(/(?:-H|--header)\s+["']([^"']+)["']/g);
+        let headerCount = 0;
+        for (const match of headerMatches) {
+          const headerStr = match[1];
+          const colonIdx = headerStr.indexOf(':');
+          if (colonIdx !== -1) {
+            const key = headerStr.substring(0, colonIdx).trim();
+            const val = headerStr.substring(colonIdx + 1).trim();
+            addKvRow('headersGrid', key, val, true);
+            headerCount++;
+
+            // If parsed header is Authorization, auto save token too
+            if (key.toLowerCase() === 'authorization' && val.toLowerCase().startsWith('bearer ')) {
+              const tok = val.substring(7);
+              savedToken = tok;
+              localStorage.setItem('astro_api_token', tok);
+              updateTokenState();
+            }
+          }
+        }
+        if (headerCount === 0) {
+          addKvRow('headersGrid', '', '', false);
+        }
+
+        // Parse Body
+        let bodyContent = '';
+        const bodyMatch = cleanCmd.match(/(?:-d|--data|--data-raw)\s+['"]([\s\S]*?)['"]/);
+        if (bodyMatch) {
+          bodyContent = bodyMatch[1];
+        }
+
+        const bodyRadioNone = document.querySelector('input[name="bodyType"][value="none"]');
+        const bodyRadioJson = document.querySelector('input[name="bodyType"][value="json"]');
+
+        if (bodyContent) {
+          bodyRadioJson.checked = true;
+          // Try formatting JSON pretty
+          try {
+            const obj = JSON.parse(bodyContent);
+            requestBodyJson.value = JSON.stringify(obj, null, 2);
+          } catch (e) {
+            requestBodyJson.value = bodyContent;
+          }
+        } else {
+          bodyRadioNone.checked = true;
+          requestBodyJson.value = '';
+        }
+
+        toggleBodyType();
+        onMethodChange();
+        switchTab('params');
+        triggerCurlGeneration();
+        showToast('CURL command successfully imported & parsed!');
+
+      } catch (err) {
+        alert('Failed to parse CURL: ' + err.message);
+      }
+    }
+
+    // ----------------------------------------------------
+    // RUN REQUEST (EXECUTION / FETCH)
+    // ----------------------------------------------------
+    function sendRequest() {
+      // Update UI state for loading
+      responseDisplay.innerHTML = '<span style="color: var(--text-muted);"><i class="fa-solid fa-spinner fa-spin"></i> Running API request...</span>';
+      responseMeta.style.display = 'none';
+      responseActions.style.display = 'none';
+
+      const method = requestMethod.value;
+      const fullUrl = getResolvedUrl();
+      const relativePath = requestUrl.value.trim();
+
+      // Headers Object
+      const rawHeaders = getKvData('headersGrid');
+      const headers = new Headers();
+
+      // Inject headers into request
+      Object.keys(rawHeaders).forEach(key => {
+        headers.append(key, rawHeaders[key]);
+      });
+
+      // Configure request fields
+      const options = {
+        method: method,
+        headers: headers
+      };
+
+      // Handle body selection
+      const bodyType = document.querySelector('input[name="bodyType"]:checked').value;
+
+      if (method !== 'GET') {
+        if (bodyType === 'json') {
+          const bodyJson = requestBodyJson.value.trim();
+          if (bodyJson) {
+            // Verify if valid JSON before sending
+            try {
+              JSON.parse(bodyJson);
+            } catch (e) {
+              responseDisplay.innerHTML = `<span style="color: var(--color-delete); font-weight: bold;">Validation Error:</span>\nRequest body contains invalid JSON formatting. Verify syntax before sending.`;
+              return;
+            }
+            options.body = bodyJson;
+            // Explicitly set JSON Content-Type if not set by user
+            if (!headers.has('Content-Type')) {
+              headers.append('Content-Type', 'application/json');
+            }
+          }
+        } else if (bodyType === 'formdata') {
+          // Setup multipart/formdata
+          const formData = new FormData();
+          const fileInput = document.getElementById('formDataFiles');
+
+          const textFields = readFormDataFields();
+          if (textFields === null) {
+            responseDisplay.innerHTML = `<span style="color: var(--color-delete); font-weight: bold;">Validation Error:</span>\nForm fields must be a flat JSON object, e.g. {"name": "Crystal Malas"}.`;
+            return;
+          }
+          Object.keys(textFields).forEach(k => formData.append(k, String(textFields[k])));
+
+          if (fileInput && fileInput.files.length > 0) {
+            for (let i = 0; i < fileInput.files.length; i++) {
+              formData.append(currentFileField, fileInput.files[i]);
+            }
+          }
+
+          options.body = formData;
+          // IMPORTANT: Let fetch handle the boundary header for FormData automatically.
+          // If content-type is set to multipart/form-data manually, it misses the boundary string and fails.
+          if (headers.has('Content-Type')) {
+            headers.delete('Content-Type');
+          }
+        }
+      }
+
+      const startTime = performance.now();
+
+      fetch(fullUrl, options)
+        .then(async response => {
+          const endTime = performance.now();
+          const elapsed = Math.round(endTime - startTime);
+
+          // Get raw text first to avoid crash if response is not JSON
+          const rawText = await response.text();
+
+          // Display Meta
+          responseMeta.style.display = 'flex';
+          responseActions.style.display = 'flex';
+          responseTime.innerText = elapsed + ' ms';
+          responseStatus.innerText = `${response.status} ${response.statusText}`;
+
+          if (response.ok) {
+            responseStatus.className = 'resp-badge resp-badge-success';
+          } else {
+            responseStatus.className = 'resp-badge resp-badge-error';
+          }
+
+          // Try parsing JSON for pretty formatting
+          try {
+            const jsonObj = JSON.parse(rawText);
+
+            // Check if this response contains a JWT login token to auto save!
+            if (relativePath.includes('/auth/login') || relativePath.includes('/auth/signup')) {
+              if (jsonObj.token) {
+                saveToken(jsonObj.token);
+              } else if (jsonObj.data && jsonObj.data.token) {
+                saveToken(jsonObj.data.token);
+              }
+            }
+
+            responseDisplay.innerHTML = syntaxHighlightJson(jsonObj);
+          } catch (e) {
+            // Not a JSON payload, display raw output text
+            responseDisplay.innerText = rawText || '(Empty Response)';
+          }
+        })
+        .catch(err => {
+          const endTime = performance.now();
+          const elapsed = Math.round(endTime - startTime);
+
+          responseMeta.style.display = 'flex';
+          responseTime.innerText = elapsed + ' ms';
+          responseStatus.innerText = 'FETCH FAILED';
+          responseStatus.className = 'resp-badge resp-badge-error';
+
+          responseDisplay.innerHTML = `<span style="color: var(--color-delete); font-weight: bold;">Network Request Failed:</span>\nCould not connect to the API server at ${fullUrl}.\n\nEnsure that:\n1. The backend server is actively running (run "npm start").\n2. The base URL matches the server port (e.g. http://localhost:5000).\n3. CORS middleware is configured correctly in the backend.`;
+        });
+    }
+
+    function copyResponse() {
+      const codeBlock = responseDisplay.innerText;
+      navigator.clipboard.writeText(codeBlock).then(() => {
+        showToast('Response body copied to clipboard!');
+      });
+    }
+
+    // ----------------------------------------------------
+    // HELPER & UTILITIES
+    // ----------------------------------------------------
+    function syntaxHighlightJson(json) {
+      if (typeof json !== 'string') {
+        json = JSON.stringify(json, null, 2);
+      }
+      // Escape HTML chars
+      json = json.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+      const regex = /("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+-]?\d+)?)/g;
+
+      return json.replace(regex, function (match) {
+        let cls = 'json-value-number';
+        if (/^"/.test(match)) {
+          if (/:$/.test(match)) {
+            cls = 'json-key';
+          } else {
+            cls = 'json-value-string';
+          }
+        } else if (/true|false/.test(match)) {
+          cls = 'json-value-boolean';
+        } else if (/null/.test(match)) {
+          cls = 'json-value-null';
+        }
+        return '<span class="' + cls + '">' + match + '</span>';
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').innerText = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+  </script>
+</body>
+
+</html>

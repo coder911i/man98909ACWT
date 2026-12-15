@@ -1,0 +1,75 @@
+/* Three-dots button at the end of an order row */
+.order-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--c-ink-soft, #5b6b7d);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.order-menu-btn:hover:not(:disabled),
+.order-menu-btn[aria-expanded="true"] {
+  background: var(--c-ivory, #faf7ee);
+  border-color: var(--c-line, #ddd5bf);
+  color: var(--c-ink, #0e2238);
+}
+
+.order-menu-btn:focus-visible {
+  outline: 2px solid var(--c-gold, #c9a227);
+  outline-offset: 1px;
+}
+
+.order-menu-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* The popup. Rendered in a portal on <body>, so it is positioned against the viewport. */
+.order-menu {
+  position: fixed;
+  z-index: 1000;
+  min-width: 170px;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  background: #ffffff;
+  border: 1px solid var(--c-line, #ddd5bf);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.order-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  font-size: 13px;
+  text-align: left;
+  color: var(--c-ink, #0e2238);
+  cursor: pointer;
+}
+
+.order-menu-item:hover,
+.order-menu-item:focus-visible {
+  background: var(--c-ivory, #faf7ee);
+  outline: none;
+}
+
+.order-menu-item.danger {
+  color: #c62828;
+}
+
+.order-menu-item.danger:hover,
+.order-menu-item.danger:focus-visible {
+  background: rgba(239, 68, 68, 0.1);
+}

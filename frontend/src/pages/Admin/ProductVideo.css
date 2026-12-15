@@ -1,0 +1,76 @@
+/* Product video in the admin: the Add Product picker and the Edit Product manager.
+   Buttons and notices reuse the pim-* styles from ProductImagesManager.css. */
+
+.pvp {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pvp .pim-notice {
+  margin-top: 4px;
+}
+
+.pvp-preview {
+  margin-top: 6px;
+  max-width: 420px;
+}
+
+.pvp-preview video,
+.pvm-current video {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+  background: #000;
+  border-radius: 8px;
+}
+
+.pvp-meta,
+.pvm-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--c-ink-soft);
+}
+
+.pvp-meta span {
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+}
+
+.pvp-meta .pim-btn,
+.pvm-actions .pim-btn {
+  flex: 0 0 auto;
+}
+
+.pvm-current {
+  margin-top: 14px;
+  max-width: 420px;
+}
+
+.pvm-size {
+  margin-right: auto;
+}
+
+.pvm-progress {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--c-ink-soft);
+}
+
+.pvm-progress progress {
+  flex: 1 1 180px;
+  height: 10px;
+  accent-color: var(--c-gold);
+}
+
+.pvm-progress .pim-btn {
+  flex: 0 0 auto;
+}
