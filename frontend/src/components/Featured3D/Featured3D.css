@@ -1,0 +1,39 @@
+/* The featured collection gets a 3D backdrop that sits behind its cards. */
+.bestSelling {
+  position: relative;
+  isolation: isolate;
+}
+
+.featured-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.featured-3d {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.featured-3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Poster fallback: a quiet, GPU-free stand-in that keeps the palette. */
+.featured-3d--poster {
+  background:
+    radial-gradient(circle at 50% 30%, rgba(201, 162, 39, 0.12) 0%, rgba(201, 162, 39, 0) 55%),
+    linear-gradient(180deg, rgba(11, 27, 51, 0.04) 0%, rgba(11, 27, 51, 0) 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-3d-canvas {
+    display: none;
+  }
+}

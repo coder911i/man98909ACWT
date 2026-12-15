@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../../components/Header/Header";
 import Hero3D from "../../components/Hero3D/Hero3D";
+import Featured3D from "../../components/Featured3D/Featured3D";
 import Footer from "../../components/Footer/Footer";
 import Slider from "../../pages/Home/Slider";
 import BlogData from "../../pages/Home/BlogData";
@@ -246,6 +247,10 @@ const Home = () => {
         <PoojaEssentialsSection />
       </CategoryGate>
       <section className="bestSelling">
+        <div className="featured-backdrop">
+          <Featured3D />
+        </div>
+
         <div className="sectionHeader">
           <div className="titleArea">
             <h2>Our Product Collection</h2>

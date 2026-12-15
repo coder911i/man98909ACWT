@@ -1,0 +1,123 @@
+# CHANGELOG — AstroLogical Solutions
+
+All engineering changes to the repository, newest first. Each entry records the commit, what changed, why, and the verification evidence.
+
+Baseline at the start of this engagement: repository contained `backend/` and `frontend/` with no working deployment path verified.
+
+---
+
+## (pending commit) — T-401: featured-collection 3D backdrop
+
+**Type:** feature (PRD S-03 / R06) · **Scope:** frontend · **Migration:** none
+
+- Added `three/useThreeScene.js` — one shared mount/teardown hook (capability probe, dynamic import, off-screen and hidden-tab pause, resize, dispose). `Hero3D` now uses it too, so the logic exists once.
+- Added `three/featuredScene.js` — a quieter scene than the hero (gem + plinth ring, a third of the particle budget) because it sits behind a product grid.
+- Added `Featured3D` and wired it behind the "Our Product Collection" section as an ambient backdrop (`z-index: -1`, `pointer-events: none`, `aria-hidden`).
+
+**Tests:** 3 new for the component; full suite 41 suites / 437 tests.
+
+---
+
+## `0df41d0` — T-203: Product and BreadcrumbList JSON-LD
+
+**Type:** feature (SEO) · **Scope:** frontend only · **Migration:** none
+
+- Added `frontend/src/seo/structuredData.js` — pure builders for `Product` and `BreadcrumbList`, plus `availabilityOf`, `productBreadcrumbs` and `buildGraph`.
+- Added `frontend/src/seo/JsonLd.js` — `<JsonLd>` and `<ProductStructuredData>`; one script tag per page through a single `@graph`.
+- `ProductDetails.js`: canonical link plus structured data built from the same trail the visible breadcrumb renders.
+- Rules enforced: availability only from real stock and status; `aggregateRating` only when a real review count exists; no `gtin`, `mpn`, `brand` or certification is ever emitted; the Product node is dropped when name, price or image is missing.
+
+**Tests:** 32 new (complete product, missing optional fields, out of stock, breadcrumb hierarchy, invalid data, duplicate detection, JSON round-trip). Full suite 40 suites / 434 tests.
+
+**Not verified:** Google Rich Results (no deployed URL; validator not reachable from the build environment).
+
+---
+
+## `ecc0be4` — Task 001: repository stabilization and test hygiene
+
+**Type:** fix · **Scope:** frontend + backend · **Migration:** none
+
+- **Lockfile:** regenerated so a plain `npm ci` resolves again — `jquery@4.1.0` (peer of `slick-carousel`) and `yaml@2.9.1` (nested under `tailwindcss`) were missing. No dependency versions changed in `package.json`.
+- **`App.test.js`:** replaced the untouched Create React App template test (`renders learn react link`) with a real shell smoke test — mounts, verifies router wiring through real `href`s, and survives an unreachable API.
+- **Jest config:** mapped `react-router/dom`, `swiper/*` and `ckeditor5` to resolvable entries (all ESM-only) and polyfilled `TextEncoder` in `setupTests`.
+- **Security:** `npm audit fix` without breaking upgrades. Frontend 81 → 68 advisories; backend production 7 → 2; every critical and high cleared.
+- **Bug fix (`productVideo.controller.js`):** the temp upload was removed inside a `finally` that runs *after* the response is sent, so early-return paths raced an async unlink and left a temp file behind. Cleanup now happens before each early return; `finally` remains as a safety net.
+
+**Tests:** backend 601 (stable across 3 runs; the flaky case went from 1-in-6 failures to 0-in-12 after the fix), frontend 402 → all suites green for the first time.
+
+---
+
+## `2e67533` — Three.js hero with capability fallbacks
+
+**Type:** feature (3D) · **Scope:** frontend · **Migration:** none
+
+- `three/capabilities.js` — WebGL probe, reduced-motion detection, device tier and particle budget. Pure functions, unit tested.
+- `three/heroScene.js` — allocation-free render loop, preallocated particle buffer, explicit disposal of geometry, materials and renderer.
+- `Hero3D` — Three.js loaded through dynamic `import()` so it never enters the initial bundle; pauses off-screen and on hidden tabs; falls back to a CSS poster.
+- Home: hero band with the 3D layer behind real, crawlable copy and CTAs.
+
+**Tests:** 8 new. Full suite 391 → 399.
+
+---
+
+## `ccdad4b` — Product specifications, stock badge and multilingual labels
+
+**Type:** feature (PRD section 05) · **Scope:** frontend + backend + database
+
+- `Product`: added nullable `material` and `bracelet_sizes` columns (migration `20261216140000`, **pending in production**).
+- `ProductSpecs` — data-driven specification block; empty rows do not render.
+- `StockBadge` — the in / low / out rule in one place.
+- i18n: product and stock strings in English and Hindi.
+
+---
+
+## `732a0d7` — Wire `GOOGLE_CLIENT_ID` into env config
+
+**Type:** fix · **Scope:** backend
+
+The Google sign-in service read `config.GOOGLE_CLIENT_ID`, but the value was never exported from `src/config/env.js`, so every sign-in returned 503. Also documented in `.env.example`.
+
+---
+
+## `7b2ab82` — PDF invoices, Google sign-in and 5% first-login coupon
+
+**Type:** feature (PRD 2.4, 2.5) · **Scope:** frontend + backend
+
+- `invoice.service.js` (pdfkit) renders a real A4 tax invoice; `GET /orders/:id/invoice` with owner/admin access control; download button on the account page.
+- `POST /auth/google` verifies the ID token server-side against our client ID; a new account is created on first sign-in.
+- A single-use 5% `WELCOME5…` coupon is issued once per new account.
+
+**Tests:** 9 new (invoice access control, Google flow, coupon once).
+
+---
+
+## `e201c30` — GA4, newsletter and wishlist
+
+**Type:** feature (PRD R11, section 05) · **Scope:** frontend + backend + database
+
+- `newsletter_subscribers` and `wishlist_items` tables (migration `20261216120000`, **pending in production**).
+- `/newsletter` (subscribe, unsubscribe, admin list) and `/wishlist` (list, ids, add, remove).
+- `utils/analytics.js` — GA4 with router page views and e-commerce events, keyed on `REACT_APP_GA4_ID`.
+- Footer newsletter form wired; wishlist heart on the product page; `/wishlist` page.
+
+**Tests:** 11 backend, 5 frontend.
+
+---
+
+## `ca8a726` — Repository restructured into `backend/` and `frontend/`
+
+**Type:** chore · **Scope:** repository layout
+
+The project moved from a flat root layout into two folders. **Consequence:** the two Vercel projects connected to this repository have failed every build since this commit, because their Root Directory is still the repository root, which now has no `package.json`. Production was never affected — no deployment has ever succeeded.
+
+---
+
+## Known gaps recorded, not yet built
+
+| Item | Status |
+|---|---|
+| Wallet / ledger | **Not in PRD v3.0** — the only mention is "Net Banking and supported wallets" as a payment method. No schema, no formula, no business rule exists. BLOCKED pending a specification. |
+| Rudransh Calculator | **Not in PRD v3.0** — the word does not appear. The existing `RudrakshaCalculator` and numerology engines are the closest implementations and use committed rule data. |
+| WhatsApp chatbot | PRD N-02 — only click-to-chat links exist today. |
+| Audit logs | PRD AD-11 — no table, no middleware. |
+| Returns flow, GST page, inventory screen, report exports | Partial or missing, tracked in `TASK_BACKLOG.md`. |
