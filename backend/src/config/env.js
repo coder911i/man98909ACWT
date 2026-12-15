@@ -65,6 +65,10 @@ module.exports = {
   // Payment Links / split-settlement REST APIs, not the hosted-checkout
   // hash flow used by createOrder/verifyAndCompleteOrder below.
   PAYU_CLIENT_ID: process.env.PAYU_CLIENT_ID,
+  // Google Identity Services client ID. The same value is set as
+  // REACT_APP_GOOGLE_CLIENT_ID on the frontend; the backend uses it as the
+  // required audience when verifying every sign-in token.
+  GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
   PAYU_CLIENT_SECRET: process.env.PAYU_CLIENT_SECRET,
   // Where PayU redirects the buyer's browser (via a server-side POST) after
   // payment. Must be publicly reachable API routes, not frontend pages.
