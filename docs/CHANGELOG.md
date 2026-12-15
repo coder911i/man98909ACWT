@@ -6,7 +6,27 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (local commit) — Sprint 2 batch 2: shop, PDP and checkout on the design system
+## (local commit) — Sprint 2 batch 3: shared commerce interactions
+
+**Type:** feature (design system) · **Scope:** frontend · **Migration:** none
+
+- `index.css` gains a COMMERCE INTERACTIONS layer: one transition, press,
+  disabled and primary-CTA lift treatment for every button in the shop, cart and
+  checkout. Declared with `:where()` so its specificity is zero and each page
+  keeps the final say on colour — this layer only guarantees the behaviour matches.
+- Found while auditing: the cart drawer had **zero** hover or press states, so its
+  primary action felt dead next to the checkout's.
+- Removed `subcategory-btn` from the selector — no component renders that class,
+  so styling it would have been dead CSS pretending to be coverage. Guarded by a test.
+- `docs/RETURNS_REFUND_ANALYSIS.md`: the PRD specifies the return/refund workflow
+  but none of its rules (window, timeline, fees, non-returnable categories,
+  stage names). Recorded as eight open decisions rather than invented.
+
+**Tests:** 3 new. Frontend 472 tests / 45 suites; backend 650 / 38.
+
+---
+
+## `c9da399` — Sprint 2 batch 2: shop, PDP and checkout on the design system
 
 **Type:** refactor (design system) · **Scope:** frontend · **Migration:** none
 

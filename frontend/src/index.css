@@ -254,3 +254,94 @@ label {
     padding: 8px 12px;
   }
 }
+
+/* =========================================================
+   COMMERCE INTERACTIONS
+   One consistent press / disabled / motion treatment for every
+   button in the shop, cart and checkout. Declared with :where() so
+   its specificity is zero and each page keeps the final say on
+   colour — this layer only guarantees the *behaviour* matches.
+   ========================================================= */
+:where(
+  .cart-checkout-btn,
+  .cart-continue-btn,
+  .checkout-place-order-btn,
+  .checkout-gate-btn,
+  .checkout-addon-btn,
+  .checkout-link-btn,
+  .pagination-btn,
+  .top-filter-btn,
+  .support-btn,
+  .faq-btn
+) {
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+/* A press should feel like a press, not like nothing happened. */
+:where(
+  .cart-checkout-btn,
+  .cart-continue-btn,
+  .checkout-place-order-btn,
+  .checkout-gate-btn,
+  .checkout-addon-btn,
+  .checkout-link-btn,
+  .pagination-btn,
+  .top-filter-btn,
+  .support-btn,
+  .faq-btn
+):active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* A disabled primary action must look unavailable, not just ignore clicks. */
+:where(
+  .cart-checkout-btn,
+  .cart-continue-btn,
+  .checkout-place-order-btn,
+  .checkout-gate-btn,
+  .checkout-addon-btn,
+  .checkout-link-btn,
+  .pagination-btn,
+  .top-filter-btn,
+  .support-btn,
+  .faq-btn
+):disabled,
+:where(.cart-checkout-btn, .checkout-place-order-btn)[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Two primary calls to action get the same lift, so the cart and the
+   checkout feel like the same product. */
+:where(.cart-checkout-btn, .checkout-place-order-btn):hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(
+    .cart-checkout-btn,
+    .cart-continue-btn,
+    .checkout-place-order-btn,
+    .checkout-gate-btn,
+    .checkout-addon-btn,
+    .checkout-link-btn,
+    .pagination-btn,
+      .top-filter-btn,
+    .support-btn,
+    .faq-btn
+  ) {
+    transition: none;
+  }
+
+  :where(.cart-checkout-btn, .checkout-place-order-btn):hover:not(:disabled),
+  :where(.cart-checkout-btn, .cart-continue-btn, .checkout-place-order-btn):active:not(:disabled) {
+    transform: none;
+  }
+}

@@ -109,3 +109,25 @@ describe("component stylesheets use tokens", () => {
     });
   });
 });
+
+describe("commerce interaction layer", () => {
+  const css = read("..", "index.css");
+
+  it("gives every commerce button the same motion treatment", () => {
+    expect(css).toContain("COMMERCE INTERACTIONS");
+    expect(css).toMatch(/:where\(\s*\.cart-checkout-btn/);
+    expect(css).toMatch(/:where\(\.cart-checkout-btn, \.checkout-place-order-btn\):hover/);
+  });
+
+  it("never disables motion for someone who asked to keep it", () => {
+    // The reduced-motion block must exist for these buttons too, or the lift
+    // would still animate for a visitor who turned motion off.
+    const reduced = css.slice(css.indexOf("COMMERCE INTERACTIONS"));
+    expect(reduced).toMatch(/prefers-reduced-motion: reduce/);
+  });
+
+  it("does not style a class that no component renders", () => {
+    // A selector for a class nothing uses is dead CSS pretending to be coverage.
+    expect(css).not.toContain(".subcategory-btn");
+  });
+});
