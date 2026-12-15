@@ -30,6 +30,7 @@ const mobileNumberRequestRoutes = require('./mobileNumberRequest.routes');
 const rudrakshaRoutes = require('./rudraksha.routes');
 const newsletterRoutes = require('./newsletter.routes');
 const wishlistRoutes = require('./wishlist.routes');
+const auditRoutes = require('./audit.routes');
 
 // Mount routes
 router.use('/auth', authRoutes);
@@ -59,6 +60,7 @@ router.use('/mobile-number-requests', mobileNumberRequestRoutes);
 router.use('/rudraksha', rudrakshaRoutes);
 router.use('/newsletter', newsletterRoutes);
 router.use('/wishlist', wishlistRoutes);
+router.use('/audit', auditRoutes);
 // Mounted as '/courier' rather than '/shiprocket' — Shiprocket's own
 // webhook-URL field rejects URLs containing "shiprocket"/"kartrocket"/"sr"/"kr".
 router.use('/courier', shiprocketRoutes);

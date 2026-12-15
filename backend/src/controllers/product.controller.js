@@ -2,6 +2,8 @@ const { v4: uuidv4 } = require('uuid');
 const { prisma, Product, Category, Subcategory, OrderItem, Review } = require('../models');
 const { successResponse, errorResponse } = require('../utils/response');
 const { getCheckoutSettings } = require('../services/settings.service');
+const { buildAuditData } = require('../services/audit.service');
+const { AuditLog } = require('../models');
 const { removeAllVideoFiles } = require('../services/productVideoStorage');
 
 /**
@@ -1020,7 +1022,7 @@ const adjustInventory = async (req, res, next) => {
 
     const existing = await Product.findMany({
       where: { id: { in: cleaned.map((row) => row.id) } },
-      select: { id: true }
+      select: { id: true, name: true, stockQuantity: true }
     });
     const known = new Set(existing.map((row) => row.id));
     const missing = cleaned.filter((row) => !known.has(row.id)).map((row) => row.id);
@@ -1028,15 +1030,38 @@ const adjustInventory = async (req, res, next) => {
       return errorResponse(res, `Unknown product id(s): ${missing.join(', ')}`, 404);
     }
 
-    const updated = await prisma.$transaction(
-      cleaned.map((row) =>
+    const before = new Map(existing.map((row) => [row.id, row]));
+
+    // The audit row is part of the same transaction: a stock change that commits
+    // without its record would be exactly the gap this table exists to close.
+    const results = await prisma.$transaction([
+      ...cleaned.map((row) =>
         Product.update({
           where: { id: row.id },
           data: { stockQuantity: row.stockQuantity },
           select: INVENTORY_SELECT
         })
-      )
-    );
+      ),
+      AuditLog.create({
+        data: buildAuditData({
+          actor: req.user,
+          action: 'inventory.adjust',
+          entityType: 'product',
+          metadata: {
+            count: cleaned.length,
+            changes: cleaned.map((row) => ({
+              productId: row.id,
+              name: before.get(row.id) ? before.get(row.id).name : null,
+              from: before.get(row.id) ? before.get(row.id).stockQuantity : null,
+              to: row.stockQuantity
+            }))
+          },
+          req
+        })
+      })
+    ]);
+
+    const updated = results.slice(0, cleaned.length);
 
     return successResponse(res, 'Inventory updated successfully', { updated });
   } catch (error) {

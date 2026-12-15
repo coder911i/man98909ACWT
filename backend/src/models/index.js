@@ -38,5 +38,6 @@ module.exports = {
   RudrakshaReport: prisma.rudrakshaReport,
   ProductFaq: prisma.productFaq,
   NewsletterSubscriber: prisma.newsletterSubscriber,
-  WishlistItem: prisma.wishlistItem
+  WishlistItem: prisma.wishlistItem,
+  AuditLog: prisma.auditLog
 };

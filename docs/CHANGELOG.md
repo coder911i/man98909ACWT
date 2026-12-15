@@ -6,7 +6,31 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (hotfix, local commit) — CSV leading-whitespace bypass
+## (local commit) — AD-11: admin audit log
+
+**Type:** feature (PRD section 13, "Security and Backup — audit log", P2) · **Scope:** backend + database
+**Migration:** `20261216160000_add_audit_logs` — **created, not executed**
+
+- `AuditLog` model: append-only. No `updatedAt`, and no relation to `User` — a
+  cascade delete would erase the record of what a deleted account did.
+- `audit.service.js`: builds and writes rows, with key-based redaction (password,
+  token, secret, cookie, otp, card, api key), depth/array/size caps and request
+  context. `recordAudit` never throws, so an audit failure cannot fail the
+  business action.
+- Wired: `inventory.adjust` (inside the same `$transaction` as the stock write, so
+  the two commit together) and `orders.export` (window + row count only — no
+  customer data).
+- `GET /audit`: read-only, admin only, filtered and paginated. **No write route
+  exists** — POST/PUT/PATCH/DELETE return 404 by construction.
+- `docs/AUDIT_LOG.md`: auditable-action inventory, redaction rules, integrity
+  guarantees, failure behaviour, rollback SQL and five open decisions.
+
+**Tests:** 10 new (access control, attribution, redaction, append-only integrity).
+Backend 650 tests / 38 suites; frontend 456 / 44.
+
+---
+
+## `5da7d9a` — CSV leading-whitespace bypass
 
 **Type:** security fix · **Scope:** backend · **Migration:** none
 

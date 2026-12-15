@@ -3,6 +3,7 @@ const selfService = require('../services/orderSelfService');
 const notificationService = require('../services/notification.service');
 const shiprocketService = require('../services/shiprocket.service');
 const { successResponse, errorResponse } = require('../utils/response');
+const { recordAudit } = require('../services/audit.service');
 const codConfirmation = require('../services/codConfirmation.service');
 const { prisma, Order, OrderTracking, EmailLog } = require('../models');
 
@@ -543,6 +544,21 @@ const exportOrdersCsv = async (req, res, next) => {
     );
 
     const csv = [header, ...lines].join('\n');
+
+    // Record who exported which window and how many rows — never the rows
+    // themselves, so the audit table holds no customer data.
+    await recordAudit({
+      actor: req.user,
+      action: 'orders.export',
+      entityType: 'order',
+      metadata: {
+        from: from.toISOString(),
+        to: to.toISOString(),
+        rowCount: orders.length,
+        truncated: orders.length === EXPORT_MAX_ROWS
+      },
+      req
+    });
 
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
     res.setHeader('Content-Disposition', `attachment; filename="orders-${from.toISOString().slice(0, 10)}-to-${to.toISOString().slice(0, 10)}.csv"`);

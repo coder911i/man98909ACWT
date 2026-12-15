@@ -862,3 +862,29 @@ model WishlistItem {
   @@index([userId, createdAt])
   @@map("wishlist_items")
 }
+
+// Append-only record of privileged actions.
+//
+// Deliberately has no `updatedAt` and no relation to User: an audit row must
+// survive the deletion of the account that created it, and nothing in the
+// application may rewrite history. `actorId` is a plain string for that reason.
+model AuditLog {
+  id         String   @id @default(uuid())
+  actorId    String?  @map("actor_id") @db.VarChar(64)
+  // The actor's own login email — needed to attribute an action once the account
+  // is gone. Customer data is never stored here.
+  actorEmail String?  @map("actor_email") @db.VarChar(190)
+  action     String   @db.VarChar(60)
+  entityType String   @map("entity_type") @db.VarChar(40)
+  entityId   String?  @map("entity_id") @db.VarChar(64)
+  // Small, redacted context: ids, counts and previous/new values only.
+  metadata   Json?
+  ipAddress  String?  @map("ip_address") @db.VarChar(45)
+  userAgent  String?  @map("user_agent") @db.VarChar(255)
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([entityType, entityId])
+  @@index([actorId, createdAt])
+  @@index([createdAt])
+  @@map("audit_logs")
+}

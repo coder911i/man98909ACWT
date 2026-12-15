@@ -273,6 +273,7 @@ module.exports = {
   PhoneOtp,
   NewsletterSubscriber,
   Coupon,
+  AuditLog: genericDelegate(),
   WishlistItem,
   Category: genericDelegate(),
   Subcategory: genericDelegate(),
