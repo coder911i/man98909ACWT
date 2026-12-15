@@ -1,0 +1,54 @@
+/* The 3D stage occupies the same box as the flat image, so switching views
+   never shifts the page. */
+.product-3d {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(
+    circle at 50% 40%,
+    rgba(201, 162, 39, 0.08) 0%,
+    rgba(201, 162, 39, 0) 60%
+  );
+}
+
+.product-3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.product-3d-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* The toggle sits with the video thumbnail and shares its shape. */
+.premium-thumb-3d {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+  color: var(--c-navy);
+  background: var(--surface-raised);
+  border: var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.premium-thumb-3d.active {
+  border-color: var(--c-gold);
+  box-shadow: 0 0 0 2px var(--c-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-3d-canvas {
+    display: none;
+  }
+}

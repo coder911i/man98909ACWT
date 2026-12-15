@@ -42,6 +42,9 @@ import { getProductVideo } from "../api/productVideoApi";
 import "./ProductDetailsVideo.css";
 import { Helmet } from "react-helmet-async";
 import { ProductStructuredData } from "../seo/JsonLd";
+import Product3D from "../components/Product3D/Product3D";
+import { useThreeQuality } from "../three/useThreeScene";
+import { QUALITY } from "../three/capabilities";
 import {
   getProductReviews,
   getMyReview,
@@ -158,6 +161,12 @@ export default function ProductDetails() {
   }, [accessToken, product?.id]);
 
   const [showVideo, setShowVideo] = useState(false);
+
+  // 3D view is offered only on devices that can actually render it; otherwise
+  // the toggle would be a button that shows the same flat image.
+  const [show3d, setShow3d] = useState(false);
+  const threeQuality = useThreeQuality();
+  const canShow3d = Boolean(threeQuality) && threeQuality !== QUALITY.OFF;
   const [videoFailed, setVideoFailed] = useState(false);
 
   // The option groups the admin set up for this product, what the buyer has chosen from them
@@ -866,6 +875,7 @@ export default function ProductDetails() {
                       onClick={() => {
                         setMainImage(img);
                         setShowVideo(false);
+                        setShow3d(false);
                       }}
                     >
                       <img
@@ -896,9 +906,29 @@ export default function ProductDetails() {
                       </span>
                     </button>
                   )}
+
+                  {canShow3d && (
+                    <button
+                      type="button"
+                      className={`premium-thumb premium-thumb-3d ${show3d ? "active" : ""}`}
+                      onClick={() => {
+                        setShowVideo(false);
+                        setShow3d(true);
+                      }}
+                      aria-label="View product in 3D"
+                      aria-pressed={show3d}
+                    >
+                      3D
+                    </button>
+                  )}
                 </div>
                 <div className="premium-main-image-wrapper">
-                  {showVideo && productVideo ? (
+                  {show3d ? (
+                    <Product3D
+                      imageUrl={getImageUrl(mainImage)}
+                      alt={productTitle}
+                    />
+                  ) : showVideo && productVideo ? (
                     videoFailed ? (
                       <p className="premium-video-error" role="alert">
                         Sorry, this video can't be played right now.

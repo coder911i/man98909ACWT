@@ -6,7 +6,27 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (pending approval) — T-403: premium UI design system
+## (this commit) — T-402: product page 3D viewer
+
+**Type:** feature (PRD 05, S-03) · **Scope:** frontend · **Migration:** none
+
+- `three/productScene.js`: the product's **real photograph** on a lit panel above
+  a plinth, swinging ±0.42 rad. Deliberately not a stylised shape — the store has
+  no 3D models, and inventing one would misrepresent the product. The texture is
+  loaded with CORS and disposed with the scene.
+- `useThreeScene` now takes scene options and rebuilds when the option key (the
+  image URL) changes; `useThreeQuality` exposes the device tier so a caller can
+  decide whether to offer a 3D option at all.
+- `Product3D`: content, not decoration — carries an accessible label, and falls
+  back to the same photograph without WebGL or with reduced motion.
+- Product page: a 3D thumbnail appears only on capable devices, next to the
+  video thumbnail; selecting an image leaves 3D mode.
+
+**Tests:** 3 new. Full suite 43 suites / 451 tests. New CSS parses under postcss.
+
+---
+
+## `1f40a14` — T-403: premium UI design system
 
 **Type:** refactor (design system) · **Scope:** frontend · **Migration:** none
 

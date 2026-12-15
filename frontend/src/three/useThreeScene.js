@@ -15,12 +15,19 @@ import { detectQuality, QUALITY } from "./capabilities";
  * `{ start, stop, resize, dispose }`.
  *
  * @param {() => Promise<{createScene: Function}>} loadScene
- * @returns {{ containerRef, canvasRef, quality, poster }}
+ * @param {{ key?: string, [option: string]: any }} sceneOptions passed to createScene
+ * @returns {{ containerRef, canvasRef, quality, poster, ready }}
  */
-export const useThreeScene = (loadScene) => {
+export const useThreeScene = (loadScene, sceneOptions = {}) => {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
   const [quality, setQuality] = useState(null);
+
+  // Scene options are read at creation time. `optionsKey` is the value that
+  // should rebuild the scene (for the product viewer: which image is shown).
+  const optionsRef = useRef(sceneOptions);
+  optionsRef.current = sceneOptions;
+  const optionsKey = sceneOptions.key ?? "";
 
   // Probe once, after mount, so the decision reflects the real device.
   useEffect(() => {
@@ -50,7 +57,7 @@ export const useThreeScene = (loadScene) => {
     loadScene()
       .then(({ createScene }) => {
         if (cancelled || !canvasRef.current) return;
-        scene = createScene(canvasRef.current, { quality });
+        scene = createScene(canvasRef.current, { quality, ...optionsRef.current });
         applyViewport();
         syncPlayback();
       })
@@ -87,7 +94,7 @@ export const useThreeScene = (loadScene) => {
     };
     // loadScene is a module-level loader, stable for the life of the component.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [quality]);
+  }, [quality, optionsKey]);
 
   return {
     containerRef,
@@ -96,6 +103,20 @@ export const useThreeScene = (loadScene) => {
     poster: quality === QUALITY.OFF,
     ready: Boolean(quality) && quality !== QUALITY.OFF,
   };
+};
+
+/**
+ * The device's 3D capability, for callers that must decide whether to offer a
+ * 3D option at all (a toggle that renders the flat image is a dead button).
+ */
+export const useThreeQuality = () => {
+  const [quality, setQuality] = useState(null);
+
+  useEffect(() => {
+    setQuality(detectQuality(window));
+  }, []);
+
+  return quality;
 };
 
 export default useThreeScene;
