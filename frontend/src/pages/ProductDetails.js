@@ -13,6 +13,8 @@ import { useAuth } from "../context/AuthContext";
 import { getWishlistIds, addToWishlist, removeFromWishlist } from "../api/wishlistApi";
 import { trackWishlistToggle } from "../utils/analytics";
 import "../styles/wishlist.css";
+import StockBadge from "../components/ProductStock/StockBadge";
+import ProductSpecs from "../components/ProductSpecs/ProductSpecs";
 import DOMPurify from "dompurify";
 import { FiHeadphones, FiShare2 } from "react-icons/fi";
 import { FiTruck, FiPackage, FiCreditCard } from "react-icons/fi";
@@ -926,6 +928,7 @@ export default function ProductDetails() {
                       <span aria-hidden="true">{isSaved ? "\u2665" : "\u2661"}</span>
                       {isSaved ? "Saved" : "Save"}
                     </button>
+                    <StockBadge quantity={product.stockQuantity} status={product.status} />
                   </div>
                   <div className="premium-rating">
                     <span className="stars">
@@ -1159,6 +1162,8 @@ export default function ProductDetails() {
         )}
         <section className="product-info-section">
           <h2 className="product-info-heading">Product Information</h2>
+
+          <ProductSpecs product={product} />
           {/* <details open className="info-accordion">
             <summary>Description</summary>
 

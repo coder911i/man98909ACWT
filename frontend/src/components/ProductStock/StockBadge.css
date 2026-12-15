@@ -1,0 +1,32 @@
+.stock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.stock-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.stock-badge--in {
+  color: #1e7145;
+  background: rgba(30, 113, 69, 0.1);
+}
+
+.stock-badge--low {
+  color: #b45309;
+  background: rgba(180, 83, 9, 0.1);
+}
+
+.stock-badge--out {
+  color: #b01818;
+  background: rgba(176, 24, 24, 0.1);
+}

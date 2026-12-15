@@ -61,6 +61,8 @@ const createProduct = async (req, res, next) => {
       isCertified,
       certificationUrl,
       beadSizeMm,
+      braceletSizes,
+      material,
       stockQuantity,
       status
     } = req.body;
@@ -116,6 +118,8 @@ const createProduct = async (req, res, next) => {
         isCertified: isCertified === true || isCertified === 'true',
         certificationUrl: certificationUrl || null,
         beadSizeMm: beadSizeMm || null,
+        braceletSizes: braceletSizes || null,
+        material: material || null,
         stockQuantity: stockQuantity ? parseInt(stockQuantity, 10) : 0,
         status: status || 'draft'
       },
@@ -809,6 +813,14 @@ const updateProduct = async (req, res, next) => {
 
     if (beadSizeMm !== undefined) {
       data.beadSizeMm = beadSizeMm || null;
+    }
+
+    if (braceletSizes !== undefined) {
+      data.braceletSizes = braceletSizes || null;
+    }
+
+    if (material !== undefined) {
+      data.material = material || null;
     }
 
     if (stockQuantity !== undefined) {

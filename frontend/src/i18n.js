@@ -12,7 +12,24 @@ const resources = {
       contact: "Contact Us",
       search: "Search Products...",
       track: "Track Your Order",
-      healthy: "Healthy • Vedic • Lifestyle"
+      healthy: "Healthy • Vedic • Lifestyle",
+
+      // Product page specifications
+      "product.specifications": "Product Specifications",
+      "product.mukhi": "Mukhi",
+      "product.beadSize": "Bead size",
+      "product.braceletSize": "Bracelet size",
+      "product.material": "Material",
+      "product.origin": "Origin",
+      "product.certificate": "Certificate",
+      "product.certificateView": "View certificate",
+      "product.certified": "Certified authentic",
+      "product.stock.in": "In stock",
+      "product.stock.low": "Only {{count}} left",
+      "product.stock.out": "Out of stock",
+      "product.stock.unavailable": "Currently unavailable",
+      "product.save": "Save",
+      "product.saved": "Saved"
     }
   },
 
@@ -26,7 +43,24 @@ const resources = {
       contact: "संपर्क करें",
       search: "उत्पाद खोजें...",
       track: "ऑर्डर ट्रैक करें",
-      healthy: "स्वस्थ • वैदिक • जीवनशैली"
+      healthy: "स्वस्थ • वैदिक • जीवनशैली",
+
+      // उत्पाद पृष्ठ विवरण
+      "product.specifications": "उत्पाद विवरण",
+      "product.mukhi": "मुखी",
+      "product.beadSize": "दाने का आकार",
+      "product.braceletSize": "कंगन का आकार",
+      "product.material": "सामग्री",
+      "product.origin": "उत्पत्ति",
+      "product.certificate": "प्रमाण पत्र",
+      "product.certificateView": "प्रमाण पत्र देखें",
+      "product.certified": "प्रमाणित असली",
+      "product.stock.in": "स्टॉक में उपलब्ध",
+      "product.stock.low": "केवल {{count}} बचे",
+      "product.stock.out": "स्टॉक में नहीं",
+      "product.stock.unavailable": "अभी उपलब्ध नहीं",
+      "product.save": "सेव करें",
+      "product.saved": "सेव किया"
     }
   }
 };

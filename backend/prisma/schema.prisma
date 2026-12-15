@@ -271,6 +271,11 @@ model Product {
   isCertified      Boolean              @default(false) @map("is_certified")
   certificationUrl String?              @map("certification_url") @db.VarChar(255)
   beadSizeMm       String?              @map("bead_size_mm") @db.VarChar(20)
+  // Bracelets are sold in S/M/L/XL plus custom sizes; stored as a comma
+  // separated list so a product can offer several without a join table.
+  braceletSizes    String?              @map("bracelet_sizes") @db.VarChar(100)
+  // What the item is made of (e.g. "5 Mukhi Rudraksha, red thread").
+  material         String?              @db.VarChar(120)
   stockQuantity    Int                  @default(0) @map("stock_quantity")
   status           ProductStatus        @default(draft)
   createdAt        DateTime             @default(now()) @map("created_at")
