@@ -61,6 +61,61 @@ describe('CSV export — spreadsheet formula injection', () => {
   });
 });
 
+
+describe('CSV export — leading whitespace must not hide a formula', () => {
+  beforeEach(() => {
+    mockModels.__reset();
+    mockModels.Order.findMany = async () => [order()];
+  });
+
+  const hidden = [
+    ['space', ' =1+1'],
+    ['tab', '\t=1+1'],
+    ['carriage return', '\r=1+1'],
+    ['newline', '\n=1+1'],
+    ['space plus', ' +1+1'],
+    ['tab at-sign', '\t@SUM(1+1)'],
+  ];
+
+  it.each(hidden)('neutralises a value whose first visible character is a formula after %s', async (_label, payload) => {
+    mockModels.Order.findMany = async () => [order({ user: null, guestName: payload, guestEmail: 'x@example.com' })];
+
+    const res = await request(app).get('/api/v1/orders/admin/export').set(asAdmin()).expect(200);
+    const row = csvRows(res.text)[1];
+
+    // The customer cell must carry the neutralising apostrophe...
+    expect(row).toContain("'");
+    // ...and no cell may *begin* with a formula character. The apostrophe is
+    // the guard, so it is checked in place rather than stripped first.
+    expect(row).not.toMatch(/(^|,)"?[=+\-@]/);
+  });
+
+  it('leaves ordinary text and numeric cells untouched', async () => {
+    mockModels.Order.findMany = async () => [order()];
+
+    const res = await request(app).get('/api/v1/orders/admin/export').set(asAdmin()).expect(200);
+    const cells = csvRows(res.text)[1].split(',');
+
+    // Customer name and every money column keep their original form.
+    expect(cells[2]).toBe('Asha');
+    expect(cells[5]).toBe('100');
+    expect(cells[8]).toBe('100');
+    expect(cells.join(',')).not.toContain("'");
+  });
+
+  it('still quotes a neutralised cell that also contains a comma', async () => {
+    mockModels.Order.findMany = async () => [
+      order({ user: null, guestName: ' =1+1, "Ravi"', guestEmail: 'x@example.com' })
+    ];
+
+    const res = await request(app).get('/api/v1/orders/admin/export').set(asAdmin()).expect(200);
+    const row = csvRows(res.text)[1];
+
+    // Prefix first, then quote, with the inner quote doubled.
+    expect(row).toContain('"\' =1+1, ""Ravi"""');
+  });
+});
+
 describe('CSV export — encoding edge cases', () => {
   beforeEach(() => {
     mockModels.__reset();

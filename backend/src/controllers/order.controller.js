@@ -450,15 +450,32 @@ const EXPORT_MAX_ROWS = 5000;
 // A CSV cell that contains a comma, quote or newline must be quoted, and any
 // internal quote doubled. Without this a product name like `5 Mukhi, "Nepal"`
 // silently shifts every later column.
+// A plain number is never a formula, and must stay a number in the sheet:
+// prefixing it would turn 1160 into text and break every SUM() over the column.
+const NUMERIC_CELL = /^-?\d+(\.\d+)?$/;
+
+// A formula only needs to be the first thing a spreadsheet *sees*, so leading
+// whitespace must not hide it: " =1+1" and "\t@SUM(1+1)" are as dangerous as
+// "=1+1" once an importer trims the cell.
+const FORMULA_AFTER_SPACE = /^[ \t\r\n]*[=+\-@]/;
+
+// A leading TAB or CR corrupts the row structure even without a formula.
+const LEADING_CONTROL = /^[\t\r]/;
+
 const csvCell = (value) => {
   if (value === null || value === undefined) return '';
 
   let text = String(value);
 
-  // Quoting alone does not stop a spreadsheet: Excel and Sheets still evaluate
-  // a cell whose text starts with = + - @ TAB or CR, so "=HYPERLINK(...)" runs.
-  // A leading apostrophe forces the cell to be read as text.
-  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+  // Quoting alone does not stop a spreadsheet: Excel, LibreOffice and Sheets
+  // evaluate a cell whose first visible character is = + - @. A leading
+  // apostrophe forces the cell to be read as text.
+  if (
+    !NUMERIC_CELL.test(text) &&
+    (FORMULA_AFTER_SPACE.test(text) || LEADING_CONTROL.test(text))
+  ) {
+    text = `'${text}`;
+  }
 
   return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 };

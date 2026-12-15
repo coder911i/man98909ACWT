@@ -6,7 +6,26 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (security gate, local commit) — AD-08 / AD-09 hardening
+## (hotfix, local commit) — CSV leading-whitespace bypass
+
+**Type:** security fix · **Scope:** backend · **Migration:** none
+
+Follow-up to S-1 in `24fd6fa`. The neutraliser only looked at the very first
+character, so a formula hidden behind leading whitespace slipped through: once an
+importer trims the cell, `" =1+1"` is `=1+1` again.
+
+| # | Defect | Severity | Fix |
+|---|---|---|---|
+| S-6 | `" =1+1"`, `"\t=1+1"`, `"\r=1+1"`, `"\n=1+1"`, `" +1+1"`, `"\t@SUM(1+1)"` were not neutralised | **High** | dangerous prefix detected after leading space/TAB/CR/LF; a leading TAB or CR is neutralised on its own |
+| S-7 | A plain number would have been prefixed too, turning `1160` into text and breaking every `SUM()` over the column | Medium | a cell that is a plain number is left exactly as it is |
+
+**Tests:** 8 new (6 hidden-formula payloads, ordinary text and numbers unchanged,
+neutralised-and-quoted together). Security suite 26 tests. Backend 640 tests /
+37 suites; frontend 456 / 44.
+
+---
+
+## `24fd6fa` — AD-08 / AD-09 hardening
 
 **Type:** security fix · **Scope:** backend · **Migration:** none
 
