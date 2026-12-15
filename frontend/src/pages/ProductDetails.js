@@ -40,6 +40,8 @@ import {
 import { getProductById, getRelatedProducts } from "../api/productApi";
 import { getProductVideo } from "../api/productVideoApi";
 import "./ProductDetailsVideo.css";
+import { Helmet } from "react-helmet-async";
+import { ProductStructuredData } from "../seo/JsonLd";
 import {
   getProductReviews,
   getMyReview,
@@ -789,8 +791,40 @@ export default function ProductDetails() {
     .toLowerCase()
     .replace(/\s+/g, "-");
 
+  // The structured data must describe the page as rendered, so the trail is
+  // built from the same values the visible breadcrumb below uses.
+  const canonicalPath = `/product/${product.slug || product.id}`;
+  const siteOrigin = typeof window !== "undefined" ? window.location.origin : "";
+
+  const breadcrumbTrail = [
+    { name: "Home", path: "/" },
+    ...(productCategory
+      ? [{ name: productCategory, path: `/shop/${mainCategory}` }]
+      : []),
+    ...(productSubCategory
+      ? [
+          {
+            name: productSubCategory,
+            path: `/shop/${mainCategory}/${subCategorySlug}`,
+          },
+        ]
+      : []),
+    { name: productTitle, path: canonicalPath },
+  ];
+
   return (
     <>
+      <Helmet>
+        <link rel="canonical" href={`${siteOrigin}${canonicalPath}`} />
+      </Helmet>
+
+      <ProductStructuredData
+        product={product}
+        origin={siteOrigin}
+        path={canonicalPath}
+        breadcrumbs={breadcrumbTrail}
+      />
+
       <Header />
       <div className="breadcrumb premium-breadcrumb">
         <Link to="/">Home</Link>
