@@ -98,10 +98,25 @@ describe("SolarIntro", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  it("unmounts the 3D stage on dismissal so the scene is disposed", () => {
+    const { container } = render(<SolarIntro storage={memoryStorage()} />);
+    expect(container.querySelector(".solar-intro-stage")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /skip intro/i }));
+    act(() => {
+      jest.advanceTimersByTime(800);
+    });
+
+    // Returning null from the shell unmounts the stage, which runs the hook's
+    // cleanup. Leaving it mounted would keep the render loop alive forever.
+    expect(container.querySelector(".solar-intro-stage")).toBeNull();
+    expect(container.querySelector("canvas")).toBeNull();
+  });
+
   it("falls back to a static sky where WebGL is unavailable", () => {
     // jsdom has no WebGL context, which is exactly the fallback path.
     const { container } = render(<SolarIntro storage={memoryStorage()} />);
-    expect(container.querySelector(".solar-intro")).toHaveClass("solar-intro--poster");
+    expect(container.querySelector(".solar-intro-stage")).toHaveClass("solar-intro-stage--poster");
     expect(container.querySelector("canvas")).toBeNull();
   });
 });

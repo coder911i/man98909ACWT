@@ -30,11 +30,33 @@ export const markIntroSeen = (storage) => {
 };
 
 /**
+ * The 3D layer, kept in its own component on purpose.
+ *
+ * The shell below returns null once the intro is dismissed, which unmounts this
+ * component and runs `useThreeScene`'s cleanup. Holding the hook in the shell
+ * would leave the render loop running against a canvas that is no longer in the
+ * document — a quiet, permanent GPU leak on every session.
+ */
+const SolarIntroStage = () => {
+  const { containerRef, canvasRef, poster, ready } = useThreeScene(loadScene);
+
+  return (
+    <div
+      className={`solar-intro-stage${poster ? " solar-intro-stage--poster" : ""}`}
+      ref={containerRef}
+      aria-hidden="true"
+    >
+      {ready && <canvas className="solar-intro-canvas" ref={canvasRef} />}
+    </div>
+  );
+};
+
+/**
  * The cinematic opening.
  *
  * Rules it follows:
  *  - shown once per browser session, never on every navigation
- *  - always dismissible, and auto-dismisses so nobody is trapped
+ *  - always dismissible (Enter, Skip, Escape, auto-dismiss), so nobody is trapped
  *  - reduced motion or no WebGL falls back to a static sky, not an empty box
  *  - the scene is disposed the moment it closes, so the homepage is not paying
  *    for a canvas nobody is looking at
@@ -43,7 +65,7 @@ const SolarIntro = ({ storage = typeof window !== "undefined" ? window.sessionSt
   const [visible, setVisible] = useState(() => shouldShowIntro(storage));
   const [closing, setClosing] = useState(false);
   const enterRef = useRef(null);
-  const { containerRef, canvasRef, poster, ready } = useThreeScene(loadScene);
+  const skipRef = useRef(null);
 
   const close = useCallback(() => {
     if (closing) return;
@@ -58,8 +80,29 @@ const SolarIntro = ({ storage = typeof window !== "undefined" ? window.sessionSt
     if (!visible) return undefined;
 
     const timer = window.setTimeout(close, AUTO_DISMISS_MS);
+
     const onKeyDown = (event) => {
-      if (event.key === "Escape") close();
+      if (event.key === "Escape") {
+        close();
+        return;
+      }
+
+      // The dialog is aria-modal, so Tab must not walk into the page behind it.
+      if (event.key === "Tab") {
+        const focusable = [enterRef.current, skipRef.current].filter(Boolean);
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     };
 
     document.addEventListener("keydown", onKeyDown);
@@ -72,18 +115,17 @@ const SolarIntro = ({ storage = typeof window !== "undefined" ? window.sessionSt
     };
   }, [visible, close]);
 
+  // Unmounting here is what stops and disposes the scene (see SolarIntroStage).
   if (!visible) return null;
 
   return (
     <div
-      className={`solar-intro${closing ? " solar-intro--closing" : ""}${poster ? " solar-intro--poster" : ""}`}
+      className={`solar-intro${closing ? " solar-intro--closing" : ""}`}
       role="dialog"
       aria-modal="true"
       aria-label="AstroLogical Solutions opening sequence"
     >
-      <div className="solar-intro-stage" ref={containerRef}>
-        {ready && <canvas className="solar-intro-canvas" ref={canvasRef} />}
-      </div>
+      <SolarIntroStage />
 
       <div className="solar-intro-copy">
         <p className="solar-intro-eyebrow">AstroLogical Solutions</p>
@@ -97,7 +139,7 @@ const SolarIntro = ({ storage = typeof window !== "undefined" ? window.sessionSt
           <button type="button" className="solar-intro-enter" onClick={close} ref={enterRef}>
             Enter the store
           </button>
-          <button type="button" className="solar-intro-skip" onClick={close}>
+          <button type="button" className="solar-intro-skip" onClick={close} ref={skipRef}>
             Skip intro
           </button>
         </div>

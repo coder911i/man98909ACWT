@@ -6,7 +6,46 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (local commit) — SPRINT 1: cinematic solar system opening
+## (local commit) — Sprint 1 quality gate + Sprint 2 batch 1
+
+**Type:** fix + refactor · **Scope:** frontend · **Migration:** none
+
+### Fixed: a permanent GPU leak in the opening sequence
+`SolarIntro` returned `null` when dismissed but stayed mounted, so
+`useThreeScene` never cleaned up and the render loop kept drawing into a canvas
+that was no longer in the document — for the rest of the session, on every visit.
+The 3D layer now lives in its own `SolarIntroStage` component, which unmounts (and
+disposes) the moment the shell returns null. Covered by a test that asserts the
+stage is gone after dismissal.
+
+### Added: keyboard containment
+The overlay declares `aria-modal`, so Tab now cycles between its two actions
+instead of walking into the page behind it.
+
+### Sprint 2, batch 1: cart surface on the design system
+`CartDrawer.css` migrated to tokens — raw hex 21 → 0 — and added to the
+`designTokens` guard so a hard-coded colour cannot creep back in.
+
+**Tests:** 2 new. Frontend 466 tests / 45 suites; backend 650 / 38.
+
+### Production build — evidence, not dismissal
+Four attempts, all failing at the same point:
+
+| Attempt | Flags | Result |
+|---|---|---|
+| 1 | default | `RangeError: WebAssembly.Instance(): Out of memory` at `webpack/lib/Compiler.js:1604` |
+| 2 | `--max-old-space-size=1400` | same |
+| 3 | `GENERATE_SOURCEMAP=false DISABLE_ESLINT_PLUGIN=true` | `Failed to compile` + same wasm error |
+| 4 | `--max-old-space-size=512` (to leave room for wasm) | same |
+
+Container: 1991 MB total, 1719 MB available. The failure is at webpack's compiler
+construction, before any project module is processed, and is unaffected by
+sourcemaps, eslint or heap size — so it is the environment's WebAssembly ceiling,
+not this codebase. **Still unverified on a normal machine; not claimed as passing.**
+
+---
+
+## `bc29778` — SPRINT 1: cinematic solar system opening
 
 **Type:** feature (product vision, opening experience) · **Scope:** frontend · **Migration:** none
 

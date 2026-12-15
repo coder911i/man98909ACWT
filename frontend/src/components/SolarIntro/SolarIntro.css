@@ -35,7 +35,7 @@
 
 /* Static sky when WebGL is unavailable or motion is reduced: the same palette,
    no GPU, and the copy still reads. */
-.solar-intro--poster .solar-intro-stage {
+.solar-intro-stage--poster {
   background:
     radial-gradient(circle at 50% 42%, rgba(201, 162, 39, 0.28) 0%, rgba(201, 162, 39, 0) 38%),
     radial-gradient(1px 1px at 12% 22%, rgba(243, 235, 221, 0.8) 50%, transparent 51%),
