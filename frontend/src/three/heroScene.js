@@ -1,10 +1,9 @@
 import * as THREE from "three";
 import { QUALITY, particleBudget } from "./capabilities";
+import { PALETTE } from "./palette";
 
-// Palette is fixed here so the canvas and the CSS poster never drift apart.
-const GOLD = 0xc9a227;
-const IVORY = 0xf3ebdd;
-const NAVY = 0x0b1b33;
+// One palette for both scenes, mirroring the brand tokens in index.css.
+const { gold: GOLD, ivory: IVORY, navy: NAVY } = PALETTE;
 
 const MAX_PIXEL_RATIO = 2;
 

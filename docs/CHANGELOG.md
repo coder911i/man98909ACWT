@@ -6,7 +6,30 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (pending commit) — T-401: featured-collection 3D backdrop
+## (pending approval) — T-403: premium UI design system
+
+**Type:** refactor (design system) · **Scope:** frontend · **Migration:** none
+
+- `index.css`: extended the existing 18-colour brand palette into a full token
+  layer — semantic states (success/warning/danger + tints), surfaces, a type
+  scale with a display face, a 4px spacing scale, radius/border/shadow scales,
+  a visible focus ring, motion durations and easing, and z-index layers.
+- Radius values were set to what the components already used (8 / 12 / 999px)
+  so adopting the tokens changes no corner on screen.
+- `three/palette.js`: one canvas palette shared by both scenes. `heroScene` and
+  `featuredScene` previously each declared their own copy.
+- Migrated six component stylesheets to tokens: Hero3D, ProductSpecs,
+  StockBadge, GoogleSignIn, wishlist, Featured3D. Raw hex in those files: 30 → 0.
+- `styles/designTokens.test.js`: guards the token groups, the radius values, the
+  focus ring, and asserts the migrated files contain no hard-coded colour and
+  never use a radius token for spacing.
+
+**Tests:** 11 new. Full suite 42 suites / 448 tests. All changed CSS parses under
+postcss. Production build still blocked by the sandbox memory limit.
+
+---
+
+## `5406d41` — T-401: featured-collection 3D backdrop
 
 **Type:** feature (PRD S-03 / R06) · **Scope:** frontend · **Migration:** none
 

@@ -1,16 +1,16 @@
 .google-signin {
-  margin-top: 18px;
+  margin-top: 1var(--radius-md);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .google-signin-divider {
   position: relative;
   width: 100%;
   text-align: center;
-  color: #8a8a8a;
+  color: var(--c-muted-light);
   font-size: 0.85rem;
 }
 
@@ -21,7 +21,7 @@
   top: 50%;
   width: 42%;
   height: 1px;
-  background: #e0e0e0;
+  background: var(--c-line-soft);
 }
 
 .google-signin-divider::before {

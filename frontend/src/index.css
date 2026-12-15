@@ -33,6 +33,108 @@
   --c-muted-light: #7C8896;
   --c-line: #DDD5BF;
   --c-line-soft: #ECE6D6;
+
+  /* ---- Semantic state colours ------------------------------------
+     Text-safe variants: each is dark enough for body text on the
+     ivory surface. Tints are for backgrounds only. */
+  --c-success: #1E7145;
+  --c-success-tint: rgba(30, 113, 69, 0.1);
+  --c-warning: #B45309;
+  --c-warning-tint: rgba(180, 83, 9, 0.1);
+  --c-danger: #B01818;
+  --c-danger-tint: rgba(176, 24, 24, 0.1);
+
+  /* ---- Surfaces --------------------------------------------------- */
+  --surface-page: var(--c-ivory);
+  --surface-raised: #FFFFFF;
+  --surface-sunken: var(--c-ivory-2);
+  --surface-inverse: var(--c-navy);
+  --surface-overlay: rgba(7, 26, 47, 0.55);
+
+  /* ---- Typography --------------------------------------------------
+     A single scale; headings clamp so they stay readable at 360px
+     without a separate mobile override. */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+    'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans',
+    'Helvetica Neue', sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.5rem, 2.2vw, 1.875rem);
+  --text-3xl: clamp(1.875rem, 3vw, 2.5rem);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.2;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+
+  /* ---- Spacing (4px base) ----------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ---- Radius, borders, shadows ----------------------------------- */
+  /* Values match what the existing components already used, so adopting the
+     tokens changes no corner on screen. */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  --border-width: 1px;
+  --border-subtle: var(--border-width) solid var(--c-line-soft);
+  --border-strong: var(--border-width) solid var(--c-line);
+
+  --shadow-sm: 0 1px 2px rgba(7, 26, 47, 0.06);
+  --shadow-md: 0 4px 16px rgba(7, 26, 47, 0.08);
+  --shadow-lg: 0 12px 32px rgba(7, 26, 47, 0.12);
+
+  /* ---- Focus ------------------------------------------------------
+     Visible on every surface: a gold ring plus a navy offset reads on
+     both the ivory page and the navy sections. */
+  --focus-ring-color: var(--c-gold);
+  --focus-ring: 2px solid var(--focus-ring-color);
+  --focus-offset: 2px;
+
+  /* ---- Motion ----------------------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+
+  /* ---- Layering ---------------------------------------------------- */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-overlay: 1000;
+  --z-toast: 1100;
+}
+
+/* Responsive breakpoints (media queries cannot read custom properties,
+   so these are the single documented set the stylesheets use):
+   360px phone · 768px tablet · 1024px laptop · 1280px desktop */
+
+/* A single, consistent focus treatment for interactive elements. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 
 body {

@@ -1,8 +1,8 @@
 .product-specs {
   margin-top: 24px;
   padding: 18px 20px;
-  border: 1px solid #e5e5e5;
-  border-radius: 12px;
+  border: 1px solid var(--c-line-soft);
+  border-radius: var(--radius-lg);
 }
 
 .product-specs-heading {
@@ -20,14 +20,14 @@
 .product-specs-row {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
   padding-bottom: 6px;
-  border-bottom: 1px dashed #ececec;
+  border-bottom: 1px dashed var(--c-line-soft);
   font-size: 0.9rem;
 }
 
 .product-specs-row dt {
-  color: #666;
+  color: var(--c-muted);
   margin: 0;
 }
 
@@ -40,7 +40,7 @@
 .product-specs-certificate {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   flex-wrap: wrap;
   margin-top: 16px;
 }
@@ -50,9 +50,9 @@
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(30, 113, 69, 0.1);
-  color: #1e7145;
+  border-radius: var(--radius-pill);
+  background: var(--c-success-tint);
+  color: var(--c-success);
   font-size: 0.8rem;
   font-weight: 600;
 }

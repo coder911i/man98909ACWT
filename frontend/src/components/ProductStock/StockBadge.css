@@ -3,7 +3,7 @@
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 0.8rem;
   font-weight: 600;
   line-height: 1.2;
@@ -17,16 +17,16 @@
 }
 
 .stock-badge--in {
-  color: #1e7145;
-  background: rgba(30, 113, 69, 0.1);
+  color: var(--c-success);
+  background: var(--c-success-tint);
 }
 
 .stock-badge--low {
-  color: #b45309;
-  background: rgba(180, 83, 9, 0.1);
+  color: var(--c-warning);
+  background: var(--c-warning-tint);
 }
 
 .stock-badge--out {
-  color: #b01818;
-  background: rgba(176, 24, 24, 0.1);
+  color: var(--c-danger);
+  background: var(--c-danger-tint);
 }

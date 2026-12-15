@@ -1,9 +1,9 @@
 import * as THREE from "three";
 import { QUALITY, particleBudget } from "./capabilities";
+import { PALETTE } from "./palette";
 
 // Same palette as the hero so the two scenes read as one system.
-const GOLD = 0xc9a227;
-const IVORY = 0xf3ebdd;
+const { gold: GOLD, ivory: IVORY } = PALETTE;
 
 const MAX_PIXEL_RATIO = 2;
 
