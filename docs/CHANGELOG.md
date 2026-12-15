@@ -6,7 +6,27 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (local commit) — AD-11: admin audit log
+## (local commit) — SPRINT 1: cinematic solar system opening
+
+**Type:** feature (product vision, opening experience) · **Scope:** frontend · **Migration:** none
+
+- `three/solarSystemScene.js`: sun with halo, six planets on tilted orbit pivots,
+  Saturn's ring, orbit rings and a star field. Orbit radii are compressed from
+  the real system — true scale would leave every planet a sub-pixel dot.
+- `SolarIntro`: full-screen opening over the store, shown **once per session**
+  (sessionStorage), with Enter, Skip, Escape and a 14s auto-dismiss so nobody is
+  trapped. Fades out, then unmounts so the disposed scene stops costing anything.
+- Reuses `useThreeScene` and the shared palette — no second copy of the
+  mount/teardown logic. Reduced motion or no WebGL renders a static sky.
+- App shell mounts it above the router; the homepage is already rendered below,
+  so the intro never blocks content from loading.
+
+**Tests:** 8 new (session logic, skip, Escape, auto-dismiss, no-replay, fallback).
+Frontend 464 tests / 45 suites; backend 650 / 38.
+
+---
+
+## `61e2729` — AD-11: admin audit log
 
 **Type:** feature (PRD section 13, "Security and Backup — audit log", P2) · **Scope:** backend + database
 **Migration:** `20261216160000_add_audit_logs` — **created, not executed**
