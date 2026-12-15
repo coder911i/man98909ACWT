@@ -332,3 +332,27 @@
 .checkout-payment-card.is-disabled .checkout-advance-note a { color: var(--c-aqua-ink); text-decoration: underline; }
 .checkout-cod-confirm-note { display: block; margin-top: 4px; font-size: 12.5px; color: var(--c-muted); }
 .checkout-coupon-note { margin: 8px 0 0; font-size: 12.5px; color: var(--c-danger); }
+
+/* Tablet: the summary moves under the form before the layout gets cramped. */
+@media (max-width: 768px) {
+  .checkout-page {
+    padding: 28px 4% 48px;
+  }
+}
+
+/* The primary action spans the width on phones, matching the cart drawer's
+   full-width button so the two screens feel like one flow. */
+@media (max-width: 480px) {
+  .checkout-place-order-btn {
+    width: 100%;
+    min-height: 48px;
+  }
+}
+
+@media (pointer: coarse) {
+  .checkout-place-order-btn,
+  .checkout-gate-btn,
+  .checkout-addon-btn {
+    min-height: 44px;
+  }
+}

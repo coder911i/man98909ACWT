@@ -6,7 +6,35 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (local commit) — Sprint 2 batch 3: shared commerce interactions
+## (local commit) — Sprint 2 batch 4: responsive, states and accessibility
+
+**Type:** feature (UX/a11y) · **Scope:** frontend · **Migration:** none
+
+### Responsive
+- Cart drawer had a single 480px breakpoint; added a tablet rule (drawer keeps a
+  readable width instead of eating the page) and coarse-pointer touch targets
+  (44px minimum) on both cart actions.
+- Checkout: added a 768px breakpoint, made the place-order action full-width on
+  phones so it matches the cart drawer's button, and 44px touch targets on the
+  checkout actions.
+
+### Accessibility
+- Cart drawer had **no dialog semantics, no Escape handler and no focus
+  management** — it could only be dismissed by clicking a small X. It now exposes
+  `role="dialog"`, `aria-modal`, an accessible name, closes on Escape, and moves
+  focus to the close button on open.
+- Covered by three tests (labelled modal, Escape closes, focus moves in).
+
+### Real browser validation — blocked, with evidence
+Headless Chromium is present, but the dev server fails exactly like the
+production build: `Compiler.newCompilation` → wasm OOM after 2 seconds. Browser-
+level validation cannot run in this container. **Not claimed as tested.**
+
+**Tests:** 3 new. Frontend 475 tests / 46 suites; backend 650 / 38.
+
+---
+
+## `fea3859` — Sprint 2 batch 3: shared commerce interactions
 
 **Type:** feature (design system) · **Scope:** frontend · **Migration:** none
 

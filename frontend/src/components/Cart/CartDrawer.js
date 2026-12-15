@@ -163,7 +163,7 @@
 
 
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   FiX,
@@ -186,6 +186,24 @@ const CartDrawer = () => {
     removeFromCart,
     updateQuantity,
   } = useCart();
+
+  const closeButtonRef = useRef(null);
+
+  // A drawer that can only be closed by clicking a small X is a keyboard trap.
+  // Escape closes it, and focus starts on the close button so the next Tab is
+  // inside the drawer rather than somewhere behind the overlay.
+  useEffect(() => {
+    if (!isCartOpen) return undefined;
+
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setIsCartOpen(false);
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    if (closeButtonRef.current) closeButtonRef.current.focus();
+
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isCartOpen, setIsCartOpen]);
 
   if (!isCartOpen) return null;
 
@@ -231,6 +249,9 @@ const CartDrawer = () => {
     >
       <div
         className="cart-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Shopping cart"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cart Header */}
@@ -248,6 +269,7 @@ const CartDrawer = () => {
             onClick={() => setIsCartOpen(false)}
             className="cart-close"
             aria-label="Close cart"
+            ref={closeButtonRef}
           >
             <FiX />
           </button>

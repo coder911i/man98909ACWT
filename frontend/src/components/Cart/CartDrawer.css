@@ -281,3 +281,18 @@
     padding-bottom: max(20px, env(safe-area-inset-bottom));
   }
 }
+
+/* Tablet: the drawer keeps a comfortable reading width without eating the page. */
+@media (max-width: 768px) {
+  .cart-drawer {
+    width: min(440px, 92vw);
+  }
+}
+
+/* Touch: a primary action must be reachable with a thumb, not a stylus. */
+@media (pointer: coarse) {
+  .cart-checkout-btn,
+  .cart-continue-btn {
+    min-height: 44px;
+  }
+}
