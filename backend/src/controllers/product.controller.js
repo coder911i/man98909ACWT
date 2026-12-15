@@ -896,6 +896,9 @@ const deleteProduct = async (req, res, next) => {
 // storefront badge uses the same threshold, so the two never disagree.
 const LOW_STOCK_THRESHOLD = 5;
 const INVENTORY_MAX_ROWS = 100;
+// A stock figure above this is a typo, not a real quantity, and would also
+// overflow the DECIMAL column's practical range in reporting.
+const MAX_STOCK_QUANTITY = 1000000;
 
 const INVENTORY_SELECT = {
   id: true,
@@ -982,11 +985,30 @@ const adjustInventory = async (req, res, next) => {
 
     for (const row of updates) {
       const id = row && typeof row.id === 'string' ? row.id.trim() : '';
-      const stock = parseInt(row && row.stockQuantity, 10);
+      const rawStock = row && row.stockQuantity;
+      const blank =
+        rawStock === null ||
+        rawStock === undefined ||
+        (typeof rawStock === 'string' && rawStock.trim() === '');
 
       if (!id) return errorResponse(res, 'Every update needs a product id', 400);
-      if (Number.isNaN(stock) || stock < 0) {
+      if (blank) {
+        return errorResponse(res, `stockQuantity is required (product ${id})`, 400);
+      }
+
+      // Number(), not parseInt(): parseInt('1.5') silently becomes 1, which
+      // would write a stock figure the admin never entered.
+      const stock = typeof rawStock === 'number' ? rawStock : Number(String(rawStock).trim());
+
+      if (!Number.isInteger(stock) || stock < 0) {
         return errorResponse(res, `stockQuantity must be a non-negative integer (product ${id})`, 400);
+      }
+      if (stock > MAX_STOCK_QUANTITY) {
+        return errorResponse(
+          res,
+          `stockQuantity must be ${MAX_STOCK_QUANTITY} or less (product ${id})`,
+          400
+        );
       }
       if (seen.has(id)) {
         return errorResponse(res, `Product ${id} appears twice in the same request`, 400);

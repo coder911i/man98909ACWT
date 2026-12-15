@@ -6,7 +6,26 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — AD-09: sales report CSV export
+## (security gate, local commit) — AD-08 / AD-09 hardening
+
+**Type:** security fix · **Scope:** backend · **Migration:** none
+
+Five confirmed defects found by a read-only audit of `b4b837a` and `7c6698b`:
+
+| # | Defect | Severity | Fix |
+|---|---|---|---|
+| S-1 | CSV cells were quoted but not neutralised — a customer name starting with `=`, `+`, `-`, `@`, TAB or CR executed as a spreadsheet formula (CSV injection) | **High** | leading apostrophe forces text, then quoting |
+| S-2 | `parseInt` silently truncated decimals: stock `1.5` was written as `1` | Medium | strict `Number.isInteger` check |
+| S-3 | No upper bound on stock — any figure up to 2^53 accepted | Medium | capped at 1,000,000 |
+| S-4 | End of day used local `setHours` while `from` parsed as UTC, shifting the window by the server offset (5h30m on IST) | Medium | `setUTCHours` |
+| S-5 | Orders sharing a timestamp returned in arbitrary order between runs | Low | `id` added as the tiebreaker |
+
+**Tests:** 18 new in `tests/securityGates.test.js` — every defect has a test that
+failed before the fix. Backend 632 tests / 37 suites; frontend 456 / 44.
+
+---
+
+## `7c6698b` — AD-09: sales report CSV export
 
 **Type:** feature (PRD section 13, AD-09) · **Scope:** frontend + backend · **Migration:** none
 

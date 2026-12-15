@@ -452,7 +452,14 @@ const EXPORT_MAX_ROWS = 5000;
 // silently shifts every later column.
 const csvCell = (value) => {
   if (value === null || value === undefined) return '';
-  const text = String(value);
+
+  let text = String(value);
+
+  // Quoting alone does not stop a spreadsheet: Excel and Sheets still evaluate
+  // a cell whose text starts with = + - @ TAB or CR, so "=HYPERLINK(...)" runs.
+  // A leading apostrophe forces the cell to be read as text.
+  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+
   return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 };
 
@@ -481,11 +488,15 @@ const exportOrdersCsv = async (req, res, next) => {
 
     // `to` is inclusive: a report for a single day must include that day.
     const end = new Date(to);
-    end.setHours(23, 59, 59, 999);
+    // setUTCHours, not setHours: `from` is parsed as UTC midnight, so a local
+    // setHours() would shift the window by the server's offset (5h30m on IST).
+    end.setUTCHours(23, 59, 59, 999);
 
     const orders = await Order.findMany({
       where: { createdAt: { gte: from, lte: end } },
-      orderBy: { createdAt: 'desc' },
+      // id as the tiebreaker: two orders written in the same millisecond would
+      // otherwise come back in an arbitrary order between runs.
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
       take: EXPORT_MAX_ROWS,
       include: {
         user: { select: { name: true, email: true } },
