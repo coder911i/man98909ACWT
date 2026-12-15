@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../../components/Header/Header";
+import Hero3D from "../../components/Hero3D/Hero3D";
 import Footer from "../../components/Footer/Footer";
 import Slider from "../../pages/Home/Slider";
 import BlogData from "../../pages/Home/BlogData";
@@ -191,6 +192,30 @@ const Home = () => {
       </Helmet>
       <Header />
       <Slider />
+
+      {/* Premium hero band. The 3D layer is decorative and falls back to a CSS
+          poster on devices without WebGL or with reduced motion enabled. */}
+      <section className="hero-banner" aria-labelledby="hero-banner-title">
+        <Hero3D />
+        <div className="hero-banner-content">
+          <span className="hero-banner-eyebrow">Authentic &amp; Certified</span>
+          <h2 className="hero-banner-title" id="hero-banner-title">
+            Rudraksha, gemstones and consultations in one place
+          </h2>
+          <p className="hero-banner-text">
+            Explore Mukhi-wise Rudraksha, natural gemstones and Vedic consultations,
+            each with the details that matter — origin, bead size and certification.
+          </p>
+          <div className="hero-banner-actions">
+            <Link to="/shop/rudraksha" className="hero-banner-cta hero-banner-cta--primary">
+              Explore Products
+            </Link>
+            <Link to="/vaidik-vidhya" className="hero-banner-cta hero-banner-cta--ghost">
+              Book a Consultation
+            </Link>
+          </div>
+        </div>
+      </section>
       <CategorySection />
       <CategoryGate slugs={["rudraksha"]}>
         <RudrakshaSection />
