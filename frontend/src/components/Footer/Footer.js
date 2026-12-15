@@ -16,6 +16,8 @@ import {
 import { Link } from "react-router-dom";
 import { INSTAGRAM_URL, FACEBOOK_URL } from "../../constants/socialLinks";
 import { useHiddenCategories } from "../../api/hiddenCategories";
+import { subscribeToNewsletter } from "../../api/newsletterApi";
+import { trackNewsletterSignup } from "../../utils/analytics";
 import logo from "../../assets/images/Logo-New.png";
 
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -50,6 +52,36 @@ const Footer = () => {
   const [active, setActive] = useState("");
   const toggleAccordion = (section) => {
     setActive(active === section ? "" : section);
+  };
+
+  // Newsletter signup. The backend is idempotent, so pressing Subscribe twice
+  // is not an error — it just says "already on the list".
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [newsletterState, setNewsletterState] = useState({ status: "idle", message: "" });
+
+  const handleNewsletterSubmit = async (event) => {
+    event.preventDefault();
+    if (newsletterState.status === "loading") return;
+
+    const email = newsletterEmail.trim();
+    if (!email) {
+      setNewsletterState({ status: "error", message: "Please enter your email address." });
+      return;
+    }
+
+    setNewsletterState({ status: "loading", message: "" });
+    const result = await subscribeToNewsletter(email, "footer");
+
+    if (result.ok) {
+      trackNewsletterSignup("footer");
+      setNewsletterState({ status: "success", message: "Thanks — you are subscribed." });
+      setNewsletterEmail("");
+      return;
+    }
+    setNewsletterState({
+      status: "error",
+      message: result.message || "Could not subscribe. Please try again.",
+    });
   };
   return (
     <>
@@ -278,25 +310,43 @@ const Footer = () => {
 
               <h4 className="astroNewsletterTitle">Join Our Newsletter Now</h4>
 
-              <div className="astroNewsletter">
+              <form className="astroNewsletter" onSubmit={handleNewsletterSubmit} noValidate>
                 <label
                   htmlFor="footer-newsletter-email"
                   className="footer-sr-only"
                 >
-                  Enter your email 
+                  Enter your email
                 </label>
 
                 <input
                   id="footer-newsletter-email"
                   type="email"
+                  name="email"
                   placeholder="Your email address..."
                   aria-label="Your email address for newsletter"
+                  value={newsletterEmail}
+                  onChange={(event) => setNewsletterEmail(event.target.value)}
+                  disabled={newsletterState.status === "loading"}
                 />
 
-                <button type="button" aria-label="Subscribe to newsletter">
-                  SUBSCRIBE
+                <button
+                  type="submit"
+                  aria-label="Subscribe to newsletter"
+                  disabled={newsletterState.status === "loading"}
+                >
+                  {newsletterState.status === "loading" ? "..." : "SUBSCRIBE"}
                 </button>
-              </div>
+              </form>
+
+              {newsletterState.message && (
+                <p
+                  className={`astroNewsletterMessage astroNewsletterMessage--${newsletterState.status}`}
+                  role="status"
+                  aria-live="polite"
+                >
+                  {newsletterState.message}
+                </p>
+              )}
             </div>
           </div>
         </div>

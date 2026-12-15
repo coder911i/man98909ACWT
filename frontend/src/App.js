@@ -1,4 +1,6 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { useEffect } from "react";
+import { trackPageView } from "./utils/analytics";
 import Home from "./pages/Home/Home";
 import Blog from "./pages/Blog/Blog";
 import BlogDetails from "./pages/Blog/BlogDetails";
@@ -26,6 +28,7 @@ import ConsultationConfirmation from "./pages/Consultation/ConsultationConfirmat
 import ShopCategoryPage from "./pages/ShopCategoryPage/ShopCategoryPage";
 import RecordedCourse from "./pages/VaidikVidhya/RecordedCourse";
 import Youraccount from "./pages/Youraccount";
+import Wishlist from "./pages/Wishlist/Wishlist";
 import Login from "./pages/Login";
 import Checkout from "./pages/Checkout/Checkout";
 import OrderConfirmation from "./pages/OrderConfirmation/OrderConfirmation";
@@ -38,6 +41,18 @@ import { AuthProvider } from "./context/AuthContext";
 import { CartProvider } from "./context/CartContext";
 
 // import AdminLogin from "./pages/Admin/AdminLogin";
+// GA4 only sees the first page load on its own; every client-side route change
+// has to be reported explicitly.
+function AnalyticsTracker() {
+  const location = useLocation();
+
+  useEffect(() => {
+    trackPageView(`${location.pathname}${location.search}`);
+  }, [location.pathname, location.search]);
+
+  return null;
+}
+
 function App() {
   return (
     // <BrowserRouter>
@@ -70,6 +85,7 @@ function App() {
     // </BrowserRouter>
      <CartProvider>
     <BrowserRouter>
+      <AnalyticsTracker />
       <AuthProvider>
         <LoginOfferPopup />
         <main id="main-content">
@@ -91,6 +107,7 @@ function App() {
           Section.
           {/* <Route path="/product/:id" element={<ProductDetails />} /> */}
           <Route path="/product/:id" element={<ProductDetails />} />
+          <Route path="/wishlist" element={<Wishlist />} />
           <Route path="/product-on-demand" element={<ProductOnDemand />} />
           <Route path="/shop/product-on-demand" element={<ProductOnDemand />} />
           <Route path="/shop/:mainCategory" element={<ShopCategoryPage />} />

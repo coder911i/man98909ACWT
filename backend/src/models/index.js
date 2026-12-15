@@ -36,5 +36,7 @@ module.exports = {
   MobileNumerologyReport: prisma.mobileNumerologyReport,
   MobileNumberRequest: prisma.mobileNumberRequest,
   RudrakshaReport: prisma.rudrakshaReport,
-  ProductFaq: prisma.productFaq
+  ProductFaq: prisma.productFaq,
+  NewsletterSubscriber: prisma.newsletterSubscriber,
+  WishlistItem: prisma.wishlistItem
 };

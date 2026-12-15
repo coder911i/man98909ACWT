@@ -10,6 +10,9 @@ import Footer from "../components/Footer/Footer";
 import RudrakshaVideos from "../components/RudrakshaSection/RudrakshaVideos";
 import Loader from "../components/Loader/Loader";
 import { useAuth } from "../context/AuthContext";
+import { getWishlistIds, addToWishlist, removeFromWishlist } from "../api/wishlistApi";
+import { trackWishlistToggle } from "../utils/analytics";
+import "../styles/wishlist.css";
 import DOMPurify from "dompurify";
 import { FiHeadphones, FiShare2 } from "react-icons/fi";
 import { FiTruck, FiPackage, FiCreditCard } from "react-icons/fi";
@@ -126,6 +129,30 @@ export default function ProductDetails() {
 
   // The product's optional video: it sits in the gallery as one more thumbnail.
   const [productVideo, setProductVideo] = useState(null);
+  // Wishlist heart. Only signed-in customers have a wishlist, so a guest sees
+  // the button in its empty state and is sent to sign in on click.
+  const [isSaved, setIsSaved] = useState(false);
+  const [wishlistBusy, setWishlistBusy] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadSavedState = async () => {
+      if (!accessToken || !product?.id) {
+        setIsSaved(false);
+        return;
+      }
+      const result = await getWishlistIds(accessToken);
+      if (cancelled || !result || !result.ok) return;
+      setIsSaved((result.data || []).includes(product.id));
+    };
+
+    loadSavedState();
+    return () => {
+      cancelled = true;
+    };
+  }, [accessToken, product?.id]);
+
   const [showVideo, setShowVideo] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
 
@@ -568,6 +595,30 @@ export default function ProductDetails() {
 
   const productTitle = product.title || product.name || "Product";
 
+
+  const handleWishlistToggle = async () => {
+    if (wishlistBusy) return;
+
+    if (!isLoggedIn || !accessToken) {
+      navigate("/login", { state: { from: `/product/${product.id}` } });
+      return;
+    }
+
+    setWishlistBusy(true);
+    const next = !isSaved;
+
+    const result = next
+      ? await addToWishlist(product.id, accessToken)
+      : await removeFromWishlist(product.id, accessToken);
+
+    if (result.ok) {
+      setIsSaved(next);
+      trackWishlistToggle(product, next);
+    }
+    setWishlistBusy(false);
+  };
+
+
   const productCategory = product.category?.name || product.category || "";
 
   const productSubCategory =
@@ -862,7 +913,20 @@ export default function ProductDetails() {
             <div className="info-box premium-info-box">
                 <div className="premium-title-row">
                 <div>
-                  <h1>{productTitle}</h1>
+                  <div className="premium-title-line">
+                    <h1>{productTitle}</h1>
+                    <button
+                      type="button"
+                      className={`wishlist-heart${isSaved ? " is-saved" : ""}`}
+                      aria-pressed={isSaved}
+                      aria-label={isSaved ? "Remove from wishlist" : "Save to wishlist"}
+                      onClick={handleWishlistToggle}
+                      disabled={wishlistBusy}
+                    >
+                      <span aria-hidden="true">{isSaved ? "\u2665" : "\u2661"}</span>
+                      {isSaved ? "Saved" : "Save"}
+                    </button>
+                  </div>
                   <div className="premium-rating">
                     <span className="stars">
                       {renderStars(

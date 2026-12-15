@@ -34,10 +34,12 @@ import App from './App';
 import './i18n';
 import { initPageTranslate } from './utils/pageTranslate';
 import { initMobileImages } from './utils/mobileImages';
+import { initAnalytics } from './utils/analytics';
 import reportWebVitals from './reportWebVitals';
 
 initPageTranslate();
 initMobileImages();
+initAnalytics();
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 

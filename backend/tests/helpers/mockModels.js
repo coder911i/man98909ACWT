@@ -160,10 +160,71 @@ const PhoneOtp = {
   }
 };
 
+// Newsletter subscribers: a real in-memory store rather than the generic
+// no-op, because the subscribe flow's whole point is the duplicate/undo case.
+let newsletterSubscribers = [];
+const NewsletterSubscriber = {
+  async findUnique({ where }) {
+    const row = newsletterSubscribers.find((r) => matchWhere(r, where));
+    return row ? clone(row) : null;
+  },
+  async findMany({ orderBy, take, skip } = {}) {
+    let rows = newsletterSubscribers.map(clone);
+    if (orderBy && orderBy.createdAt === 'desc') rows.sort((a, b) => b.createdAt - a.createdAt);
+    const start = skip || 0;
+    return rows.slice(start, take ? start + take : undefined);
+  },
+  async count() {
+    return newsletterSubscribers.length;
+  },
+  async create({ data }) {
+    const record = { id: nextId(), isActive: true, unsubscribedAt: null, createdAt: new Date(), ...data };
+    newsletterSubscribers.push(record);
+    return clone(record);
+  },
+  async update({ where, data }) {
+    const record = newsletterSubscribers.find((r) => matchWhere(r, where));
+    if (!record) throw notFoundError();
+    Object.assign(record, data);
+    return clone(record);
+  }
+};
+
+// Saved products, unique per (userId, productId) like the real table.
+let wishlistItems = [];
+const WishlistItem = {
+  async findMany({ where = {}, orderBy, select, include } = {}) {
+    let rows = wishlistItems.filter((r) => matchWhere(r, where)).map(clone);
+    if (orderBy && orderBy.createdAt === 'desc') rows.sort((a, b) => b.createdAt - a.createdAt);
+    if (select) return rows.map((r) => applySelect(r, select));
+    if (include) {
+      rows = rows.map((r) => ({ ...r, product: { id: r.productId, name: 'Test product', slug: 'test-product', price: 100 } }));
+    }
+    return rows;
+  },
+  async findFirst({ where = {} } = {}) {
+    const row = wishlistItems.find((r) => matchWhere(r, where));
+    return row ? clone(row) : null;
+  },
+  async create({ data }) {
+    const record = { id: nextId(), createdAt: new Date(), ...data };
+    wishlistItems.push(record);
+    return clone(record);
+  },
+  async delete({ where }) {
+    const idx = wishlistItems.findIndex((r) => matchWhere(r, where));
+    if (idx === -1) throw notFoundError();
+    const [removed] = wishlistItems.splice(idx, 1);
+    return clone(removed);
+  }
+};
+
 const reset = () => {
   users = [];
   refreshTokens = [];
   phoneOtps = [];
+  newsletterSubscribers = [];
+  wishlistItems = [];
   counter = 0;
 };
 
@@ -178,6 +239,8 @@ module.exports = {
   User,
   RefreshToken,
   PhoneOtp,
+  NewsletterSubscriber,
+  WishlistItem,
   Category: genericDelegate(),
   Subcategory: genericDelegate(),
   Announcement: genericDelegate(),

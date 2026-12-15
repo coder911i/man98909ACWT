@@ -86,6 +86,7 @@ model User {
   consultationBookings ConsultationBooking[]
   mobileNumerologyReports MobileNumerologyReport[]
   rudrakshaReports RudrakshaReport[]
+  wishlistItems WishlistItem[]
 }
 
 // One row per issued refresh token. We store a SHA-256 hash (not the raw
@@ -281,6 +282,8 @@ model Product {
   coupons          Coupon[]
   faqs             ProductFaq[]
   video            ProductVideo?
+
+  wishlistItems    WishlistItem[]
 
   @@map("products")
 }
@@ -821,4 +824,36 @@ model MobileNumberRequest {
   @@index([status, createdAt])
   @@index([whatsapp])
   @@map("mobile_number_requests")
+}
+
+
+// Email addresses collected from the footer newsletter form. A subscriber can
+// exist without an account, so there is no relation to User here.
+model NewsletterSubscriber {
+  id             String    @id @default(uuid())
+  email          String    @unique @db.VarChar(190)
+  source         String    @default("footer") @db.VarChar(40)
+  isActive       Boolean   @default(true) @map("is_active")
+  unsubscribedAt DateTime? @map("unsubscribed_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  @@index([isActive, createdAt])
+  @@map("newsletter_subscribers")
+}
+
+// One saved product per customer. The unique pair makes the heart button on
+// the product page a toggle instead of a counter that can drift.
+model WishlistItem {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  productId String   @map("product_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([userId, createdAt])
+  @@map("wishlist_items")
 }
