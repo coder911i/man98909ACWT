@@ -1,3 +1,4 @@
+import { downloadInvoice } from "../api/orderApi";
 import React, { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
@@ -1158,6 +1159,14 @@ useEffect(() => {
                 />
 
                 <div className="order-card-footer">
+
+                  <button
+                    type="button"
+                    className="view-order-btn"
+                    onClick={() => downloadInvoice(order.id, order.orderNumber, accessToken)}
+                  >
+                    DOWNLOAD INVOICE
+                  </button>
 
                   <button
                     type="button"

@@ -31,6 +31,11 @@ export const sendOtp = (challengeToken, phone) =>
 export const verifyOtp = (challengeToken, code, phone) =>
   request("/auth/otp/verify", { method: "POST", body: JSON.stringify({ challengeToken, code, phone }) });
 
+// Google Identity Services hands the browser an ID token ("credential"); the
+// backend verifies it and answers with the same session shape as password login.
+export const googleLogin = (credential) =>
+  request("/auth/google", { method: "POST", body: JSON.stringify({ credential }) });
+
 export const signup = (payload) =>
   request("/auth/signup", { method: "POST", body: JSON.stringify(payload) });
 

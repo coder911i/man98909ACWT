@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const orderController = require('../controllers/order.controller');
+const invoiceController = require('../controllers/invoice.controller');
 const { protect, optionalAuth } = require('../middleware/auth');
 const { restrictTo } = require('../middleware/role');
 const { orderConfirmLimiter } = require('../middleware/rateLimit');
@@ -20,6 +21,10 @@ router.get('/my-orders', protect, orderController.getMyOrders);
 router.post('/:orderId/cancel', protect, orderController.cancelMyOrder);
 router.put('/:orderId/address', protect, orderController.updateMyOrderAddress);
 router.post('/:orderId/reschedule', protect, orderController.rescheduleMyOrderDelivery);
+
+// Automated PDF invoice (owner or admin only)
+router.get('/:orderId/invoice', protect, invoiceController.downloadInvoice);
+router.get('/:orderId/invoice/meta', protect, invoiceController.invoiceMeta);
 
 // List all orders, with search/status filter and pagination (Admin Only)
 router.get('/', protect, restrictTo('ADMIN'), orderController.getAllOrders);

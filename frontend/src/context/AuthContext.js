@@ -81,6 +81,18 @@ export const AuthProvider = ({ children }) => {
     return { user: data.data.user };
   };
 
+  // Google sign-in. A brand-new account also comes back with the 5% welcome
+  // coupon, which the caller can show once.
+  const loginWithGoogle = async (credential) => {
+    const { ok, data } = await authApi.googleLogin(credential);
+    if (ok && data?.data?.requiresPhoneVerification) return { challenge: data.data };
+    if (!ok || !data?.data?.token) {
+      throw new Error(data?.message || "Could not sign in with Google.");
+    }
+    startSession(data.data);
+    return { user: data.data.user, welcomeCoupon: data.data.welcomeCoupon || null };
+  };
+
   const signup = async (payload) => {
     const { ok, data } = await authApi.signup(payload);
     if (ok && data?.data?.requiresPhoneVerification) return { challenge: data.data };
@@ -132,6 +144,7 @@ export const AuthProvider = ({ children }) => {
         initializing,
         phoneOtpRequired,
         login,
+        loginWithGoogle,
         signup,
         sendOtp,
         verifyOtp,

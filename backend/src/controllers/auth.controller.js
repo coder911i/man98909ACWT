@@ -18,6 +18,9 @@ const {
   revokeAllUserRefreshTokens
 } = require('../utils/refreshTokenService');
 const { REFRESH_COOKIE_NAME, setRefreshCookie, clearRefreshCookie } = require('../utils/cookies');
+const crypto = require('crypto');
+const { verifyGoogleCredential, GoogleAuthError } = require('../services/googleAuth.service');
+const { issueFirstLoginCoupon, DISCOUNT_PERCENT } = require('../services/firstLoginDiscount.service');
 
 const requestMeta = (req) => ({
   userAgent: req.headers['user-agent'],
@@ -491,8 +494,73 @@ const getMe = async (req, res, next) => {
   }
 };
 
+
+/**
+ * POST /auth/google
+ *
+ * Sign in (or sign up) with a Google Identity Services credential. The browser
+ * never sends us a password: the ID token is verified server-side, and only the
+ * email inside a token minted for our own client ID is trusted.
+ *
+ * A brand-new account gets the 5% first-sign-in coupon the PRD promises. The
+ * coupon is returned with the session so the storefront can show it once.
+ */
+const googleLogin = async (req, res, next) => {
+  try {
+    const identity = await verifyGoogleCredential(req.body && req.body.credential);
+
+    let user = await User.findUnique({ where: { email: identity.email } });
+    const isNewUser = !user;
+    let welcomeCoupon = null;
+
+    if (isNewUser) {
+      // A random password nobody knows: until the customer sets one, this
+      // account can only be entered through Google.
+      const randomPassword = crypto.randomBytes(32).toString('hex');
+      const passwordHash = await bcrypt.hash(randomPassword, 10);
+
+      user = await User.create({
+        data: {
+          email: identity.email,
+          name: identity.name,
+          password: passwordHash,
+          role: 'USER'
+        }
+      });
+
+      const coupon = await issueFirstLoginCoupon(user);
+      if (coupon) {
+        welcomeCoupon = {
+          code: coupon.code,
+          discountPercent: DISCOUNT_PERCENT,
+          expiresAt: coupon.expiresAt
+        };
+      }
+    }
+
+    if (needsPhoneVerification(user)) {
+      return phoneChallenge(res, user, 'Please verify your mobile number to continue.');
+    }
+
+    const token = await startSession(req, res, publicUser(user));
+
+    return successResponse(res, 'Signed in with Google', {
+      user: publicUser(user),
+      token,
+      firstLogin: isNewUser,
+      welcomeCoupon
+    });
+  } catch (error) {
+    if (error instanceof GoogleAuthError) {
+      return errorResponse(res, error.message, error.status);
+    }
+    return next(error);
+  }
+};
+
 module.exports = {
   signup,
+  googleLogin,
   login,
   sendPhoneOtp,
   verifyPhoneOtp,

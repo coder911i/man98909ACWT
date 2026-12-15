@@ -61,3 +61,27 @@ export const updateOrderAddress = (orderId, address, token) =>
 // Allowed until the parcel is delivered. `date` is YYYY-MM-DD.
 export const rescheduleOrder = (orderId, { date, note }, token) =>
   authJson(`/orders/${orderId}/reschedule`, "POST", token, { date, note });
+
+/**
+ * Downloads an order's PDF invoice. The endpoint answers with a binary stream,
+ * so the blob is handed to the browser instead of being parsed as JSON.
+ */
+export const downloadInvoice = async (orderId, orderNumber, token) => {
+  const response = await fetch(`${BASE_URL}/orders/${orderId}/invoice`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  if (!response.ok) return { ok: false, status: response.status };
+
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `invoice-${orderNumber || orderId}.pdf`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+
+  return { ok: true, status: response.status };
+};

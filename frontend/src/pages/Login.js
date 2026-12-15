@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import OtpStep from "./OtpStep";
 import logo from "../assets/images/Logo-New.png";
+import GoogleSignIn from "../components/GoogleSignIn/GoogleSignIn";
 import "./Login.css";
 
 const BENEFITS = [
@@ -19,6 +20,7 @@ const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [welcomeCoupon, setWelcomeCoupon] = useState(null);
 
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -238,6 +240,22 @@ const Login = () => {
                   {loading ? "Please wait..." : isSignup ? "Create account" : "Login"}
                 </button>
               </form>
+
+              <GoogleSignIn
+                onSignedIn={(result) => {
+                  if (result && result.welcomeCoupon) {
+                    setWelcomeCoupon(result.welcomeCoupon);
+                  }
+                  finishLogin();
+                }}
+                onError={(message) => setError(message)}
+              />
+
+              {welcomeCoupon && (
+                <p className="login-welcome-coupon" role="status">
+                  Welcome! Your 5% coupon is <strong>{welcomeCoupon.code}</strong> — use it at checkout.
+                </p>
+              )}
 
               <p className="auth-legal">
                 By continuing you agree to our <Link to="/terms-and-conditions">Terms &amp; Conditions</Link> and{" "}

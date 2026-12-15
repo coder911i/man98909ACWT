@@ -219,12 +219,44 @@ const WishlistItem = {
   }
 };
 
+// Coupons: a real store with the unique-code rule, because the first-login
+// discount retries on a code collision.
+let coupons = [];
+const Coupon = {
+  async findUnique({ where }) {
+    const row = coupons.find((c) => matchWhere(c, where));
+    return row ? clone(row) : null;
+  },
+  async findFirst({ where = {} } = {}) {
+    const row = coupons.find((c) => matchWhere(c, where));
+    return row ? clone(row) : null;
+  },
+  async findMany({ where = {} } = {}) {
+    return coupons.filter((c) => matchWhere(c, where)).map(clone);
+  },
+  async create({ data }) {
+    if (data.code && coupons.some((c) => c.code === data.code)) {
+      throw Object.assign(new Error('Unique constraint failed on the fields: (`code`)'), { code: 'P2002' });
+    }
+    const record = { id: nextId(), usedCount: 0, isActive: true, createdAt: new Date(), ...data };
+    coupons.push(record);
+    return clone(record);
+  },
+  async update({ where, data }) {
+    const row = coupons.find((c) => matchWhere(c, where));
+    if (!row) throw notFoundError();
+    Object.assign(row, data);
+    return clone(row);
+  }
+};
+
 const reset = () => {
   users = [];
   refreshTokens = [];
   phoneOtps = [];
   newsletterSubscribers = [];
   wishlistItems = [];
+  coupons = [];
   counter = 0;
 };
 
@@ -240,6 +272,7 @@ module.exports = {
   RefreshToken,
   PhoneOtp,
   NewsletterSubscriber,
+  Coupon,
   WishlistItem,
   Category: genericDelegate(),
   Subcategory: genericDelegate(),
