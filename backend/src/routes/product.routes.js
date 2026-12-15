@@ -29,6 +29,10 @@ router.get('/:id/related', optionalAuth, productController.getRelatedProducts);
 router.get('/addons', productController.getAddOns);
 
 // Get a single product (Public)
+// Admin inventory (declared before '/:id' so it can never be read as a product id)
+router.get('/admin/inventory', protect, restrictTo('ADMIN'), productController.getInventory);
+router.patch('/admin/inventory', protect, restrictTo('ADMIN'), productController.adjustInventory);
+
 router.get('/:id', optionalAuth, productController.getProductById);
 
 module.exports = router;

@@ -6,7 +6,27 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — T-402: product page 3D viewer
+## (this commit) — AD-08: inventory management screen
+
+**Type:** feature (PRD section 13, AD-08) · **Scope:** frontend + backend · **Migration:** none
+
+- `GET /products/admin/inventory`: stock overview with `all | low | out` filters,
+  name/slug search, pagination and summary counts. Low uses the same threshold
+  (5) the storefront badge uses, so the two can never disagree.
+- `PATCH /products/admin/inventory`: batch stock update, up to 100 rows. The
+  whole batch is validated first — non-numeric or negative values, duplicate ids
+  and unknown ids are rejected before anything is written, so a partial apply is
+  impossible.
+- `AdminInventory` screen: inline stock editing, dirty-count on the Save button,
+  filter tabs, empty and error states. Mounted as a new Inventory tab.
+- No schema change: stock is the existing `products.stock_quantity` column.
+
+**Tests:** 7 backend + 5 frontend. Backend 608 tests / 35 suites; frontend 456
+tests / 44 suites.
+
+---
+
+## `2e45783` — T-402: product page 3D viewer
 
 **Type:** feature (PRD 05, S-03) · **Scope:** frontend · **Migration:** none
 

@@ -1,5 +1,5 @@
 const { v4: uuidv4 } = require('uuid');
-const { Product, Category, Subcategory, OrderItem, Review } = require('../models');
+const { prisma, Product, Category, Subcategory, OrderItem, Review } = require('../models');
 const { successResponse, errorResponse } = require('../utils/response');
 const { getCheckoutSettings } = require('../services/settings.service');
 const { removeAllVideoFiles } = require('../services/productVideoStorage');
@@ -889,6 +889,139 @@ const deleteProduct = async (req, res, next) => {
   }
 };
 
+
+/* ------------------------------------------------------------ inventory */
+
+// Below this many units the admin screen flags the product as low stock. The
+// storefront badge uses the same threshold, so the two never disagree.
+const LOW_STOCK_THRESHOLD = 5;
+const INVENTORY_MAX_ROWS = 100;
+
+const INVENTORY_SELECT = {
+  id: true,
+  name: true,
+  slug: true,
+  status: true,
+  stockQuantity: true,
+  price: true,
+  updatedAt: true,
+  category: { select: { id: true, name: true } }
+};
+
+/**
+ * GET /products/admin/inventory
+ *
+ * Stock overview for the admin screen. `filter` is one of all | low | out:
+ *   out -> nothing left, low -> at or below the threshold, all -> everything.
+ */
+const getInventory = async (req, res, next) => {
+  try {
+    const filter = String(req.query.filter || 'all').toLowerCase();
+    const search = String(req.query.search || '').trim();
+    const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 50, 1), 200);
+
+    const where = {};
+
+    if (filter === 'out') where.stockQuantity = { lte: 0 };
+    else if (filter === 'low') where.stockQuantity = { gt: 0, lte: LOW_STOCK_THRESHOLD };
+
+    if (search) {
+      where.OR = [
+        { name: { contains: search } },
+        { slug: { contains: search } }
+      ];
+    }
+
+    const [items, total, lowCount, outCount] = await Promise.all([
+      Product.findMany({
+        where,
+        select: INVENTORY_SELECT,
+        orderBy: [{ stockQuantity: 'asc' }, { name: 'asc' }],
+        skip: (page - 1) * limit,
+        take: limit
+      }),
+      Product.count({ where }),
+      Product.count({ where: { stockQuantity: { gt: 0, lte: LOW_STOCK_THRESHOLD } } }),
+      Product.count({ where: { stockQuantity: { lte: 0 } } })
+    ]);
+
+    return successResponse(res, 'Inventory retrieved successfully', {
+      items,
+      total,
+      page,
+      limit,
+      lowStockThreshold: LOW_STOCK_THRESHOLD,
+      summary: { low: lowCount, out: outCount }
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+/**
+ * PATCH /products/admin/inventory
+ *
+ * Sets stock for up to 100 products in one request. Every row is validated
+ * before anything is written, so a single bad value cannot leave the batch
+ * half-applied.
+ */
+const adjustInventory = async (req, res, next) => {
+  try {
+    const updates = req.body && req.body.updates;
+
+    if (!Array.isArray(updates) || updates.length === 0) {
+      return errorResponse(res, 'Send an array of { id, stockQuantity } updates', 400);
+    }
+    if (updates.length > INVENTORY_MAX_ROWS) {
+      return errorResponse(res, `A single request may update at most ${INVENTORY_MAX_ROWS} products`, 400);
+    }
+
+    const seen = new Set();
+    const cleaned = [];
+
+    for (const row of updates) {
+      const id = row && typeof row.id === 'string' ? row.id.trim() : '';
+      const stock = parseInt(row && row.stockQuantity, 10);
+
+      if (!id) return errorResponse(res, 'Every update needs a product id', 400);
+      if (Number.isNaN(stock) || stock < 0) {
+        return errorResponse(res, `stockQuantity must be a non-negative integer (product ${id})`, 400);
+      }
+      if (seen.has(id)) {
+        return errorResponse(res, `Product ${id} appears twice in the same request`, 400);
+      }
+
+      seen.add(id);
+      cleaned.push({ id, stockQuantity: stock });
+    }
+
+    const existing = await Product.findMany({
+      where: { id: { in: cleaned.map((row) => row.id) } },
+      select: { id: true }
+    });
+    const known = new Set(existing.map((row) => row.id));
+    const missing = cleaned.filter((row) => !known.has(row.id)).map((row) => row.id);
+    if (missing.length > 0) {
+      return errorResponse(res, `Unknown product id(s): ${missing.join(', ')}`, 404);
+    }
+
+    const updated = await prisma.$transaction(
+      cleaned.map((row) =>
+        Product.update({
+          where: { id: row.id },
+          data: { stockQuantity: row.stockQuantity },
+          select: INVENTORY_SELECT
+        })
+      )
+    );
+
+    return successResponse(res, 'Inventory updated successfully', { updated });
+  } catch (error) {
+    return next(error);
+  }
+};
+
 module.exports = {
   createProduct,
   getProducts,
@@ -899,6 +1032,8 @@ module.exports = {
   getRelatedProducts,
   updateProduct,
   deleteProduct,
+  getInventory,
+  adjustInventory,
   // shared with the product-FAQ controller so both apply the same visibility rule
   isAdminRequest,
   isProductHidden

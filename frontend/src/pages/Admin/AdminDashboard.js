@@ -61,6 +61,7 @@ import { validateImageFiles } from "../../utils/productImages";
 import { uploadNewProductMedia } from "../../utils/uploadProductMedia";
 import AdminConsultations from "./AdminConsultations";
 import AdminAnnouncements from "./AdminAnnouncements";
+import AdminInventory from "./AdminInventory";
 import AdminCheckoutSettings from "./AdminCheckoutSettings";
 import AdminMobileNumerology from "./AdminMobileNumerology";
 import AdminRudraksha from "./AdminRudraksha";
@@ -4889,6 +4890,15 @@ const AdminDashboard = () => {
             <FaShoppingBag /> Orders & Sales
           </button>
           <button
+            className={`nav-item ${activeTab === "inventory" ? "active" : ""}`}
+            onClick={() => {
+              setActiveTab("inventory");
+              setSearchTerm("");
+            }}
+          >
+            <FaBoxes /> Inventory
+          </button>
+          <button
             className={`nav-item ${activeTab === "contact" ? "active" : ""}`}
             onClick={() => {
               setActiveTab("contact");
@@ -5020,6 +5030,7 @@ const AdminDashboard = () => {
               {activeTab === "contact" && "Contact Form Submissions"}
               {activeTab === "blog" && "Blog Management"}
               {activeTab === "coupons" && "Coupon Management"}
+              {activeTab === "inventory" && "Inventory Management"}
               {activeTab === "reviews" && "Product Reviews"}
               {activeTab === "vaidikvidhya" && "Vaidik Vidhya Submissions"}
               {activeTab === "pod" && "Product On Demand Submissions"}
@@ -5050,6 +5061,9 @@ const AdminDashboard = () => {
           {activeTab === "contact" && renderContactPanel()}
           {activeTab === "blog" && renderBlogPanel()}
           {activeTab === "coupons" && renderCouponsPanel()}
+          {activeTab === "inventory" && (
+            <AdminInventory token={localStorage.getItem("adminToken")} />
+          )}
           {activeTab === "reviews" && renderReviewsPanel()}
           {activeTab === "vaidikvidhya" && renderVaidikVidhyaPanel()}
           {activeTab === "pod" && renderProductOnDemandPanel()}
