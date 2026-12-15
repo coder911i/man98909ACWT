@@ -1,57 +1,44 @@
 {
-  "name": "rudraksha-website",
-  "version": "0.1.0",
-  "private": true,
-  "dependencies": {
-    "@ckeditor/ckeditor5-react": "^12.0.0",
-    "@testing-library/dom": "^10.4.1",
-    "@testing-library/jest-dom": "^6.9.1",
-    "@testing-library/react": "^16.3.2",
-    "@testing-library/user-event": "^13.5.0",
-    "ajv": "8.17.1",
-    "ajv-keywords": "5.1.0",
-    "ckeditor5": "^49.0.1",
-    "dompurify": "^3.4.17",
-    "framer-motion": "^12.43.0",
-    "gsap": "^3.15.0",
-    "i18next": "23.16.8",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "react-helmet-async": "^3.0.0",
-    "react-i18next": "13.5.0",
-    "react-icons": "^5.7.0",
-    "react-router-dom": "^7.18.0",
-    "react-scripts": "5.0.1",
-    "react-slick": "^0.31.0",
-    "slick-carousel": "^1.8.1",
-    "swiper": "^14.0.5",
-    "web-vitals": "^2.1.4"
-  },
+  "name": "astro-backend",
+  "version": "1.0.0",
+  "description": "Astrologer Web Backend API",
+  "main": "server.js",
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "start": "node server.js",
+    "postinstall": "prisma generate",
+    "dev": "nodemon server.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio",
+    "test": "jest --runInBand"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "keywords": [
+    "express",
+    "prisma",
+    "payu",
+    "pm2",
+    "nodejs"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "^5.16.1",
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^8.7.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.2.0",
+    "nodemailer": "^10.0.0",
+    "sharp": "^0.35.3",
+    "uuid": "^14.0.1"
   },
   "devDependencies": {
-    "typescript": "4.9.5"
+    "jest": "^30.5.0",
+    "nodemon": "^3.1.4",
+    "prisma": "^5.16.1",
+    "supertest": "^7.2.2"
   }
 }
