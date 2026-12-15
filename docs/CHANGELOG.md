@@ -6,7 +6,24 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — AD-08: inventory management screen
+## (this commit) — AD-09: sales report CSV export
+
+**Type:** feature (PRD section 13, AD-09) · **Scope:** frontend + backend · **Migration:** none
+
+- `GET /orders/admin/export?from&to`: CSV of orders in a date window, newest
+  first, capped at 5000 rows. `to` is inclusive of the whole day, so a
+  single-day report actually contains that day. Defaults to the last 30 days.
+- CSV cells are quoted and inner quotes doubled — a customer name like
+  `Rao, "Ravi"` stays one column instead of shifting every later field.
+- Reports carry customer data, so the response is `Cache-Control: private, no-store`.
+- Admin orders panel: EXPORT CSV button, disabled while the file is being built,
+  with an inline error if the server refuses.
+
+**Tests:** 6 backend. Backend 614 tests / 36 suites; frontend 456 tests / 44 suites.
+
+---
+
+## `b4b837a` — AD-08: inventory management screen
 
 **Type:** feature (PRD section 13, AD-08) · **Scope:** frontend + backend · **Migration:** none
 

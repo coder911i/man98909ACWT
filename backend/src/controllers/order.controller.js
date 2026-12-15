@@ -442,6 +442,90 @@ const cancelMyOrder = selfServiceHandler((userId, orderId, body) => selfService.
 const updateMyOrderAddress = selfServiceHandler(selfService.updateOrderAddress);
 const rescheduleMyOrderDelivery = selfServiceHandler(selfService.rescheduleDelivery);
 
+
+/* ------------------------------------------------------- sales report */
+
+const EXPORT_MAX_ROWS = 5000;
+
+// A CSV cell that contains a comma, quote or newline must be quoted, and any
+// internal quote doubled. Without this a product name like `5 Mukhi, "Nepal"`
+// silently shifts every later column.
+const csvCell = (value) => {
+  if (value === null || value === undefined) return '';
+  const text = String(value);
+  return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+};
+
+const csvRow = (cells) => cells.map(csvCell).join(',');
+
+/**
+ * GET /orders/admin/export?from=YYYY-MM-DD&to=YYYY-MM-DD
+ *
+ * A CSV of orders for the selected window, newest first. Defaults to the last
+ * 30 days; `to` is inclusive of the whole day. Capped at 5000 rows so a wide
+ * range cannot exhaust memory on shared hosting.
+ */
+const exportOrdersCsv = async (req, res, next) => {
+  try {
+    const to = req.query.to ? new Date(req.query.to) : new Date();
+    const from = req.query.from
+      ? new Date(req.query.from)
+      : new Date(to.getTime() - 30 * 24 * 60 * 60 * 1000);
+
+    if (Number.isNaN(from.getTime()) || Number.isNaN(to.getTime())) {
+      return errorResponse(res, 'from and to must be valid dates', 400);
+    }
+    if (from > to) {
+      return errorResponse(res, 'from must be before to', 400);
+    }
+
+    // `to` is inclusive: a report for a single day must include that day.
+    const end = new Date(to);
+    end.setHours(23, 59, 59, 999);
+
+    const orders = await Order.findMany({
+      where: { createdAt: { gte: from, lte: end } },
+      orderBy: { createdAt: 'desc' },
+      take: EXPORT_MAX_ROWS,
+      include: {
+        user: { select: { name: true, email: true } },
+        _count: { select: { orderItems: true } }
+      }
+    });
+
+    const header = csvRow([
+      'Order number', 'Date', 'Customer', 'Email', 'Items',
+      'Subtotal', 'Discount', 'Shipping', 'Total', 'Status', 'Payment method'
+    ]);
+
+    const lines = orders.map((order) =>
+      csvRow([
+        order.orderNumber,
+        new Date(order.createdAt).toISOString(),
+        (order.user && order.user.name) || order.guestName || '',
+        (order.user && order.user.email) || order.guestEmail || '',
+        order._count ? order._count.orderItems : '',
+        order.subtotal,
+        order.discountAmount,
+        order.shippingFee,
+        order.total,
+        order.status,
+        order.paymentMethod
+      ])
+    );
+
+    const csv = [header, ...lines].join('\n');
+
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename="orders-${from.toISOString().slice(0, 10)}-to-${to.toISOString().slice(0, 10)}.csv"`);
+    // Reports contain customer data: never let a shared cache keep a copy.
+    res.setHeader('Cache-Control', 'private, no-store');
+    return res.send(csv);
+  } catch (error) {
+    return next(error);
+  }
+};
+
 module.exports = {
   getCodConfirmation,
   confirmCodOrder,
@@ -451,6 +535,7 @@ module.exports = {
   createOrder,
   getMyOrders,
   getAllOrders,
+  exportOrdersCsv,
   deleteOrder,
   deleteOrders,
   addTrackingUpdate,

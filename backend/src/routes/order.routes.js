@@ -26,6 +26,9 @@ router.post('/:orderId/reschedule', protect, orderController.rescheduleMyOrderDe
 router.get('/:orderId/invoice', protect, invoiceController.downloadInvoice);
 router.get('/:orderId/invoice/meta', protect, invoiceController.invoiceMeta);
 
+// Sales report as CSV, date range inclusive (Admin Only)
+router.get('/admin/export', protect, restrictTo('ADMIN'), orderController.exportOrdersCsv);
+
 // List all orders, with search/status filter and pagination (Admin Only)
 router.get('/', protect, restrictTo('ADMIN'), orderController.getAllOrders);
 

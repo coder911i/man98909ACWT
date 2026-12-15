@@ -51,7 +51,7 @@ import {
   updateOptionGroup,
   deleteOptionGroup,
 } from "../../api/productOptionApi";
-import { createShipment, deleteOrder, deleteOrders } from "../../api/orderApi";
+import { createShipment, deleteOrder, deleteOrders, exportOrdersCsv } from "../../api/orderApi";
 import { buildDeleteConfirmMessage } from "../../utils/orderDelete";
 import OrderRowMenu from "./OrderRowMenu";
 import ProductImagesManager from "./ProductImagesManager";
@@ -121,6 +121,9 @@ const initialAstrologers = [
 const AdminDashboard = () => {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("dashboard");
+  // Sales report export: the button is disabled while the CSV is being built.
+  const [exportingOrders, setExportingOrders] = useState(false);
+  const [ordersError, setOrdersError] = useState("");
   const [adminUser, setAdminUser] = useState(null);
   const [users, setUsers] = useState([]);
   const [loadingUsers, setLoadingUsers] = useState(false);
@@ -2309,7 +2312,26 @@ const AdminDashboard = () => {
               <option value="cancelled">Cancelled</option>
             </select>
           </div>
+          <button
+            type="button"
+            className="view-order-btn"
+            onClick={async () => {
+              setExportingOrders(true);
+              const result = await exportOrdersCsv(localStorage.getItem("adminToken"));
+              setExportingOrders(false);
+              if (!result.ok) setOrdersError("Could not export the sales report.");
+            }}
+            disabled={exportingOrders}
+          >
+            {exportingOrders ? "EXPORTING..." : "EXPORT CSV"}
+          </button>
         </div>
+
+        {ordersError && (
+          <p className="inv-error" role="alert">
+            {ordersError}
+          </p>
+        )}
 
         {selectedOrderIds.length > 0 && (
           <div className="orders-bulk-bar" role="region" aria-label="Bulk order actions">
