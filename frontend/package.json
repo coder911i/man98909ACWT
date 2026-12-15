@@ -54,5 +54,16 @@
   },
   "devDependencies": {
     "typescript": "4.9.5"
+  },
+  "jest": {
+    "moduleNameMapper": {
+      "^react-router/dom$": "<rootDir>/node_modules/react-router/dist/development/dom-export.js",
+      "^swiper/react$": "<rootDir>/src/test/swiperStub.js",
+      "^swiper/modules$": "<rootDir>/src/test/swiperStub.js",
+      "^swiper/css.*$": "<rootDir>/src/test/styleStub.js",
+      "^ckeditor5$": "<rootDir>/src/test/ckeditorStub.js",
+      "^@ckeditor/ckeditor5-react$": "<rootDir>/src/test/ckeditorStub.js",
+      "^ckeditor5/.*\\.css$": "<rootDir>/src/test/styleStub.js"
+    }
   }
 }

@@ -58,6 +58,14 @@ const getVideo = async (req, res, next) => {
  */
 const uploadVideo = async (req, res, next) => {
   const tempFile = req.file && req.file.path;
+
+  // Cleanup that finishes BEFORE the response is sent. The `finally` below still
+  // runs as a safety net, but a caller that asserts "no temp file left" the
+  // moment the response arrives must not race an async unlink.
+  const discardTemp = async () => {
+    if (tempFile) await storage.removeFile(tempFile);
+  };
+
   try {
     const { productId } = req.params;
 
@@ -67,11 +75,13 @@ const uploadVideo = async (req, res, next) => {
 
     const product = await findProduct(productId);
     if (!product) {
+      await discardTemp();
       return errorResponse(res, `Product with ID ${productId} not found`, 404);
     }
 
     const type = detectVideoType(await readHeader(tempFile));
     if (!type) {
+      await discardTemp();
       return errorResponse(res, 'This file is not a valid MP4 or WebM video', 400);
     }
 
@@ -79,7 +89,10 @@ const uploadVideo = async (req, res, next) => {
     try {
       existing = await prisma.productVideo.findUnique({ where: { productId: product.id } });
     } catch (error) {
-      if (isMissingTable(error)) return errorResponse(res, NOT_SET_UP, 503);
+      if (isMissingTable(error)) {
+        await discardTemp();
+        return errorResponse(res, NOT_SET_UP, 503);
+      }
       throw error;
     }
 
