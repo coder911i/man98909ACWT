@@ -89,6 +89,9 @@ describe("component stylesheets use tokens", () => {
     ["..", "components", "GoogleSignIn", "GoogleSignIn.css"],
     ["..", "styles", "wishlist.css"],
     ["..", "components", "Cart", "CartDrawer.css"],
+    ["..", "pages", "ShopCategoryPage", "ShopCategoryPage.css"],
+    ["..", "pages", "Checkout", "Checkout.css"],
+    ["..", "pages", "ProductDetailsVideo.css"],
   ];
 
   it.each(migrated)("%s contains no hard-coded colour", (...parts) => {

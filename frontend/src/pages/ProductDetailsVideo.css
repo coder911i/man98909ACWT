@@ -10,7 +10,7 @@
 }
 
 .premium-thumb-video.no-poster {
-  background: #222;
+  background: var(--c-ink);
 }
 
 .premium-thumb-play {
@@ -22,7 +22,7 @@
   height: 30px;
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.65);
-  color: #fff;
+  color: var(--surface-raised);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -39,7 +39,7 @@
   min-height: 230px;
   max-height: 600px;
   object-fit: contain;
-  background: #000;
+  background: var(--c-navy);
   border-radius: 15px;
 }
 

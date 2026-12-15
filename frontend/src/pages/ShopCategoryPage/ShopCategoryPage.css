@@ -24,7 +24,7 @@
 
 .subcategory-btn {
     padding: 3px 7px;
-    /* background: #fff; 
+    /* background: var(--surface-raised); 
     font-size: 11px;
     border: 1px solid line;
     border-radius: 4px;
@@ -36,7 +36,7 @@
 
 .subcategory-btn:hover {
     background: aqua;
-    color: #fff;
+    color: var(--surface-raised);
 } */
 
 .shop-products {
@@ -74,7 +74,7 @@
 }
 
 .shop-banner-overlay h1 {
-    color: #fff;
+    color: var(--surface-raised);
     font-size: 46px;
     font-weight: 700;
     text-transform: uppercase;
@@ -106,7 +106,7 @@
     min-width: 270px;
     /* border: 1px solid line-soft; */
     border-radius: 8px;
-    background: #fff;
+    background: var(--surface-raised);
     padding: 20px;
 }
 
@@ -169,7 +169,7 @@
     font-family: Mulish, sans-serif;
     height: 36px;
     border: 1px solid var(--c-line);
-    background: #fff;
+    background: var(--surface-raised);
     padding: 0 12px;
     cursor: pointer;
     outline: none;
@@ -258,7 +258,7 @@
     border: 1px solid var(--c-line);
     border-radius: 74px;
     overflow: hidden;
-    background: #fff;
+    background: var(--surface-raised);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -276,7 +276,7 @@
     min-width: 270px;
     /* border: 1px solid line-soft; */
     border-radius: 10px;
-    background: #fff;
+    background: var(--surface-raised);
     padding: 20px;
     margin-top: 2%;
 
@@ -376,7 +376,7 @@
     height:46px;
     border:none;
     background: var(--c-aqua);
-    color:#fff;
+    color:var(--surface-raised);
     border-radius:5px;
     cursor:pointer;
     font-weight:600;
@@ -414,7 +414,7 @@
   border: 1px solid var(--c-line);
   border-radius: 74px;
   overflow: hidden;
-  background: #fff;
+  background: var(--surface-raised);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -471,7 +471,7 @@
     border: 1px solid var(--c-line);
     border-radius: 74px;
     overflow: hidden;
-    background: #fff;
+    background: var(--surface-raised);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -523,7 +523,7 @@
   margin-bottom: 12px;
   overflow: hidden;
   transition: all .3s ease;
-  background: #fff;
+  background: var(--surface-raised);
 }
 
 .faq-card:hover {
@@ -534,7 +534,7 @@
 .faq-btn {
     width: 100%;
     border: none;
-    background: #fff;
+    background: var(--surface-raised);
     padding:16px 12px;
     display: flex;
     justify-content: space-between;
@@ -657,7 +657,7 @@ font-size:14px;
   height: 42px;
   padding: 0 22px;
 
-  background: #fff;
+  background: var(--surface-raised);
 
   border: 1px solid var(--c-line);
   border-radius: 2px;
@@ -717,7 +717,7 @@ font-size:14px;
 
   max-height: 88vh;
 
-  background: #fff;
+  background: var(--surface-raised);
 
   border: 1px solid var(--c-ink);
 
@@ -837,7 +837,7 @@ font-size:14px;
 }
 
 .popup-filter-heading:hover {
-  color: #000;
+  color: var(--c-ink);
 }
 
 .popup-filter-icon {
@@ -939,7 +939,7 @@ font-size:14px;
 
   padding: 0 12px;
 
-  background: #fff;
+  background: var(--surface-raised);
 }
 
 .popup-price-input span {
@@ -978,7 +978,7 @@ font-size:14px;
 
   gap: 12px;
 
-  background: #fff;
+  background: var(--surface-raised);
 }
 
 .clear-filter,
@@ -995,7 +995,7 @@ font-size:14px;
 }
 
 .clear-filter {
-  background: #fff;
+  background: var(--surface-raised);
 
   border: 1px solid var(--c-ink);
 
@@ -1007,7 +1007,7 @@ font-size:14px;
 
   border: 1px solid var(--c-ink);
 
-  color: #fff;
+  color: var(--surface-raised);
 }
 
 
@@ -1148,10 +1148,10 @@ font-size:14px;
   font-size: 14px;
   font-weight: 500;
   font-family: inherit;
-  color: #292929;
+  color: var(--c-ink);
 
-  background: #fffaf2;
-  border: 1px solid #f1c99d;
+  background: var(--surface-raised)af2;
+  border: 1px solid var(--c-gold-light);
   border-radius: 9px;
 
   cursor: pointer;
@@ -1159,16 +1159,16 @@ font-size:14px;
 }
 
 .pagination-btn:hover:not(:disabled) {
-  background: #fce9d7;
-  border-color: #a50e25;
-  color: #a50e25;
+  background: var(--c-ivory-2);
+  border-color: var(--c-danger);
+  color: var(--c-danger);
   transform: translateY(-1px);
 }
 
 .pagination-btn.active {
-  background: #a50e25;
-  border-color: #a50e25;
-  color: #ffffff;
+  background: var(--c-danger);
+  border-color: var(--c-danger);
+  color: var(--surface-raised);
   font-weight: 600;
   box-shadow: 0 2px 5px rgba(165, 14, 37, 0.15);
 }
@@ -1180,7 +1180,7 @@ font-size:14px;
 
 .pagination-info {
   font-size: 13px;
-  color: #777;
+  color: var(--c-muted);
   white-space: nowrap;
 }
 

@@ -6,7 +6,25 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (local commit) — Sprint 1 quality gate + Sprint 2 batch 1
+## (local commit) — Sprint 2 batch 2: shop, PDP and checkout on the design system
+
+**Type:** refactor (design system) · **Scope:** frontend · **Migration:** none
+
+- `ShopCategoryPage.css` (29 raw hex → 0), `Checkout.css` (18 → 0) and
+  `ProductDetailsVideo.css` (3 → 0) now read from the token layer.
+- Greens and reds across checkout were three slightly different shades each
+  (`#1f7a3a`/`#2e7d32`/`#14532d`, `#b42318`/`#b3261e`/`#8a1c13`); they collapse to
+  `--c-success` and `--c-danger`, so the cart and checkout now agree on what
+  "success" and "error" look like.
+- The `designTokens` guard now covers nine stylesheets, so a hard-coded colour
+  cannot creep back into any of the commerce surfaces.
+- No API, payment, routing or business-rule change — colours and tokens only.
+
+**Tests:** guard extended (3 new assertions). Frontend 469 tests / 45 suites.
+
+---
+
+## `7cb8711` — Sprint 1 quality gate + Sprint 2 batch 1
 
 **Type:** fix + refactor · **Scope:** frontend · **Migration:** none
 
