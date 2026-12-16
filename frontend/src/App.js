@@ -15,6 +15,7 @@ import LoginOfferPopup from "./components/LoginOfferPopup/LoginOfferPopup";
 import Disclaimer from "./pages/Disclaimer/Disclaimer";
 import ConsultationPolicy from "./pages/ConsultationPolicy/ConsultationPolicy";
 import Faq from "./pages/Faq/Faq";
+import BusinessDetails from "./pages/BusinessDetails/BusinessDetails";
 import About from "./pages/About/About";
 import AdminLogin from "./pages/Admin/AdminLogin";
 import AdminDashboard from "./pages/Admin/AdminDashboard";
@@ -107,6 +108,7 @@ function App() {
           <Route path="/refund-Policy" element={<RefundPolicy />} />
           <Route path="/Shipping-Policy" element={<ShippingPolicy />} />
           <Route path="/website-disclaimer" element={<Disclaimer />} />
+          <Route path="/business-details" element={<BusinessDetails />} />
           <Route path="/consultation-policy" element={<ConsultationPolicy />} />
           <Route path="/faq" element={<Faq />} />
           Change of picture of customers in existing reviews in Consultation
