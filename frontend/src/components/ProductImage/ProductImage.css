@@ -62,14 +62,25 @@
   letter-spacing: 0.02em;
 }
 
-/* Compact variant for thumbnails, cart rows and small tiles. */
-.product-image--compact .product-image-mark,
-.product-image--compact .product-image-note {
-  display: none;
+/* Compact variant for thumbnails, cart rows and small tiles.
+   It needs its own size: a bare <img> with width:100% inside a cart row grows to
+   whatever the row is wide, which pushed the row apart. */
+.product-image--compact {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  flex: 0 0 auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
 }
 
-.product-image--compact .product-image-slot {
-  font-size: 0.62rem;
+@media (max-width: 767px) {
+  .product-image--compact {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+  }
 }
 
 /* ---------------------------------------------------------- section banners -- */
