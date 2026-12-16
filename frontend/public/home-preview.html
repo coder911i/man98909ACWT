@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homepage preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c-blue-900:#06303D;--c-blue-800:#07485C;--c-blue-700:#086378;--c-blue-600:#0787A0;
+  --c-blue-500:#0891B2;--c-blue-400:#06B6D4;--c-blue-300:#38D3E8;--c-blue-200:#A5E9F5;
+  --c-blue-100:#D6F4FB;--c-blue-50:#F0FBFE;
+  --c-yellow-700:#8A6A05;--c-yellow-600:#B08A0A;--c-yellow-500:#E8B93A;--c-yellow-400:#F5C542;--c-yellow-300:#FFD966;
+  --c-ink:#06303D;--c-muted:#3E7183;
+  --font-display:'Fraunces',Georgia,serif;--font-sans:'Outfit',sans-serif;
+  --glass:rgba(255,255,255,.55);
+  --glass-border:rgba(255,255,255,.85);
+  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(8,145,178,.08), 0 10px 30px rgba(7,72,92,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--c-ink);
+  background:
+    radial-gradient(900px 620px at 8% -8%, rgba(6,182,212,0.55), transparent 58%),
+    radial-gradient(760px 520px at 94% -2%, rgba(232,185,58,0.30), transparent 55%),
+    radial-gradient(900px 700px at 50% 112%, rgba(8,145,178,0.30), transparent 60%),
+    linear-gradient(180deg,#CDEFF9 0%,#E9F9FE 30%,#D8F2FA 68%,#C8EDF7 100%);
+  background-attachment:fixed;min-height:100vh}
+
+.topstrip{background:linear-gradient(135deg,var(--c-blue-900),var(--c-blue-800) 55%,var(--c-blue-700));
+  color:#fff;height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:.78rem}
+.topstrip .mid{letter-spacing:.16em;text-transform:uppercase;font-size:.66rem;color:rgba(255,255,255,.85)}
+.topstrip .lang{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 14px;color:#fff;font-size:.72rem}
+
+.topHeader{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;
+  background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(214,244,251,.55));
+  border-bottom:1px solid rgba(255,255,255,.75);
+  backdrop-filter:blur(22px) saturate(185%);-webkit-backdrop-filter:blur(22px) saturate(185%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 2px 14px rgba(7,72,92,.06)}
+.logoArea{display:flex;align-items:center;gap:13px}
+.ph-logo{width:50px;height:50px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,var(--c-blue-100),var(--c-blue-50),#fff);border:1px dashed rgba(8,145,178,.35)}
+.ph-logo b{color:var(--c-yellow-600);font-size:14px}
+.ph-logo i{font-size:.46rem;font-style:normal;font-weight:700;color:var(--c-blue-600)}
+.companyName h2{font-family:var(--font-display);font-size:19px;font-weight:700;color:var(--c-blue-900)}
+.companyName p{font-size:9.5px;color:var(--c-muted);letter-spacing:.05em;margin-top:2px}
+.topRight{display:flex;align-items:center;gap:12px}
+.searchwrap{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.75);
+  border:1px solid rgba(8,145,178,.22);border-radius:999px;padding:9px 18px;min-width:270px;
+  backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.searchwrap input{border:none;background:transparent;outline:none;font-family:var(--font-sans);font-size:.84rem;color:var(--c-ink);width:100%}
+.iconbtn{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.75);border:1px solid rgba(8,145,178,.22);backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);color:var(--c-blue-700);font-size:15px}
+
+.navbar{height:50px;display:flex;align-items:center;justify-content:center;gap:4px;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(214,244,251,.62));
+  border-top:1px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(8,145,178,.22);
+  backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(8,145,178,.10),0 6px 26px rgba(7,72,92,.10);
+  position:sticky;top:0;z-index:50}
+.navbar a{color:var(--c-blue-800);text-decoration:none;font-size:.9rem;font-weight:500;padding:8px 15px;border-radius:999px}
+.navbar a:hover{background:rgba(255,255,255,.8);color:var(--c-blue-600)}
+.navbar a.active{background:linear-gradient(180deg,#FBE7A4,#E8B93A);color:var(--c-blue-900);font-weight:600;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 4px 14px rgba(232,185,58,.30)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:64px 24px 72px;text-align:center;
+  background:radial-gradient(ellipse 55% 45% at 18% 80%,rgba(46,90,168,.35),transparent 62%),
+             radial-gradient(circle at 50% 46%,rgba(232,185,58,.14),transparent 54%),
+             linear-gradient(168deg,#03060F 0%,#061029 44%,#04091A 100%);color:#fff}
+.hero .eyebrow{color:var(--c-yellow-400);font-weight:700;letter-spacing:.30em;text-transform:uppercase;font-size:.7rem;
+  display:flex;align-items:center;justify-content:center;gap:14px}
+.hero .eyebrow::before,.hero .eyebrow::after{content:'';width:64px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(232,185,58,.85))}
+.hero .eyebrow::after{background:linear-gradient(90deg,rgba(232,185,58,.85),transparent)}
+.hero h1{font-family:var(--font-display);font-size:clamp(2.4rem,7vw,4.6rem);font-weight:500;line-height:1.03;margin:16px 0 16px;
+  background:linear-gradient(180deg,#FFF7DE 0%,#F7D98C 34%,#E8B93A 66%,#B98F16 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 30px rgba(232,185,58,.35))}
+.hero p{max-width:600px;margin:0 auto 28px;color:rgba(255,255,255,.86);font-size:1rem;line-height:1.6}
+.btn-primary{display:inline-block;padding:15px 44px;border-radius:999px;font-weight:700;font-size:1rem;color:#1A1206;text-decoration:none;
+  background:linear-gradient(180deg,#FBE7A4,#E8B93A 46%,#B98F16);border:1px solid rgba(255,244,200,.62);
+  box-shadow:0 0 0 5px rgba(232,185,58,.14),0 14px 44px rgba(232,185,58,.42),inset 0 1px 0 rgba(255,255,255,.75)}
+
+/* sections */
+section.block{padding:56px 32px}
+.head{text-align:center;margin-bottom:34px}
+.head .eyebrow{color:var(--c-yellow-700);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.68rem}
+.head h2{font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:500;color:var(--c-blue-900);margin-top:8px}
+.grid{display:grid;gap:18px;max-width:1120px;margin:0 auto}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;padding:16px;
+  backdrop-filter:blur(18px) saturate(165%);-webkit-backdrop-filter:blur(18px) saturate(165%);box-shadow:var(--glass-shadow)}
+.card h3{font-size:.95rem;font-weight:600;margin:12px 0 4px}
+.card .price{font-family:var(--font-display);font-size:1.05rem;color:var(--c-blue-900);font-weight:600}
+.card p{color:var(--c-muted);font-size:.86rem;line-height:1.5}
+.ph{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:14px;
+  background:radial-gradient(120% 90% at 30% 0%,rgba(255,255,255,.85),rgba(255,255,255,0) 60%),linear-gradient(160deg,var(--c-blue-100),var(--c-blue-50) 55%,#fff);
+  border:1px dashed rgba(8,145,178,.30)}
+.ph b{color:var(--c-yellow-600);font-size:15px}
+.ph i{font-size:.56rem;font-style:normal;font-weight:700;color:var(--c-blue-600);text-transform:uppercase;letter-spacing:.03em}
+.center{text-align:center}
+.why{text-align:center;padding:24px 16px}
+.why .mark{display:block;color:var(--c-yellow-500);font-size:1.1rem;margin-bottom:8px}
+.why h3{font-size:1rem;margin-bottom:6px}
+</style></head>
+<body>
+
+<div class="topstrip">
+  <button class="lang">us English v</button>
+  <span class="mid">Healthy - Vedic - Lifestyle</span>
+  <span style="width:100px"></span>
+</div>
+
+<div class="topHeader">
+  <div class="logoArea">
+    <div class="ph-logo"><b>+</b><i>HEADER</i></div>
+    <div class="companyName"><h2>Astro Logical(TM) Solutions</h2><p>Healthy - Vedic - Lifestyle</p></div>
+  </div>
+  <div class="topRight">
+    <div class="searchwrap"><span style="color:var(--c-blue-600)">o</span><input placeholder="Search Products..."></div>
+    <div class="iconbtn">A</div>
+    <div class="iconbtn">C</div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <a class="active" href="#">Home</a><a href="#">Our Philosophy</a><a href="#">The Shoppe v</a>
+  <a href="#">Consultations Offered</a><a href="#">Blog</a><a href="#">Contact Us</a>
+</nav>
+
+<div class="hero">
+  <p class="eyebrow">Astrological Solutions</p>
+  <h1>Your sky, mapped</h1>
+  <p>Rudraksha, gemstones and Vedic consultations - read through the same nine grahas that have guided this tradition for centuries.</p>
+  <a class="btn-primary" href="#">Enter the store</a>
+</div>
+
+<section class="block">
+  <div class="head"><p class="eyebrow">New arrivals</p><h2>Fresh from the shrine</h2></div>
+  <div class="grid g4">
+    <div class="card"><div class="ph"><b>+</b><i>new-arrival</i></div><h3>5 Mukhi Rudraksha</h3><p class="price">Rs 1,200</p></div>
+    <div class="card"><div class="ph"><b>+</b><i>new-arrival</i></div><h3>Blue Sapphire</h3><p class="price">Rs 8,400</p></div>
+    <div class="card"><div class="ph"><b>+</b><i>new-arrival</i></div><h3>Tulsi Mala</h3><p class="price">Rs 650</p></div>
+    <div class="card"><div class="ph"><b>+</b><i>new-arrival</i></div><h3>Shivling</h3><p class="price">Rs 2,100</p></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="head"><p class="eyebrow">Featured</p><h2>Chosen for you</h2></div>
+  <div class="grid g3">
+    <div class="card"><div class="ph"><b>+</b><i>featured</i></div><h3>Rudraksha Siddha Mala</h3><p class="price">Rs 12,500</p></div>
+    <div class="card"><div class="ph"><b>+</b><i>featured</i></div><h3>Emerald Ring</h3><p class="price">Rs 15,900</p></div>
+    <div class="card"><div class="ph"><b>+</b><i>featured</i></div><h3>Shaligram Shila</h3><p class="price">Rs 5,600</p></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="head"><p class="eyebrow">Why choose us</p><h2>Built on authenticity</h2></div>
+  <div class="grid g4">
+    <div class="card why"><span class="mark">+</span><h3>100% Original</h3><p>Natural Rudraksha and gemstones, as described.</p></div>
+    <div class="card why"><span class="mark">+</span><h3>Lab Certified</h3><p>Certification details on the product page.</p></div>
+    <div class="card why"><span class="mark">+</span><h3>Premium Quality</h3><p>Each piece checked before packing.</p></div>
+    <div class="card why"><span class="mark">+</span><h3>Secure Packaging</h3><p>Packed to survive the journey to you.</p></div>
+  </div>
+</section>
+
+</body></html>
