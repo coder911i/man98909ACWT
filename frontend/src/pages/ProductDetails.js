@@ -52,6 +52,7 @@ import {
   getMyReview,
   createReview,
   updateReview,
+  deleteReview,
 } from "../api/reviewApi";
 import {
   getCouponsForProduct,
@@ -202,6 +203,7 @@ export default function ProductDetails() {
   });
   const [loadingReviews, setLoadingReviews] = useState(false);
   const [myReview, setMyReview] = useState(null);
+  const [deletingReview, setDeletingReview] = useState(false);
   const [editingReview, setEditingReview] = useState(false);
   const [reviewForm, setReviewForm] = useState({ rating: 5, comment: "" });
   const [submittingReview, setSubmittingReview] = useState(false);
@@ -374,6 +376,22 @@ export default function ProductDetails() {
     setReviewForm((prev) => ({ ...prev, [field]: value }));
   };
 
+
+  // The API has had a delete endpoint all along; nothing ever called it, so a
+  // customer could edit a review but never withdraw it.
+  const handleDeleteReview = async () => {
+    if (!myReview) return;
+    setDeletingReview(true);
+    const result = await deleteReview(myReview.id, accessToken);
+    setDeletingReview(false);
+
+    if (result.ok) {
+      setMyReview(null);
+      setEditingReview(false);
+    } else {
+      setReviewFormError(result.message || "Could not delete the review.");
+    }
+  };
   const handleSubmitReview = async (e) => {
     e.preventDefault();
     setReviewFormError("");
@@ -1369,6 +1387,15 @@ export default function ProductDetails() {
                     onClick={() => setEditingReview(true)}
                   >
                     Edit Review
+                  </button>
+
+                  <button
+                    type="button"
+                    className="learn-btn review-delete-btn"
+                    disabled={deletingReview}
+                    onClick={handleDeleteReview}
+                  >
+                    {deletingReview ? "Deleting..." : "Delete Review"}
                   </button>
                 </div>
               ) : (
