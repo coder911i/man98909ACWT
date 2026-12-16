@@ -78,12 +78,12 @@
       var(--c-navy-2),
       var(--c-gold),
       var(--c-navy-2));
-  background-size: 250%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  /* background-position animation hataya - gradient text pe wo har frame repaint
+     karta hai. Ab sirf entry fade aur halka float. */
   animation:
     astroFadeZoom 1.2s ease forwards,
-    astroGradient 6s linear infinite,
     astroFloat 3s ease-in-out infinite;
 
   text-shadow: 0 5px 15px rgba(232, 185, 58, .25);
@@ -147,15 +147,7 @@
   }
 }
 
-@keyframes astroGradient {
-  0% {
-    background-position: 0%;
-  }
 
-  100% {
-    background-position: 250%;
-  }
-}
 
 @keyframes astroFloat {
   0% {
