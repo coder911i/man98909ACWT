@@ -402,6 +402,113 @@ export const makeSunRaysTexture = (THREE, { size = 512, rays = 64, low = false }
   return texture;
 };
 
+/**
+ * Rudraksha bead surface.
+ *
+ * A rudraksha is not a smooth sphere: it is a dried seed with deep grooves running
+ * pole to pole. Drawing the grooves as vertical channels with rough woody grain
+ * between them is what makes it read as a bead rather than a brown ball.
+ */
+export const makeRudrakshaTexture = (THREE, { size = 512, low = false } = {}) => {
+  const made = createCanvas(size);
+  if (!made) return null;
+
+  const { canvas, ctx } = made;
+  const random = makeRandom(0x7a3d);
+
+  const base = ctx.createLinearGradient(0, 0, 0, size);
+  base.addColorStop(0, "#3B2414");
+  base.addColorStop(0.5, "#6B4423");
+  base.addColorStop(1, "#3B2414");
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, size, size);
+
+  // The mukhi grooves: vertical channels, unevenly spaced.
+  const grooves = 5;
+  for (let g = 0; g < grooves; g += 1) {
+    const x = ((g + 0.5) / grooves) * size + (random() - 0.5) * (size * 0.03);
+    const w = size * (0.035 + random() * 0.02);
+
+    const groove = ctx.createLinearGradient(x - w, 0, x + w, 0);
+    groove.addColorStop(0, "rgba(20, 12, 6, 0)");
+    groove.addColorStop(0.5, "rgba(20, 12, 6, 0.85)");
+    groove.addColorStop(1, "rgba(20, 12, 6, 0)");
+    ctx.fillStyle = groove;
+    ctx.fillRect(x - w, 0, w * 2, size);
+  }
+
+  // Grain: fine speckle so the surface is not flat.
+  const grain = low ? 900 : 2600;
+  for (let i = 0; i < grain; i += 1) {
+    const x = random() * size;
+    const y = random() * size;
+    const r = 0.6 + random() * 2.2;
+    ctx.fillStyle = random() > 0.45
+      ? `rgba(28, 16, 8, ${0.12 + random() * 0.25})`
+      : `rgba(150, 108, 62, ${0.08 + random() * 0.18})`;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+};
+
+/**
+ * A soft nebula wash for the backdrop.
+ *
+ * Real nebulae are not one-colour blobs: layered clouds of cold blue and warm
+ * violet sit next to each other. Several offset radial gradients at low alpha give
+ * that without a single expensive read.
+ */
+export const makeNebulaTexture = (THREE, { size = 512 } = {}) => {
+  const made = createCanvas(size);
+  if (!made) return null;
+
+  const { canvas, ctx } = made;
+  const random = makeRandom(0x9eb1);
+
+  const tints = [
+    "rgba(58, 92, 190, 0.30)",
+    "rgba(120, 84, 180, 0.24)",
+    "rgba(40, 140, 170, 0.22)",
+    "rgba(90, 70, 160, 0.20)"
+  ];
+
+  // Keep the clouds inside the middle of the canvas: a sprite has a square edge,
+  // and paint that reaches the border draws a visible seam across the sky.
+  const margin = size * 0.26;
+  for (let i = 0; i < 26; i += 1) {
+    const x = margin + random() * (size - margin * 2);
+    const y = margin + random() * (size - margin * 2);
+    const r = size * (0.08 + random() * 0.16);
+
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, tints[i % tints.length]);
+    g.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Radial vignette so the sprite has no edge at all.
+  ctx.globalCompositeOperation = "destination-in";
+  const mask = ctx.createRadialGradient(size / 2, size / 2, size * 0.10, size / 2, size / 2, size * 0.5);
+  mask.addColorStop(0, "rgba(0, 0, 0, 1)");
+  mask.addColorStop(0.62, "rgba(0, 0, 0, 0.55)");
+  mask.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = mask;
+  ctx.fillRect(0, 0, size, size);
+  ctx.globalCompositeOperation = "source-over";
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+};
+
 
 /**
  * A round dot for point clouds.

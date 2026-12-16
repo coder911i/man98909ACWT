@@ -7,6 +7,8 @@ import {
   makeRingTexture,
   makeSunRaysTexture,
   makeStarTexture,
+  makeRudrakshaTexture,
+  makeNebulaTexture,
   makeSunTexture
 } from "./planetTextures";
 
@@ -30,7 +32,10 @@ const PLANETS = [
   // The outer three are the brand's own note: cut gems riding among the planets.
   { name: "Emerald", texture: "emerald", radius: 0.227, distance: 6.42, speed: 0.055, tilt: 0.3, gem: true },
   { name: "Ruby", texture: "ruby", radius: 0.186, distance: 6.95, speed: 0.045, tilt: -0.4, gem: true },
-  { name: "Amethyst", texture: "amethyst", radius: 0.194, distance: 7.45, speed: 0.038, tilt: 0.2, gem: true }
+  { name: "Amethyst", texture: "amethyst", radius: 0.194, distance: 7.45, speed: 0.038, tilt: 0.2, gem: true },
+  // The brand sells rudraksha, so the bead rides among the grahas rather than
+  // sitting off to one side as decoration.
+  { name: "Rudraksha", texture: "rudraksha", radius: 0.255, distance: 5.55, speed: 0.074, tilt: 0.28, bead: true }
 ];
 
 /**
@@ -294,16 +299,9 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
   // ------------------------------------------------------------------ nebula
   // Two wide, faint clouds behind the system. They are the difference between
   // "black background" and "deep space".
-  const nebulaTexture = track(
-    makeGlowTexture(THREE, {
-      size: 256,
-      stops: [
-        [0, "rgba(96, 128, 220, 0.30)"],
-        [0.45, "rgba(70, 92, 168, 0.14)"],
-        [1, "rgba(40, 56, 110, 0)"]
-      ]
-    })
-  );
+  // Layered colour clouds: a single-colour glow reads as a smudge, several
+  // offset tints read as a nebula.
+  const nebulaTexture = track(makeNebulaTexture(THREE, { size: isLow ? 256 : 512 }));
 
   const nebulaMaterial = nebulaTexture
     ? new THREE.SpriteMaterial({
