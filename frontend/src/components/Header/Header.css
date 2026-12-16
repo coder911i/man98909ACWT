@@ -850,16 +850,27 @@ display:none;
 
 }
 .mobile-link {
-   color: black;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    text-decoration: none;
-    padding: 16px 20px;
-    font-size: 16px;
-    font-weight: 500;
-   border-bottom: 1px solid var(--c-line-soft);
-    cursor: pointer;
+  /* Was hardcoded black, which ignored the palette and failed on any dark
+     surface the drawer might sit over. */
+  color: var(--c-blue-900);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-decoration: none;
+  /* 16px padding each side plus a 16px font gives a 48px+ row: comfortable
+     under a thumb. */
+  padding: 16px 20px;
+  font-size: 16px;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(8, 145, 178, 0.14);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.mobile-link:active {
+  background: rgba(8, 145, 178, 0.08);
+  color: var(--c-blue-600);
 }
 .searchBox{
 
