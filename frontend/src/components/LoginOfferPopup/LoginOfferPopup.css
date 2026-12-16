@@ -6,7 +6,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: rgba(7, 26, 47, 0.6);
+  background: rgba(6, 16, 41, 0.6);
   animation: lo-fade 0.25s ease;
 }
 

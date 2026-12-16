@@ -54,7 +54,7 @@
   font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
-  box-shadow: 0 4px 14px rgba(7, 26, 47, 0.2);
+  box-shadow: 0 4px 14px rgba(6, 16, 41, 0.2);
   /* appears briefly after load, then tucks away; shows again on hover */
   opacity: 0;
   transform: translateX(10px);

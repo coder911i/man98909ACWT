@@ -1244,7 +1244,7 @@
   width: 250px;
   height: 250px;
   border-radius: 50%;
-  background: rgba(201, 162, 39, .08);
+  background: rgba(232, 185, 58, .08);
   top: -120px;
   right: -80px;
 }
@@ -1293,7 +1293,7 @@
   overflow: hidden;
   position: relative;
   transition: .35s;
-  box-shadow: 0 10px 25px rgba(201, 162, 39, .3);
+  box-shadow: 0 10px 25px rgba(232, 185, 58, .3);
 }
 
 .about-consult-btn::before {
@@ -2126,7 +2126,7 @@ width: 38px;
 
 .pwStoryBtn:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(201, 162, 39, 0.22);
+  box-shadow: 0 10px 25px rgba(232, 185, 58, 0.22);
 }
 
 /* ==========================================
@@ -2900,16 +2900,16 @@ width: 38px;
   padding: 24px 28px;
   background: #ffffff;
   border-radius: 12px;
-  box-shadow: 0 8px 25px rgba(7, 26, 47, 0.06);
+  box-shadow: 0 8px 25px rgba(6, 16, 41, 0.06);
   transition: all 0.3s ease;
 }
 
 .difference-content-block:hover {
   transform: translateY(-3px);
 
-  border-color: rgba(201, 162, 39, 0.45);
+  border-color: rgba(232, 185, 58, 0.45);
 
-  box-shadow: 0 12px 30px rgba(7, 26, 47, 0.1);
+  box-shadow: 0 12px 30px rgba(6, 16, 41, 0.1);
 }
 
 .difference-content-block h3 {

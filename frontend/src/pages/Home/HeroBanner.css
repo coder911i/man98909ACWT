@@ -13,7 +13,7 @@
   background:
     radial-gradient(ellipse 55% 45% at 18% 80%, rgba(46, 90, 168, 0.34) 0%, rgba(58, 88, 150, 0) 60%),
     radial-gradient(ellipse 50% 40% at 82% 20%, rgba(120, 84, 170, 0.26) 0%, rgba(120, 82, 160, 0) 62%),
-    radial-gradient(circle at 50% 45%, rgba(232, 185, 58, 0.14) 0%, rgba(201, 162, 39, 0) 52%),
+    radial-gradient(circle at 50% 45%, rgba(232, 185, 58, 0.14) 0%, rgba(232, 185, 58, 0) 52%),
     linear-gradient(168deg, #03060F 0%, #061029 44%, #04091A 100%);
 }
 
@@ -59,7 +59,7 @@
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 16px rgba(201, 162, 39, 0.3));
+  filter: drop-shadow(0 2px 16px rgba(232, 185, 58, 0.3));
 }
 
 .hero-banner-text {
@@ -95,12 +95,12 @@
   background: linear-gradient(180deg, #FBE7A4 0%, #E8B93A 52%, #B98F16 100%);
   color: #1a1206;
   box-shadow:
-    0 0 0 4px rgba(201, 162, 39, 0.14),
-    0 10px 30px rgba(201, 162, 39, 0.3);
+    0 0 0 4px rgba(232, 185, 58, 0.14),
+    0 10px 30px rgba(232, 185, 58, 0.3);
 }
 
 .hero-banner-cta--ghost {
-  border: 1px solid rgba(201, 162, 39, 0.6);
+  border: 1px solid rgba(232, 185, 58, 0.6);
   color: var(--c-gold-light);
   background: transparent;
 }
@@ -110,7 +110,7 @@
 }
 
 .hero-banner-cta--ghost:hover {
-  background: rgba(201, 162, 39, 0.1);
+  background: rgba(232, 185, 58, 0.1);
 }
 
 @media (max-width: 480px) {

@@ -34,7 +34,7 @@
     gap: 26px;
     position: relative;
     z-index: 5;
-    border-bottom: 1px solid rgba(201, 162, 39,.5);
+    border-bottom: 1px solid rgba(232, 185, 58,.5);
 }
 
 .astroFooterLogo {
@@ -220,8 +220,8 @@
         var(--c-gold-light) 100%
     );
     background-size: 400% 400%;
-    border-top: 1px solid rgba(201, 162, 39,.5);
-    border-bottom: 1px solid rgba(201, 162, 39,.5);
+    border-top: 1px solid rgba(232, 185, 58,.5);
+    border-bottom: 1px solid rgba(232, 185, 58,.5);
     padding: 30px 7%;
     position: relative;
     overflow: hidden;
@@ -360,8 +360,8 @@
 .astroFooterTop {
     background: linear-gradient(135deg, var(--c-navy) 0%, var(--c-navy-2) 45%, var(--c-aqua) 70%, var(--c-gold-light) 100%);
     background-size: 400% 400%;
-    border-top: 1px solid rgba(201, 162, 39, .5);
-    border-bottom: 1px solid rgba(201, 162, 39, .5);
+    border-top: 1px solid rgba(232, 185, 58, .5);
+    border-bottom: 1px solid rgba(232, 185, 58, .5);
     padding: 27px 3%;
     position: relative;
     overflow: hidden;
@@ -700,7 +700,7 @@
     .astroFooterContainer {
         display: block;
         width: 100%;margin-left: 1%;
-        border-bottom: 1px solid rgba(201, 162, 39, .5);
+        border-bottom: 1px solid rgba(232, 185, 58, .5);
     }
 
     .astroFooterCol:first-child {

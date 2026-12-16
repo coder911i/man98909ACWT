@@ -4,9 +4,9 @@
 
 .astro-loader {
   --gold: var(--c-gold);
-  --gold-soft: rgba(201, 162, 39, 0.35);
+  --gold-soft: rgba(232, 185, 58, 0.35);
   --teal: var(--c-aqua);
-  --teal-soft: rgba(0, 127, 158, 0.22);
+  --teal-soft: rgba(30, 90, 168, 0.22);
 
   display: flex;
   flex-direction: column;
@@ -75,7 +75,7 @@
   inset: 40%;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, var(--c-gold-light), var(--gold) 70%);
-  box-shadow: 0 0 12px 2px rgba(201, 162, 39, 0.55);
+  box-shadow: 0 0 12px 2px rgba(232, 185, 58, 0.55);
   animation: astroCorePulse 1.6s ease-in-out infinite alternate;
 }
 

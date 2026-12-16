@@ -152,9 +152,9 @@
   --border-subtle: var(--border-width) solid var(--c-line-soft);
   --border-strong: var(--border-width) solid var(--c-line);
 
-  --shadow-sm: 0 1px 2px rgba(7, 26, 47, 0.06);
-  --shadow-md: 0 4px 16px rgba(7, 26, 47, 0.08);
-  --shadow-lg: 0 12px 32px rgba(7, 26, 47, 0.12);
+  --shadow-sm: 0 1px 2px rgba(6, 16, 41, 0.06);
+  --shadow-md: 0 4px 16px rgba(6, 16, 41, 0.08);
+  --shadow-lg: 0 12px 32px rgba(6, 16, 41, 0.12);
 
   /* ---- Focus ------------------------------------------------------
      Visible on every surface: a gold ring plus a navy offset reads on
@@ -242,7 +242,7 @@ input,
 textarea,
 label {
   touch-action: manipulation;
-  -webkit-tap-highlight-color: rgba(201, 162, 39, 0.25);
+  -webkit-tap-highlight-color: rgba(232, 185, 58, 0.25);
 }
 
 @media (max-width: 768px) {

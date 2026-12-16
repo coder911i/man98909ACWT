@@ -87,7 +87,7 @@ background:  var(--c-navy) 0%;
     astroGradient 6s linear infinite,
     astroFloat 3s ease-in-out infinite;
 
-  text-shadow: 0 5px 15px rgba(201, 162, 39, .25);
+  text-shadow: 0 5px 15px rgba(232, 185, 58, .25);
 }
 
 /* Animated Underline */

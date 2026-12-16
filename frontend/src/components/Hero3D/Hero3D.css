@@ -18,8 +18,8 @@
    depth cues, so a device without WebGL sees a designed hero, not an empty box. */
 .hero-3d--poster {
   background:
-    radial-gradient(circle at 50% 42%, rgba(201, 162, 39, 0.22) 0%, rgba(201, 162, 39, 0) 46%),
-    radial-gradient(circle at 18% 78%, rgba(243, 235, 221, 0.12) 0%, rgba(243, 235, 221, 0) 40%),
+    radial-gradient(circle at 50% 42%, rgba(232, 185, 58, 0.22) 0%, rgba(232, 185, 58, 0) 46%),
+    radial-gradient(circle at 18% 78%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 40%),
     linear-gradient(160deg, var(--c-navy) 0%, var(--c-navy-2) 55%, var(--c-navy) 100%);
 }
 
@@ -32,10 +32,10 @@
   height: min(52vw, 460px);
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 1px solid rgba(201, 162, 39, 0.45);
+  border: 1px solid rgba(232, 185, 58, 0.45);
   box-shadow:
-    0 0 0 1px rgba(243, 235, 221, 0.06) inset,
-    0 0 80px rgba(201, 162, 39, 0.18);
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 0 80px rgba(232, 185, 58, 0.18);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -72,7 +72,7 @@
   display: inline-block;
   margin-bottom: 14px;
   padding: 4px var(--radius-lg);
-  border: 1px solid rgba(201, 162, 39, 0.55);
+  border: 1px solid rgba(232, 185, 58, 0.55);
   border-radius: var(--radius-pill);
   font-size: 0.72rem;
   letter-spacing: 0.14em;
@@ -92,7 +92,7 @@
   max-width: 540px;
   font-size: clamp(0.95rem, 1.6vw, 1.05rem);
   line-height: 1.6;
-  color: rgba(243, 235, 221, 0.82);
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .hero-banner-actions {
@@ -126,7 +126,7 @@
 }
 
 .hero-banner-cta--ghost {
-  border: 1px solid rgba(243, 235, 221, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   color: var(--c-ivory-2);
 }
 
