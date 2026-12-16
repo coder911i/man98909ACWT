@@ -44,7 +44,11 @@ app.use(
   })
 );
 
-app.use(express.json());
+// The raw bytes are kept alongside the parsed body because the WhatsApp webhook
+// signature is an HMAC of the exact payload Meta sent. Re-serialising the parsed
+// object would change key order and whitespace, and the signature would never
+// match.
+app.use(express.json({ verify: (req, res, buf) => { req.rawBody = buf; } }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 

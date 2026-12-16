@@ -60,6 +60,7 @@ router.use('/vaidik-vidhya', vaidikVidhyaRoutes);
 router.use('/product-on-demand', productOnDemandRoutes);
 router.use('/admin/kpi', require('./kpi.routes'));
 router.use('/admin/backup', require('./backup.routes'));
+router.use('/whatsapp', require('./whatsapp.routes'));
 router.use('/consultations', consultationRoutes);
 router.use('/announcements', announcementRoutes);
 router.use('/settings', settingsRoutes);

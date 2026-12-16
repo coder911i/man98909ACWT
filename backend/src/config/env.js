@@ -116,6 +116,11 @@ module.exports = {
   WHATSAPP_TEMPLATE_ORDER_CONFIRMED: process.env.WHATSAPP_TEMPLATE_ORDER_CONFIRMED,
   WHATSAPP_TEMPLATE_COD_CONFIRM: process.env.WHATSAPP_TEMPLATE_COD_CONFIRM,
   WHATSAPP_TEMPLATE_ORDER_STATUS: process.env.WHATSAPP_TEMPLATE_ORDER_STATUS,
+  // PRD H9.5 / B1 - the inbound webhook. The verify token is what Meta echoes
+  // back when the URL is first saved; the app secret is what signs every later
+  // delivery, so an unsigned POST is not from Meta.
+  WHATSAPP_VERIFY_TOKEN: process.env.WHATSAPP_VERIFY_TOKEN,
+  WHATSAPP_APP_SECRET: process.env.WHATSAPP_APP_SECRET,
 
   // Order status emails (SMTP)
   SMTP_HOST: process.env.SMTP_HOST,
