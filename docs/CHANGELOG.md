@@ -6,7 +6,28 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — Resume an abandoned payment
+## (this commit) — Delivery estimate on the product page (feature 11)
+
+**Type:** feature · **Scope:** frontend · **Migration:** none
+
+The product page had no delivery estimate — a buyer could not tell when anything
+would arrive without starting checkout.
+
+- `DeliveryEstimate`: enter a PIN, get the real window from
+  `GET /settings/pincode/:pin`, which already knows the courier rules and the
+  dispatch window.
+- **No dates are computed in the browser.** A "3–5 days" guess would disagree with
+  what checkout promises, so the widget only renders what the server returns.
+- Non-serviceable PINs show the server's own reason; a failed check says so instead
+  of leaving the buyer thinking it worked.
+- The field keeps digits only, and a short PIN is rejected before the request.
+
+**Tests:** 5 new. Frontend 555 tests / 61 suites; backend 738 / 51 (verified in
+three batches).
+
+---
+
+## `863e0ea` — Resume an abandoned payment
 
 **Type:** feature · **Scope:** backend + frontend · **Migration:** none
 

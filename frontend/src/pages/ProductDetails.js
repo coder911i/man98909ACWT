@@ -43,6 +43,7 @@ import "./ProductDetailsVideo.css";
 import { Helmet } from "react-helmet-async";
 import { ProductStructuredData } from "../seo/JsonLd";
 import Product3D from "../components/Product3D/Product3D";
+import DeliveryEstimate from "../components/DeliveryEstimate/DeliveryEstimate";
 import { availableStock, isPurchasable } from "../utils/availability";
 import { useThreeQuality } from "../three/useThreeScene";
 import { QUALITY } from "../three/capabilities";
@@ -1169,6 +1170,8 @@ export default function ProductDetails() {
                 >
                   ADD TO CART
                 </button>
+
+                <DeliveryEstimate />
                 <button
                   type="button"
                   className="premium-buy-btn"
