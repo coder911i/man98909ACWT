@@ -6,7 +6,49 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (local commit) — Policy & GST audit
+## (local commit) — Returns and refunds: backend
+
+**Type:** feature (PRD section 08/09) · **Scope:** backend + database
+**Migration:** `20261216180000_add_return_requests` — **created, not executed**
+
+Rules come from the published refund policy, not the PRD (see
+`docs/WEBSITE_POLICY_AUDIT.md`): **7-day window**, **5–7 / 10–12 working days**,
+free pre-dispatch cancellation, refund to the original method.
+
+- `ReturnRequest` model + `Order.deliveredAt`. The window is measured from
+  `deliveredAt`, not `updatedAt`, which changes on any edit. The migration
+  backfills `deliveredAt` from the delivered tracking entry where one exists.
+- `return.service.js`: eligibility with a stated reason for every refusal — never
+  delivered, cancelled (belongs to the cancellation flow), outside the window
+  (says how many days late), and **no delivery date recorded** (refuses rather
+  than guesses a date that could wrongly accept or reject a claim).
+- `POST /returns` (customer, own orders only, duplicate-open-request → 409),
+  `GET /returns/my`, `GET /returns` (admin), `PATCH /returns/:id` (admin).
+- Approval restores stock through the **same audited transaction** as the admin
+  inventory screen — one transaction, audit row inside it — then flags
+  `order.refundRequired`.
+- **Refunds stay manual.** The repository has no PayU refund API; the existing
+  cancellation flow uses the same `refundRequired` flag. Marking an order
+  "refunded" without money moving would be a false record, so that state is only
+  reachable when an admin says so explicitly.
+- Transitions are an explicit map: an impossible move returns 409 instead of a
+  silent no-op.
+
+### Invoice compliance gap, now configurable
+`invoice.service.js` printed "TAX INVOICE" with no seller GSTIN and no registered
+address. The registered office is now taken from the site's own published Terms
+and Contact pages; the GSTIN and legal entity name come from
+`INVOICE_SELLER_GSTIN` / `INVOICE_SELLER_LEGAL_NAME` (names documented in
+`.env.example`, no values). **When unset, the line is omitted — no placeholder is
+ever drawn.**
+
+**Tests:** 16 new (eligibility boundaries, duplicate, ownership, invalid
+transitions, stock restore, refund flag). Backend 666 tests / 39 suites;
+frontend 484 / 47.
+
+---
+
+## `702ac3e` — Policy & GST audit
 
 **Type:** documentation (read-only investigation) · **Scope:** docs · **Migration:** none
 

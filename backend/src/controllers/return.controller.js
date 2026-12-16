@@ -1,0 +1,155 @@
+const { Order, ReturnRequest } = require('../models');
+const { successResponse, errorResponse } = require('../utils/response');
+const {
+  RETURN_WINDOW_DAYS,
+  checkEligibility,
+  hasOpenRequest,
+  restockOrderItems
+} = require('../services/return.service');
+
+// Only these transitions are allowed. Anything else is a rejected request, not a
+// silent no-op.
+const ALLOWED = {
+  requested: ['approved', 'rejected'],
+  approved: ['restocked', 'refunded'],
+  rejected: [],
+  restocked: ['refunded'],
+  refunded: []
+};
+
+const canTransition = (from, to) => Boolean(ALLOWED[from] && ALLOWED[from].includes(to));
+
+/** POST /returns — a customer asks to return a delivered order. */
+const createReturn = async (req, res, next) => {
+  try {
+    const orderId = req.body && req.body.orderId;
+    const reason = String((req.body && req.body.reason) || '').trim();
+
+    if (!orderId) return errorResponse(res, 'orderId is required', 400);
+    if (reason.length < 10) return errorResponse(res, 'Please describe the reason (at least 10 characters)', 400);
+    if (reason.length > 500) return errorResponse(res, 'Reason must be 500 characters or fewer', 400);
+
+    const order = await Order.findUnique({ where: { id: orderId } });
+    if (!order) return errorResponse(res, 'Order not found', 404);
+
+    // A customer may only return their own order.
+    if (order.userId !== req.user.id) return errorResponse(res, 'Order not found', 404);
+
+    const eligibility = checkEligibility(order);
+    if (!eligibility.eligible) return errorResponse(res, eligibility.reason, 400);
+
+    if (await hasOpenRequest(order.id)) {
+      return errorResponse(res, 'A return request is already open for this order', 409);
+    }
+
+    const request = await ReturnRequest.create({
+      data: { orderId: order.id, userId: req.user.id, reason, status: 'requested' }
+    });
+
+    return successResponse(res, 'Return request submitted', { request }, 201);
+  } catch (error) {
+    return next(error);
+  }
+};
+
+/** GET /returns/my — the customer's own requests. */
+const listMyReturns = async (req, res, next) => {
+  try {
+    const requests = await ReturnRequest.findMany({
+      where: { userId: req.user.id },
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }]
+    });
+    return successResponse(res, 'Return requests retrieved', { requests });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+/** GET /returns — admin queue. */
+const listReturns = async (req, res, next) => {
+  try {
+    const where = {};
+    if (req.query.status) where.status = String(req.query.status);
+
+    const requests = await ReturnRequest.findMany({
+      where,
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      take: Math.min(Math.max(parseInt(req.query.limit, 10) || 100, 1), 200)
+    });
+
+    return successResponse(res, 'Return requests retrieved', { requests });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+/**
+ * PATCH /returns/:id — admin approves or rejects.
+ *
+ * Approval restores stock through the audited inventory transaction and flags the
+ * order as needing a refund. The refund itself stays manual: the repository has
+ * no PayU refund API, and the existing cancellation flow works the same way
+ * (`order.refundRequired`). Marking it "refunded" without money moving would be a
+ * lie, so that state is only reachable when an admin says so explicitly.
+ */
+const decideReturn = async (req, res, next) => {
+  try {
+    const status = String((req.body && req.body.status) || '');
+    const note = String((req.body && req.body.note) || '').trim().slice(0, 500);
+
+    const request = await ReturnRequest.findUnique({ where: { id: req.params.id } });
+    if (!request) return errorResponse(res, 'Return request not found', 404);
+
+    if (!canTransition(request.status, status)) {
+      return errorResponse(res, `Cannot move a return from "${request.status}" to "${status}"`, 409);
+    }
+
+    if (status === 'approved') {
+      const order = await Order.findUnique({ where: { id: request.orderId } });
+      if (!order) return errorResponse(res, 'Order not found', 404);
+
+      const restock = await restockOrderItems(order, req.user, req);
+      const updated = await ReturnRequest.update({
+        where: { id: request.id },
+        data: {
+          status: 'restocked',
+          decidedBy: req.user.id,
+          decidedAt: new Date(),
+          decisionNote: note || null,
+          restockedAt: new Date()
+        }
+      });
+
+      // Money still has to go back to the buyer; that is the existing manual path.
+      await Order.update({ where: { id: order.id }, data: { refundRequired: true } });
+
+      return successResponse(res, 'Return approved, stock restored and refund flagged', {
+        request: updated,
+        restock
+      });
+    }
+
+    const updated = await ReturnRequest.update({
+      where: { id: request.id },
+      data: {
+        status,
+        decidedBy: req.user.id,
+        decidedAt: new Date(),
+        decisionNote: note || null
+      }
+    });
+
+    return successResponse(res, 'Return request updated', { request: updated });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+module.exports = {
+  createReturn,
+  listMyReturns,
+  listReturns,
+  decideReturn,
+  RETURN_WINDOW_DAYS,
+  canTransition
+};

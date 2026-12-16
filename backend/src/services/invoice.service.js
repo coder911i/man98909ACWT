@@ -9,7 +9,20 @@ const BRAND = {
   name: 'Astrological Solutions',
   tagline: 'Rudraksha · Gemstones · Consultations',
   email: 'support@astrologicalsolutions.in',
-  website: 'astrologicalsolutions.in'
+  website: 'astrologicalsolutions.in',
+
+  // Seller details a GST invoice legally needs, supplied by configuration.
+  //
+  // The registered office below is the one published on the site's own Terms and
+  // Contact pages. The GSTIN and the legal entity name exist nowhere in this
+  // repository (docs/WEBSITE_POLICY_AUDIT.md), and a GSTIN cannot be derived —
+  // so they stay empty and simply do not print. No placeholder is drawn: an
+  // invoice that says "GSTIN: XXXX" is worse than one that omits the line.
+  legalName: process.env.INVOICE_SELLER_LEGAL_NAME || '',
+  registeredAddress:
+    process.env.INVOICE_SELLER_ADDRESS ||
+    'Shiva Aangan, Bachan Singh Colony, Lane No 9, Muzaffarnagar, Uttar Pradesh 251001',
+  gstin: process.env.INVOICE_SELLER_GSTIN || ''
 };
 
 const money = (value) =>
@@ -43,6 +56,12 @@ const addressLines = (address) => {
 const drawHeader = (doc, order) => {
   doc.font('Helvetica-Bold').fontSize(18).fillColor('#1f3864').text(BRAND.name, PAGE.margin, PAGE.margin);
   doc.font('Helvetica').fontSize(9).fillColor('#595959').text(BRAND.tagline, { continued: false });
+
+  // Only what is actually verified gets printed.
+  if (BRAND.legalName) doc.text(BRAND.legalName);
+  if (BRAND.registeredAddress) doc.text(BRAND.registeredAddress, { width: CONTENT_WIDTH - 200 });
+  if (BRAND.gstin) doc.text(`GSTIN: ${BRAND.gstin}`);
+
   doc.text(BRAND.email);
   doc.text(BRAND.website);
 

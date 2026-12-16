@@ -39,5 +39,6 @@ module.exports = {
   ProductFaq: prisma.productFaq,
   NewsletterSubscriber: prisma.newsletterSubscriber,
   WishlistItem: prisma.wishlistItem,
-  AuditLog: prisma.auditLog
+  AuditLog: prisma.auditLog,
+  ReturnRequest: prisma.returnRequest
 };

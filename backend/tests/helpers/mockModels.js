@@ -274,6 +274,7 @@ module.exports = {
   NewsletterSubscriber,
   Coupon,
   AuditLog: genericDelegate(),
+  ReturnRequest: genericDelegate(),
   WishlistItem,
   Category: genericDelegate(),
   Subcategory: genericDelegate(),
