@@ -5027,7 +5027,7 @@
   border-radius: 8px;
   padding: 8px 12px;
   font-size: 12px;
- color: #2e7d32;
+ color: var(--c-success);
 }
 
 .coupon-applied-row button {

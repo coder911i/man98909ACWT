@@ -23,7 +23,7 @@
 }
 
 .confirmation-icon.success {
- color: #2e7d32;
+ color: var(--c-success);
 }
 
 .confirmation-icon.failed {

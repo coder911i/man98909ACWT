@@ -135,7 +135,7 @@
 .rc-form input,
 .rc-form select {
   padding: 11px 12px;
- border: 1px solid #cfc7ad;
+ border: 1px solid var(--c-line);
   border-radius: 8px;
   font: inherit;
  background: #fff;
@@ -177,7 +177,7 @@
   padding: 12px 14px;
   border-radius: 8px;
  background: rgba(163, 21, 21, 0.08);
- color: #8a1c13;
+ color: var(--c-danger);
  border: 1px solid #f3b8b2;
   font-size: 14px;
 }
@@ -430,8 +430,8 @@
 }
 .rc-note.is-warn {
  border-color: #e0a100;
- background: #fff6e0;
- color: #6b4a00;
+ background: var(--c-yellow-200);
+ color: var(--c-yellow-700);
 }
 .rc-linkbtn {
  border: 0;

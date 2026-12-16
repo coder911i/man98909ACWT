@@ -179,7 +179,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 .cn-result h1 { font-family: var(--font-display), serif; font-size: 32px; margin: 8px 0;color: var(--c-ink); }
 .cn-result p {color: var(--c-ink-soft); line-height: 1.7; }
 .cn-result-icon { font-size: 64px; }
-.cn-result-icon.is-ok {color: #2e7d32; }
+.cn-result-icon.is-ok {color: var(--c-success); }
 .cn-result-icon.is-bad {color: var(--c-danger); }
 
 /* ----- tablet / desktop ----- */

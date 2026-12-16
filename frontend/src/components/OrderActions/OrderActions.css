@@ -4,7 +4,7 @@
 .oa-row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: 14px;color: var(--c-ink-soft); }
 .oa-row em { font-style: normal;color: var(--c-muted); }
 .oa-sep {border-top: 1px solid var(--c-line-soft); margin-top: 6px; padding-top: 8px; }
-.oa-discount span:last-child {color: #2e7d32; font-weight: 700; }
+.oa-discount span:last-child {color: var(--c-success); font-weight: 700; }
 .oa-total {border-top: 2px solid var(--c-ink); margin-top: 6px; padding-top: 8px; font-weight: 800;color: var(--c-ink); font-size: 16px; }
 .oa-delivery p { margin: 0 0 4px; font-size: 14px; line-height: 1.6;color: var(--c-ink-soft); }
 .oa-pref {color: var(--c-gold-ink); }
@@ -26,7 +26,7 @@
 .oa-form { display: flex; flex-direction: column; gap: 12px; }
 .oa-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600;color: var(--c-ink); }
 .oa-field input, .oa-field select { width: 100%; box-sizing: border-box; min-height: 46px; padding: 8px 12px;border: 1.5px solid var(--c-line); border-radius: 10px;background: #fff;color: var(--c-ink); font-family: inherit; font-size: 16px; }
-.oa-pin-ok {color: #2e7d32; font-weight: 500; }
+.oa-pin-ok {color: var(--c-success); font-weight: 500; }
 .oa-error { margin: 0;color: var(--c-danger); font-size: 13px; }
 .oa-dates { display: flex; flex-wrap: wrap; gap: 8px; }
 .oa-date { min-height: 44px; padding: 0 14px; border-radius: 999px;border: 2px solid var(--c-line);background: #fff;color: var(--c-ink); font-family: inherit; font-weight: 600; font-size: 14px; cursor: pointer; }
@@ -43,4 +43,4 @@
 .oa-balance { font-weight: 800;color: var(--c-ink); }
 
 .oa-confirmed {color: #1f7a3a; font-weight: 600; }
-.oa-awaiting {color: #6b4a00; font-weight: 600; }
+.oa-awaiting {color: var(--c-yellow-700); font-weight: 600; }
