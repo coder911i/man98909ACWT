@@ -284,6 +284,16 @@ model Product {
   name             String               @db.VarChar(200)
   slug             String               @unique @db.VarChar(200)
   description      String?              @db.Text
+
+  // PRD H6.14 - per-product SEO. The site generates a title and description from
+  // the product itself, which is fine until an admin knows the phrase people
+  // actually search for. These let that be set without a deploy.
+  //
+  // All nullable: when empty the generated values are used, so nothing changes for
+  // products nobody has tuned.
+  metaTitle        String?              @map("meta_title") @db.VarChar(70)
+  metaDescription  String?              @map("meta_description") @db.VarChar(160)
+  metaKeywords     String?              @map("meta_keywords") @db.VarChar(255)
   price            Decimal              @db.Decimal(10, 2)
   // Optional list price shown struck-through next to `price` (discount = mrp vs price).
   mrp              Decimal?             @db.Decimal(10, 2)

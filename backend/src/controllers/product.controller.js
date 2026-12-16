@@ -65,6 +65,9 @@ const createProduct = async (req, res, next) => {
       isCertified,
       isFeatured,
       isBestSeller,
+      metaTitle,
+      metaDescription,
+      metaKeywords,
       certificationUrl,
       // PRD 15/16
       authenticityStatus,
@@ -137,6 +140,10 @@ const createProduct = async (req, res, next) => {
         isCertified: isCertified === true || isCertified === 'true',
         isFeatured: isFeatured === true || isFeatured === 'true',
         isBestSeller: isBestSeller === true || isBestSeller === 'true',
+        // PRD H6.14 - null when empty, so the generated title/description is used.
+        metaTitle: metaTitle ? String(metaTitle).trim().slice(0, 70) || null : null,
+        metaDescription: metaDescription ? String(metaDescription).trim().slice(0, 160) || null : null,
+        metaKeywords: metaKeywords ? String(metaKeywords).trim().slice(0, 255) || null : null,
         certificationUrl: certificationUrl || null,
         authenticityStatus: authenticityStatus || null,
         sourceInfo: sourceInfo || null,
@@ -238,6 +245,9 @@ const getProducts = async (req, res, next) => {
       isCertified,
       isFeatured,
       isBestSeller,
+      metaTitle,
+      metaDescription,
+      metaKeywords,
       beadSizeMm,
       material,
       search,
@@ -725,6 +735,9 @@ const updateProduct = async (req, res, next) => {
       isCertified,
       isFeatured,
       isBestSeller,
+      metaTitle,
+      metaDescription,
+      metaKeywords,
       certificationUrl,
       // PRD 15/16
       authenticityStatus,
@@ -866,9 +879,21 @@ const updateProduct = async (req, res, next) => {
 
     if (isFeatured !== undefined) {
       data.isFeatured = isFeatured === true || isFeatured === 'true';
+    }
+
     if (isBestSeller !== undefined) {
       data.isBestSeller = isBestSeller === true || isBestSeller === 'true';
     }
+
+    // PRD H6.14. An empty string clears the override and falls back to generated.
+    if (metaTitle !== undefined) {
+      data.metaTitle = String(metaTitle || '').trim().slice(0, 70) || null;
+    }
+    if (metaDescription !== undefined) {
+      data.metaDescription = String(metaDescription || '').trim().slice(0, 160) || null;
+    }
+    if (metaKeywords !== undefined) {
+      data.metaKeywords = String(metaKeywords || '').trim().slice(0, 255) || null;
     }
 
     if (certificationUrl !== undefined) {
