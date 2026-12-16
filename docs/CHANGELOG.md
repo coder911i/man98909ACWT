@@ -6,7 +6,28 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — Coupon report export
+## (this commit) — Consultation report export
+
+**Type:** feature · **Scope:** backend · **Migration:** none
+
+`GET /consultations/admin/bookings/export` — reference, service, consultant,
+customer, email, slot, duration, amount, status and booked date. Same rules as the
+other four reports: shared CSV implementation, 5000-row cap, `private, no-store`,
+and an audit row as `consultations.export`.
+
+Declared before the plain admin list, so the literal `export` is never read as a
+booking id.
+
+With this, all five report exports named in the PRD exist: sales, products,
+customers, coupons and consultations.
+
+**Tests:** 5 new (admin-only, header, formula neutralisation, audit row, cache
+header). Backend 732 tests / 50 suites (verified in three batches);
+frontend 545 / 59.
+
+---
+
+## `5ae5c7f` — Coupon report export
 
 **Type:** feature · **Scope:** backend · **Migration:** none
 

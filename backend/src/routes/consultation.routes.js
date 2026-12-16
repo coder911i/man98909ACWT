@@ -42,6 +42,10 @@ router.post('/admin/services', protect, restrictTo('ADMIN'), upload.single('imag
 router.put('/admin/services/:id', protect, restrictTo('ADMIN'), upload.single('image'), controller.adminUpdateService);
 router.delete('/admin/services/:id', protect, restrictTo('ADMIN'), controller.adminDeleteService);
 
+// Report as CSV. Declared before the plain list so the literal 'export' is never
+// read as a booking id.
+router.get('/admin/bookings/export', protect, restrictTo('ADMIN'), controller.exportBookingsCsv);
+
 router.get('/admin/bookings', protect, restrictTo('ADMIN'), controller.adminListBookings);
 router.patch('/admin/bookings/:id', protect, restrictTo('ADMIN'), controller.adminUpdateBooking);
 

@@ -9,6 +9,8 @@ const {
   ConsultationBooking
 } = require('../models');
 const { successResponse, errorResponse } = require('../utils/response');
+const { csvDocument } = require('../utils/csv');
+const { recordAudit } = require('../services/audit.service');
 const consultationService = require('../services/consultation.service');
 const { genericContent } = require('../data/consultationCatalog');
 const config = require('../config/env');
@@ -606,6 +608,64 @@ const listMyBookings = async (req, res, next) => {
   }
 };
 
+
+/**
+ * GET /consultations/admin/bookings/export (Admin Only)
+ *
+ * The consultation bookings as CSV. Same rules as the other reports: shared CSV
+ * implementation, row cap, private cache and an audit row.
+ */
+const exportBookingsCsv = async (req, res, next) => {
+  try {
+    const MAX_ROWS = 5000;
+
+    const bookings = await ConsultationBooking.findMany({
+      orderBy: [{ slotStart: 'desc' }, { id: 'desc' }],
+      take: MAX_ROWS,
+      include: {
+        consultant: { select: { name: true } },
+        service: { select: { title: true } }
+      }
+    });
+
+    const header = [
+      'Reference', 'Service', 'Consultant', 'Customer', 'Email',
+      'Slot', 'Duration (min)', 'Amount', 'Status', 'Booked'
+    ];
+
+    const rows = bookings.map((booking) => [
+      booking.ref,
+      booking.service ? booking.service.title : '',
+      booking.consultant ? booking.consultant.name : '',
+      booking.customerName,
+      booking.customerEmail,
+      booking.slotStart ? new Date(booking.slotStart).toISOString() : '',
+      booking.durationMinutes,
+      booking.amount,
+      booking.status,
+      booking.createdAt ? new Date(booking.createdAt).toISOString() : ''
+    ]);
+
+    const csv = csvDocument(header, rows);
+
+    await recordAudit({
+      actor: req.user,
+      action: 'consultations.export',
+      entityType: 'consultation',
+      metadata: { rowCount: bookings.length, truncated: bookings.length === MAX_ROWS },
+      req
+    });
+
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="consultations.csv"');
+    // Customer names and emails: never let a shared cache keep a copy.
+    res.setHeader('Cache-Control', 'private, no-store');
+    return res.send(csv);
+  } catch (error) {
+    return next(error);
+  }
+};
+
 module.exports = {
   listServices,
   getService,
@@ -613,6 +673,7 @@ module.exports = {
   createBooking,
   getBooking,
   listMyBookings,
+  exportBookingsCsv,
   adminListConsultants,
   adminCreateConsultant,
   adminUpdateConsultant,
