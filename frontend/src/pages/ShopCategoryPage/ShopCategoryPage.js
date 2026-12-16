@@ -158,6 +158,10 @@ export default function ShopCategoryPage() {
       origin: product.origin || "",
       beadSize: product.beadSizeMm || "",
       certification: product.isCertified ? "Certified" : "Not Certified",
+      // Needed by the Availability and Rating filters, which the PRD lists
+      // alongside the catalogue columns.
+      stockQuantity: Number(product.stockQuantity || 0),
+      reviewSummary: product.reviewSummary || { averageRating: 0, totalReviews: 0 },
     };
   });
   if (loading && !hasLoaded) {
@@ -219,10 +223,13 @@ export default function ShopCategoryPage() {
     perfumes: ["Origin", "Certification", "Price"],
   };
 
-  const currentFilters = filterMap[mainCategory] || [
-    "Origin",
-    "Certification",
-    "Price",
+  // PRD: "Search with filters: category, price, material, Mukhi, bead size,
+  // availability, rating." Availability and rating apply to every category, so
+  // they are appended rather than listed per category above.
+  const currentFilters = [
+    ...(filterMap[mainCategory] || ["Origin", "Certification", "Price"]),
+    "Availability",
+    "Rating"
   ];
   const filterFieldMap = {
     Mukhi: ["mukhiCount", "mukhi", "Mukhi"],
@@ -258,6 +265,18 @@ export default function ShopCategoryPage() {
   currentFilters.forEach((filter) => {
     if (filter === "Price") {
       filterOptions[filter] = [];
+      return;
+    }
+
+    // Fixed vocabularies: these are not free-text columns, so deriving them from
+    // the page's products would give a different set on every category.
+    if (filter === "Availability") {
+      filterOptions[filter] = ["In Stock", "Out of Stock"];
+      return;
+    }
+
+    if (filter === "Rating") {
+      filterOptions[filter] = ["4 stars & up", "3 stars & up", "2 stars & up"];
       return;
     }
 
@@ -306,6 +325,28 @@ export default function ShopCategoryPage() {
 
     for (const filterName of currentFilters) {
       if (filterName === "Price") {
+        continue;
+      }
+
+      if (filterName === "Availability") {
+        const picked = selectedFilters.Availability || [];
+        if (picked.length > 0) {
+          const inStock = Number(product.stockQuantity || 0) > 0;
+          const wanted = picked.map((v) => v === "In Stock");
+          if (!wanted.includes(inStock)) return false;
+        }
+        continue;
+      }
+
+      if (filterName === "Rating") {
+        const picked = selectedFilters.Rating || [];
+        if (picked.length > 0) {
+          const average = Number(product.reviewSummary?.averageRating || 0);
+          const floor = Math.min(
+            ...picked.map((v) => Number(String(v).replace(/[^0-9.]/g, "")) || 0)
+          );
+          if (average < floor) return false;
+        }
         continue;
       }
 
