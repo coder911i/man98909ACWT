@@ -72,7 +72,7 @@
   max-width: 1200px;
   margin: 0 auto 25px;
   padding: 14px 18px;
- background: #fff0f0;
+ background: var(--c-danger-tint);
  border: 1px solid #e5aaaa;
  color: #b42323;
   border-radius: 7px;
@@ -454,7 +454,7 @@
 }
 
 .address-card-actions .delete-address-btn:hover {
- color: #c0392b;
+ color: var(--c-danger);
 }
 
 /* =========================
@@ -1651,11 +1651,11 @@ font-family: var(--font-sans);    font-size: 14px;
 
   border-radius: 4px;
 
- background: #fff0f0;
+ background: var(--c-danger-tint);
 
  border: 1px solid #f0caca;
 
- color: #c0392b;
+ color: var(--c-danger);
 
   font-size: 12px;
 }
@@ -1802,9 +1802,9 @@ font-family: var(--font-sans);    font-size: 14px;
 }
 
 .address-card-actions .delete-address-btn:hover {
- border-color: #d9534f;
+ border-color: var(--c-danger);
 
- color: #d9534f;
+ color: var(--c-danger);
 }
 
 
@@ -2177,7 +2177,7 @@ margin-bottom: 10px;
 }
 
 .address-delete-btn:hover {
- background: #fff3f2;
+ background: var(--c-danger-tint);
  border-color: #c97873;
  color: #963c39;
 }
@@ -2316,7 +2316,7 @@ margin-bottom: 10px;
   padding: 13px 16px;
   margin-bottom: 20px;
  border: 1px solid #f1c5c5;
- background: #fff4f4;
+ background: var(--c-danger-tint);
  color: #c62828;
   border-radius: 6px;
   font-size: 14px;

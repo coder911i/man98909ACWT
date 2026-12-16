@@ -5033,7 +5033,7 @@
 .coupon-applied-row button {
  border: none;
  background: transparent;
- color: #c0392b;
+ color: var(--c-danger);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -5043,7 +5043,7 @@
 .coupon-error {
   margin: 6px 0 0;
   font-size: 12px;
- color: #c0392b;
+ color: var(--c-danger);
 }
 
 .coupon-suggestions {
@@ -5203,7 +5203,7 @@
   margin: 0 0 8px;
   font-size: 14px;
   font-weight: 600;
- color: #9b6b24;
+ color: var(--c-yellow-700);
 }
 
 .productSlider .cardBody .cardRatingCount {
@@ -5216,7 +5216,7 @@
   padding: 11px;
  border: none;
   border-radius: 6px;
- background: #9b6b24;
+ background: var(--c-yellow-700);
  color: #fff;
   cursor: pointer;
 }
@@ -5281,7 +5281,7 @@
   font-family: var(--font-sans);
 
 
- background: linear-gradient(135deg, #b8862d, #e4c477);
+ background: linear-gradient(135deg, var(--c-yellow-600), #e4c477);
  color: #fff;
  border: 1px solid var(--c-yellow-500);
   border-radius: 8px;
@@ -5306,7 +5306,7 @@
 }
 
 .viewProductBtn:focus-visible {
- outline: 2px solid #b8862d;
+ outline: 2px solid var(--c-yellow-600);
   outline-offset: 3px;
 }
 
@@ -5329,7 +5329,7 @@
   align-items: center;
   padding: 20px;
   text-align: center;
- color: #8a6b35;
+ color: var(--c-yellow-700);
 }
 
 .new-arrivals-no-image {
@@ -5339,7 +5339,7 @@
   align-items: center;
   justify-content: center;
  background: #f5f0e6;
- color: #8a6b35;
+ color: var(--c-yellow-700);
   text-align: center;
 }
 
@@ -6606,7 +6606,7 @@ section {
   width: 8px;
   height: 8px;
   border-radius: 50%;
- background: #b6b6b6;
+ background: var(--c-line);
   display: block;
 }
 
@@ -6643,7 +6643,7 @@ section {
   width: 8px;
   height: 8px;
   border-radius: 50%;
- background: #b6b6b6;
+ background: var(--c-line);
   display: block;
 }
 

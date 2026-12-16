@@ -27,7 +27,7 @@
 }
 
 .confirmation-icon.failed {
- color: #c0392b;
+ color: var(--c-danger);
 }
 
 .confirmation-card h1 {
