@@ -146,7 +146,7 @@
   padding: 0 clamp(30px, 5.4vw, 58px);
  border: 1px solid rgba(255, 244, 200, 0.62);
   border-radius: var(--glass-radius-pill);
- background: linear-gradient(180deg, #FBE7A4 0%, #E8B93A 46%, #B98F16 100%);
+ background: var(--gradient-gold);
  color: #1A1206;
   font-family: var(--font-sans);
   font-size: clamp(1rem, 1.7vw, 1.2rem);

@@ -133,7 +133,7 @@ button:focus-visible,
 [class*="cta--primary"],
 [class*="-primary"]:not([class*="--ghost"]):not([class*="-primary-"]),
 .hero-banner-cta--primary {
-  --glass-tint: linear-gradient(180deg, #FBE7A4 0%, var(--c-yellow-500) 52%, #C79A16 100%);
+  --glass-tint: var(--gradient-gold);
 
  background: var(--glass-tint);
  border-color: rgba(255, 244, 200, 0.65);
