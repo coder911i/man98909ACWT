@@ -166,7 +166,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
   // ------------------------------------------------------------- the planets
   const ringTexture = track(makeRingTexture(THREE, { size: isLow ? 256 : 512, low: isLow }));
 
-  const bodies = PLANETS.map((planet) => {
+  const bodies = PLANETS.map((planet, i) => {
     const texture = track(makePlanetTexture(THREE, planet.texture, { size: isLow ? 128 : 512, low: isLow }));
 
     const geometry = new THREE.SphereGeometry(planet.radius, isLow ? 16 : 40, isLow ? 12 : 28);
@@ -240,7 +240,10 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
       orbitMaterial,
       ringGeometry,
       ringMaterial,
-      speed: planet.speed
+      speed: planet.speed,
+      // Har planet ka apna starting angle. Bina iske saare 0 se shuru hote hain aur
+      // screenshot ke waqt ek hi taraf cluster dikhte hain.
+      phase: (i * 2.399) % (Math.PI * 2)
     };
   });
 
@@ -424,7 +427,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
 
     for (let i = 0; i < bodies.length; i += 1) {
       const body = bodies[i];
-      body.pivot.rotation.y = t * body.speed;
+      body.pivot.rotation.y = t * body.speed + body.phase;
       body.mesh.rotation.y = t * 0.35;
     }
 
