@@ -6,7 +6,29 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — Delivery estimate on the product page (feature 11)
+## (this commit) — Material filter was silently ignored
+
+**Type:** fix · **Scope:** backend · **Migration:** none
+
+The shop page offers a **Material** filter and sends it with the request. The
+product API destructured every other filter — price, mukhi, bead size, origin,
+certification — but **not `material`**, and never added it to the query. Choosing a
+material returned the unfiltered list: no error, no empty state, just the wrong
+products.
+
+`material` is now destructured and applied. Four tests cover it, including that the
+filter stays absent when the customer has not chosen one.
+
+This is the third silent no-op found in this run, after the refund flag that
+nothing read and the report exports that nothing could reach. All three share a
+shape: the UI offered something, and the layer behind it quietly did nothing.
+
+**Tests:** 4 new. Backend 742 tests / 52 suites (verified in three batches);
+frontend 555 / 61.
+
+---
+
+## `17f618a` — Delivery estimate on the product page (feature 11)
 
 **Type:** feature · **Scope:** frontend · **Migration:** none
 

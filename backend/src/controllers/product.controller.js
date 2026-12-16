@@ -211,6 +211,7 @@ const getProducts = async (req, res, next) => {
       isCertified,
       isFeatured,
       beadSizeMm,
+      material,
       search,
       sortBy,
       page = 1,
@@ -272,6 +273,9 @@ const getProducts = async (req, res, next) => {
       where.status = { not: 'draft' };
     }
     if (beadSizeMm) where.beadSizeMm = beadSizeMm;
+    // The shop sends a Material filter; without this the choice was silently
+    // ignored and the customer got the unfiltered list.
+    if (material) where.material = material;
     if (mukhiCount) {
       where.mukhiCount = parseInt(mukhiCount, 10);
     }
