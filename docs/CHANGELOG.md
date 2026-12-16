@@ -6,7 +6,40 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (local commit) — Sprint 2 batch 4: responsive, states and accessibility
+## (local commit) — Sprint 2 batch 5: PDP gallery polish + state audit
+
+**Type:** fix + UX · **Scope:** frontend · **Migration:** none
+
+### Defect found by the audit: out-of-stock products were purchasable
+`handleAddToCart` validated the selected options but **never checked stock**, and
+the ADD TO CART / BUY NOW buttons had no `disabled` state — a customer could add
+an out-of-stock or draft product to the cart. The quantity stepper could also run
+past the units actually available.
+
+Fixed by lifting the rule StockBadge already renders into `utils/availability.js`
+(`availableStock`, `isDraft`, `isPurchasable`) and using it for the buttons and
+the stepper. No new business rule: **unknown stock stays purchasable**, because
+blocking a sale on missing data would invent a policy the catalogue never stated.
+
+### PDP 3D gallery
+The 3D stage was an empty box while the scene mounted and its texture loaded. The
+product photograph now stays underneath and cross-fades into the canvas, so the
+stage is never blank. Reduced motion skips both transitions.
+
+### Deliberately reverted
+Added an `aria-label` to the quantity "+" button; it changed the accessible name
+and broke two existing PDP tests. Reverted rather than rewrite tests for a
+marginal label gain.
+
+**Tests:** 8 new (availability rules) + Product3D now covers both branches.
+Frontend 484 tests / 47 suites; backend 650 / 38.
+
+**Not verified:** browser/visual behaviour — dev server and build both fail at
+`Compiler.newCompilation` (wasm OOM) in this container.
+
+---
+
+## `b6de081` — Sprint 2 batch 4: responsive, states and accessibility
 
 **Type:** feature (UX/a11y) · **Scope:** frontend · **Migration:** none
 

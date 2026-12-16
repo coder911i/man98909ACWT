@@ -52,3 +52,33 @@
     display: none;
   }
 }
+
+/* Cross-fade: the photograph holds the stage until the scene is mounted, then
+   hands over to the canvas. No empty box, no pop. */
+.product-3d-poster--base {
+  position: absolute;
+  inset: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.product-3d--ready .product-3d-poster--base {
+  opacity: 0;
+}
+
+.product-3d-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.product-3d--ready .product-3d-canvas {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-3d-poster--base,
+  .product-3d-canvas {
+    transition: none;
+  }
+}

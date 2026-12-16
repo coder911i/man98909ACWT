@@ -29,7 +29,21 @@ const Product3D = ({ imageUrl, alt }) => {
   }
 
   return (
-    <div className="product-3d" ref={containerRef} role="img" aria-label={`${alt} — 3D view`}>
+    <div
+      className={`product-3d${ready ? " product-3d--ready" : ""}`}
+      ref={containerRef}
+      role="img"
+      aria-label={`${alt} — 3D view`}
+    >
+      {/* The photograph sits underneath so the stage is never an empty box while
+          the scene mounts and its texture loads; the two cross-fade. It is
+          decorative here because the wrapper already carries the label. */}
+      <img
+        className="product-3d-poster product-3d-poster--base"
+        src={imageUrl}
+        alt=""
+        aria-hidden="true"
+      />
       {ready && <canvas className="product-3d-canvas" ref={canvasRef} />}
     </div>
   );

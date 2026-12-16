@@ -43,6 +43,7 @@ import "./ProductDetailsVideo.css";
 import { Helmet } from "react-helmet-async";
 import { ProductStructuredData } from "../seo/JsonLd";
 import Product3D from "../components/Product3D/Product3D";
+import { availableStock, isPurchasable } from "../utils/availability";
 import { useThreeQuality } from "../three/useThreeScene";
 import { QUALITY } from "../three/capabilities";
 import {
@@ -133,6 +134,12 @@ export default function ProductDetails() {
   const [error, setError] = useState("");
   const [mainImage, setMainImage] = useState("");
   const [quantity, setQuantity] = useState(1);
+
+  // Availability drives the buy buttons and the quantity stepper. It uses the
+  // same rule StockBadge renders, so the badge and the buttons cannot disagree.
+  // null means "no known limit" — the stepper is only capped when we have a figure.
+  const maxQuantity = availableStock(product && product.stockQuantity);
+  const purchasable = isPurchasable(product && product.stockQuantity, product && product.status);
 
   // The product's optional video: it sits in the gallery as one more thumbnail.
   const [productVideo, setProductVideo] = useState(null);
@@ -536,6 +543,8 @@ export default function ProductDetails() {
 
       return;
     }
+
+    if (!purchasable) return;
 
     addToCart({
       productId: product.id,
@@ -1147,6 +1156,7 @@ export default function ProductDetails() {
                   <button
                     type="button"
                     onClick={() => setQuantity((prev) => prev + 1)}
+                    disabled={maxQuantity !== null && quantity >= maxQuantity}
                   >
                     +
                   </button>
@@ -1155,6 +1165,7 @@ export default function ProductDetails() {
                   type="button"
                   className="premium-cart-btn"
                   onClick={handleAddToCart}
+                  disabled={!purchasable}
                 >
                   ADD TO CART
                 </button>
@@ -1162,6 +1173,7 @@ export default function ProductDetails() {
                   type="button"
                   className="premium-buy-btn"
                   onClick={handleBuyNow}
+                  disabled={!purchasable}
                 >
                   BUY NOW
                 </button>
