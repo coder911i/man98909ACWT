@@ -330,6 +330,58 @@ export const makeRingTexture = (THREE, { size = 512, low = false } = {}) => {
   return texture;
 };
 
+
+/**
+ * Radiating sun rays for the corona sprite.
+ *
+ * A plain radial gradient reads as a soft blob. Real suns in the reference have
+ * visible spokes, and they are what makes the centre feel like a light source
+ * rather than a bright circle.
+ */
+export const makeSunRaysTexture = (THREE, { size = 512, rays = 64, low = false } = {}) => {
+  const made = createCanvas(size);
+  if (!made) return null;
+
+  const { canvas, ctx } = made;
+  const random = makeRandom(0x5a17);
+  const centre = size / 2;
+
+  ctx.translate(centre, centre);
+
+  const count = low ? Math.floor(rays / 2) : rays;
+  for (let i = 0; i < count; i += 1) {
+    const angle = (i / count) * Math.PI * 2 + random() * 0.08;
+    const length = centre * (0.55 + random() * 0.45);
+    const width = 0.012 + random() * 0.035;
+
+    const gradient = ctx.createLinearGradient(0, 0, Math.cos(angle) * length, Math.sin(angle) * length);
+    gradient.addColorStop(0, "rgba(255, 248, 210, 0.85)");
+    gradient.addColorStop(0.35, "rgba(255, 205, 90, 0.38)");
+    gradient.addColorStop(1, "rgba(232, 150, 30, 0)");
+
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(Math.cos(angle - width) * length, Math.sin(angle - width) * length);
+    ctx.lineTo(Math.cos(angle + width) * length, Math.sin(angle + width) * length);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Hot core over the spokes, so the centre is not hollow.
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const core = ctx.createRadialGradient(centre, centre, 0, centre, centre, centre * 0.42);
+  core.addColorStop(0, "rgba(255, 253, 240, 1)");
+  core.addColorStop(0.45, "rgba(255, 226, 140, 0.75)");
+  core.addColorStop(1, "rgba(255, 190, 70, 0)");
+  ctx.fillStyle = core;
+  ctx.fillRect(0, 0, size, size);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+};
+
 /** A soft radial glow sprite, used for the corona and the nebula. */
 export const makeGlowTexture = (THREE, { size = 256, stops } = {}) => {
   const made = createCanvas(size);

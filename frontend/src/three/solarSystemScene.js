@@ -1,7 +1,13 @@
 import * as THREE from "three";
 import { QUALITY } from "./capabilities";
 import { PALETTE } from "./palette";
-import { makeGlowTexture, makePlanetTexture, makeRingTexture, makeSunTexture } from "./planetTextures";
+import {
+  makeGlowTexture,
+  makePlanetTexture,
+  makeRingTexture,
+  makeSunRaysTexture,
+  makeSunTexture
+} from "./planetTextures";
 
 const MAX_PIXEL_RATIO = 2;
 
@@ -12,18 +18,18 @@ const MAX_PIXEL_RATIO = 2;
 // Sizes and distances follow the reference composition: the sun dominates the
 // centre, the gas giants sit mid-frame, and the gemstones ride the outer orbits.
 const PLANETS = [
-  { name: "Mercury", texture: "mercury", radius: 0.085, distance: 1.62, speed: 0.40, tilt: 0.02 },
-  { name: "Venus", texture: "venus", radius: 0.125, distance: 2.02, speed: 0.31, tilt: -0.03 },
-  { name: "Earth", texture: "earth", radius: 0.145, distance: 2.46, speed: 0.25, tilt: 0.41 },
-  { name: "Mars", texture: "mars", radius: 0.115, distance: 2.94, speed: 0.20, tilt: 0.44 },
-  { name: "Jupiter", texture: "jupiter", radius: 0.30, distance: 3.72, speed: 0.14, tilt: 0.05 },
-  { name: "Saturn", texture: "saturn", radius: 0.255, distance: 4.48, speed: 0.11, tilt: 0.47, ring: true },
-  { name: "Uranus", texture: "uranus", radius: 0.175, distance: 5.18, speed: 0.085, tilt: 0.98 },
-  { name: "Neptune", texture: "neptune", radius: 0.165, distance: 5.82, speed: 0.068, tilt: 0.49 },
+  { name: "Mercury", texture: "mercury", radius: 0.115, distance: 1.62, speed: 0.40, tilt: 0.02 },
+  { name: "Venus", texture: "venus", radius: 0.169, distance: 2.02, speed: 0.31, tilt: -0.03 },
+  { name: "Earth", texture: "earth", radius: 0.196, distance: 2.46, speed: 0.25, tilt: 0.41 },
+  { name: "Mars", texture: "mars", radius: 0.155, distance: 2.94, speed: 0.20, tilt: 0.44 },
+  { name: "Jupiter", texture: "jupiter", radius: 0.405, distance: 3.72, speed: 0.14, tilt: 0.05 },
+  { name: "Saturn", texture: "saturn", radius: 0.344, distance: 4.48, speed: 0.11, tilt: 0.47, ring: true },
+  { name: "Uranus", texture: "uranus", radius: 0.236, distance: 5.18, speed: 0.085, tilt: 0.98 },
+  { name: "Neptune", texture: "neptune", radius: 0.223, distance: 5.82, speed: 0.068, tilt: 0.49 },
   // The outer three are the brand's own note: cut gems riding among the planets.
-  { name: "Emerald", texture: "emerald", radius: 0.14, distance: 6.42, speed: 0.055, tilt: 0.3, gem: true },
-  { name: "Ruby", texture: "ruby", radius: 0.115, distance: 6.95, speed: 0.045, tilt: -0.4, gem: true },
-  { name: "Amethyst", texture: "amethyst", radius: 0.12, distance: 7.45, speed: 0.038, tilt: 0.2, gem: true }
+  { name: "Emerald", texture: "emerald", radius: 0.189, distance: 6.42, speed: 0.055, tilt: 0.3, gem: true },
+  { name: "Ruby", texture: "ruby", radius: 0.155, distance: 6.95, speed: 0.045, tilt: -0.4, gem: true },
+  { name: "Amethyst", texture: "amethyst", radius: 0.162, distance: 7.45, speed: 0.038, tilt: 0.2, gem: true }
 ];
 
 /**
@@ -71,7 +77,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
 
   // ---------------------------------------------------------------- the sun
   const sunTexture = track(makeSunTexture(THREE, { size: isLow ? 256 : 512, low: isLow }));
-  const sunGeometry = new THREE.SphereGeometry(1.25, isLow ? 28 : 72, isLow ? 20 : 54);
+  const sunGeometry = new THREE.SphereGeometry(1.55, isLow ? 32 : 80, isLow ? 22 : 60);
   const sunMaterial = new THREE.MeshBasicMaterial({
     map: sunTexture || null,
     color: sunTexture ? 0xffffff : 0xffc23c
@@ -115,6 +121,25 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
     glow = new THREE.Sprite(glowMaterial);
     glow.scale.setScalar(isLow ? 6.0 : 7.2);
     scene.add(glow);
+  }
+
+  // Visible spokes around the sun. A gradient alone reads as a soft blob; the
+  // rays are what make the centre look like a light source.
+  const raysTexture = track(makeSunRaysTexture(THREE, { size: isLow ? 256 : 512, low: isLow }));
+  let rays = null;
+  let raysMaterial = null;
+
+  if (raysTexture) {
+    raysMaterial = new THREE.SpriteMaterial({
+      map: raysTexture,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      opacity: 0.85
+    });
+    rays = new THREE.Sprite(raysMaterial);
+    rays.scale.setScalar(isLow ? 11 : 14);
+    scene.add(rays);
   }
 
   if (coronaTexture) {
@@ -163,7 +188,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
     const orbitMaterial = new THREE.MeshBasicMaterial({
       color: PALETTE.gold,
       transparent: true,
-      opacity: 0.42,
+      opacity: 0.55,
       side: THREE.DoubleSide,
       blending: THREE.AdditiveBlending,
       depthWrite: false
@@ -369,6 +394,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
     sun.rotation.y = t * 0.045;
     // A slow breath in the glow keeps the sun feeling alive without pulsing.
     if (glow) glow.scale.setScalar((isLow ? 6.0 : 7.2) * (1 + Math.sin(t * 0.6) * 0.03));
+    if (rays) rays.material.rotation = t * 0.02;
     if (corona) corona.scale.setScalar((isLow ? 12 : 15.5) * (1 + Math.sin(t * 0.35) * 0.02));
 
     stars.rotation.y = t * 0.005;
@@ -445,6 +471,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
 
     textures.forEach((texture) => texture.dispose());
 
+    if (raysMaterial) raysMaterial.dispose();
     if (glowMaterial) glowMaterial.dispose();
     if (coronaMaterial) coronaMaterial.dispose();
 
