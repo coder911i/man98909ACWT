@@ -27,7 +27,7 @@
 
 /* Poster fallback: a quiet, GPU-free stand-in that keeps the palette. */
 .featured-3d--poster {
-  background:
+ background:
     radial-gradient(circle at 50% 30%, rgba(232, 185, 58, 0.12) 0%, rgba(232, 185, 58, 0) 55%),
     linear-gradient(180deg, rgba(11, 27, 51, 0.04) 0%, rgba(11, 27, 51, 0) 70%);
 }

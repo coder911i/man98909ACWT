@@ -1,9 +1,9 @@
 /* Product image manager inside the Edit Product dialog */
 .pim {
-  border: 1px solid var(--c-line-soft);
+ border: 1px solid var(--c-line-soft);
   border-radius: 10px;
   padding: 16px;
-  background: var(--c-ivory);
+ background: var(--c-ivory);
 }
 
 .pim-header {
@@ -17,7 +17,7 @@
 .pim-title {
   margin: 0 0 4px;
   font-size: 15px;
-  color: var(--c-ink);
+ color: var(--c-ink);
 }
 
 .pim-help {
@@ -25,7 +25,7 @@
   max-width: 480px;
   font-size: 12px;
   line-height: 1.5;
-  color: var(--c-muted-light);
+ color: var(--c-muted-light);
 }
 
 .pim-header-actions {
@@ -36,7 +36,7 @@
 
 .pim-busy {
   font-size: 12px;
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
 }
 
 .pim-file-input {
@@ -44,9 +44,9 @@
 }
 
 .pim-add {
-  background: var(--c-ink);
-  color: #fff;
-  border: none;
+ background: var(--c-ink);
+ color: #fff;
+ border: none;
   border-radius: 6px;
   padding: 8px 14px;
   font-size: 13px;
@@ -69,28 +69,28 @@
 }
 
 .pim-notice-success {
-  background: #ecfdf3;
-  color: #166534;
-  border: 1px solid #bbf7d0;
+ background: #ecfdf3;
+ color: #166534;
+ border: 1px solid #bbf7d0;
 }
 
 .pim-notice-warning {
-  background: #fffbeb;
-  color: #92400e;
-  border: 1px solid #fde68a;
+ background: #fffbeb;
+ color: #92400e;
+ border: 1px solid #fde68a;
 }
 
 .pim-notice-error {
-  background: #fef2f2;
-  color: #991b1b;
-  border: 1px solid #fecaca;
+ background: #fef2f2;
+ color: #991b1b;
+ border: 1px solid #fecaca;
 }
 
 .pim-link {
-  background: none;
-  border: none;
+ background: none;
+ border: none;
   padding: 0;
-  color: inherit;
+ color: inherit;
   font: inherit;
   font-weight: 600;
   text-decoration: underline;
@@ -100,7 +100,7 @@
 .pim-empty {
   margin: 14px 0 0;
   font-size: 13px;
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
 }
 
 .pim-grid {
@@ -113,8 +113,8 @@
 }
 
 .pim-card {
-  background: #fff;
-  border: 1px solid var(--c-line);
+ background: #fff;
+ border: 1px solid var(--c-line);
   border-radius: 8px;
   padding: 8px;
   display: flex;
@@ -123,8 +123,8 @@
 }
 
 .pim-card.is-main {
-  border-color: var(--c-gold);
-  box-shadow: 0 0 0 2px rgba(232, 185, 58, 0.2);
+ border-color: var(--c-gold);
+ box-shadow: 0 0 0 2px rgba(232, 185, 58, 0.2);
 }
 
 .pim-thumb {
@@ -132,7 +132,7 @@
   aspect-ratio: 1 / 1;
   border-radius: 6px;
   overflow: hidden;
-  background: var(--c-line-soft);
+ background: var(--c-line-soft);
 }
 
 .pim-thumb img {
@@ -150,9 +150,9 @@
   padding: 8px;
   text-align: center;
   font-size: 12px;
-  color: #991b1b;
-  background: #fef2f2;
-  border: 1px dashed #fca5a5;
+ color: #991b1b;
+ background: #fef2f2;
+ border: 1px dashed #fca5a5;
   border-radius: 6px;
   box-sizing: border-box;
 }
@@ -161,8 +161,8 @@
   position: absolute;
   top: 6px;
   left: 6px;
-  background: var(--c-gold);
-  color: var(--c-ink);
+ background: var(--c-gold);
+ color: var(--c-ink);
   font-size: 11px;
   font-weight: 700;
   padding: 2px 8px;
@@ -177,9 +177,9 @@
 
 .pim-btn {
   flex: 1 1 auto;
-  background: #fff;
-  color: var(--c-ink);
-  border: 1px solid var(--c-line);
+ background: #fff;
+ color: var(--c-ink);
+ border: 1px solid var(--c-line);
   border-radius: 6px;
   padding: 5px 8px;
   font-size: 12px;
@@ -187,7 +187,7 @@
 }
 
 .pim-btn:hover:not(:disabled) {
-  border-color: var(--c-gold);
+ border-color: var(--c-gold);
 }
 
 .pim-btn-wide {
@@ -195,11 +195,11 @@
 }
 
 .pim-btn-danger {
-  color: #b91c1c;
+ color: #b91c1c;
 }
 
 .pim-btn-danger:hover:not(:disabled) {
-  border-color: #b91c1c;
+ border-color: #b91c1c;
 }
 
 .pim-move {

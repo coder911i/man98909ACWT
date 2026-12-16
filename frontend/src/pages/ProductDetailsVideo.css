@@ -10,7 +10,7 @@
 }
 
 .premium-thumb-video.no-poster {
-  background: var(--c-ink);
+ background: var(--c-ink);
 }
 
 .premium-thumb-play {
@@ -21,8 +21,8 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.65);
-  color: var(--surface-raised);
+ background: rgba(0, 0, 0, 0.65);
+ color: var(--surface-raised);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -39,7 +39,7 @@
   min-height: 230px;
   max-height: 600px;
   object-fit: contain;
-  background: var(--c-navy);
+ background: var(--c-navy);
   border-radius: 15px;
 }
 
@@ -51,5 +51,5 @@
   justify-content: center;
   padding: 16px;
   text-align: center;
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
 }

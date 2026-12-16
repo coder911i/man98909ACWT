@@ -5,20 +5,20 @@
 .pfaqA-hint {
   margin: 0 0 12px;
   font-size: 13px;
-  color: #5b6b7d;
+ color: #5b6b7d;
 }
 .pfaqA-empty {
   padding: 14px;
-  border: 1px dashed #cfc7ad;
+ border: 1px dashed #cfc7ad;
   border-radius: 8px;
-  color: #5b6b7d;
+ color: #5b6b7d;
 }
 .pfaqA-row {
   display: grid;
   gap: 10px;
   padding: 12px;
   margin-bottom: 12px;
-  border: 1px solid #e5dfc9;
+ border: 1px solid #e5dfc9;
   border-radius: 10px;
 }
 .pfaqA-row-head {
@@ -34,9 +34,9 @@
 .pfaqA-tools button {
   min-width: 34px;
   padding: 5px 10px;
-  border: 1px solid #cfc7ad;
+ border: 1px solid #cfc7ad;
   border-radius: 6px;
-  background: #fff;
+ background: #fff;
   cursor: pointer;
   font: inherit;
 }
@@ -45,8 +45,8 @@
   cursor: not-allowed;
 }
 .pfaqA-tools .pfaqA-remove {
-  color: #b42318;
-  border-color: #f0b3ac;
+ color: #b42318;
+ border-color: #f0b3ac;
 }
 .pfaqA-row label {
   display: flex;
@@ -58,7 +58,7 @@
 .pfaqA-row input,
 .pfaqA-row textarea {
   padding: 9px 11px;
-  border: 1px solid #cfc7ad;
+ border: 1px solid #cfc7ad;
   border-radius: 8px;
   font: inherit;
   font-weight: 400;
@@ -66,9 +66,9 @@
 }
 .pfaqA-add {
   padding: 9px 16px;
-  border: 1px dashed #a88a18;
+ border: 1px dashed #a88a18;
   border-radius: 8px;
-  background: transparent;
+ background: transparent;
   cursor: pointer;
   font: inherit;
   font-weight: 600;
@@ -81,9 +81,9 @@
   margin-top: 12px;
   padding: 10px 12px;
   border-radius: 8px;
-  background: rgba(163, 21, 21, 0.08);
-  border: 1px solid #f3b8b2;
-  color: #8a1c13;
+ background: rgba(163, 21, 21, 0.08);
+ border: 1px solid #f3b8b2;
+ color: #8a1c13;
   font-size: 14px;
 }
 .pfaqA-actions {
@@ -101,13 +101,13 @@
   cursor: pointer;
 }
 .pfaqA-cancel {
-  border: 1px solid #cfc7ad;
-  background: #fff;
+ border: 1px solid #cfc7ad;
+ background: #fff;
 }
 .pfaqA-save {
-  border: 0;
-  background: #007f9e;
-  color: #fff;
+ border: 0;
+ background: #007f9e;
+ color: #fff;
 }
 .pfaqA-save:disabled {
   opacity: 0.5;

@@ -185,7 +185,7 @@
 
 /* A single, consistent focus treatment for interactive elements. */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: var(--focus-ring);
+ outline: var(--focus-ring);
   outline-offset: var(--focus-offset);
 }
 
@@ -217,8 +217,8 @@ body {
   top: 0 !important;
 }
 .goog-text-highlight {
-  background: none !important;
-  box-shadow: none !important;
+ background: none !important;
+ box-shadow: none !important;
 }
 
 /* =========================================================
@@ -373,7 +373,7 @@ label {
    checkout feel like the same product. */
 :where(.cart-checkout-btn, .checkout-place-order-btn):hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+ box-shadow: var(--shadow-md);
 }
 
 @media (prefers-reduced-motion: reduce) {

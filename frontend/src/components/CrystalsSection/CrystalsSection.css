@@ -37,9 +37,9 @@ padding:40px 20px;
 .crystals-section .tabs button {
 padding: 5px 10px;
     border-radius: 40px;
-    border: 1px solid var(--c-gold);
-    background: #fff;
-    color: var(--c-ink-soft);
+   border: 1px solid var(--c-gold);
+   background: #fff;
+   color: var(--c-ink-soft);
     font-size: 12px;
     font-weight: 700;
     transition: .35s;
@@ -48,9 +48,9 @@ padding: 5px 10px;
 
 .crystals-section .tabs button:hover,
 .crystals-section .tabs button.active {
-  background: var(--c-aqua);
-  color: #fff;
-  border-color: var(--c-aqua);
+ background: var(--c-aqua);
+ color: #fff;
+ border-color: var(--c-aqua);
 }
 
 /* Layout */
@@ -95,14 +95,14 @@ padding: 5px 10px;
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 5px 18px rgba(0,0,0,.15);
+ background: #fff;
+ box-shadow: 0 5px 18px rgba(0,0,0,.15);
 }
 
 .crystals-section .swiper-button-next::after,
 .crystals-section .swiper-button-prev::after {
   font-size: 18px;
-  color: var(--c-aqua-ink);
+ color: var(--c-aqua-ink);
   font-weight: bold;
 }
 

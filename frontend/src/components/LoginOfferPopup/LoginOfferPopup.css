@@ -6,7 +6,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: rgba(6, 48, 61, 0.6);
+ background: rgba(6, 48, 61, 0.6);
   animation: lo-fade 0.25s ease;
 }
 
@@ -17,8 +17,8 @@
   box-sizing: border-box;
   padding: 30px 22px calc(24px + env(safe-area-inset-bottom, 0px));
   border-radius: 20px 20px 0 0;
-  background: var(--c-ivory);
-  border-top: 4px solid var(--c-gold);
+ background: var(--c-ivory);
+ border-top: 4px solid var(--c-gold);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -32,9 +32,9 @@
   right: 6px;
   width: 44px;
   height: 44px;
-  border: 0;
-  background: transparent;
-  color: var(--c-ink);
+ border: 0;
+ background: transparent;
+ color: var(--c-ink);
   font-size: 22px;
   cursor: pointer;
 }
@@ -46,15 +46,15 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--c-navy);
-  color: var(--c-gold-light);
+ background: var(--c-navy);
+ color: var(--c-gold-light);
   font-size: 26px;
   animation: lo-bob 2.4s ease-in-out infinite;
 }
 
 .lo-eyebrow {
   margin: 4px 0 0;
-  color: var(--c-gold-ink);
+ color: var(--c-gold-ink);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -66,37 +66,37 @@
   font-family: var(--font-display), serif;
   font-size: 28px;
   line-height: 1.2;
-  color: var(--c-ink);
+ color: var(--c-ink);
 }
 
-.lo-modal h2 strong { color: var(--c-gold-ink); }
+.lo-modal h2 strong {color: var(--c-gold-ink); }
 
 .lo-text {
   margin: 0;
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
   font-size: 15px;
   line-height: 1.6;
 }
 
 .lo-note {
   margin: 0;
-  color: var(--c-muted);
+ color: var(--c-muted);
   font-size: 13px;
 }
 
 .lo-btn {
   min-height: 48px;
   border-radius: 999px;
-  border: 2px solid transparent;
+ border: 2px solid transparent;
   font-family: inherit;
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
 }
 
-.lo-btn-gold { margin-top: 6px; background: var(--c-gold); color: var(--c-navy); }
-.lo-btn-gold:hover { background: var(--c-gold-light); }
-.lo-btn-ghost { background: transparent; color: var(--c-muted); font-weight: 600; font-size: 14px; }
+.lo-btn-gold { margin-top: 6px;background: var(--c-gold);color: var(--c-navy); }
+.lo-btn-gold:hover {background: var(--c-gold-light); }
+.lo-btn-ghost {background: transparent;color: var(--c-muted); font-weight: 600; font-size: 14px; }
 
 @keyframes lo-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lo-rise { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }

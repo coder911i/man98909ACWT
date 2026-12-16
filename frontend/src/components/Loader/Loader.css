@@ -20,7 +20,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 253, 248, 0.94);
+ background: rgba(255, 253, 248, 0.94);
   backdrop-filter: blur(2px);
   z-index: 9999;
 }
@@ -50,7 +50,7 @@
   min-height: 6px;
   margin: -4.5% 0 0 -1.5px;
   border-radius: 2px;
-  background: var(--c-gold);
+ background: var(--c-gold);
   transform-origin: 50% 50%;
   transform: rotate(calc(var(--i) * 30deg))
     translateY(calc(var(--astro-loader-size, 84px) / -2 + 3px));
@@ -63,7 +63,7 @@
   position: absolute;
   inset: 14%;
   border-radius: 50%;
-  border: 3px solid transparent;
+ border: 3px solid transparent;
   border-top-color: var(--c-gold);
   border-right-color: var(--gold-soft);
   border-bottom-color: var(--teal-soft);
@@ -74,8 +74,8 @@
   position: absolute;
   inset: 40%;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, var(--c-gold-light), var(--c-gold) 70%);
-  box-shadow: 0 0 12px 2px rgba(232, 185, 58, 0.55);
+ background: radial-gradient(circle at 35% 30%, var(--c-gold-light), var(--c-gold) 70%);
+ box-shadow: 0 0 12px 2px rgba(232, 185, 58, 0.55);
   animation: astroCorePulse 1.6s ease-in-out infinite alternate;
 }
 
@@ -90,14 +90,14 @@
   font-style: italic;
   font-size: 16px;
   letter-spacing: 0.5px;
-  color: var(--teal);
+ color: var(--teal);
 }
 
 .astro-loader-shimmer {
   width: 52px;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(
+ background: linear-gradient(
     90deg,
     transparent,
     var(--c-gold) 45%,

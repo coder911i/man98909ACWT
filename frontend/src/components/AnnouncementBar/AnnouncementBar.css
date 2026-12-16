@@ -3,9 +3,9 @@
 .ab-bar {
   width: 70%;
   overflow: hidden;
-  background: var(--c-gold);
-  color: var(--c-navy);
-  border-bottom: 1px solid var(--c-gold-dark);
+ background: var(--c-gold);
+ color: var(--c-navy);
+ border-bottom: 1px solid var(--c-gold-dark);
   border-radius: 24px 0 0 24px;    height: 34px;
 
 }
@@ -57,7 +57,7 @@
 
   white-space: nowrap;
 
-  color: white;
+ color: white;
   text-decoration: none;
 }
 
@@ -71,7 +71,7 @@
 
 .ab-sep {
   padding: 0 28px;
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
   font-size: 12px;
 }
 

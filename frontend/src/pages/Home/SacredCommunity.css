@@ -11,7 +11,7 @@
 
 .community-heading span {
   display: block;
-  color: var(--c-gold-ink);
+ color: var(--c-gold-ink);
   font-size: 11px;
     text-align: center;
   letter-spacing: 3px;
@@ -21,7 +21,7 @@
 
 .community-heading h2 {
     font-size: 28px;
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
   margin: 10px 0;
     text-align: center;
    font-family: Georgia, "Times New Roman", serif;
@@ -29,7 +29,7 @@
 }
 
 .community-heading p {
-  color: var(--c-muted);
+ color: var(--c-muted);
   font-size: 15px;
   line-height: 1.8;
   margin-left: 20%;
@@ -65,7 +65,7 @@
   flex-shrink: 0;
   flex-basis: calc((90vw - 9px) / 5);
   max-width: 231px;
-  background: var(--c-line-soft);
+ background: var(--c-line-soft);
 }
 
 .community-card img {
@@ -81,12 +81,12 @@
 .community-overlay {
   position: absolute;
   inset: 0;
-  background: var(--c-gold);
+ background: var(--c-gold);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  color: var(--c-navy);
+ color: var(--c-navy);
   opacity: 0;
   transition:
     opacity 0.4s ease,
@@ -314,17 +314,17 @@
 
   border-radius: 50%;
 
-  color: #fff;
+ color: #fff;
   text-decoration: none;
 
-  background: linear-gradient(
+ background: linear-gradient(
     135deg,
     var(--c-gold) 0%,
     #ee2a7b 45%,
     #6228d7 100%
   );
 
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+ box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
 
   z-index: 10;
 

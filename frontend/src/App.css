@@ -14,18 +14,18 @@
 }
 
 .App-header {
-  background-color: #282c34;
+ background-color: #282c34;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   font-size: calc(10px + 2vmin);
-  color: white;
+ color: white;
 }
 
 .App-link {
-  color: #61dafb;
+ color: #61dafb;
 }
 
 @keyframes App-logo-spin {
@@ -46,5 +46,5 @@
   justify-content: center;
   font-size: 16px;
   font-weight: 500;
-  color: var(--c-blue-900);
+ color: var(--c-blue-900);
 }

@@ -23,7 +23,7 @@
 
 .video-subtitle {
   text-align: center;
-  color: var(--c-muted);
+ color: var(--c-muted);
   margin-bottom: 30px;
   font-size: 15px;
   font-family: "var(--font-sans)", sans-serif;
@@ -38,8 +38,8 @@
 .video-card {
   border-radius: 12px;
   overflow: hidden;
-  background: #fff;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, .12);
+ background: #fff;
+ box-shadow: 0 5px 20px rgba(0, 0, 0, .12);
   transition: .3s;
 }
 
@@ -59,7 +59,7 @@
   text-align: center;
   font-size: 16px;
   font-family: var(--font-sans);
-  color: var(--c-aqua-ink);
+ color: var(--c-aqua-ink);
   margin: 0;
 }
 
@@ -77,7 +77,7 @@
 .guide-section {
   width: 100%;
   padding: 30px;
-  background: var(--c-ivory);
+ background: var(--c-ivory);
 }
 
 .guide-grid {
@@ -97,7 +97,7 @@
 }
 
 .text-card {
-  background: var(--c-ivory);
+ background: var(--c-ivory);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -127,14 +127,14 @@
 }
 
 .guide-item span {
-  color: var(--c-gold-ink);
+ color: var(--c-gold-ink);
   font-size: 30px;
   margin-top: 4px;
 }
 
 .guide-item p {
   margin: 0;
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
   line-height: 1.7;
   font-size: 16px;
   font-weight: 500;
@@ -142,7 +142,7 @@
 }
 
 .guide-item strong {
-  color: var(--c-ink);
+ color: var(--c-ink);
 }
 
 
@@ -277,7 +277,7 @@
   }
 
   .video-mobile-slider .swiper-pagination-bullet {
-    background: var(--c-gold-ink);
+   background: var(--c-gold-ink);
     opacity: .4;
   }
 

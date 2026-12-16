@@ -1,7 +1,7 @@
 .product-specs {
   margin-top: 24px;
   padding: 18px 20px;
-  border: 1px solid var(--c-line-soft);
+ border: 1px solid var(--c-line-soft);
   border-radius: var(--radius-lg);
 }
 
@@ -22,12 +22,12 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding-bottom: 6px;
-  border-bottom: 1px dashed var(--c-line-soft);
+ border-bottom: 1px dashed var(--c-line-soft);
   font-size: 0.9rem;
 }
 
 .product-specs-row dt {
-  color: var(--c-muted);
+ color: var(--c-muted);
   margin: 0;
 }
 
@@ -51,8 +51,8 @@
   gap: 6px;
   padding: 4px 10px;
   border-radius: var(--radius-pill);
-  background: var(--c-success-tint);
-  color: var(--c-success);
+ background: var(--c-success-tint);
+ color: var(--c-success);
   font-size: 0.8rem;
   font-weight: 600;
 }

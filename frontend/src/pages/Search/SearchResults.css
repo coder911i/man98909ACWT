@@ -15,11 +15,11 @@
 .search-page-summary {
   margin: 0;
   font-size: 15px;
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
 }
 
 .search-page-summary strong {
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
 }
 
 .search-page-sort {
@@ -30,20 +30,20 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
 }
 
 .search-page-sort select {
   height: 38px;
   padding: 0 10px;
-  border: 1px solid var(--c-line);
+ border: 1px solid var(--c-line);
   border-radius: 6px;
-  background: #fff;
+ background: #fff;
   font-family: inherit;
   font-size: 14px;
   text-transform: none;
   letter-spacing: normal;
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
   cursor: pointer;
 }
 
@@ -57,17 +57,17 @@
   text-align: center;
   padding: 60px 20px;
   font-family: var(--font-sans);
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
 }
 
 .search-page-empty h2 {
   font-family: var(--font-display), serif;
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
   margin-bottom: 10px;
 }
 
 .search-page-empty a {
-  color: var(--c-aqua-ink);
+ color: var(--c-aqua-ink);
   font-weight: 700;
 }
 
@@ -83,17 +83,17 @@
 .search-page-pagination button {
   min-width: 80px;
   height: 38px;
-  border: 1px solid var(--c-aqua);
+ border: 1px solid var(--c-aqua);
   border-radius: 6px;
-  background: #fff;
-  color: var(--c-aqua-ink);
+ background: #fff;
+ color: var(--c-aqua-ink);
   font-weight: 700;
   cursor: pointer;
 }
 
 .search-page-pagination button:hover:not(:disabled) {
-  background: var(--c-aqua);
-  color: #fff;
+ background: var(--c-aqua);
+ color: #fff;
 }
 
 .search-page-pagination button:disabled {

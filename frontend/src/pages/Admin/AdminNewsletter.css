@@ -1,7 +1,7 @@
 .admin-newsletter {
   padding: var(--space-6);
-  background: var(--surface-raised);
-  border: var(--border-subtle);
+ background: var(--surface-raised);
+ border: var(--border-subtle);
   border-radius: var(--radius-lg);
 }
 
@@ -18,10 +18,10 @@
   margin: 0;
   font-size: var(--text-lg);
   font-weight: var(--weight-semibold);
-  color: var(--c-ink);
+ color: var(--c-ink);
 }
 
-.an-count { font-size: var(--text-sm); color: var(--c-muted); }
+.an-count { font-size: var(--text-sm);color: var(--c-muted); }
 
 .an-list { margin: 0; padding: 0; list-style: none; }
 
@@ -32,22 +32,22 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--space-3) 0;
-  border-bottom: var(--border-subtle);
+ border-bottom: var(--border-subtle);
 }
 
-.an-item:last-child { border-bottom: none; }
+.an-item:last-child {border-bottom: none; }
 
 .an-who { display: flex; flex-direction: column; gap: var(--space-1); }
-.an-who strong { font-size: var(--text-sm); color: var(--c-ink); }
-.an-meta { font-size: var(--text-xs); color: var(--c-muted); }
+.an-who strong { font-size: var(--text-sm);color: var(--c-ink); }
+.an-meta { font-size: var(--text-xs);color: var(--c-muted); }
 
 .an-remove {
   min-height: 36px;
   padding: 0 var(--space-4);
-  border: var(--border-width) solid var(--c-danger);
+ border: var(--border-width) solid var(--c-danger);
   border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--c-danger);
+ background: transparent;
+ color: var(--c-danger);
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   cursor: pointer;
@@ -55,6 +55,6 @@
 
 .an-remove:disabled { opacity: 0.55; cursor: not-allowed; }
 
-.an-muted { margin: 0; font-size: var(--text-sm); color: var(--c-muted); }
-.an-notice { margin: 0 0 var(--space-3); font-size: var(--text-sm); color: var(--c-success); }
-.an-error { margin: 0 0 var(--space-3); font-size: var(--text-sm); color: var(--c-danger); }
+.an-muted { margin: 0; font-size: var(--text-sm);color: var(--c-muted); }
+.an-notice { margin: 0 0 var(--space-3); font-size: var(--text-sm);color: var(--c-success); }
+.an-error { margin: 0 0 var(--space-3); font-size: var(--text-sm);color: var(--c-danger); }

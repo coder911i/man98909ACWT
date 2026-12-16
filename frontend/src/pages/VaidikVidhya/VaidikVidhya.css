@@ -9,14 +9,14 @@
     min-height: 530px;
     display: flex;
     align-items: center;
-    background: linear-gradient(135deg, var(--c-navy), var(--c-navy-2), var(--c-aqua));
+   background: linear-gradient(135deg, var(--c-navy), var(--c-navy-2), var(--c-aqua));
     overflow: hidden;
 }
 
 .vaidikHero-overlay {
     position: absolute;
     inset: 0;
-    background: radial-gradient(
+   background: radial-gradient(
         circle at top right,
         rgba(232, 185, 58, .25),
         transparent 45%
@@ -42,8 +42,8 @@
 .vaidikHero-tag {
     display: inline-block;
     padding: 10px 18px;
-    border: 1px solid var(--c-gold);
-    color: var(--c-gold);
+   border: 1px solid var(--c-gold);
+   color: var(--c-gold);
     border-radius: 40px;
     font-size: 13px;
     margin-bottom: 25px;
@@ -51,7 +51,7 @@
 }
 
 .vaidikHero-content h1 {
-    color: #fff;
+   color: #fff;
     font-size: 65px;
     font-weight: 700;
     margin-bottom: 20px;
@@ -59,13 +59,13 @@
 }
 
 .vaidikHero-content h1 span {
-    color: var(--c-gold);
+   color: var(--c-gold);
 }
 
 .vaidikHero-content p {
     width: 700px;
     max-width: 100%;
-    color: var(--c-line);
+   color: var(--c-line);
     font-size: 18px;
     line-height: 1.9;
     margin-bottom: 40px;
@@ -82,8 +82,8 @@
     align-items: center;
     justify-content: center;
     padding: 15px 34px;
-    background: var(--c-gold);
-    color: var(--c-navy);
+   background: var(--c-gold);
+   color: var(--c-navy);
     text-decoration: none;
     border-radius: 50px;
     transition: .35s;
@@ -92,7 +92,7 @@
 
 .vaidikHero-primaryBtn:hover {
     transform: translateY(-4px);
-    background: var(--c-gold);
+   background: var(--c-gold);
 }
 
 .vaidikHero-secondaryBtn {
@@ -100,8 +100,8 @@
     align-items: center;
     justify-content: center;
     padding: 15px 34px;
-    border: 2px solid var(--c-gold);
-    color: #fff;
+   border: 2px solid var(--c-gold);
+   color: #fff;
     text-decoration: none;
     border-radius: 50px;
     transition: .35s;
@@ -109,7 +109,7 @@
 }
 
 .vaidikHero-secondaryBtn:hover {
-    background: var(--c-gold);
+   background: var(--c-gold);
 }
 
 .vaidikHero-image {
@@ -132,7 +132,7 @@
 
 .section-title span {
 
-    color: var(--c-gold-ink);
+   color: var(--c-gold-ink);
     text-transform: uppercase;
     font-size: 14px;
     letter-spacing: 2px;
@@ -142,30 +142,30 @@
 
     font-size: 42px;
     margin-top: 12px;
-    color: var(--c-navy);
+   color: var(--c-navy);
 }
 
 .section-title p {
 
     max-width: 750px;
     margin: 20px auto 0;
-    color: var(--c-muted);    font-family: var(--font-sans);
+   color: var(--c-muted);    font-family: var(--font-sans);
     line-height: 1.8;
 }
 
 .premium-card {
 
-    background: #fff;
+   background: #fff;
     border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, .08);
+   box-shadow: 0 10px 35px rgba(0, 0, 0, .08);
     transition: .35s;
 }
 
 .premium-card:hover {
 
     transform: translateY(-10px);
-    box-shadow: 0 20px 45px rgba(0, 0, 0, .16);
+   box-shadow: 0 20px 45px rgba(0, 0, 0, .16);
 }
 
 
@@ -203,7 +203,7 @@
 .section-title p {
     max-width: 614px;
     margin: 20px auto 0;
-    color: var(--c-muted);
+   color: var(--c-muted);
     font-family: var(--font-sans);
     line-height: 1.8;
 }
@@ -303,7 +303,7 @@
 .courses-section {
 
     padding: 50px 0;
-    background: var(--c-ivory);
+   background: var(--c-ivory);
 }
 .courses-grid {
 
@@ -314,17 +314,17 @@
 
 .course-card {
 
-    background: #fff;
+   background: #fff;
     border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, .08);
+   box-shadow: 0 12px 30px rgba(0, 0, 0, .08);
     transition: .35s;
 }
 
 .course-card:hover {
 
     transform: translateY(-8px);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, .15);
+   box-shadow: 0 18px 40px rgba(0, 0, 0, .15);
 }
 
 .course-image {
@@ -353,7 +353,7 @@
 
 .course-content h3 {
 
-    color: var(--c-navy);
+   color: var(--c-navy);
     margin-bottom: 15px;
     font-size: 18px;  font-family: var(--font-sans);
 
@@ -361,7 +361,7 @@
 
 .course-content p {
 font-size: 13px;
-    color: var(--c-muted);
+   color: var(--c-muted);
     line-height: 1.8;
     margin-bottom: 20px;font-family: var(--font-sans);
 }
@@ -376,7 +376,7 @@ font-size: 13px;
 .course-content li {
 
     margin-bottom: 10px;
-    color: var(--c-ink-soft);font-family: var(--font-sans);
+   color: var(--c-ink-soft);font-family: var(--font-sans);
     font-size: 13px;
 }
 
@@ -384,8 +384,8 @@ font-size: 13px;
     font-size: 13px;
     display: inline-block;
     padding: 12px 28px;
-    background: var(--c-gold);
-    color: var(--c-navy);font-family: var(--font-sans);
+   background: var(--c-gold);
+   color: var(--c-navy);font-family: var(--font-sans);
     border-radius: 40px;
     text-decoration: none;
     font-weight: 600;
@@ -394,7 +394,7 @@ font-size: 13px;
 
 .course-btn:hover {
 
-    background: var(--c-navy);
+   background: var(--c-navy);
 }
 
 /* Tablet */
@@ -458,7 +458,7 @@ font-size: 13px;
 .services-section {
 
     padding: 50px 0;
-    background: var(--c-ivory);
+   background: var(--c-ivory);
 }
 
 .services-gridd {
@@ -470,17 +470,17 @@ font-size: 13px;
 
 .service-card {
 
-    background: #fff;
+   background: #fff;
     border-radius: 20px;
     overflow: hidden;
     transition: .35s;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, .08);
+   box-shadow: 0 12px 35px rgba(0, 0, 0, .08);
 }
 
 .service-card:hover {
 
     transform: translateY(-8px);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, .15);
+   box-shadow: 0 18px 40px rgba(0, 0, 0, .15);
 }
 
 .service-icon {
@@ -509,14 +509,14 @@ font-size: 13px;
 .service-content h3 {
 
     font-size: 16px;
-    color: var(--c-navy);
+   color: var(--c-navy);
     margin-bottom: 15px;
 }
 
 .service-content p {
     font-size: 13px;
 
-    color: var(--c-muted);
+   color: var(--c-muted);
     line-height: 1.8;
     margin-bottom: 20px;
 }
@@ -531,15 +531,15 @@ font-size: 13px;
 .service-content li {
 
     margin-bottom: 10px;
-    color: var(--c-ink-soft);
+   color: var(--c-ink-soft);
 }
 
 .service-btn {
 
     display: inline-block;
     padding: 12px 30px;
-    background: var(--c-gold);
-    color: var(--c-navy);
+   background: var(--c-gold);
+   color: var(--c-navy);
     border-radius: 50px;
     text-decoration: none;
     font-weight: 600;
@@ -548,7 +548,7 @@ font-size: 13px;
 
 .service-btn:hover {
 
-    background: var(--c-navy);
+   background: var(--c-navy);
 }
 
 /* Tablet */
@@ -606,7 +606,7 @@ font-size: 13px;
 
 .category-section {
     padding: 30px 0;
-    background: var(--c-ivory);
+   background: var(--c-ivory);
 }
 
 .category-grids {
@@ -619,14 +619,16 @@ font-size: 13px;
 .category-box {
     position: relative;
     overflow: hidden;
-    background: #fff;
+   background: #fff;
     border-radius: 10px;
     padding: 65px 20px;
     text-align: center;
     text-decoration: none;
-    color: white;
-    border: 1px solid rgba(0, 0, 0, .08);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, .06);
+    /* White text on a white card is invisible. Deep aqua keeps the label legible
+       and still reads as a quiet card. */
+   color: var(--c-blue-900);
+   border: 1px solid rgba(8, 145, 178, 0.18);
+   box-shadow: 0 10px 30px rgba(0, 0, 0, .06);
     transition: .4s;
 }
 
@@ -655,9 +657,9 @@ font-size: 13px;
 .category-content {
     position: relative;
     z-index: 3;
-    background: rgba(6, 48, 61, .45);
+   background: rgba(6, 48, 61, .45);
     padding: 20px;
-    border: 1px solid var(--c-gold);
+   border: 1px solid var(--c-gold);
 }
 
 .category-content h3 {
@@ -675,12 +677,12 @@ font-size: 13px;
 }
 
 .category-box:hover::after {
-    background: rgba(6, 48, 61, .45);
+   background: rgba(6, 48, 61, .45);
     /* hover par dark overlay */
 }
 
 .category-box:hover {
-    color: #fff;
+   color: #fff;
 }
 
 
@@ -728,7 +730,7 @@ font-size: 13px;
 .ritual-section {
   width: 100%;
   padding:41px 0 40px;
-  background:
+ background:
     radial-gradient(
       circle at top center,
       rgba(255, 255, 255, 0.95),
@@ -756,7 +758,7 @@ font-size: 13px;
     /* font-style: italic; */
     margin-top: 10px;
     font-weight: 400;
-    color: var(--c-ink);
+   color: var(--c-ink);
     letter-spacing: 0.3px;
 }
 .ritual-heading p {
@@ -765,7 +767,7 @@ font-size: 13px;
     font-family: var(--font-sans);
     font-size: 15px;
     line-height: 1.6;
-    color: var(--c-ink-soft);
+   color: var(--c-ink-soft);
 }
 
 .ritual-divider {
@@ -774,13 +776,13 @@ font-size: 13px;
   justify-content: center;
   gap: 7px;
   margin-top: 14px;
-  color: var(--c-gold);
+ color: var(--c-gold);
   font-size: 8px;
 }
 
 
 .ritual-heading span {
-    color: var(--c-gold);
+   color: var(--c-gold);
     font-family: var(--font-sans);
     font-weight: 800;    font-size: 13px;
     letter-spacing: 1px;
@@ -830,11 +832,11 @@ font-size: 13px;
 
   border-radius: 9px;
 
-  background: #fff;
+ background: #fff;
 
-  border: 1px solid var(--c-line);
+ border: 1px solid var(--c-line);
 
-  box-shadow:
+ box-shadow:
     0 7px 20px rgba(62, 40, 20, 0.12);
 
   transition:
@@ -845,7 +847,7 @@ font-size: 13px;
 .ritual-card:hover {
   transform: translateY(-6px);
 
-  box-shadow:
+ box-shadow:
     0 14px 28px rgba(62, 40, 20, 0.18);
 }
 
@@ -890,7 +892,7 @@ font-size: 13px;
 
   inset: 0;
 
-  background:
+ background:
     linear-gradient(
       to bottom,
       rgba(255, 255, 255, 1) 0%,
@@ -933,7 +935,7 @@ font-size: 13px;
   font-style: italic;
   font-weight: 600;
 
-  color: var(--c-ink);
+ color: var(--c-ink);
 }
 
 .ritual-card-content p {
@@ -945,7 +947,7 @@ font-size: 13px;
   font-size: 12px;
   line-height: 1.45;
 
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
 }
 .ritual-price{
     font-family: var(--font-sans);
@@ -955,7 +957,7 @@ font-size: 13px;
   font-size: 12px;
   line-height: 1.45;
 
-  color: var(--c-gold);
+ color: var(--c-gold);
 }
 /* ================================
    BUTTON
@@ -973,12 +975,12 @@ cursor: pointer;
   width: 160px;
   height: 38px;
 
-  border: none;
+ border: none;
   border-radius: 25px;
 
-      background: var(--c-gold);
+     background: var(--c-gold);
 
-  color: var(--c-navy);
+ color: var(--c-navy);
 
   font-size: 11px;
   font-weight: 600;
@@ -987,7 +989,7 @@ cursor: pointer;
 
   cursor: default;
 
-  box-shadow:
+ box-shadow:
     0 3px 8px rgba(0, 0, 0, 0.16);
 }
 
@@ -1000,7 +1002,7 @@ cursor: pointer;
 
   z-index: 5;
 
-  color: rgba(183, 149, 91, 0.45);
+ color: rgba(183, 149, 91, 0.45);
 
   font-size: 16px;
 }
@@ -1018,10 +1020,10 @@ cursor: pointer;
 
   border-radius: 50%;
 
-  background: #fff;
-  border: 1px solid var(--c-gold);
+ background: #fff;
+ border: 1px solid var(--c-gold);
 
-  box-shadow:
+ box-shadow:
     0 4px 12px rgba(60, 38, 18, 0.15);
 
   transition: all 0.3s ease;
@@ -1037,12 +1039,12 @@ cursor: pointer;
 
 .ritual-slider-wrapper .slick-prev:hover,
 .ritual-slider-wrapper .slick-next:hover {
-  background: var(--c-navy-2);
+ background: var(--c-navy-2);
 }
 
 .ritual-slider-wrapper .slick-prev:before,
 .ritual-slider-wrapper .slick-next:before {
-  color: var(--c-ink);
+ color: var(--c-ink);
 
   font-size: 18px;
 
@@ -1051,7 +1053,7 @@ cursor: pointer;
 
 .ritual-slider-wrapper .slick-prev:hover:before,
 .ritual-slider-wrapper .slick-next:hover:before {
-  color: #fff;
+ color: #fff;
 }
 
 /* ================================
@@ -1063,12 +1065,12 @@ cursor: pointer;
 }
 
 .ritual-slider-wrapper .slick-dots li button:before {
-  color: var(--c-gold-ink);
+ color: var(--c-gold-ink);
   font-size: 8px;
 }
 
 .ritual-slider-wrapper .slick-dots li.slick-active button:before {
-  color: var(--c-ink);
+ color: var(--c-ink);
 }
 
 
@@ -1088,15 +1090,15 @@ cursor: pointer;
     .vaidikHero-tag {
     display: inline-block;
     padding: 10px 18px;
-    border: 1px solid var(--c-gold);
-    color: var(--c-gold);
+   border: 1px solid var(--c-gold);
+   color: var(--c-gold);
     border-radius: 40px;
     font-size: 8px;
     margin-bottom: 25px;
     letter-spacing: 1px;
 }
 .vaidikHero-content h1 {
-    color: #fff;
+   color: #fff;
     font-size: 44px;
     font-weight: 700;
     margin-bottom: 20px;
@@ -1107,7 +1109,7 @@ cursor: pointer;
 .vaidikHero-content p {
     width: 100%;
     max-width: 100%;
-    color: var(--c-line);
+   color: var(--c-line);
     font-size: 14px;
     line-height: 1.9;
     margin-bottom: 40px;

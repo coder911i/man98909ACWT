@@ -9,26 +9,26 @@
   font-family: var(--font-display);
   font-size: var(--text-3xl);
   font-weight: var(--weight-regular);
-  color: var(--c-ink);
+ color: var(--c-ink);
 }
 
 .support-lede {
   margin: 0 0 var(--space-8);
   font-size: var(--text-sm);
   line-height: var(--leading-relaxed);
-  color: var(--c-muted);
+ color: var(--c-muted);
 }
 
 .support-lede a {
-  color: var(--c-aqua-ink);
+ color: var(--c-aqua-ink);
   font-weight: var(--weight-semibold);
 }
 
 .support-card {
   margin-bottom: var(--space-6);
   padding: var(--space-6);
-  background: var(--surface-raised);
-  border: var(--border-subtle);
+ background: var(--surface-raised);
+ border: var(--border-subtle);
   border-radius: var(--radius-lg);
 }
 
@@ -36,7 +36,7 @@
   margin: 0 0 var(--space-4);
   font-size: var(--text-lg);
   font-weight: var(--weight-semibold);
-  color: var(--c-ink);
+ color: var(--c-ink);
 }
 
 .support-label {
@@ -44,7 +44,7 @@
   margin-bottom: var(--space-1);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
 }
 
 .support-input,
@@ -52,10 +52,10 @@
   width: 100%;
   margin-bottom: var(--space-4);
   padding: var(--space-3);
-  border: var(--border-strong);
+ border: var(--border-strong);
   border-radius: var(--radius-md);
-  background: var(--surface-raised);
-  color: var(--c-ink);
+ background: var(--surface-raised);
+ color: var(--c-ink);
   font-family: inherit;
   font-size: var(--text-sm);
 }
@@ -67,10 +67,10 @@
 .support-submit {
   min-height: 44px;
   padding: 0 var(--space-6);
-  border: none;
+ border: none;
   border-radius: var(--radius-pill);
-  background: var(--c-navy);
-  color: var(--c-ivory);
+ background: var(--c-navy);
+ color: var(--c-ivory);
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   cursor: pointer;
@@ -81,18 +81,18 @@
   cursor: not-allowed;
 }
 
-.support-error { margin: 0 0 var(--space-4); font-size: var(--text-sm); color: var(--c-danger); }
-.support-success { margin: 0 0 var(--space-4); font-size: var(--text-sm); color: var(--c-success); }
-.support-muted { margin: 0; font-size: var(--text-sm); color: var(--c-muted); }
+.support-error { margin: 0 0 var(--space-4); font-size: var(--text-sm);color: var(--c-danger); }
+.support-success { margin: 0 0 var(--space-4); font-size: var(--text-sm);color: var(--c-success); }
+.support-muted { margin: 0; font-size: var(--text-sm);color: var(--c-muted); }
 
 .support-list { margin: 0; padding: 0; list-style: none; }
 
 .support-item {
   padding: var(--space-4) 0;
-  border-bottom: var(--border-subtle);
+ border-bottom: var(--border-subtle);
 }
 
-.support-item:last-child { border-bottom: none; }
+.support-item:last-child {border-bottom: none; }
 
 .support-item-head {
   display: flex;
@@ -102,7 +102,7 @@
   margin-bottom: var(--space-3);
 }
 
-.support-subject { font-size: var(--text-sm); color: var(--c-ink); }
+.support-subject { font-size: var(--text-sm);color: var(--c-ink); }
 
 .support-badge {
   padding: var(--space-1) var(--space-3);
@@ -112,9 +112,9 @@
   white-space: nowrap;
 }
 
-.support-badge--pending { color: var(--c-warning); background: var(--c-warning-tint); }
-.support-badge--ok { color: var(--c-success); background: var(--c-success-tint); }
-.support-badge--muted { color: var(--c-muted); background: var(--surface-sunken); }
+.support-badge--pending {color: var(--c-warning);background: var(--c-warning-tint); }
+.support-badge--ok {color: var(--c-success);background: var(--c-success-tint); }
+.support-badge--muted {color: var(--c-muted);background: var(--surface-sunken); }
 
 .support-thread { margin: 0 0 var(--space-3); padding: 0; list-style: none; }
 
@@ -122,21 +122,21 @@
   margin-bottom: var(--space-2);
   padding: var(--space-3);
   border-radius: var(--radius-md);
-  background: var(--surface-sunken);
+ background: var(--surface-sunken);
 }
 
 .support-msg--admin {
-  background: var(--c-success-tint);
+ background: var(--c-success-tint);
 }
 
 .support-msg-meta {
   display: block;
   margin-bottom: var(--space-1);
   font-size: var(--text-xs);
-  color: var(--c-muted);
+ color: var(--c-muted);
 }
 
-.support-msg-body { margin: 0; font-size: var(--text-sm); color: var(--c-ink); }
+.support-msg-body { margin: 0; font-size: var(--text-sm);color: var(--c-ink); }
 
 .support-reply { display: flex; gap: var(--space-2); align-items: flex-start; }
 

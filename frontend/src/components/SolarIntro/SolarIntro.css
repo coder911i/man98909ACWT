@@ -18,7 +18,7 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background:
+ background:
     radial-gradient(ellipse 60% 50% at 16% 82%, rgba(46, 90, 168, 0.30) 0%, rgba(46, 90, 168, 0) 62%),
     radial-gradient(ellipse 55% 45% at 84% 18%, rgba(120, 84, 170, 0.24) 0%, rgba(120, 84, 170, 0) 62%),
     radial-gradient(circle at 50% 48%, rgba(232, 185, 58, 0.12) 0%, rgba(232, 185, 58, 0) 54%),
@@ -49,7 +49,7 @@
 /* Static sky when WebGL is unavailable or motion is reduced: same palette,
    no GPU, copy still readable. */
 .solar-intro-stage--poster {
-  background:
+ background:
     radial-gradient(circle at 50% 48%, rgba(255, 214, 120, 0.34) 0%, rgba(232, 150, 40, 0.16) 18%, rgba(232, 150, 40, 0) 42%),
     radial-gradient(ellipse 50% 34% at 50% 52%, rgba(232, 185, 58, 0.16) 0%, rgba(232, 185, 58, 0) 70%);
 }
@@ -83,15 +83,15 @@
   display: block;
   width: clamp(28px, 7vw, 84px);
   height: 1px;
-  background: linear-gradient(90deg, rgba(232, 185, 58, 0) 0%, rgba(232, 185, 58, 0.85) 100%);
+ background: linear-gradient(90deg, rgba(232, 185, 58, 0) 0%, rgba(232, 185, 58, 0.85) 100%);
 }
 
 .solar-intro-eyebrow .solar-intro-rule:last-of-type {
-  background: linear-gradient(90deg, rgba(232, 185, 58, 0.85) 0%, rgba(232, 185, 58, 0) 100%);
+ background: linear-gradient(90deg, rgba(232, 185, 58, 0.85) 0%, rgba(232, 185, 58, 0) 100%);
 }
 
 .solar-intro-star {
-  color: var(--c-yellow-400);
+ color: var(--c-yellow-400);
   font-size: clamp(10px, 1.4vw, 15px);
   line-height: 1;
   text-shadow: 0 0 12px rgba(232, 185, 58, 0.75);
@@ -103,7 +103,7 @@
   font-weight: 600;
   letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: var(--c-yellow-400);
+ color: var(--c-yellow-400);
   text-shadow: 0 0 18px rgba(232, 185, 58, 0.45);
   white-space: nowrap;
 }
@@ -116,10 +116,10 @@
   font-weight: 500;
   line-height: 1.02;
   letter-spacing: -0.012em;
-  background: linear-gradient(180deg, #FFF7DE 0%, #F7D98C 34%, #E8B93A 66%, #B98F16 100%);
+ background: linear-gradient(180deg, #FFF7DE 0%, #F7D98C 34%, #E8B93A 66%, #B98F16 100%);
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
+ color: transparent;
   filter: drop-shadow(0 6px 30px rgba(232, 185, 58, 0.35));
 }
 
@@ -128,7 +128,7 @@
   max-width: 620px;
   font-size: clamp(0.92rem, 1.55vw, 1.12rem);
   line-height: 1.62;
-  color: rgba(255, 255, 255, 0.86);
+ color: rgba(255, 255, 255, 0.86);
   text-shadow: 0 1px 16px rgba(3, 6, 15, 0.85);
 }
 
@@ -144,16 +144,16 @@
 .solar-intro-enter {
   min-height: clamp(48px, 6.4vw, 60px);
   padding: 0 clamp(30px, 5.4vw, 58px);
-  border: 1px solid rgba(255, 244, 200, 0.62);
+ border: 1px solid rgba(255, 244, 200, 0.62);
   border-radius: var(--glass-radius-pill);
-  background: linear-gradient(180deg, #FBE7A4 0%, #E8B93A 46%, #B98F16 100%);
-  color: #1A1206;
+ background: linear-gradient(180deg, #FBE7A4 0%, #E8B93A 46%, #B98F16 100%);
+ color: #1A1206;
   font-family: var(--font-sans);
   font-size: clamp(1rem, 1.7vw, 1.2rem);
   font-weight: 700;
   letter-spacing: 0.01em;
   cursor: pointer;
-  box-shadow:
+ box-shadow:
     0 0 0 5px rgba(232, 185, 58, 0.14),
     0 14px 44px rgba(232, 185, 58, 0.42),
     inset 0 1px 0 rgba(255, 255, 255, 0.75);
@@ -164,7 +164,7 @@
 
 .solar-intro-enter:hover {
   transform: translateY(-2px);
-  box-shadow:
+ box-shadow:
     0 0 0 6px rgba(232, 185, 58, 0.20),
     0 18px 56px rgba(232, 185, 58, 0.55),
     inset 0 1px 0 rgba(255, 255, 255, 0.85);
@@ -176,16 +176,16 @@
 
 .solar-intro-enter:focus-visible,
 .solar-intro-skip:focus-visible {
-  outline: 2px solid var(--c-yellow-300);
+ outline: 2px solid var(--c-yellow-300);
   outline-offset: 4px;
 }
 
 .solar-intro-skip {
   padding: 4px 2px;
-  border: none;
-  background: transparent;
-  box-shadow: none;
-  color: rgba(255, 255, 255, 0.72);
+ border: none;
+ background: transparent;
+ box-shadow: none;
+ color: rgba(255, 255, 255, 0.72);
   font-family: var(--font-sans);
   font-size: clamp(0.82rem, 1.3vw, 0.94rem);
   font-weight: 500;
@@ -198,16 +198,16 @@
 }
 
 .solar-intro-skip:hover {
-  background: transparent;
-  color: var(--c-yellow-300);
-  box-shadow: none;
+ background: transparent;
+ color: var(--c-yellow-300);
+ box-shadow: none;
 }
 
 /* A quiet cue that there is more below. */
 .solar-intro-cue {
   display: block;
   margin-top: clamp(20px, 3.4vw, 34px);
-  color: rgba(255, 255, 255, 0.42);
+ color: rgba(255, 255, 255, 0.42);
   font-size: 20px;
   line-height: 1;
   animation: intro-cue 2.4s ease-in-out infinite;
@@ -231,7 +231,7 @@
   width: 1px;
   height: clamp(90px, 16vh, 170px);
   transform: translateY(-50%);
-  background: linear-gradient(180deg,
+ background: linear-gradient(180deg,
     rgba(232, 185, 58, 0) 0%,
     rgba(232, 185, 58, 0.55) 50%,
     rgba(232, 185, 58, 0) 100%);
@@ -245,10 +245,10 @@
   left: 50%;
   width: 7px;
   height: 7px;
-  border: 1px solid rgba(232, 185, 58, 0.8);
+ border: 1px solid rgba(232, 185, 58, 0.8);
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  background: rgba(3, 6, 15, 0.9);
+ background: rgba(3, 6, 15, 0.9);
 }
 
 .solar-intro-ornament--left { left: clamp(16px, 3vw, 46px); }

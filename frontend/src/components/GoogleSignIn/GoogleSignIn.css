@@ -10,7 +10,7 @@
   position: relative;
   width: 100%;
   text-align: center;
-  color: var(--c-muted-light);
+ color: var(--c-muted-light);
   font-size: 0.85rem;
 }
 
@@ -21,7 +21,7 @@
   top: 50%;
   width: 42%;
   height: 1px;
-  background: var(--c-line-soft);
+ background: var(--c-line-soft);
 }
 
 .google-signin-divider::before {

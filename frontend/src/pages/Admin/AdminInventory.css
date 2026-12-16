@@ -1,8 +1,8 @@
 .admin-inventory {
   padding: var(--space-6);
-  background: var(--surface-raised);
+ background: var(--surface-raised);
   border-radius: var(--radius-lg);
-  border: var(--border-subtle);
+ border: var(--border-subtle);
 }
 
 .inv-head {
@@ -28,18 +28,18 @@
 }
 
 .inv-chip--low {
-  color: var(--c-warning);
-  background: var(--c-warning-tint);
+ color: var(--c-warning);
+ background: var(--c-warning-tint);
 }
 
 .inv-chip--out {
-  color: var(--c-danger);
-  background: var(--c-danger-tint);
+ color: var(--c-danger);
+ background: var(--c-danger-tint);
 }
 
 .inv-hint {
   font-size: var(--text-sm);
-  color: var(--c-muted);
+ color: var(--c-muted);
 }
 
 .inv-actions {
@@ -51,11 +51,11 @@
 .inv-search,
 .inv-input {
   padding: var(--space-2) var(--space-3);
-  border: var(--border-strong);
+ border: var(--border-strong);
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
-  background: var(--surface-raised);
-  color: var(--c-ink);
+ background: var(--surface-raised);
+ color: var(--c-ink);
 }
 
 .inv-input {
@@ -64,10 +64,10 @@
 
 .inv-save {
   padding: var(--space-2) var(--space-4);
-  border: none;
+ border: none;
   border-radius: var(--radius-md);
-  background: var(--c-navy);
-  color: var(--c-ivory);
+ background: var(--c-navy);
+ color: var(--c-ivory);
   font-weight: var(--weight-semibold);
   cursor: pointer;
   transition: opacity var(--dur-fast) var(--ease-out);
@@ -86,18 +86,18 @@
 
 .inv-filter {
   padding: var(--space-1) var(--space-3);
-  border: var(--border-strong);
+ border: var(--border-strong);
   border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--c-ink);
+ background: transparent;
+ color: var(--c-ink);
   font-size: var(--text-sm);
   cursor: pointer;
 }
 
 .inv-filter.active {
-  background: var(--c-navy);
-  color: var(--c-ivory);
-  border-color: var(--c-navy);
+ background: var(--c-navy);
+ color: var(--c-ivory);
+ border-color: var(--c-navy);
 }
 
 .inv-table-wrap {
@@ -114,11 +114,11 @@
 .inv-table td {
   padding: var(--space-2) var(--space-3);
   text-align: left;
-  border-bottom: var(--border-subtle);
+ border-bottom: var(--border-subtle);
 }
 
 .inv-table th {
-  color: var(--c-muted);
+ color: var(--c-muted);
   font-weight: var(--weight-semibold);
 }
 
@@ -127,11 +127,11 @@
 }
 
 .inv-stock--low {
-  color: var(--c-warning);
+ color: var(--c-warning);
 }
 
 .inv-stock--out {
-  color: var(--c-danger);
+ color: var(--c-danger);
 }
 
 .inv-notice,
@@ -142,13 +142,13 @@
 }
 
 .inv-notice {
-  color: var(--c-success);
+ color: var(--c-success);
 }
 
 .inv-error {
-  color: var(--c-danger);
+ color: var(--c-danger);
 }
 
 .inv-empty {
-  color: var(--c-muted);
+ color: var(--c-muted);
 }

@@ -17,7 +17,7 @@
 /* Poster fallback: a static, GPU-free stand-in that keeps the same palette and
    depth cues, so a device without WebGL sees a designed hero, not an empty box. */
 .hero-3d--poster {
-  background:
+ background:
     radial-gradient(circle at 50% 42%, rgba(232, 185, 58, 0.22) 0%, rgba(232, 185, 58, 0) 46%),
     radial-gradient(circle at 18% 78%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 40%),
     linear-gradient(160deg, var(--c-navy) 0%, var(--c-navy-2) 55%, var(--c-navy) 100%);
@@ -32,8 +32,8 @@
   height: min(52vw, 460px);
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 1px solid rgba(232, 185, 58, 0.45);
-  box-shadow:
+ border: 1px solid rgba(232, 185, 58, 0.45);
+ box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.06) inset,
     0 0 80px rgba(232, 185, 58, 0.18);
 }
@@ -57,7 +57,7 @@
   min-height: clamp(320px, 46vh, 520px);
   padding: 56px 20px;
   overflow: hidden;
-  background: linear-gradient(160deg, var(--c-navy) 0%, var(--c-navy-2) 55%, var(--c-navy) 100%);
+ background: linear-gradient(160deg, var(--c-navy) 0%, var(--c-navy-2) 55%, var(--c-navy) 100%);
 }
 
 .hero-banner-content {
@@ -65,19 +65,19 @@
   z-index: 1;
   max-width: 720px;
   text-align: center;
-  color: var(--c-ivory-2);
+ color: var(--c-ivory-2);
 }
 
 .hero-banner-eyebrow {
   display: inline-block;
   margin-bottom: 14px;
   padding: 4px var(--radius-lg);
-  border: 1px solid rgba(232, 185, 58, 0.55);
+ border: 1px solid rgba(232, 185, 58, 0.55);
   border-radius: var(--radius-pill);
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--c-gold);
+ color: var(--c-gold);
 }
 
 .hero-banner-title {
@@ -92,7 +92,7 @@
   max-width: 540px;
   font-size: clamp(0.95rem, 1.6vw, 1.05rem);
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.82);
+ color: rgba(255, 255, 255, 0.82);
 }
 
 .hero-banner-actions {
@@ -116,24 +116,24 @@
 }
 
 .hero-banner-cta--primary {
-  background: var(--c-gold);
-  color: var(--c-navy);
+ background: var(--c-gold);
+ color: var(--c-navy);
 }
 
 .hero-banner-cta--primary:hover {
   transform: translateY(-2px);
-  background: var(--c-gold-light);
+ background: var(--c-gold-light);
 }
 
 .hero-banner-cta--ghost {
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  color: var(--c-ivory-2);
+ border: 1px solid rgba(255, 255, 255, 0.45);
+ color: var(--c-ivory-2);
 }
 
 .hero-banner-cta--ghost:hover {
   transform: translateY(-2px);
-  border-color: var(--c-gold);
-  color: var(--c-gold);
+ border-color: var(--c-gold);
+ color: var(--c-gold);
 }
 
 @media (max-width: 480px) {

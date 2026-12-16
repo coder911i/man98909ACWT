@@ -19,53 +19,53 @@
 /* ---------------------------------------------------------------- page ---- */
 
 body {
-  background:
+ background:
     radial-gradient(1200px 700px at 15% -10%, rgba(6, 182, 212, 0.20), transparent 60%),
     radial-gradient(900px 600px at 90% 0%, rgba(232, 185, 58, 0.10), transparent 55%),
     linear-gradient(180deg, var(--c-blue-50) 0%, #FFFFFF 38%, var(--c-blue-50) 100%);
   background-attachment: fixed;
-  color: var(--c-ink);
+ color: var(--c-ink);
 }
 
 /* Dark sections opt into the inverse treatment. */
 .surface-dark,
 [class*="--dark"] {
-  background:
+ background:
     radial-gradient(900px 500px at 20% 0%, rgba(6, 182, 212, 0.30), transparent 60%),
     linear-gradient(180deg, var(--c-blue-900) 0%, var(--c-blue-800) 100%);
-  color: var(--c-white);
+ color: var(--c-white);
 }
 
 /* ------------------------------------------------------------------ base ---- */
 
 .glass {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-highlight), var(--glass-shadow);
+ background: var(--glass-bg);
+ border: 1px solid var(--glass-border);
+ box-shadow: var(--glass-highlight), var(--glass-shadow);
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
 }
 
 .glass--strong {
-  background: var(--glass-bg-strong);
-  border-color: var(--glass-border-strong);
-  box-shadow: var(--glass-highlight-strong), var(--glass-shadow);
+ background: var(--glass-bg-strong);
+ border-color: var(--glass-border-strong);
+ box-shadow: var(--glass-highlight-strong), var(--glass-shadow);
 }
 
 /* On white sections the white tint is invisible; this keeps the edge. */
 .glass--light {
-  background: var(--glass-light-bg);
-  border: 1px solid var(--glass-light-border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), var(--glass-light-shadow);
+ background: var(--glass-light-bg);
+ border: 1px solid var(--glass-light-border);
+ box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), var(--glass-light-shadow);
   backdrop-filter: blur(16px) saturate(150%);
   -webkit-backdrop-filter: blur(16px) saturate(150%);
 }
 
 /* Text sits on a busy background here, so the tint carries it instead of blur. */
 .glass--solid {
-  background: var(--glass-bg-solid);
-  border-color: var(--glass-border-strong);
-  box-shadow: var(--glass-highlight), var(--glass-shadow);
+ background: var(--glass-bg-solid);
+ border-color: var(--glass-border-strong);
+ box-shadow: var(--glass-highlight), var(--glass-shadow);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
@@ -83,13 +83,13 @@ button,
 [class*="-button"] {
   --glass-tint: var(--glass-light-bg);
 
-  background: var(--glass-tint);
-  border: 1px solid var(--glass-light-border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), var(--glass-light-shadow);
+ background: var(--glass-tint);
+ border: 1px solid var(--glass-light-border);
+ box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), var(--glass-light-shadow);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   border-radius: var(--glass-radius-pill);
-  color: var(--c-blue-700);
+ color: var(--c-blue-700);
   font-weight: 600;
   transition:
     background 160ms ease-out,
@@ -102,9 +102,9 @@ button:hover:not(:disabled),
 .btn:hover:not(:disabled),
 [class*="-btn"]:hover:not(:disabled),
 [class*="-button"]:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.88);
-  border-color: rgba(8, 145, 178, 0.34);
-  box-shadow: inset 0 1px 0 #fff, 0 12px 36px rgba(7, 72, 92, 0.16);
+ background: rgba(255, 255, 255, 0.88);
+ border-color: rgba(8, 145, 178, 0.34);
+ box-shadow: inset 0 1px 0 #fff, 0 12px 36px rgba(7, 72, 92, 0.16);
 }
 
 button:active:not(:disabled) {
@@ -120,7 +120,7 @@ button:focus-visible,
 .btn:focus-visible,
 [class*="-btn"]:focus-visible,
 [class*="-button"]:focus-visible {
-  outline: 2px solid var(--c-yellow-500);
+ outline: 2px solid var(--c-yellow-500);
   outline-offset: 3px;
 }
 
@@ -132,18 +132,18 @@ button:focus-visible,
 .hero-banner-cta--primary {
   --glass-tint: linear-gradient(180deg, #FBE7A4 0%, var(--c-yellow-500) 52%, #C79A16 100%);
 
-  background: var(--glass-tint);
-  border-color: rgba(255, 244, 200, 0.65);
-  color: #20180A;
-  box-shadow:
+ background: var(--glass-tint);
+ border-color: rgba(255, 244, 200, 0.65);
+ color: #20180A;
+ box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.72),
     0 10px 30px rgba(232, 185, 58, 0.38);
 }
 
 [class*="cta--primary"]:hover,
 [class*="-primary"]:hover:not([class*="--ghost"]) {
-  border-color: rgba(255, 255, 255, 0.85);
-  box-shadow:
+ border-color: rgba(255, 255, 255, 0.85);
+ box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.85),
     0 14px 40px rgba(232, 185, 58, 0.52),
     0 0 0 3px rgba(8, 145, 178, 0.22);
@@ -164,9 +164,9 @@ button:focus-visible,
 [class*="-modal"],
 [class*="-drawer"],
 [class*="-sheet"] {
-  background: var(--glass-light-bg);
-  border: 1px solid var(--glass-light-border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), var(--glass-light-shadow);
+ background: var(--glass-light-bg);
+ border: 1px solid var(--glass-light-border);
+ box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), var(--glass-light-shadow);
   backdrop-filter: blur(16px) saturate(150%);
   -webkit-backdrop-filter: blur(16px) saturate(150%);
   border-radius: var(--glass-radius);
@@ -176,7 +176,7 @@ button:focus-visible,
 [class*="-modal"],
 [class*="-drawer"],
 [class*="-sheet"] {
-  background: rgba(255, 255, 255, 0.97);
+ background: rgba(255, 255, 255, 0.97);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
@@ -186,11 +186,11 @@ button:focus-visible,
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 textarea,
 select {
-  background: rgba(255, 255, 255, 0.80);
-  border: 1px solid rgba(8, 145, 178, 0.22);
+ background: rgba(255, 255, 255, 0.80);
+ border: 1px solid rgba(8, 145, 178, 0.22);
   border-radius: 12px;
-  color: var(--c-ink);
-  box-shadow: inset 0 1px 2px rgba(7, 72, 92, 0.06);
+ color: var(--c-ink);
+ box-shadow: inset 0 1px 2px rgba(7, 72, 92, 0.06);
   backdrop-filter: blur(10px) saturate(140%);
   -webkit-backdrop-filter: blur(10px) saturate(140%);
   transition: border-color 160ms ease-out, background 160ms ease-out, box-shadow 160ms ease-out;
@@ -199,14 +199,14 @@ select {
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
 textarea:focus,
 select:focus {
-  background: #FFFFFF;
-  border-color: var(--c-blue-500);
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.16);
+ background: #FFFFFF;
+ border-color: var(--c-blue-500);
+ outline: none;
+ box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.16);
 }
 
 ::placeholder {
-  color: var(--c-muted-light);
+ color: var(--c-muted-light);
 }
 
 /* --------------------------------------------------- header, footer, nav ---- */
@@ -214,9 +214,9 @@ select:focus {
 .navbar,
 header nav,
 [class*="site-header"] {
-  background: rgba(6, 48, 61, 0.62);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 30px rgba(6, 48, 61, 0.35);
+ background: rgba(6, 48, 61, 0.62);
+ border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+ box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 30px rgba(6, 48, 61, 0.35);
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
 }
@@ -225,33 +225,33 @@ header nav,
    white-on-white bug: invisible against the bar behind it. */
 .navbar a,
 header nav a {
-  color: var(--c-blue-800);
+ color: var(--c-blue-800);
 }
 
 .navbar a:hover,
 header nav a:hover {
-  color: var(--c-blue-600);
+ color: var(--c-blue-600);
   text-decoration-color: var(--c-yellow-500);
 }
 
 /* The dark header band above the nav keeps white text — it is on deep aqua. */
 [class*="header-top"] a,
 [class*="header-top"] button {
-  color: var(--c-white);
+ color: var(--c-white);
 }
 
 footer {
-  background: linear-gradient(180deg, var(--c-blue-900) 0%, var(--c-blue-800) 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  color: var(--c-white-90);
+ background: linear-gradient(180deg, var(--c-blue-900) 0%, var(--c-blue-800) 100%);
+ border-top: 1px solid rgba(255, 255, 255, 0.14);
+ color: var(--c-white-90);
 }
 
 footer a {
-  color: var(--c-white-90);
+ color: var(--c-white-90);
 }
 
 footer a:hover {
-  color: var(--c-yellow-400);
+ color: var(--c-yellow-400);
 }
 
 /* ------------------------------------------------------------------ chips --- */
@@ -260,10 +260,10 @@ footer a:hover {
 [class*="chip"],
 [class*="pill"],
 [class*="tag"] {
-  background: rgba(8, 145, 178, 0.10);
-  border: 1px solid rgba(8, 145, 178, 0.22);
-  color: var(--c-blue-600);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+ background: rgba(8, 145, 178, 0.10);
+ border: 1px solid rgba(8, 145, 178, 0.22);
+ color: var(--c-blue-600);
+ box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -271,7 +271,7 @@ footer a:hover {
 /* ---------------------------------------------------------------- headings -- */
 
 h1, h2, h3 {
-  color: var(--c-ink);
+ color: var(--c-ink);
 }
 
 /* Yellow is the accent for labels, eyebrows and small emphasis — never body
@@ -279,7 +279,7 @@ h1, h2, h3 {
 [class*="eyebrow"],
 [class*="label-accent"],
 [class*="accent-text"] {
-  color: var(--c-yellow-700);
+ color: var(--c-yellow-700);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -317,7 +317,7 @@ h1, h2, h3 {
   [class*="content-section"],
   [class*="product-list-item"],
   [class*="cart-item"] {
-    background: rgba(255, 255, 255, 0.94);
+   background: rgba(255, 255, 255, 0.94);
   }
 }
 
@@ -353,7 +353,7 @@ h1, h2, h3 {
   [class*="content-section"],
   [class*="product-list-item"],
   [class*="cart-item"] {
-    background: rgba(255, 255, 255, 0.96);
+   background: rgba(255, 255, 255, 0.96);
   }
 }
 
@@ -368,6 +368,6 @@ h1, h2, h3 {
   [class*="content-section"],
   [class*="product-list-item"],
   [class*="cart-item"] {
-    background: rgba(255, 255, 255, 0.96);
+   background: rgba(255, 255, 255, 0.96);
   }
 }

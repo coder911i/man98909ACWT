@@ -9,7 +9,7 @@
   justify-content: center;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  background: radial-gradient(
+ background: radial-gradient(
     circle at 50% 40%,
     rgba(232, 185, 58, 0.08) 0%,
     rgba(232, 185, 58, 0) 60%
@@ -36,15 +36,15 @@
   font-size: 0.7rem;
   font-weight: var(--weight-semibold);
   letter-spacing: 0.04em;
-  color: var(--c-navy);
-  background: var(--surface-raised);
-  border: var(--border-strong);
+ color: var(--c-navy);
+ background: var(--surface-raised);
+ border: var(--border-strong);
   border-radius: var(--radius-md);
 }
 
 .premium-thumb-3d.active {
-  border-color: var(--c-gold);
-  box-shadow: 0 0 0 2px var(--c-gold);
+ border-color: var(--c-gold);
+ box-shadow: 0 0 0 2px var(--c-gold);
 }
 
 @media (prefers-reduced-motion: reduce) {

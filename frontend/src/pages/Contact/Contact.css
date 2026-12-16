@@ -33,8 +33,8 @@
 }
 
 .banner-content {
-    color: #fff;
-    border: 2px solid var(--c-gold);
+   color: #fff;
+   border: 2px solid var(--c-gold);
     padding: 30px 20px;
     border-radius: 24px
 }
@@ -42,7 +42,7 @@
 .breadcrumb a:hover,
 .contact-subtitle,
 .viewAll:hover {
-    color: var(--c-gold)
+   color: var(--c-gold)
 }
 
 .banner-content h1 {
@@ -64,7 +64,7 @@
 
 .breadcrumb a,
 .breadcrumb span {
-    color: #fff;
+   color: #fff;
     font-size: 16px
 }
 
@@ -72,7 +72,7 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background: rgba(255, 255, 255, .15);
+   background: rgba(255, 255, 255, .15);
     backdrop-filter: blur(5px);
     padding: 10px 22px;
     margin-top: 10px;
@@ -84,13 +84,13 @@
 }
 
 .breadcrumb .active {
-    color: var(--c-gold-ink);
+   color: var(--c-gold-ink);
     font-weight: 600
 }
 
 .contact-section {
     width: 100%;
-    background: var(--c-ivory);
+   background: var(--c-ivory);
     padding: 31px 14px
 }
 
@@ -123,14 +123,14 @@
     font-size: 26px;
     line-height: 1.38;
     font-weight: 400;
-    color: var(--c-ink);
+   color: var(--c-ink);
     letter-spacing: -.5px
 }
 
 .contact-left p {
     margin-top: -2px;
     font-size: 15px;
-    color: var(--c-ink);
+   color: var(--c-ink);
     font-family: var(--font-sans);
     line-height: 1.8;
     margin-bottom: 32px
@@ -138,13 +138,13 @@
 
 .info-item h3,
 .info-item span {
-    color: #fff;
+   color: #fff;
     font-family: var(--font-sans)
 }
 
 .contact-info-box {
     display: grid;
-    background: linear-gradient(135deg, var(--c-navy) 0, var(--c-navy-2) 45%, var(--c-aqua) 70%)
+   background: linear-gradient(135deg, var(--c-navy) 0, var(--c-navy-2) 45%, var(--c-aqua) 70%)
 }
 
 .info-item {
@@ -152,7 +152,7 @@
     align-items: center;
     gap: 18px;
     padding: 25px;
-    border: 1px solid rgba(255, 255, 255, .25)
+   border: 1px solid rgba(255, 255, 255, .25)
 }
 
 .info-item:nth-child(2) {
@@ -164,8 +164,8 @@
     padding: 9px;
     width: 40px;
     height: 40px;
-    background: #fff;
-    color: var(--c-aqua-ink);
+   background: #fff;
+   color: var(--c-aqua-ink);
     border-radius: 50%;
     display: flex;
     justify-content: center;
@@ -211,24 +211,24 @@
 .social-icons a {
     width: 42px;
     height: 42px;
-    border: 1px solid var(--c-gold);
+   border: 1px solid var(--c-gold);
     border-radius: 50%;
     margin-top: 0;
     display: flex;
     justify-content: center;
     align-items: center;
-    color: var(--c-gold-ink);
+   color: var(--c-gold-ink);
     transition: .4s
 }
 
 .social-icons a:hover {
-    background: var(--c-gold);
-    color: var(--c-navy)
+   background: var(--c-gold);
+   color: var(--c-navy)
 }
 
 .contact-right {
     width: 50%;
-    background: #fff;
+   background: #fff;
     border-radius: 27px;
     padding: 35px
 }
@@ -243,8 +243,8 @@
 .form-grid input {
     width: 100%;
     padding: 11px;
-    border: 1px solid var(--c-line);
-    outline: 0;
+   border: 1px solid var(--c-line);
+   outline: 0;
     font-size: 16px;
     border-radius: 27px;
     margin-bottom: 20px
@@ -255,9 +255,9 @@
 }
 
 .contact-right button {
-    background: var(--c-gold);
-    color: #fff;
-    border: none;
+   background: var(--c-gold);
+   color: #fff;
+   border: none;
     padding: 13px 20px;
     font-size: 15px;
     font-family: var(--font-sans);
@@ -267,7 +267,7 @@
 }
 
 .contact-right button:hover {
-    background: var(--c-aqua)
+   background: var(--c-aqua)
 }
 
 .contact-right button:disabled {
@@ -284,15 +284,15 @@
 }
 
 .contact-form-success {
-    background: #e6f4ea;
-    color: #1e7d32;
-    border: 1px solid #b7e1c0
+   background: #e6f4ea;
+   color: #1e7d32;
+   border: 1px solid #b7e1c0
 }
 
 .contact-form-error {
-    background: rgba(163, 21, 21, 0.08);
-    color: #c62828;
-    border: 1px solid #f5c6c2
+   background: rgba(163, 21, 21, 0.08);
+   color: #c62828;
+   border: 1px solid #f5c6c2
 }
 
 @media (max-width:992px) {
@@ -428,20 +428,20 @@
     width: 100%;
     border-radius: 24px;
     height: 300px;
-    border: none;
+   border: none;
     display: block
 }
 
 .offer-section {
     padding: 40px 6%;
-    background: var(--c-ivory);
+   background: var(--c-ivory);
     text-align: center
 }
 
 .offer-small-title {
     font-size: 9px;
     letter-spacing: 3px;
-    color: var(--c-gold);
+   color: var(--c-gold);
     display: block;
     text-align: center;
     margin-bottom: 9px
@@ -451,7 +451,7 @@
     font-size: 26px;
     line-height: 1.38;
     font-weight: 400;
-    color: var(--c-ink);
+   color: var(--c-ink);
     letter-spacing: -.5px
 }
 
@@ -462,26 +462,26 @@
 }
 
 .offer-cardg {
-    background: #fff;
+   background: #fff;
     border-radius: 22px;
     transition: .35s;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, .05)
+   box-shadow: 0 8px 30px rgba(0, 0, 0, .05)
 }
 
 .offer-cardg:hover {
     transform: translateY(-8px);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, .12)
+   box-shadow: 0 15px 35px rgba(0, 0, 0, .12)
 }
 
 .offer-icon {
     margin-top: -18%;
     font-size: 56px;
-    color: var(--c-gold-ink);
+   color: var(--c-gold-ink);
     margin-bottom: 12px
 }
 
 .offer-cardg h2 {
-    color: var(--c-navy-2);
+   color: var(--c-navy-2);
     font-size: 18px;
     font-family: var(--font-display), serif;
     margin-bottom: 19px;
@@ -494,7 +494,7 @@
 }
 
 .offer-cardg p {
-    color: var(--c-ink-soft);
+   color: var(--c-ink-soft);
     line-height: 1.8;
     font-size: 13px;
     margin-bottom: 24px
@@ -516,7 +516,7 @@
     .offer-icon {
         margin-top: -11%;
         font-size: 56px;
-        color: var(--c-gold-ink);
+       color: var(--c-gold-ink);
         margin-bottom: 12px
     }
 
@@ -545,7 +545,7 @@
 
 @media (max-width:576px) {
     .contact-left h2 {
-        color: #000;
+       color: #000;
         font-size: 20px
     }
 
@@ -583,7 +583,7 @@
     .contact-right h3 {
         font-size: 20px;
         margin-bottom: 30px;
-        color: #000
+       color: #000
     }
 
     .contact-right select,
@@ -614,13 +614,13 @@
         font-size: 15px;
         width: 35px;
         height: 35px;
-        border: 1px solid var(--c-gold);
+       border: 1px solid var(--c-gold);
         border-radius: 50%;
         margin-top: 0;
         display: flex;
         justify-content: center;
         align-items: center;
-        color: var(--c-gold-ink);
+       color: var(--c-gold-ink);
         text-decoration: none;
         transition: .4s
     }
@@ -644,7 +644,7 @@
     }
 
     .offer-cardg p {
-        color: var(--c-ink-soft)
+       color: var(--c-ink-soft)
     }
 
     .offer-grid::-webkit-scrollbar {
@@ -660,14 +660,14 @@
     .offer-title {
         font-size: 20px;
         line-height: 1.3;
-        color: #000;
+       color: #000;
         text-align: center
     }
 
     .offer-icon {
         margin-top: 4%;
         font-size: 55px;
-        color: var(--c-gold-ink);
+       color: var(--c-gold-ink);
         margin-bottom: 12px
     }
 
@@ -683,7 +683,7 @@
     }
 
     .offer-cardg h2 {
-        color: var(--c-navy-2);
+       color: var(--c-navy-2);
         font-size: 19px;
         font-family: var(--font-display), serif;
         margin-bottom: 19px;
@@ -693,7 +693,7 @@
     .offer-cardg p {
         margin-left: 5%;
         width: 220px;
-        color: var(--c-ink-soft);
+       color: var(--c-ink-soft);
         line-height: 1.8;
         font-family: var(--font-sans);
         font-size: 15px;
@@ -704,12 +704,12 @@
 .cardBody h4,
 .viewAll {
     font-size: 14px;
-    color: var(--c-navy-2)
+   color: var(--c-navy-2)
 }
 
 .bestSelling {
     padding: 40px 8%;
-    background: url("https://res.cloudinary.com/dbb2hkjri/image/upload/v1786189311/d0fc36b2-850a-46e6-b39f-63a036b4047e_mcllm3.png") 0 0/cover no-repeat;
+   background: url("https://res.cloudinary.com/dbb2hkjri/image/upload/v1786189311/d0fc36b2-850a-46e6-b39f-63a036b4047e_mcllm3.png") 0 0/cover no-repeat;
     overflow: hidden
 }
 
@@ -734,7 +734,7 @@
 
 .titleArea h2 {
     font-weight: 400;
-    color: var(--c-navy-2);
+   color: var(--c-navy-2);
     margin: 0;
     text-align: center
 }
@@ -748,13 +748,13 @@
 .titleArea span {
     width: 90px;
     height: 2px;
-    background: var(--c-line)
+   background: var(--c-line)
 }
 
 .viewAll {
     border-radius: 23px;
     padding: 5px;
-    border: 1px solid var(--c-gold);
+   border: 1px solid var(--c-gold);
     gap: 8px;
     transition: .3s
 }
@@ -765,16 +765,16 @@
 }
 
 .productCard {
-    background: #fff;
+   background: #fff;
     border-radius: 14px;
     overflow: hidden;
     transition: .35s;
-    border: 1px solid var(--c-line-soft)
+   border: 1px solid var(--c-line-soft)
 }
 
 .productCard:hover {
     transform: translateY(-8px);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, .12)
+   box-shadow: 0 15px 30px rgba(0, 0, 0, .12)
 }
 
 .productCard img {
@@ -792,7 +792,7 @@
 }
 
 .cardBody h5 {
-    color: var(--c-ink);
+   color: var(--c-ink);
     font-size: 13px;
     margin-bottom: 10px
 }
@@ -801,12 +801,12 @@
     display: flex;
     align-items: center;
     gap: 3px;
-    color: var(--c-gold);
+   color: var(--c-gold);
     font-size: 12px
 }
 
 .rating span {
-    color: var(--c-muted);
+   color: var(--c-muted);
     margin-left: 5px;
     font-size: 12px
 }
@@ -852,7 +852,7 @@
         gap: 8px;
         margin-bottom: -34px;
         font-size: 13px;
-        color: var(--c-navy-2);
+       color: var(--c-navy-2);
         text-decoration: none;
         font-weight: 600;
         transition: .3s
@@ -986,14 +986,14 @@
 }
 
 .productCard {
-    color: inherit;
+   color: inherit;
     display: block;
     cursor: pointer
 }
 
 .num,
 .number {
-    color: #fff
+   color: #fff
 }
 
 .num {
@@ -1004,7 +1004,7 @@
 }
 
 .contact-info a:hover {
-    color: #c49a45
+   color: #c49a45
 }
 
 @media (max-width:1024px) {
@@ -1936,19 +1936,19 @@
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
-    border: 0
+   border: 0
 }
 
 .contact-section,
 .offer-section {
-    background-color: #fff;
-    color: var(--c-blue-900)
+   background-color: #fff;
+   color: var(--c-blue-900)
 }
 
 .contact-subtitle,
 .offer-small-title {
-    background-color: transparent;
-    color: var(--c-blue-900) !important
+   background-color: transparent;
+   color: var(--c-blue-900) !important
 }
 
 .contact-subtitle {
@@ -1956,22 +1956,22 @@
 }
 
 .contact-section button[type=submit] {
-    background-color: var(--c-blue-900);
-    color: #fff !important;
-    border: 2px solid var(--c-blue-900);
+   background-color: var(--c-blue-900);
+   color: #fff !important;
+   border: 2px solid var(--c-blue-900);
     font-weight: 600;
     cursor: pointer;
     transition: .3s
 }
 
 .contact-section button[type=submit]:hover {
-    background-color: #fff;
-    color: var(--c-blue-900) !important;
-    border: 2px solid var(--c-blue-900)
+   background-color: #fff;
+   color: var(--c-blue-900) !important;
+   border: 2px solid var(--c-blue-900)
 }
 
 .contact-section button[type=submit]:focus-visible {
-    outline: var(--c-yellow-500) solid 3px;
+   outline: var(--c-yellow-500) solid 3px;
     outline-offset: 3px
 }
 

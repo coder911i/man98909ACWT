@@ -11,10 +11,10 @@
   align-items: center;
   gap: 6px;
   padding: 6px var(--radius-lg);
-  border: 1px solid currentColor;
+ border: 1px solid currentColor;
   border-radius: var(--radius-pill);
-  background: transparent;
-  color: inherit;
+ background: transparent;
+ color: inherit;
   font-size: 0.85rem;
   line-height: 1;
   cursor: pointer;
@@ -31,9 +31,9 @@
 }
 
 .wishlist-heart.is-saved {
-  background: var(--c-danger-tint);
-  border-color: var(--c-danger);
-  color: var(--c-danger);
+ background: var(--c-danger-tint);
+ border-color: var(--c-danger);
+ color: var(--c-danger);
 }
 
 .wishlist-heart span {
@@ -46,11 +46,11 @@
 }
 
 .astroNewsletterMessage--success {
-  color: var(--c-success);
+ color: var(--c-success);
 }
 
 .astroNewsletterMessage--error {
-  color: var(--c-danger);
+ color: var(--c-danger);
 }
 
 .wishlist-page {
@@ -67,7 +67,7 @@
 }
 
 .wishlist-card {
-  border: 1px solid var(--c-line-soft);
+ border: 1px solid var(--c-line-soft);
   border-radius: var(--radius-lg);
   overflow: hidden;
   display: flex;
@@ -103,15 +103,15 @@
   text-align: center;
   padding: var(--space-3);
   border-radius: var(--radius-md);
-  border: 1px solid var(--c-line);
-  background: transparent;
+ border: 1px solid var(--c-line);
+ background: transparent;
   cursor: pointer;
   font-size: 0.85rem;
 }
 
 .wishlist-empty {
   margin-top: 32px;
-  color: var(--c-muted);
+ color: var(--c-muted);
 }
 
 /* Pending order: the payment never finished, so offer a way back. */
@@ -122,23 +122,23 @@
   align-items: center;
   margin: var(--space-3) 0;
   padding: var(--space-3) var(--space-4);
-  background: var(--c-warning-tint);
+ background: var(--c-warning-tint);
   border-radius: var(--radius-md);
 }
 
 .order-retry-payment p {
   margin: 0;
   font-size: var(--text-sm);
-  color: var(--c-ink);
+ color: var(--c-ink);
 }
 
 .retry-payment-btn {
   min-height: 40px;
   padding: 0 var(--space-5);
-  border: none;
+ border: none;
   border-radius: var(--radius-pill);
-  background: var(--c-navy);
-  color: var(--c-ivory);
+ background: var(--c-navy);
+ color: var(--c-ivory);
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   cursor: pointer;

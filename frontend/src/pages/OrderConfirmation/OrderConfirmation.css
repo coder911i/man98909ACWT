@@ -4,17 +4,17 @@
   align-items: center;
   justify-content: center;
   padding: 60px 20px;
-  background: var(--c-ivory);
+ background: var(--c-ivory);
 }
 
 .confirmation-card {
   max-width: 480px;
   width: 100%;
-  background: #fff;
+ background: #fff;
   border-radius: 12px;
   padding: 40px 32px;
   text-align: center;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+ box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }
 
 .confirmation-icon {
@@ -23,22 +23,22 @@
 }
 
 .confirmation-icon.success {
-  color: #2e7d32;
+ color: #2e7d32;
 }
 
 .confirmation-icon.failed {
-  color: #c0392b;
+ color: #c0392b;
 }
 
 .confirmation-card h1 {
   margin: 0 0 10px;
   font-size: 24px;
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
 }
 
 .confirmation-message {
   margin: 0 0 20px;
-  color: var(--c-muted);
+ color: var(--c-muted);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -48,7 +48,7 @@
   flex-wrap: wrap;
   gap: 14px 22px;
   justify-content: space-around;
-  background: var(--c-ivory);
+ background: var(--c-ivory);
   border-radius: 8px;
   padding: 16px;
   margin-bottom: 20px;
@@ -62,20 +62,20 @@
 
 .confirmation-order-details span {
   font-size: 11px;
-  color: var(--c-muted);
+ color: var(--c-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .confirmation-order-details strong {
   font-size: 15px;
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
   text-transform: capitalize;
 }
 
 .confirmation-order-id {
   font-size: 13px;
-  color: var(--c-muted);
+ color: var(--c-muted);
   margin-bottom: 20px;
 }
 
@@ -97,20 +97,20 @@
 }
 
 .confirmation-btn.primary {
-  background: var(--c-navy-2);
-  color: #fff;
+ background: var(--c-navy-2);
+ color: #fff;
 }
 
 .confirmation-btn.primary:hover {
-  background: var(--c-gold);
+ background: var(--c-gold);
 }
 
 .confirmation-btn.secondary {
-  background: transparent;
-  color: var(--c-navy-2);
-  border: 1.5px solid var(--c-line-soft);
+ background: transparent;
+ color: var(--c-navy-2);
+ border: 1.5px solid var(--c-line-soft);
 }
 
 .confirmation-btn.secondary:hover {
-  border-color: var(--c-navy-2);
+ border-color: var(--c-navy-2);
 }

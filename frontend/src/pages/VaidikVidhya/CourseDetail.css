@@ -12,7 +12,7 @@
 
 .course-hero {
   padding: 80px 0;
-  background: linear-gradient(135deg, var(--c-navy), var(--c-navy-2), var(--c-aqua));
+ background: linear-gradient(135deg, var(--c-navy), var(--c-navy-2), var(--c-aqua));
 }
 
 .course-hero .course-container {
@@ -33,14 +33,14 @@
 .course-right img {
   width: 100%;
   border-radius: 20px;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, .25);
+ box-shadow: 0 20px 45px rgba(0, 0, 0, .25);
 }
 
 .course-tag {
   display: inline-block;
   padding: 8px 18px;
-  border: 1px solid var(--c-gold);
-  color: var(--c-gold);
+ border: 1px solid var(--c-gold);
+ color: var(--c-gold);
   border-radius: 30px;
   margin-bottom: 20px;
   font-size: 13px;
@@ -48,13 +48,13 @@
 
 .course-left h1 {
   font-size: 52px;
-  color: #fff;
+ color: #fff;
   margin-bottom: 20px;
   line-height: 1.2;
 }
 
 .course-left p {
-  color: var(--c-line);
+ color: var(--c-line);
   font-size: 17px;
   line-height: 1.9;
 }
@@ -69,19 +69,19 @@
 }
 
 .course-info div {
-  background: rgba(255,255,255,.08);
+ background: rgba(255,255,255,.08);
   padding: 18px;
   border-radius: 12px;
 }
 
 .course-info h5 {
-  color: var(--c-gold);
+ color: var(--c-gold);
   margin-bottom: 8px;
   font-size: 14px;
 }
 
 .course-info span {
-  color: #fff;
+ color: #fff;
   font-size: 16px;
 }
 
@@ -94,7 +94,7 @@
 
 .title h2 {
   font-size: 40px;
-  color: var(--c-navy);
+ color: var(--c-navy);
   position: relative;
 }
 
@@ -102,7 +102,7 @@
   content: "";
   width: 90px;
   height: 4px;
-  background: var(--c-gold);
+ background: var(--c-gold);
   display: block;
   margin: 15px auto 0;
   border-radius: 20px;
@@ -112,14 +112,14 @@
 
 .course-about {
   padding: 90px 0;
-  background: #fff;
+ background: #fff;
 }
 
 .course-about p {
   max-width: 950px;
   margin: auto;
   text-align: center;
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
   line-height: 2;
   font-size: 17px;
 }
@@ -128,7 +128,7 @@
 
 .course-feature {
   padding: 90px 0;
-  background: var(--c-ivory);
+ background: var(--c-ivory);
 }
 
 .feature-grid {
@@ -138,20 +138,20 @@
 }
 
 .feature-card {
-  background: #fff;
+ background: #fff;
   padding: 28px;
   border-radius: 15px;
   text-align: center;
   font-size: 18px;
   font-weight: 600;
-  color: var(--c-navy);
-  box-shadow: 0 10px 25px rgba(0,0,0,.08);
+ color: var(--c-navy);
+ box-shadow: 0 10px 25px rgba(0,0,0,.08);
   transition: .35s;
 }
 
 .feature-card:hover {
-  background: var(--c-navy);
-  color: #fff;
+ background: var(--c-navy);
+ color: #fff;
   transform: translateY(-8px);
 }
 
@@ -159,20 +159,20 @@
 
 .course-syllabus {
   padding: 90px 0;
-  background: #fff;
+ background: #fff;
 }
 
 .module-card {
-  background: var(--c-ivory);
+ background: var(--c-ivory);
   padding: 30px;
-  border-left: 5px solid var(--c-gold);
+ border-left: 5px solid var(--c-gold);
   border-radius: 15px;
   margin-bottom: 30px;
-  box-shadow: 0 8px 20px rgba(0,0,0,.06);
+ box-shadow: 0 8px 20px rgba(0,0,0,.06);
 }
 
 .module-card h3 {
-  color: var(--c-navy);
+ color: var(--c-navy);
   margin-bottom: 20px;
 }
 
@@ -182,7 +182,7 @@
 
 .module-card li {
   margin-bottom: 12px;
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
   line-height: 1.8;
 }
 
@@ -192,7 +192,7 @@
 
 .course-benefits{
     padding:90px 0;
-    background: var(--c-ivory);
+   background: var(--c-ivory);
 }
 
 .benefit-grid{
@@ -202,23 +202,23 @@
 }
 
 .benefit-cardf{
-    background:#fff;
+   background:#fff;
     padding:30px;
     border-radius:15px;
     text-align:center;
-    box-shadow:0 12px 30px rgba(0,0,0,.08);
+   box-shadow:0 12px 30px rgba(0,0,0,.08);
     transition:.35s;
     font-size:18px;
     font-weight:600;
-    color: var(--c-navy);
-    border-top: 4px solid var(--c-gold);
+   color: var(--c-navy);
+   border-top: 4px solid var(--c-gold);
 }
 
 .benefit-cardf:hover{
 
     transform:translateY(-8px);
-    background: var(--c-navy);
-    color:#fff;
+   background: var(--c-navy);
+   color:#fff;
 }
 
 /*==============================
@@ -228,13 +228,13 @@
 .course-cta{
 
     padding:90px 0;
-    background: linear-gradient(135deg,var(--c-navy),var(--c-navy-2),var(--c-aqua));
+   background: linear-gradient(135deg,var(--c-navy),var(--c-navy-2),var(--c-aqua));
     text-align:center;
 }
 
 .course-cta h2{
 
-    color:#fff;
+   color:#fff;
     font-size:42px;
     margin-bottom:35px;
 }
@@ -251,8 +251,8 @@
 
     display:inline-block;
     padding:16px 40px;
-    background: var(--c-gold);
-    color:var(--c-navy);
+   background: var(--c-gold);
+   color:var(--c-navy);
     text-decoration:none;
     border-radius:50px;
     font-size:17px;
@@ -262,8 +262,8 @@
 
 .record-btn:hover{
 
-    background:#fff;
-    color: var(--c-navy);
+   background:#fff;
+   color: var(--c-navy);
     transform:translateY(-5px);
 }
 
@@ -271,8 +271,8 @@
 
     display:inline-block;
     padding:16px 40px;
-    border: 2px solid var(--c-gold);
-    color:#fff;
+   border: 2px solid var(--c-gold);
+   color:#fff;
     text-decoration:none;
     border-radius:50px;
     font-size:17px;
@@ -282,8 +282,8 @@
 
 .live-btn:hover{
 
-    background: var(--c-gold);
-    color:var(--c-navy);
+   background: var(--c-gold);
+   color:var(--c-navy);
     transform:translateY(-5px);
 }
 
@@ -299,7 +299,7 @@
 
 .course-not-found h2{
 
-    color: var(--c-navy);
+   color: var(--c-navy);
     font-size:42px;
 }
 
@@ -526,7 +526,7 @@ font-size:28px;
 
 .record-hero{
     padding:90px 0;
-    background: linear-gradient(135deg,var(--c-navy),var(--c-navy-2),var(--c-aqua));
+   background: linear-gradient(135deg,var(--c-navy),var(--c-navy-2),var(--c-aqua));
 }
 
 .record-hero .record-container{
@@ -547,40 +547,40 @@ font-size:28px;
 .record-right img{
     width:100%;
     border-radius:20px;
-    box-shadow:0 20px 45px rgba(0,0,0,.25);
+   box-shadow:0 20px 45px rgba(0,0,0,.25);
 }
 
 .record-tag{
     display:inline-block;
     padding:8px 18px;
-    border: 1px solid var(--c-gold);
-    color: var(--c-gold);
+   border: 1px solid var(--c-gold);
+   color: var(--c-gold);
     border-radius:30px;
     margin-bottom:20px;
     font-size:13px;
 }
 
 .record-left h1{
-    color:#fff;
+   color:#fff;
     font-size:52px;
     margin-bottom:20px;
 }
 
 .record-left p{
-    color: var(--c-line);
+   color: var(--c-line);
     line-height:1.9;
     margin-bottom:30px;
     font-size:17px;
 }
 
 .record-price h2{
-    color: var(--c-gold);
+   color: var(--c-gold);
     font-size:42px;
     margin-bottom:5px;
 }
 
 .record-price span{
-    color:#fff;
+   color:#fff;
     display:block;
     margin-bottom:30px;
 }
@@ -589,8 +589,8 @@ font-size:28px;
 .buy-btn{
     display:inline-block;
     padding:15px 35px;
-    background: var(--c-gold);
-    color:var(--c-navy);
+   background: var(--c-gold);
+   color:var(--c-navy);
     text-decoration:none;
     border-radius:50px;
     font-weight:700;
@@ -599,8 +599,8 @@ font-size:28px;
 
 .record-btn:hover,
 .buy-btn:hover{
-    background:#fff;
-    color: var(--c-navy);
+   background:#fff;
+   color: var(--c-navy);
     transform:translateY(-5px);
 }
 
@@ -608,7 +608,7 @@ font-size:28px;
 
 .record-features{
     padding:90px 0;
-    background:#fff;
+   background:#fff;
 }
 
 .record-grid{
@@ -618,18 +618,18 @@ font-size:28px;
 }
 
 .record-card{
-    background:#fff;
+   background:#fff;
     padding:30px;
     border-radius:18px;
     text-align:center;
-    box-shadow:0 12px 30px rgba(0,0,0,.08);
+   box-shadow:0 12px 30px rgba(0,0,0,.08);
     transition:.35s;
 }
 
 .record-card:hover{
     transform:translateY(-8px);
-    background: var(--c-navy);
-    color:#fff;
+   background: var(--c-navy);
+   color:#fff;
 }
 
 .record-card h3{
@@ -640,7 +640,7 @@ font-size:28px;
 
 .record-includes{
     padding:90px 0;
-    background: var(--c-ivory);
+   background: var(--c-ivory);
 }
 
 .include-list{
@@ -651,11 +651,11 @@ font-size:28px;
 }
 
 .include-list li{
-    background:#fff;
+   background:#fff;
     padding:18px 25px;
     margin-bottom:18px;
     border-radius:12px;
-    box-shadow:0 8px 20px rgba(0,0,0,.06);
+   box-shadow:0 8px 20px rgba(0,0,0,.06);
     font-size:17px;
 }
 
@@ -663,7 +663,7 @@ font-size:28px;
 
 .record-pricing{
     padding:90px 0;
-    background:#fff;
+   background:#fff;
 }
 
 /* .price-box{
@@ -696,18 +696,18 @@ font-size:28px;
 
 .record-cta{
     padding:90px 0;
-    background: linear-gradient(135deg,var(--c-navy-2),var(--c-aqua));
+   background: linear-gradient(135deg,var(--c-navy-2),var(--c-aqua));
     text-align:center;
 }
 
 .record-cta h2{
-    color:#fff;
+   color:#fff;
     font-size:40px;
     margin-bottom:15px;
 }
 
 .record-cta p{
-    color: var(--c-line);
+   color: var(--c-line);
     max-width:700px;
     margin:0 auto 30px;
     line-height:1.9;
@@ -722,7 +722,7 @@ font-size:28px;
 
 .record-not-found h2{
     font-size:42px;
-    color: var(--c-navy);
+   color: var(--c-navy);
 }
 
 /*==========================
@@ -847,7 +847,7 @@ font-size:28px;
 
 .live-hero{
     padding:90px 0;
-    background: linear-gradient(135deg,var(--c-navy),var(--c-navy-2),var(--c-aqua));
+   background: linear-gradient(135deg,var(--c-navy),var(--c-navy-2),var(--c-aqua));
 }
 
 .live-hero .live-container{
@@ -868,40 +868,40 @@ font-size:28px;
 .live-right img{
     width:100%;
     border-radius:20px;
-    box-shadow:0 20px 45px rgba(0,0,0,.25);
+   box-shadow:0 20px 45px rgba(0,0,0,.25);
 }
 
 .live-tag{
     display:inline-block;
     padding:8px 18px;
-    border: 1px solid var(--c-gold);
-    color: var(--c-gold);
+   border: 1px solid var(--c-gold);
+   color: var(--c-gold);
     border-radius:30px;
     margin-bottom:20px;
     font-size:13px;
 }
 
 .live-left h1{
-    color:#fff;
+   color:#fff;
     font-size:52px;
     margin-bottom:20px;
 }
 
 .live-left p{
-    color: var(--c-line);
+   color: var(--c-line);
     line-height:1.9;
     margin-bottom:30px;
     font-size:17px;
 }
 
 .live-price h2{
-    color: var(--c-gold);
+   color: var(--c-gold);
     font-size:42px;
     margin-bottom:5px;
 }
 
 .live-price span{
-    color:#fff;
+   color:#fff;
     display:block;
     margin-bottom:30px;
 }
@@ -910,8 +910,8 @@ font-size:28px;
 .buy-btn{
     display:inline-block;
     padding:15px 35px;
-    background: var(--c-gold);
-    color:var(--c-navy);
+   background: var(--c-gold);
+   color:var(--c-navy);
     text-decoration:none;
     border-radius:50px;
     font-weight:700;
@@ -920,8 +920,8 @@ font-size:28px;
 
 .live-btn:hover,
 .buy-btn:hover{
-    background:#fff;
-    color: var(--c-navy);
+   background:#fff;
+   color: var(--c-navy);
     transform:translateY(-5px);
 }
 
@@ -929,7 +929,7 @@ font-size:28px;
 
 .live-batch{
     padding:90px 0;
-    background:#fff;
+   background:#fff;
 }
 
 .batch-grid{
@@ -939,30 +939,30 @@ font-size:28px;
 }
 
 .batch-card{
-    background:#fff;
+   background:#fff;
     padding:30px;
     border-radius:18px;
     text-align:center;
-    box-shadow:0 12px 30px rgba(0,0,0,.08);
+   box-shadow:0 12px 30px rgba(0,0,0,.08);
     transition:.35s;
 }
 
 .batch-card:hover{
     transform:translateY(-8px);
-    background: var(--c-navy);
-    color:#fff;
+   background: var(--c-navy);
+   color:#fff;
 }
 
 .batch-card h3{
     margin-bottom:12px;
-    color: var(--c-gold);
+   color: var(--c-gold);
 }
 
 /* Features */
 
 .live-features{
     padding:90px 0;
-    background: var(--c-ivory);
+   background: var(--c-ivory);
 }
 
 .feature-grid{
@@ -972,11 +972,11 @@ font-size:28px;
 }
 
 .feature-card{
-    background:#fff;
+   background:#fff;
     padding:30px;
     border-radius:18px;
     text-align:center;
-    box-shadow:0 12px 30px rgba(0,0,0,.08);
+   box-shadow:0 12px 30px rgba(0,0,0,.08);
     transition:.35s;
 }
 
@@ -994,16 +994,16 @@ font-size:28px;
 
 .live-schedule{
     padding:90px 0;
-    background:#fff;
+   background:#fff;
 }
 
 .schedule-box{
     max-width:800px;
     margin:auto;
-    background: var(--c-ivory);
+   background: var(--c-ivory);
     padding:35px;
     border-radius:20px;
-    box-shadow:0 10px 25px rgba(0,0,0,.08);
+   box-shadow:0 10px 25px rgba(0,0,0,.08);
 }
 
 .schedule-box ul{
@@ -1014,19 +1014,19 @@ font-size:28px;
 
 .schedule-box li{
     padding:16px 0;
-    border-bottom: 1px solid var(--c-line-soft);
+   border-bottom: 1px solid var(--c-line-soft);
     font-size:17px;
 }
 
 .schedule-box li:last-child{
-    border-bottom:none;
+   border-bottom:none;
 }
 
 /* Pricing */
 
 .live-pricing{
     padding:90px 0;
-    background: var(--c-ivory);
+   background: var(--c-ivory);
 }
 
 /* .price-box{
@@ -1059,18 +1059,18 @@ font-size:28px;
 
 .live-cta{
     padding:90px 0;
-    background: linear-gradient(135deg,var(--c-navy-2),var(--c-aqua));
+   background: linear-gradient(135deg,var(--c-navy-2),var(--c-aqua));
     text-align:center;
 }
 
 .live-cta h2{
-    color:#fff;
+   color:#fff;
     font-size:40px;
     margin-bottom:15px;
 }
 
 .live-cta p{
-    color: var(--c-line);
+   color: var(--c-line);
     max-width:700px;
     margin:0 auto 30px;
     line-height:1.9;
@@ -1085,7 +1085,7 @@ font-size:28px;
 
 .live-not-found h2{
     font-size:42px;
-    color: var(--c-navy);
+   color: var(--c-navy);
 }
 
 /*=========================
@@ -1215,7 +1215,7 @@ font-size:28px;
 
 .service-hero{
     padding:90px 0;
-    background: linear-gradient(135deg,var(--c-navy),var(--c-navy-2),var(--c-aqua));
+   background: linear-gradient(135deg,var(--c-navy),var(--c-navy-2),var(--c-aqua));
 }
 
 .service-hero .service-container{
@@ -1233,27 +1233,27 @@ font-size:28px;
 .service-right img{
     width:100%;
     border-radius:20px;
-    box-shadow:0 20px 45px rgba(0,0,0,.25);
+   box-shadow:0 20px 45px rgba(0,0,0,.25);
 }
 
 .service-tag{
     display:inline-block;
     padding:8px 18px;
-    border: 1px solid var(--c-gold);
-    color: var(--c-gold);
+   border: 1px solid var(--c-gold);
+   color: var(--c-gold);
     border-radius:30px;
     margin-bottom:20px;
     font-size:13px;
 }
 
 .service-left h1{
-    color:#fff;
+   color:#fff;
     font-size:50px;
     margin-bottom:20px;
 }
 
 .service-left p{
-    color: var(--c-line);
+   color: var(--c-line);
     font-size:17px;
     line-height:1.9;
 }
@@ -1263,19 +1263,19 @@ font-size:28px;
 }
 
 .service-price h2{
-    color: var(--c-gold);
+   color: var(--c-gold);
     font-size:42px;
 }
 
 .service-price span{
-    color:#fff;
+   color:#fff;
 }
 
 .service-btn{
     display:inline-block;
     padding:15px 35px;
-    background: var(--c-gold);
-    color:var(--c-navy);
+   background: var(--c-gold);
+   color:var(--c-navy);
     text-decoration:none;
     border-radius:50px;
     font-weight:700;
@@ -1283,8 +1283,8 @@ font-size:28px;
 }
 
 .service-btn:hover{
-    background:#fff;
-    color: var(--c-navy);
+   background:#fff;
+   color: var(--c-navy);
 }
 
 /* Common */
@@ -1295,7 +1295,7 @@ font-size:28px;
 }
 
 .section-title span{
-    color: var(--c-gold-ink);  font-family: var(--font-sans);
+   color: var(--c-gold-ink);  font-family: var(--font-sans);
     font-size: 13px;
     font-weight:800;
     letter-spacing:1px;
@@ -1309,7 +1309,7 @@ font-size:28px;
     /* font-style: italic; */
     margin-top: 10px;
     font-weight: 400;
-    color: var(--c-ink);
+   color: var(--c-ink);
     letter-spacing: 0.3px;
 }
 
@@ -1317,7 +1317,7 @@ font-size:28px;
 
 .service-about{
     padding:90px 0;
-    background:#fff;
+   background:#fff;
 }
 
 .service-about p{
@@ -1325,14 +1325,14 @@ font-size:28px;
     margin:auto;
     text-align:center;
     line-height:2;
-    color: var(--c-ink-soft);
+   color: var(--c-ink-soft);
 }
 
 /* Features */
 
 .service-feature{
     padding:90px 0;
-    background: var(--c-ivory);
+   background: var(--c-ivory);
 }
 
 .service-grid{
@@ -1342,11 +1342,11 @@ font-size:28px;
 }
 
 .service-card{
-    background:#fff;
+   background:#fff;
     padding:30px;
     border-radius:15px;
     text-align:center;
-    box-shadow:0 10px 25px rgba(0,0,0,.08);
+   box-shadow:0 10px 25px rgba(0,0,0,.08);
     transition:.35s;
     font-weight:600;
 }
@@ -1361,7 +1361,7 @@ font-size:28px;
 
 .consult-process{
     padding:90px 0;
-    background:#fff;
+   background:#fff;
 }
 
 .process-grid{
@@ -1371,19 +1371,19 @@ font-size:28px;
 }
 
 .process-card{
-    background:#fff;
+   background:#fff;
     padding:30px;
     text-align:center;
     border-radius:18px;
-    box-shadow:0 10px 25px rgba(0,0,0,.08);
+   box-shadow:0 10px 25px rgba(0,0,0,.08);
 }
 
 .process-card h3{
     width:60px;
     height:60px;
     margin:auto;
-    background: var(--c-gold);
-    color:var(--c-navy);
+   background: var(--c-gold);
+   color:var(--c-navy);
     border-radius:50%;
     line-height:60px;
     font-size:24px;
@@ -1391,7 +1391,7 @@ font-size:28px;
 }
 
 .process-card h4{
-    color: var(--c-navy);
+   color: var(--c-navy);
     margin-bottom:10px;
 }
 
@@ -1399,14 +1399,14 @@ font-size:28px;
 
 .service-pricing{
     padding:90px 0;
-    background: var(--c-ivory);
+   background: var(--c-ivory);
 }
 
 .pricing-box{
     max-width:450px;
     margin:auto;
-    background: var(--c-navy);
-    color:#fff;
+   background: var(--c-navy);
+   color:#fff;
     padding:45px;
     border-radius:20px;
     text-align:center;
@@ -1414,7 +1414,7 @@ font-size:28px;
 
 .pricing-box h2{
     font-size:48px;
-    color: var(--c-gold);
+   color: var(--c-gold);
 }
 
 .pricing-box h4{
@@ -1423,7 +1423,7 @@ font-size:28px;
 }
 
 .pricing-box p{
-    color: var(--c-line);
+   color: var(--c-line);
     margin-bottom:30px;
     line-height:1.8;
 }
@@ -1432,25 +1432,25 @@ font-size:28px;
 
 .service-faq{
     padding:90px 0;
-    background:var(--c-ivory);
+   background:var(--c-ivory);
 }
 
 .faq-item{
     max-width:850px;
     margin:0 auto 20px;
-    background: var(--c-ivory);
+   background: var(--c-ivory);
     padding:25px;
     border-radius:12px;
-    box-shadow:0 8px 20px rgba(0,0,0,.06);
+   box-shadow:0 8px 20px rgba(0,0,0,.06);
 }
 
 .faq-item h4{
-    color: var(--c-navy);
+   color: var(--c-navy);
     margin-bottom:10px;
 }
 
 .faq-item p{
-    color: var(--c-ink-soft);
+   color: var(--c-ink-soft);
     line-height:1.8;
 }
 
@@ -1458,17 +1458,17 @@ font-size:28px;
 
 .service-cta{
     padding:90px 0;
-    background: linear-gradient(135deg,var(--c-navy),var(--c-navy-2),var(--c-aqua));
+   background: linear-gradient(135deg,var(--c-navy),var(--c-navy-2),var(--c-aqua));
     text-align:center;
 }
 
 .service-cta h2{
-    color:#fff;
+   color:#fff;
     font-size:40px;
 }
 
 .service-cta p{
-    color: var(--c-line);
+   color: var(--c-line);
     max-width:700px;
     margin:20px auto 30px;
     line-height:1.8;
@@ -1483,7 +1483,7 @@ font-size:28px;
 
 .service-not-found h2{
     font-size:42px;
-    color: var(--c-navy);
+   color: var(--c-navy);
 }
 
 /* Tablet */

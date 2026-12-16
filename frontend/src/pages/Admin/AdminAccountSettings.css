@@ -12,8 +12,8 @@
   flex-direction: column;
   gap: 14px;
   padding: 20px;
-  background: #fff;
-  border: 1px solid rgba(232, 185, 58, 0.35);
+ background: #fff;
+ border: 1px solid rgba(232, 185, 58, 0.35);
   border-radius: 12px;
 }
 
@@ -24,5 +24,5 @@
 
 .acct-card h4.acct-section {
   padding-top: 14px;
-  border-top: 1px solid rgba(232, 185, 58, 0.35);
+ border-top: 1px solid rgba(232, 185, 58, 0.35);
 }
