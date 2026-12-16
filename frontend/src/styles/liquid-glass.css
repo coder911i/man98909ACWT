@@ -125,26 +125,28 @@ button:focus-visible,
 }
 
 /* The primary action: solid blue, white label, yellow ring on hover. */
+/* The primary action is yellow on request. Dark text on gold, because white on
+   this yellow fails contrast badly. */
 [class*="cta--primary"],
 [class*="-primary"]:not([class*="--ghost"]):not([class*="-primary-"]),
 .hero-banner-cta--primary {
-  --glass-tint: linear-gradient(180deg, var(--c-blue-500) 0%, var(--c-blue-600) 100%);
+  --glass-tint: linear-gradient(180deg, #FBE7A4 0%, var(--c-yellow-500) 52%, #C79A16 100%);
 
   background: var(--glass-tint);
-  border-color: rgba(255, 255, 255, 0.30);
-  color: var(--c-white);
+  border-color: rgba(255, 244, 200, 0.65);
+  color: #20180A;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 10px 30px rgba(8, 135, 160, 0.35);
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 10px 30px rgba(232, 185, 58, 0.38);
 }
 
 [class*="cta--primary"]:hover,
 [class*="-primary"]:hover:not([class*="--ghost"]) {
-  border-color: var(--c-yellow-500);
+  border-color: rgba(255, 255, 255, 0.85);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 12px 36px rgba(8, 135, 160, 0.45),
-    0 0 0 3px rgba(232, 185, 58, 0.25);
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 14px 40px rgba(232, 185, 58, 0.52),
+    0 0 0 3px rgba(8, 145, 178, 0.22);
 }
 
 /* ---------------------------------------------------------------- cards ---- */
