@@ -25,7 +25,9 @@ const DEFAULTS = {
   whatsappNumber: null,
   whatsappMessage: null,
   whatsappSupportHours: null,
-  whatsappVisible: true
+  whatsappVisible: true,
+  // PRD H3.9. Empty means "use the shipped copy in messaging.service.js".
+  messageTemplates: {}
 };
 
 const PREPAID_TYPES = ['none', 'flat', 'percent'];
@@ -67,6 +69,26 @@ const parsePoints = (raw) => {
   }
 };
 
+/**
+ * Notification templates are JSON text: { TYPE: "wording with {placeholders}" }.
+ * Anything unparseable becomes an empty object so the shipped copy is used,
+ * rather than a settings read blowing up over one bad character.
+ */
+const parseTemplates = (raw) => {
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    const out = {};
+    for (const [key, value] of Object.entries(parsed)) {
+      if (typeof value === 'string' && value.trim()) out[key] = value.slice(0, 1000);
+    }
+    return out;
+  } catch {
+    return {};
+  }
+};
+
 const toSettings = (row) =>
   row
     ? {
@@ -92,7 +114,8 @@ const toSettings = (row) =>
         whatsappNumber: row.whatsappNumber || null,
         whatsappMessage: row.whatsappMessage || null,
         whatsappSupportHours: row.whatsappSupportHours || null,
-        whatsappVisible: row.whatsappVisible === undefined ? true : Boolean(row.whatsappVisible)
+        whatsappVisible: row.whatsappVisible === undefined ? true : Boolean(row.whatsappVisible),
+        messageTemplates: parseTemplates(row.messageTemplates)
       }
     : { ...DEFAULTS };
 
@@ -104,7 +127,10 @@ const getCheckoutSettings = async () => toSettings(await StoreSettings.findUniqu
  * (that is checked per PIN, on request, instead of being published).
  */
 const publicSettings = (settings) => {
-  const { unserviceablePincodes, ...rest } = settings;
+  // Notification templates are admin content: the wording of a message is not
+  // something the storefront needs, and publishing it would let anyone read the
+  // copy before it is sent.
+  const { unserviceablePincodes, messageTemplates, ...rest } = settings;
   return rest;
 };
 
@@ -296,6 +322,19 @@ const saveCheckoutSettings = async (input) => {
     data.whatsappSupportHours = String(input.whatsappSupportHours || '').trim().slice(0, 120) || null;
   }
   if (input.whatsappVisible !== undefined) data.whatsappVisible = flag(input.whatsappVisible);
+
+  // PRD H3.9. Only known template keys are accepted, so a typo cannot silently
+  // create a template nothing ever reads.
+  if (input.messageTemplates !== undefined) {
+    const KNOWN = ['ORDER_CONFIRMED', 'COD_CONFIRM', 'ORDER_STATUS'];
+    const raw = input.messageTemplates && typeof input.messageTemplates === 'object' ? input.messageTemplates : {};
+    const clean = {};
+    for (const key of KNOWN) {
+      const value = raw[key];
+      if (typeof value === 'string' && value.trim()) clean[key] = value.trim().slice(0, 1000);
+    }
+    data.messageTemplates = Object.keys(clean).length ? JSON.stringify(clean) : null;
+  }
 
   const row = await StoreSettings.upsert({ where: { id: 1 }, create: { id: 1, ...data }, update: data });
   return toSettings(row);

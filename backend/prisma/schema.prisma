@@ -791,6 +791,12 @@ model StoreSettings {
   whatsappMessage   String? @map("whatsapp_message") @db.VarChar(500)
   whatsappSupportHours String? @map("whatsapp_support_hours") @db.VarChar(120)
   whatsappVisible   Boolean @default(true) @map("whatsapp_visible")
+
+  // PRD H3.9 - notification templates an admin can edit without a deploy. JSON
+  // text: { ORDER_CONFIRMED: "...", COD_CONFIRM: "...", ORDER_STATUS: "..." }.
+  // A missing key falls back to the shipped copy in messaging.service.js, so a
+  // half-filled table still sends sensible messages.
+  messageTemplates  String? @map("message_templates") @db.Text
   updatedAt         DateTime  @updatedAt @map("updated_at")
 
   @@map("store_settings")

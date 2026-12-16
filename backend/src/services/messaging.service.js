@@ -30,10 +30,61 @@ const templateNameOf = (type) =>
     [TYPES.ORDER_STATUS]: config.WHATSAPP_TEMPLATE_ORDER_STATUS
   })[type];
 
-const TEXTS = {
+/**
+ * The shipped wording. PRD H3.9 lets an admin override any of these without a
+ * deploy; these functions stay as the fallback so an empty or half-filled
+ * template table still sends a sensible message.
+ *
+ * A custom template is plain text with {placeholders}. It is substituted here,
+ * not compiled - an admin's wording must never be able to run code.
+ */
+const SHIPPED_TEXTS = {
   [TYPES.ORDER_CONFIRMED]: ([name, number, total]) => `Hi ${name}, your order ${number} (${total}) has been confirmed. Thank you for shopping with Astro Logical Solutions.`,
   [TYPES.COD_CONFIRM]: ([name, number, link]) => `Hi ${name}, please confirm your Cash on Delivery order ${number}: ${link}`,
   [TYPES.ORDER_STATUS]: ([number, status]) => `Order ${number}: ${status}`
+};
+
+const PLACEHOLDERS = {
+  [TYPES.ORDER_CONFIRMED]: ['name', 'number', 'total'],
+  [TYPES.COD_CONFIRM]: ['name', 'number', 'link'],
+  [TYPES.ORDER_STATUS]: ['number', 'status']
+};
+
+const fillTemplate = (template, type, params) => {
+  const names = PLACEHOLDERS[type] || [];
+  return String(template).replace(/\{(\w+)\}/g, (match, key) => {
+    const i = names.indexOf(key);
+    return i === -1 ? match : String(params[i] ?? '');
+  });
+};
+
+/** Cached for a minute: a message burst must not hit the settings table per send. */
+let templateCache = { at: 0, value: null };
+const TEMPLATE_TTL_MS = 60 * 1000;
+
+const loadCustomTemplates = async () => {
+  if (templateCache.value && Date.now() - templateCache.at < TEMPLATE_TTL_MS) {
+    return templateCache.value;
+  }
+  try {
+    const { StoreSettings } = require('../models');
+    const row = await StoreSettings.findUnique({ where: { id: 1 }, select: { messageTemplates: true } });
+    const parsed = row?.messageTemplates ? JSON.parse(row.messageTemplates) : {};
+    templateCache = { at: Date.now(), value: parsed && typeof parsed === 'object' ? parsed : {} };
+  } catch {
+    // A settings outage must not stop a message: fall back to the shipped copy.
+    templateCache = { at: Date.now(), value: {} };
+  }
+  return templateCache.value;
+};
+
+const renderText = async (type, params) => {
+  const custom = await loadCustomTemplates();
+  const template = custom?.[type];
+  if (typeof template === 'string' && template.trim()) {
+    return fillTemplate(template, type, params);
+  }
+  return SHIPPED_TEXTS[type](params);
 };
 
 /** Digits only, with the country code, as WhatsApp expects ("919876543210"). null when it is not a mobile number. */
@@ -92,7 +143,7 @@ const sendMessage = async (type, phone, params) => {
       if (config.NODE_ENV === 'production') return { sent: false, skipped: 'console messaging is not allowed in production' };
       // The console driver exists to print the message in development; that is
       // its entire job, so this log is behaviour, not debug noise.
-      console.log(`[Messaging:console] to ${to}: ${TEXTS[type](params)}`);
+      console.log(`[Messaging:console] to ${to}: ${await renderText(type, params)}`);
       return { sent: true, driver: 'console' };
     }
     if (driver === 'whatsapp_cloud') return await sendViaWhatsAppCloud(type, to, params);
