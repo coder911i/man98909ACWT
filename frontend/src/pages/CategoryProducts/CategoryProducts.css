@@ -97,9 +97,11 @@
   left: 50%;
   bottom: -14px;
   transform: translateX(-50%);
-  width: 0;
+  width: 100%;
   height: 4px;
   border-radius: 50px;
+  transform-origin: center;
+  transform: scaleX(0);
  background: linear-gradient(90deg,
       transparent,
       var(--c-gold),
@@ -116,14 +118,14 @@
   content: "";
   position: absolute;
   top: 0;
-  left: -120%;
+  left: 0;
   width: 40%;
+  transform: translateX(-320%) skewX(-25deg);
   height: 100%;
  background: linear-gradient(90deg,
       transparent,
       rgba(255, 255, 255, .8),
       transparent);
-  transform: skewX(-25deg);
   animation: astroShine 3.5s infinite;
   animation-delay: 1.5s;
 }
@@ -146,11 +148,11 @@
 
 @keyframes astroUnderline {
   from {
-    width: 0;
+    transform: scaleX(0);
   }
 
   to {
-    width: 100%;
+    transform: scaleX(1);
   }
 }
 
@@ -180,11 +182,11 @@
 
 @keyframes astroShine {
   from {
-    left: -120%;
+    transform: translateX(-320%) skewX(-25deg);
   }
 
   to {
-    left: 150%;
+    transform: translateX(320%) skewX(-25deg);
   }
 }
 
