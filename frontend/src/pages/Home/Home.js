@@ -1,8 +1,10 @@
+import { getImageSrc } from "../../utils/image";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../../components/Header/Header";
 import "./HeroBanner.css";
 import Featured3D from "../../components/Featured3D/Featured3D";
+import NewArrivals from "../../components/NewArrivals/NewArrivals";
 import Footer from "../../components/Footer/Footer";
 import Slider from "../../pages/Home/Slider";
 import BlogData from "../../pages/Home/BlogData";
@@ -72,11 +74,6 @@ const Home = () => {
   const [loadingPerfumes, setLoadingPerfumes] = useState(true);
   const [perfumeError, setPerfumeError] = useState("");
   // Uploaded images come back as "/uploads/..." unless the backend serves them from a CDN.
-  const getImageSrc = (url) => {
-    if (!url) return "/placeholder.png";
-    if (/^https?:\/\//.test(url)) return url;
-    return `${BASE_URL.replace(/\/api\/v1\/?$/, "")}${url}`;
-  };
   useEffect(() => {
     const controller = new AbortController();
     const fetchProducts = async () => {
@@ -216,6 +213,7 @@ const Home = () => {
         </div>
       </section>
       <CategorySection />
+      <NewArrivals limit={8} />
       <CategoryGate slugs={["rudraksha"]}>
         <RudrakshaSection />
       </CategoryGate>

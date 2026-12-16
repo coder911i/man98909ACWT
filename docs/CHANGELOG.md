@@ -6,7 +6,32 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — Fabricated homepage reviews replaced with real ones
+## (this commit) — New Arrivals section (PRD R05)
+
+**Type:** feature · **Scope:** frontend · **Migration:** none
+
+The homepage had a category strip and one product slider, but **R05 New Arrivals
+was missing entirely** — five of the eleven homepage requirements (R05, R06, R07,
+R08 done separately, R09) had no section.
+
+- `NewArrivals`: the first page of `/products`, which the API already returns
+  newest-first by default — no new endpoint and no invented ordering.
+- Cards reuse the existing `productCard` classes so they look like the rest of the
+  catalogue; clicking one opens the product page.
+- The section **hides itself** when there is nothing to show or the request fails,
+  rather than leaving an empty band on the homepage.
+
+### Extracted, not copied
+`getImageSrc` was a local helper inside `Home.js`. The new grid needed the same
+logic, so it moved to `utils/image.js` and both use it — one copy instead of two
+that could drift.
+
+**Tests:** 4 new. Frontend 532 tests / 56 suites; backend 700 / 44 (verified in
+two halves — the full run aborts under the sandbox memory ceiling).
+
+---
+
+## `0f5cae7` — Fabricated homepage reviews replaced with real ones
 
 **Type:** fix (honesty) · **Scope:** backend + frontend · **Migration:** none
 
