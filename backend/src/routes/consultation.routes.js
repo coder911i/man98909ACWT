@@ -34,6 +34,12 @@ router.get('/bookings/:id', controller.getBooking);
 // needs someone to attribute it to.
 router.post('/bookings/:id/feedback', protect, controller.submitBookingFeedback);
 
+// PRD H7.9 - a consultation the catalogue does not list.
+const requestCtl = require('../controllers/consultationRequest.controller');
+router.post('/requests', contactLimiter, requestCtl.submitRequest);
+router.get('/requests/admin', protect, restrictTo('ADMIN', 'SUPPORT'), requestCtl.listRequests);
+router.patch('/requests/admin/:id', protect, restrictTo('ADMIN'), requestCtl.respondToRequest);
+
 // Admin
 router.get('/admin/consultants', protect, restrictTo('ADMIN'), controller.adminListConsultants);
 router.post('/admin/consultants', protect, restrictTo('ADMIN'), upload.single('photo'), controller.adminCreateConsultant);
