@@ -58,6 +58,7 @@ router.use('/contact', contactRoutes);
 router.use('/blogs', blogRoutes);
 router.use('/vaidik-vidhya', vaidikVidhyaRoutes);
 router.use('/product-on-demand', productOnDemandRoutes);
+router.use('/admin/kpi', require('./kpi.routes'));
 router.use('/consultations', consultationRoutes);
 router.use('/announcements', announcementRoutes);
 router.use('/settings', settingsRoutes);
