@@ -106,7 +106,7 @@
 
 .badge-count {
   margin-left: auto;
-  background-color: #ef4444;
+  background-color: var(--c-danger);
   color: #ffffff;
   font-size: 11px;
   font-weight: 700;
@@ -169,7 +169,7 @@
   background: rgba(239, 68, 68, 0.1);
   border: 1px solid rgba(239, 68, 68, 0.2);
   border-radius: 10px;
-  color: #f87171;
+  color: var(--c-danger);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -219,7 +219,7 @@
   gap: 8px;
   background: rgba(16, 185, 129, 0.1);
   border: 1px solid rgba(16, 185, 129, 0.2);
-  color: #34d399;
+  color: var(--c-success);
   padding: 6px 14px;
   border-radius: 20px;
   font-size: 13px;
@@ -229,10 +229,10 @@
 .status-dot {
   width: 8px;
   height: 8px;
-  background-color: #10b981;
+  background-color: var(--c-success);
   border-radius: 50%;
   display: inline-block;
-  box-shadow: 0 0 8px #10b981;
+  box-shadow: 0 0 8px var(--c-success);
   animation: pulse-dot 2.5s infinite;
 }
 
@@ -302,8 +302,8 @@
 }
 
 .revenue-icon { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
-.users-icon { background: rgba(16, 185, 129, 0.1); color: #10b981; }
-.astro-icon { background: rgba(139, 92, 246, 0.1); color: #8b5cf6; }
+.users-icon { background: rgba(16, 185, 129, 0.1); color: var(--c-success); }
+.astro-icon { background: rgba(139, 92, 246, 0.1); color: var(--c-blue-500); }
 .alert-icon { background: rgba(245, 158, 11, 0.1); color: var(--c-gold); }
 
 /* Dashboard Panel / Boxes Grid */
@@ -407,7 +407,7 @@
 
 .status-badge.success, .status-badge.approved {
   background-color: rgba(16, 185, 129, 0.15);
-  color: #34d399;
+  color: var(--c-success);
 }
 
 .status-badge.pending {
@@ -417,7 +417,7 @@
 
 .status-badge.failed {
   background-color: rgba(239, 68, 68, 0.15);
-  color: #f87171;
+  color: var(--c-danger);
 }
 
 .role-badge {
@@ -437,7 +437,7 @@
 
 .role-badge.astrologer {
   background-color: rgba(139, 92, 246, 0.15);
-  color: #a78bfa;
+  color: var(--c-blue-400);
 }
 
 .role-badge.user {
@@ -486,7 +486,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: linear-gradient(135deg, var(--c-success), #059669);
   border: none;
   border-radius: 6px;
   color: #ffffff;
@@ -514,7 +514,7 @@
 
 .success-check-icon {
   font-size: 32px;
-  color: #10b981;
+  color: var(--c-success);
   margin-bottom: 10px;
 }
 
@@ -595,7 +595,7 @@
 
 .spec-tag {
   background-color: rgba(139, 92, 246, 0.1);
-  color: #a78bfa;
+  color: var(--c-blue-400);
   padding: 2px 8px;
   border-radius: 4px;
   font-size: 12px;
@@ -621,7 +621,7 @@
 /* Action buttons */
 .delete-btn {
   background: rgba(239, 68, 68, 0.1);
-  color: #f87171;
+  color: var(--c-danger);
   border: 1px solid rgba(239, 68, 68, 0.2);
   padding: 6px 12px;
   border-radius: 6px;
@@ -632,9 +632,9 @@
 }
 
 .delete-btn:hover {
-  background-color: #ef4444;
+  background-color: var(--c-danger);
   color: #ffffff;
-  border-color: #ef4444;
+  border-color: var(--c-danger);
 }
 
 .edit-btn {
@@ -684,7 +684,7 @@
 }
 
 .action-toggle-btn.approve {
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: linear-gradient(135deg, var(--c-success), #059669);
   color: #ffffff;
 }
 
@@ -694,14 +694,14 @@
 
 .action-toggle-btn.suspend {
   background: rgba(239, 68, 68, 0.1);
-  color: #f87171;
+  color: var(--c-danger);
   border: 1px solid rgba(239, 68, 68, 0.2);
 }
 
 .action-toggle-btn.suspend:hover {
-  background: #ef4444;
+  background: var(--c-danger);
   color: #ffffff;
-  border-color: #ef4444;
+  border-color: var(--c-danger);
 }
 
 @media (max-width: 1024px) {
@@ -968,7 +968,7 @@
 }
 
 .folder-icon.child {
-  color: #a78bfa;
+  color: var(--c-blue-400);
 }
 
 .node-info {
@@ -1196,7 +1196,7 @@
 
 .inv-state.out_of_stock,
 .inv-state.hidden {
-  color: #c62828;
+  color: var(--c-danger);
 }
 
 .inv-dot {
@@ -1220,7 +1220,7 @@
 }
 
 .inv-stock.out {
-  color: #c62828;
+  color: var(--c-danger);
 }
 
 .inv-type {
@@ -1310,7 +1310,7 @@
 }
 
 .row-actions-menu button.danger {
-  color: #c62828;
+  color: var(--c-danger);
 }
 
 /* Orders table: selection checkboxes, the three-dots column and the bulk-delete bar */
@@ -1454,7 +1454,7 @@
 
 .tree-node.child-node {
   background: rgba(255, 255, 255, 0.01);
-  border-left: 2px solid #a78bfa;
+  border-left: 2px solid var(--c-blue-400);
   padding: 10px 14px;
   display: flex;
   align-items: flex-start;
@@ -1496,9 +1496,9 @@
 }
 
 .node-action-btn.delete:hover {
-  background: #ef4444;
+  background: var(--c-danger);
   color: #ffffff;
-  border-color: #ef4444;
+  border-color: var(--c-danger);
 }
 
 /* Product list inventory styling */
@@ -1539,12 +1539,12 @@
 
 .specs-details span.cert-badge {
   background: rgba(16, 185, 129, 0.1);
-  color: #34d399;
+  color: var(--c-success);
   border: 1px solid rgba(16, 185, 129, 0.2);
 }
 
 .low-stock {
-  color: #ef4444;
+  color: var(--c-danger);
   font-weight: 600;
 }
 
@@ -1597,13 +1597,13 @@
 .feedback-alert.success {
   background: rgba(16, 185, 129, 0.12);
   border: 1px solid rgba(16, 185, 129, 0.25);
-  color: #34d399;
+  color: var(--c-success);
 }
 
 .feedback-alert.error {
   background: rgba(239, 68, 68, 0.12);
   border: 1px solid rgba(239, 68, 68, 0.25);
-  color: #f87171;
+  color: var(--c-danger);
 }
 
 .feedback-alert.warning {
@@ -1865,7 +1865,7 @@
 }
 
 .node-action-btn.visibility.is-hidden {
-  color: #34d399;
+  color: var(--c-success);
 }
 
 .options-hint {

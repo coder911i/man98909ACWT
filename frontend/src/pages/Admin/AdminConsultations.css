@@ -9,7 +9,7 @@
 .ac-bar { display: flex; justify-content: flex-end; }
 .ac-btn { padding: 9px 16px; border-radius: 8px; border: 1px solid rgba(232, 185, 58, .5); background: transparent; color: inherit; font-weight: 600; cursor: pointer; }
 .ac-btn-primary { background: var(--c-gold); color: var(--c-navy); border-color: var(--c-gold); }
-.ac-btn-danger { color: #f87171; border-color: rgba(239, 68, 68, .4); }
+.ac-btn-danger { color: var(--c-danger); border-color: rgba(239, 68, 68, .4); }
 .ac-btn:disabled { opacity: .6; cursor: not-allowed; }
 .ac-warn { margin-top: 4px; color: #f59e0b; font-size: 12px; }
 .ac-form { display: flex; flex-direction: column; gap: 14px; }
