@@ -972,3 +972,25 @@ enum TicketStatus {
   resolved
   closed
 }
+
+// Homepage banners (PRD "Banner and Content — Hero banners", P1).
+//
+// The hero text was hard-coded in the frontend, which breaks the PRD's own
+// principle that routine content updates must never require a code change.
+model Banner {
+  id        String   @id @default(uuid())
+  title     String   @db.VarChar(150)
+  subtitle  String?  @db.VarChar(300)
+  ctaLabel  String?  @map("cta_label") @db.VarChar(60)
+  ctaHref   String?  @map("cta_href") @db.VarChar(300)
+  imageUrl  String?  @map("image_url") @db.VarChar(300)
+  isActive  Boolean  @default(true) @map("is_active")
+  sortOrder Int      @default(0) @map("sort_order")
+  startsAt  DateTime? @map("starts_at")
+  endsAt    DateTime? @map("ends_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([isActive, sortOrder])
+  @@map("banners")
+}

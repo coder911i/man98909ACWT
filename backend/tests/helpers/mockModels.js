@@ -274,6 +274,7 @@ module.exports = {
   NewsletterSubscriber,
   Coupon,
   AuditLog: genericDelegate(),
+  Banner: genericDelegate(),
   ReturnRequest: genericDelegate(),
   SupportTicket: genericDelegate(),
   SupportMessage: genericDelegate(),
