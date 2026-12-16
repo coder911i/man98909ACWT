@@ -63,6 +63,7 @@ const createProduct = async (req, res, next) => {
       origin,
       isCertified,
       isFeatured,
+      isBestSeller,
       certificationUrl,
       // PRD 15/16
       authenticityStatus,
@@ -134,6 +135,7 @@ const createProduct = async (req, res, next) => {
         origin: origin || null,
         isCertified: isCertified === true || isCertified === 'true',
         isFeatured: isFeatured === true || isFeatured === 'true',
+        isBestSeller: isBestSeller === true || isBestSeller === 'true',
         certificationUrl: certificationUrl || null,
         authenticityStatus: authenticityStatus || null,
         sourceInfo: sourceInfo || null,
@@ -234,6 +236,7 @@ const getProducts = async (req, res, next) => {
       mukhiCount,
       isCertified,
       isFeatured,
+      isBestSeller,
       beadSizeMm,
       material,
       search,
@@ -720,6 +723,7 @@ const updateProduct = async (req, res, next) => {
       origin,
       isCertified,
       isFeatured,
+      isBestSeller,
       certificationUrl,
       // PRD 15/16
       authenticityStatus,
@@ -861,6 +865,9 @@ const updateProduct = async (req, res, next) => {
 
     if (isFeatured !== undefined) {
       data.isFeatured = isFeatured === true || isFeatured === 'true';
+    if (isBestSeller !== undefined) {
+      data.isBestSeller = isBestSeller === true || isBestSeller === 'true';
+    }
     }
 
     if (certificationUrl !== undefined) {
@@ -1142,6 +1149,91 @@ const adjustInventory = async (req, res, next) => {
  * someone marked it featured — there is no automatic rule that could quietly
  * promote a product.
  */
+/**
+ * GET /products/best-sellers
+ *
+ * PRD H1.4: Best Sellers, auto or manual with an admin override and a count.
+ *
+ * Two sources, merged:
+ *  1. Admin override - products pinned with `isBestSeller`. These always lead,
+ *     because a human decided they should.
+ *  2. Auto - ranked by units actually sold, taken from order items on orders that
+ *     were not cancelled. Computed at read time, so it is never stale and needs no
+ *     nightly job.
+ *
+ * A product that appears in both is not duplicated; the override position wins.
+ */
+const getBestSellers = async (req, res, next) => {
+  try {
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 8, 1), 24);
+    // mode=manual skips the sales ranking entirely, for an admin who wants only
+    // what they pinned.
+    const manualOnly = String(req.query.mode || '').toLowerCase() === 'manual';
+
+    const include = { images: true, category: true, subcategory: true };
+
+    const pinned = await Product.findMany({
+      where: { isBestSeller: true, isActive: true },
+      orderBy: [{ updatedAt: 'desc' }, { id: 'desc' }],
+      take: limit,
+      include
+    });
+
+    if (manualOnly || pinned.length >= limit) {
+      return successResponse(res, 'Best sellers retrieved successfully', {
+        products: pinned.slice(0, limit),
+        mode: 'manual'
+      });
+    }
+
+    const remaining = limit - pinned.length;
+    const pinnedIds = pinned.map((p) => p.id);
+
+    // Units sold per product, best first. Only orders that actually completed
+    // count; a cancelled order did not sell anything.
+    const sold = await OrderItem.groupBy({
+      by: ['productId'],
+      where: {
+        productId: { notIn: pinnedIds },
+        order: { status: { notIn: ['cancelled'] } }
+      },
+      _sum: { quantity: true },
+      orderBy: { _sum: { quantity: 'desc' } },
+      take: remaining
+    });
+
+    const rankedIds = sold.map((row) => row.productId).filter(Boolean);
+
+    let auto = [];
+    if (rankedIds.length > 0) {
+      const found = await Product.findMany({
+        where: { id: { in: rankedIds }, isActive: true },
+        include
+      });
+      // findMany does not preserve the order of `in`, so restore the ranking.
+      const byId = new Map(found.map((p) => [p.id, p]));
+      auto = rankedIds.map((id) => byId.get(id)).filter(Boolean);
+    }
+
+    // Defensive dedupe: a product can be pinned between the two queries, or the
+    // ranking can still name one that is already pinned. The PRD asks for a list
+    // of products, not a list of slots.
+    const seen = new Set();
+    const products = [...pinned, ...auto].filter((product) => {
+      if (!product || seen.has(product.id)) return false;
+      seen.add(product.id);
+      return true;
+    }).slice(0, limit);
+
+    return successResponse(res, 'Best sellers retrieved successfully', {
+      products,
+      mode: auto.length > 0 ? 'auto' : 'manual'
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
 const getFeaturedProducts = async (req, res, next) => {
   try {
     const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 8, 1), 24);
@@ -1219,6 +1311,7 @@ const exportProductsCsv = async (req, res, next) => {
 module.exports = {
   createProduct,
   getProducts,
+  getBestSellers,
   getTopRatedProducts,
   suggestProducts,
   getAddOns,

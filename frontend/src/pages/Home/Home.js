@@ -1,3 +1,4 @@
+import BestSellers from "../../components/BestSellers/BestSellers";
 import NewsletterSignup from "../../components/NewsletterSignup/NewsletterSignup";
 import CategoryTiles from "../../components/CategoryTiles/CategoryTiles";
 import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
@@ -208,6 +209,8 @@ const Home = () => {
         <NewsletterSignup source="homepage" />
       </div>
       <NewArrivals limit={8} />
+      {/* PRD H1.4: ranked server-side, admin override first, then units sold. */}
+      <BestSellers limit={8} />
       <FeaturedProducts limit={4} />
       <ConsultationSection limit={4} />
       <WhyChooseUs />

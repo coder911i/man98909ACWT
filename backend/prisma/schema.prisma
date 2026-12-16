@@ -284,6 +284,10 @@ model Product {
   // Curated by an admin for the homepage "Featured" row. Default false, so no
   // product is featured until someone deliberately features it.
   isFeatured       Boolean              @default(false) @map("is_featured")
+  // PRD H1.4: Best Sellers runs in auto mode (ranked by units sold) with an admin
+  // override. This flag is the override - a product pinned here always appears,
+  // whatever the sales ranking says.
+  isBestSeller     Boolean              @default(false) @map("is_best_seller")
   certificationUrl String?              @map("certification_url") @db.VarChar(255)
   // PRD feature 15 - Authenticity Information. Only evidence-supported claims:
   // no "100% Genuine" or "Guaranteed" wording anywhere in the UI.

@@ -1,0 +1,84 @@
+/* Best Sellers row (PRD H1.4). Glass, mobile-first. */
+
+.best-sellers {
+  padding: clamp(32px, 5vw, 64px) var(--space-4);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.best-sellers-heading {
+  margin: 0 0 clamp(20px, 3vw, 34px);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  font-weight: 600;
+  letter-spacing: var(--tracking-heading);
+  color: var(--c-blue-900);
+}
+
+.best-sellers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 20px);
+}
+
+@media (min-width: 640px) {
+  .best-sellers-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .best-sellers-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.best-seller-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 18px;
+  text-decoration: none;
+
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(8, 145, 178, 0.08),
+    0 10px 30px rgba(7, 72, 92, 0.12);
+
+  transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out);
+}
+
+.best-seller-card:hover,
+.best-seller-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(232, 185, 58, 0.5);
+}
+
+.best-seller-media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.best-seller-name {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--c-blue-900);
+  line-height: 1.3;
+}
+
+.best-seller-price {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--c-blue-800);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .best-seller-card { transition: none; }
+  .best-seller-card:hover { transform: none; }
+}

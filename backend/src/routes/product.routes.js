@@ -22,6 +22,8 @@ router.get('/top-rated', productController.getTopRatedProducts);
 // Admin-curated homepage row. Declared before '/:id' so it is never read as a
 // product id.
 router.get('/featured', productController.getFeaturedProducts);
+// PRD H1.4: Best Sellers, auto with an admin override.
+router.get('/best-sellers', productController.getBestSellers);
 
 // Search type-ahead suggestions (Public) — must stay above '/:id'
 router.get('/suggest', productController.suggestProducts);
