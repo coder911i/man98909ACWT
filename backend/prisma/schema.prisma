@@ -926,3 +926,46 @@ enum ReturnStatus {
   restocked
   refunded
 }
+
+// PRD section 10, Customer Support (P2): "Raise ticket, view replies".
+//
+// A ticket is a conversation, so replies live in their own table rather than a
+// JSON blob — they need ordering, authorship and a timestamp each.
+model SupportTicket {
+  id        String       @id @default(uuid())
+  userId    String?      @map("user_id")
+  email     String       @db.VarChar(190)
+  name      String?      @db.VarChar(150)
+  subject   String       @db.VarChar(200)
+  status    TicketStatus @default(open)
+  orderId   String?      @map("order_id") @db.VarChar(64)
+  createdAt DateTime     @default(now()) @map("created_at")
+  updatedAt DateTime     @updatedAt @map("updated_at")
+
+  messages SupportMessage[]
+
+  @@index([status, createdAt])
+  @@index([userId, createdAt])
+  @@map("support_tickets")
+}
+
+model SupportMessage {
+  id         String        @id @default(uuid())
+  ticketId   String        @map("ticket_id")
+  ticket     SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  // "customer" or "admin" — who is speaking, not who they are.
+  authorRole String        @map("author_role") @db.VarChar(10)
+  authorId   String?       @map("author_id") @db.VarChar(64)
+  body       String        @db.Text
+  createdAt  DateTime      @default(now()) @map("created_at")
+
+  @@index([ticketId, createdAt])
+  @@map("support_messages")
+}
+
+enum TicketStatus {
+  open
+  pending
+  resolved
+  closed
+}

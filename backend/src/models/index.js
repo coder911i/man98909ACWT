@@ -40,5 +40,7 @@ module.exports = {
   NewsletterSubscriber: prisma.newsletterSubscriber,
   WishlistItem: prisma.wishlistItem,
   AuditLog: prisma.auditLog,
-  ReturnRequest: prisma.returnRequest
+  ReturnRequest: prisma.returnRequest,
+  SupportTicket: prisma.supportTicket,
+  SupportMessage: prisma.supportMessage
 };

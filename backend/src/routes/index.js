@@ -32,6 +32,7 @@ const newsletterRoutes = require('./newsletter.routes');
 const wishlistRoutes = require('./wishlist.routes');
 const auditRoutes = require('./audit.routes');
 const returnRoutes = require('./return.routes');
+const supportRoutes = require('./support.routes');
 
 // Mount routes
 router.use('/auth', authRoutes);
@@ -63,6 +64,7 @@ router.use('/newsletter', newsletterRoutes);
 router.use('/wishlist', wishlistRoutes);
 router.use('/audit', auditRoutes);
 router.use('/returns', returnRoutes);
+router.use('/support', supportRoutes);
 // Mounted as '/courier' rather than '/shiprocket' — Shiprocket's own
 // webhook-URL field rejects URLs containing "shiprocket"/"kartrocket"/"sr"/"kr".
 router.use('/courier', shiprocketRoutes);

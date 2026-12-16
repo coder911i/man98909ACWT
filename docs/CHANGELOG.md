@@ -6,7 +6,31 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — Audit log viewer: the trail is finally readable
+## (this commit) — Support tickets: a PRD feature that did not exist
+
+**Type:** feature (PRD section 10, "Customer Support — Raise ticket, view replies", P2)
+**Scope:** backend + database · **Migration:** `20261216200000_add_support_tickets` — **created, not executed**
+
+The PRD asks for a support ticket entry point; the codebase had **no ticket route,
+model or table at all**. Only a contact form existed.
+
+- `SupportTicket` + `SupportMessage`. Replies live in their own table rather than a
+  JSON blob, because each needs ordering, authorship and a timestamp.
+- `POST /support` works **for guests too** — forcing a login to report a problem
+  loses the report.
+- `GET /support/my`, `GET /support/:id`, `POST /support/:id/reply` for customers;
+  `GET /support` and `PATCH /support/:id` for admins.
+- Reading someone else's ticket returns **404, not 403**, so the endpoint does not
+  confirm that a stranger's ticket exists.
+- A reply changes state sensibly: an admin reply moves the ticket to `pending`
+  (waiting on the customer), a customer reply **reopens** a resolved ticket, and a
+  closed ticket refuses replies with `409`.
+
+**Tests:** 12 new. Backend 683 tests / 41 suites; frontend 508 / 51.
+
+---
+
+## `285832e` — Audit log viewer: the trail is finally readable
 
 **Type:** feature (fixes a dead end) · **Scope:** frontend · **Migration:** none
 
