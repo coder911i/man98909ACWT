@@ -1,4 +1,5 @@
 const { Order, ReturnRequest } = require('../models');
+const { sendReturnStatusEmail } = require('../services/notification.service');
 const { successResponse, errorResponse } = require('../utils/response');
 const {
   RETURN_WINDOW_DAYS,
@@ -135,6 +136,12 @@ const decideReturn = async (req, res, next) => {
       // Money still has to go back to the buyer; that is the existing manual path.
       await Order.update({ where: { id: order.id }, data: { refundRequired: true } });
 
+      // Fire and forget: the decision is already written, and a broken mail server
+      // must not turn a successful approval into an error for the admin.
+      sendReturnStatusEmail(request.id, 'Approved').catch((error) =>
+        console.error('[Return Controller]: approval email failed:', error.message)
+      );
+
       return successResponse(res, 'Return approved, stock restored and refund flagged', {
         request: updated,
         restock
@@ -142,6 +149,11 @@ const decideReturn = async (req, res, next) => {
     }
 
     const updated = await ReturnRequest.findUnique({ where: { id: request.id } });
+
+    const label = status.charAt(0).toUpperCase() + status.slice(1);
+    sendReturnStatusEmail(request.id, label).catch((error) =>
+      console.error('[Return Controller]: status email failed:', error.message)
+    );
 
     return successResponse(res, 'Return request updated', { request: updated });
   } catch (error) {

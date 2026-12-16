@@ -1,6 +1,6 @@
 const transporter = require('../config/mailer');
 const config = require('../config/env');
-const { Order, EmailLog } = require('../models');
+const { Order, EmailLog, ReturnRequest } = require('../models');
 const messaging = require('./messaging.service');
 
 const formatMoney = (value) => `₹${Number(value).toFixed(2)}`;
@@ -77,6 +77,16 @@ const buildOrderStatusHtml = (order, statusLabel) => {
     </div>
   `;
 };
+
+
+/** Escapes text before it is interpolated into an email body. */
+const escapeHtml = (value) =>
+  String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 
 const logEmailAttempt = async ({ orderId, recipient, recipientType, subject, statusLabel, status, errorMessage }) => {
   try {
@@ -219,9 +229,92 @@ const notifyOrderStatus = async (orderId, statusLabel) => {
   return { email, message };
 };
 
+
+/**
+ * Emails the customer when their return request changes state.
+ *
+ * Returns had no notification at all: a buyer who asked for a refund heard nothing
+ * until the money appeared. Every attempt is logged to EmailLog, the same as the
+ * order status mail, so "did we tell them?" is answerable.
+ *
+ * Never throws — the caller has already written the decision, and a broken mail
+ * server must not undo it.
+ */
+const sendReturnStatusEmail = async (returnId, statusLabel) => {
+  const request = await ReturnRequest.findUnique({
+    where: { id: returnId },
+    include: {
+      user: { select: { email: true, name: true } },
+      order: {
+        select: {
+          id: true,
+          orderNumber: true,
+          guestEmail: true,
+          guestName: true,
+          total: true
+        }
+      }
+    }
+  });
+
+  if (!request) {
+    console.error(`[Notification Service]: Return ${returnId} not found for status email`);
+    return { success: false, error: 'Return not found' };
+  }
+
+  const to = (request.user && request.user.email) || (request.order && request.order.guestEmail);
+  if (!to) {
+    return { success: false, error: 'No customer email on this return' };
+  }
+
+  const name = (request.user && request.user.name) || (request.order && request.order.guestName) || 'there';
+  const orderNumber = request.order ? request.order.orderNumber : '';
+  const subject = `Return ${statusLabel} — order ${orderNumber}`;
+
+  const decision = request.decisionNote
+    ? `<p style="margin:16px 0 0;padding:12px 16px;background:#f6f2e6;border-left:3px solid #c9a227;font-size:14px;color:#4a4133;">
+         <strong>Note from our team:</strong> ${escapeHtml(request.decisionNote)}
+       </p>`
+    : '';
+
+  const html = `
+    <div style="font-family:Georgia,serif;max-width:560px;margin:0 auto;color:#2a2418;">
+      <h1 style="font-size:22px;margin:0 0 16px;">Your return is ${escapeHtml(statusLabel.toLowerCase())}</h1>
+
+      <p style="font-size:15px;line-height:1.6;margin:0 0 12px;">Hello ${escapeHtml(name)},</p>
+
+      <p style="font-size:15px;line-height:1.6;margin:0 0 12px;">
+        We have an update on your return request for order
+        <strong>${escapeHtml(orderNumber)}</strong>: the status is now
+        <strong>${escapeHtml(statusLabel)}</strong>.
+      </p>
+
+      ${decision}
+
+      <p style="font-size:15px;line-height:1.6;margin:16px 0 0;">
+        You can track this request any time from your account, under Returns.
+      </p>
+
+      <p style="font-size:13px;color:#6b6152;margin:24px 0 0;">
+        AstroLogical Solutions — support@astrologicalsolutions.in
+      </p>
+    </div>
+  `;
+
+  return sendMail({
+    to,
+    subject,
+    html,
+    orderId: request.orderId,
+    recipientType: 'customer',
+    statusLabel: `return:${statusLabel}`
+  });
+};
+
 module.exports = {
   sendOrderStatusEmail,
   sendOrderStatusMessage,
+  sendReturnStatusEmail,
   notifyOrderStatus,
   codConfirmLink,
   deliveryByText
