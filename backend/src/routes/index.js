@@ -33,6 +33,7 @@ const wishlistRoutes = require('./wishlist.routes');
 const auditRoutes = require('./audit.routes');
 const bannerRoutes = require('./banner.routes');
 const faqRoutes = require('./faq.routes');
+const contentRoutes = require('./content.routes');
 const returnRoutes = require('./return.routes');
 const supportRoutes = require('./support.routes');
 
@@ -67,6 +68,7 @@ router.use('/wishlist', wishlistRoutes);
 router.use('/audit', auditRoutes);
 router.use('/banners', bannerRoutes);
 router.use('/faqs', faqRoutes);
+router.use('/content', contentRoutes);
 router.use('/returns', returnRoutes);
 router.use('/support', supportRoutes);
 // Mounted as '/courier' rather than '/shiprocket' — Shiprocket's own

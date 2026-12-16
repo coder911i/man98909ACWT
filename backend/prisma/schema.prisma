@@ -1013,3 +1013,22 @@ model FaqEntry {
   @@index([isActive, category, sortOrder])
   @@map("faq_entries")
 }
+
+// Editable homepage copy (PRD "Banner and Content — Why Choose Us", P1).
+//
+// One table for the small repeating blocks rather than a model per section: the
+// "Why Choose Us" points and the shipping promises have the same shape, and a
+// second section should not need a migration.
+model ContentPoint {
+  id        String   @id @default(uuid())
+  section   String   @db.VarChar(40)
+  title     String   @db.VarChar(120)
+  detail    String?  @db.VarChar(300)
+  sortOrder Int      @default(0) @map("sort_order")
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([section, isActive, sortOrder])
+  @@map("content_points")
+}

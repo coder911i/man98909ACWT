@@ -42,6 +42,7 @@ module.exports = {
   AuditLog: prisma.auditLog,
   Banner: prisma.banner,
   FaqEntry: prisma.faqEntry,
+  ContentPoint: prisma.contentPoint,
   ReturnRequest: prisma.returnRequest,
   SupportTicket: prisma.supportTicket,
   SupportMessage: prisma.supportMessage
