@@ -3,7 +3,7 @@
 **PRD source:** AstroLogical_Solutions_Complete_PRD v3.0 — 33 pages, 14 Dec 2026
 **Repository:** `coder911i/man98909ACWT` · branch `main`
 **Preview platform:** Vercel (frontend only — the Express backend needs a Node host)
-**Last updated at:** commit `61a9670`
+**Last updated at:** commit `f81e78f`
 
 Every status below is backed by code and a test, or it says plainly what is missing.
 Nothing is marked Done because a component exists.
@@ -39,7 +39,7 @@ Nothing is marked Done because a component exists.
 
 | Area | Status | Evidence / remainder |
 |---|---|---|
-| Catalogue, search, filters, sorting | **Done** | `GET /products` with search, category, sort, pagination |
+| Catalogue, search, filters, sorting | **Done** | `GET /products` with search, category, sort, pagination. The Material filter was silently ignored by the API (fixed); six filter groups that referenced non-existent columns were removed rather than left saying "No options available" |
 | Product page (18 features) | **Done** | All 18 enumerated from PRD p.22-26: specs (mukhi, bead, bracelet, material, origin), price/MRP, stock (buy buttons disabled when unavailable), variants, quantity capped to stock, cart, buy-now, wishlist, reviews, related products, delivery estimate by PIN, certificate, real photos |
 | Cart | **Done** | Drawer with dialog semantics, Escape, focus management, touch targets |
 | Checkout | **Done** | Address, coupons, add-ons, COD, totals |
