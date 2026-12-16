@@ -6,7 +6,30 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (local commit) — Returns and refunds: backend
+## (this commit) — Returns UI: customer page and admin queue
+
+**Type:** feature (PRD section 08) · **Scope:** frontend · **Migration:** none
+
+- `/returns` (customer): request form and a list of the customer's own requests
+  with status badges. States the **published** 7-day window and the 5–7 / 10–12
+  working-day refund timelines; nothing here states a rule the business has not
+  published.
+- Server refusals are shown verbatim ("The 7-day return window closed 3 day(s)
+  ago") rather than a generic failure, so the customer learns why.
+- Admin **Returns** tab: filter by status, approve with a note, reject. Approval
+  says "stock restored and the order is flagged for a refund" — it never claims
+  money moved, because refunds are manual.
+- Decision buttons disappear once a request is decided, so an impossible
+  transition cannot be attempted from the UI.
+- Token comes from `useAuth()`; the access token is deliberately never persisted
+  to localStorage in this codebase.
+
+**Tests:** 14 new (8 customer, 6 admin). Frontend 498 tests / 49 suites;
+backend 666 / 39.
+
+---
+
+## `0da8ee7` — Returns and refunds: backend
 
 **Type:** feature (PRD section 08/09) · **Scope:** backend + database
 **Migration:** `20261216180000_add_return_requests` — **created, not executed**

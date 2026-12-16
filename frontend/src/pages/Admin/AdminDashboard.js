@@ -62,6 +62,7 @@ import { uploadNewProductMedia } from "../../utils/uploadProductMedia";
 import AdminConsultations from "./AdminConsultations";
 import AdminAnnouncements from "./AdminAnnouncements";
 import AdminInventory from "./AdminInventory";
+import AdminReturns from "./AdminReturns";
 import AdminCheckoutSettings from "./AdminCheckoutSettings";
 import AdminMobileNumerology from "./AdminMobileNumerology";
 import AdminRudraksha from "./AdminRudraksha";
@@ -4921,6 +4922,15 @@ const AdminDashboard = () => {
             <FaBoxes /> Inventory
           </button>
           <button
+            className={`nav-item ${activeTab === "returns" ? "active" : ""}`}
+            onClick={() => {
+              setActiveTab("returns");
+              setSearchTerm("");
+            }}
+          >
+            <FaBoxes /> Returns
+          </button>
+          <button
             className={`nav-item ${activeTab === "contact" ? "active" : ""}`}
             onClick={() => {
               setActiveTab("contact");
@@ -5053,6 +5063,7 @@ const AdminDashboard = () => {
               {activeTab === "blog" && "Blog Management"}
               {activeTab === "coupons" && "Coupon Management"}
               {activeTab === "inventory" && "Inventory Management"}
+              {activeTab === "returns" && "Return Requests"}
               {activeTab === "reviews" && "Product Reviews"}
               {activeTab === "vaidikvidhya" && "Vaidik Vidhya Submissions"}
               {activeTab === "pod" && "Product On Demand Submissions"}
@@ -5085,6 +5096,9 @@ const AdminDashboard = () => {
           {activeTab === "coupons" && renderCouponsPanel()}
           {activeTab === "inventory" && (
             <AdminInventory token={localStorage.getItem("adminToken")} />
+          )}
+          {activeTab === "returns" && (
+            <AdminReturns token={localStorage.getItem("adminToken")} />
           )}
           {activeTab === "reviews" && renderReviewsPanel()}
           {activeTab === "vaidikvidhya" && renderVaidikVidhyaPanel()}

@@ -30,6 +30,7 @@ import ShopCategoryPage from "./pages/ShopCategoryPage/ShopCategoryPage";
 import RecordedCourse from "./pages/VaidikVidhya/RecordedCourse";
 import Youraccount from "./pages/Youraccount";
 import Wishlist from "./pages/Wishlist/Wishlist";
+import Returns from "./pages/Returns/Returns";
 import Login from "./pages/Login";
 import Checkout from "./pages/Checkout/Checkout";
 import OrderConfirmation from "./pages/OrderConfirmation/OrderConfirmation";
@@ -112,6 +113,7 @@ function App() {
           {/* <Route path="/product/:id" element={<ProductDetails />} /> */}
           <Route path="/product/:id" element={<ProductDetails />} />
           <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/returns" element={<Returns />} />
           <Route path="/product-on-demand" element={<ProductOnDemand />} />
           <Route path="/shop/product-on-demand" element={<ProductOnDemand />} />
           <Route path="/shop/:mainCategory" element={<ShopCategoryPage />} />
