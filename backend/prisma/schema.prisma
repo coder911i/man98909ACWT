@@ -761,6 +761,10 @@ model ConsultationBooking {
   feedback        String?                   @db.Text
   feedbackAt      DateTime?                 @map("feedback_at")
 
+  // PRD H3.6 - the reminder email. Written before the send, so a crash mid-send
+  // does not produce a second one on the next run; rolled back if the send fails.
+  reminderSentAt  DateTime?                 @map("reminder_sent_at")
+
   @@index([consultantId, slotStart])
   @@index([status, createdAt])
   @@index([rating])
