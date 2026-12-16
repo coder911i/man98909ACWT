@@ -19,7 +19,7 @@ padding:40px 20px;
 .crystals-section .section-top h2 {
       margin: 0;
     font-size: 28px;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     font-weight: 400;
     /* font-family: var(--font-display), serif; */
     text-align: center;

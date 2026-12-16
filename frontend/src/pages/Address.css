@@ -656,7 +656,7 @@
 
  color: #fff;
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
 
   font-size: 32px;
 
@@ -758,7 +758,7 @@
    border: none;
    background: transparent;
    color: var(--c-ink-soft);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     font-size: 16px;
     cursor: pointer;
     transition: 0.2s ease;
@@ -838,7 +838,7 @@
     margin-bottom: 20px;
     /* margin: 0; */
    color: var(--c-navy-2);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     font-size: 21px;
     font-weight: 400;
     text-align: left;
@@ -1047,7 +1047,7 @@ font-family: var(--font-sans);    font-size: 14px;
 
  color: var(--c-navy-2);
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
 
   font-size: 19px;
 
@@ -1166,7 +1166,7 @@ font-family: var(--font-sans);    font-size: 14px;
 
  color: var(--c-ink-soft);
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
 
   font-size: 13px;
 }
@@ -1301,7 +1301,7 @@ font-family: var(--font-sans);    font-size: 14px;
 
  color: var(--c-navy-2);
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
 
   font-size: 22px;
 
@@ -1378,7 +1378,7 @@ font-family: var(--font-sans);    font-size: 14px;
 
  color: var(--c-navy-2);
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
 
   font-size: 19px;
 
@@ -1582,7 +1582,7 @@ font-family: var(--font-sans);    font-size: 14px;
 
  color: var(--c-navy-2);
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
 
   font-size: 19px;
 
@@ -1621,7 +1621,7 @@ font-family: var(--font-sans);    font-size: 14px;
 
  color: var(--c-navy-2);
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
 
   font-size: 18px;
 }
@@ -1732,7 +1732,7 @@ font-family: var(--font-sans);    font-size: 14px;
 
  color: var(--c-navy-2);
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
 
   font-size: 15px;
 
@@ -1849,7 +1849,7 @@ font-family: var(--font-sans);    font-size: 14px;
 
  color: var(--c-navy-2);
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
 
   font-size: 20px;
 }
@@ -2033,7 +2033,7 @@ margin-bottom: 10px;
 }
 
 .address-user strong {
-  font-size: 16px;  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;  font-family: var(--font-display);
 
   font-weight: 600;
  color: var(--c-navy-2);
@@ -2308,7 +2308,7 @@ margin-bottom: 10px;
 
 .account-section-card .section-heading h2 {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: 24px;
   font-weight: 500;
  color: var(--c-navy-2);
@@ -2363,7 +2363,7 @@ margin-bottom: 10px;
 
 .empty-state h3 {
   margin: 5px 0 8px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: 21px;
   font-weight: 500;
  color: var(--c-navy-2);

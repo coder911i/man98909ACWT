@@ -121,7 +121,7 @@
 
 .support-content h2 {
     font-size: 28px;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     font-weight: 400;
  color: var(--c-ink);
   margin-bottom: 20px;

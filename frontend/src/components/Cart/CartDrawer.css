@@ -37,7 +37,7 @@
 }
 
 .cart-header h2 {
-  font-size: 21px;font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;font-family: var(--font-display);
     font-weight: 400;
   margin: 0 0 5px;
  color: var(--c-ink);

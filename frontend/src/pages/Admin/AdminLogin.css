@@ -130,7 +130,7 @@
 .login-logo h2 {
   margin: 0;
  color: var(--c-gold);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   text-align: center;
   font-size: 34px;
   font-weight: 600;

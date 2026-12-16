@@ -441,7 +441,7 @@
 
 .heading h2 {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
     font-size: 28px;
   line-height: 1.38;
   font-weight: 400;
@@ -594,7 +594,7 @@
    color: var(--c-gold);
     font-weight: 400;
     font-size: 23px;
-    font-family: "Georgia", serif;
+    font-family: var(--font-display);
   }
     .heading-wrapper h1 {
         font-size: 20px;
@@ -701,7 +701,7 @@
 
 .our-approach h2 {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
     font-size: 28px;
   line-height: 1.38;
   text-align: center;
@@ -1137,7 +1137,7 @@
   margin: 0;
     font-size: 28px;
   font-weight: 400;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   text-align: center;
   margin-bottom: 24px;
 }
@@ -1274,7 +1274,7 @@
   line-height: 1.25;
  color: var(--c-ink);
   margin-bottom: 18px;
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
 }
 
 .about-consultation-text p {
@@ -1424,7 +1424,7 @@
     margin: 0;
     font-size: 23px;
     font-weight: 400;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     text-align: left;
     margin-bottom: 24px;
   }
@@ -2531,7 +2531,7 @@ width: 38px;
   margin: 0;
     font-size: 28px;
   font-weight: 400;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   text-align: center;
 }
 
@@ -2636,7 +2636,7 @@ width: 38px;
     margin: 0;
         font-size: 20px;
     font-weight: 400;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     text-align: center;
   }
 
@@ -2682,7 +2682,7 @@ width: 38px;
   font-size: 25px;
   font-weight: 400;
   margin-bottom: 30px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   text-align: left;
 }
 
@@ -2780,11 +2780,11 @@ width: 38px;
     font-size: 20px;
     font-weight: 400;
     margin-bottom: 30px;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     text-align: left;
 }.heading h2 {
     margin: 0;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     font-size: 20px;
     line-height: 1.38;
     font-weight: 400;
@@ -2854,7 +2854,7 @@ width: 38px;
   margin-bottom: 10px;
 
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
     font-size: 28px;
   line-height: 1.38;
   font-weight: 400;
@@ -3206,7 +3206,7 @@ width: 38px;
 .spiritual-calculators__heading h2 {
   margin: 0;
  color: var(--sc-text);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: 28px;
   font-weight: 400;
   line-height: 1.35;
@@ -3352,7 +3352,7 @@ width: 38px;
 
 .spiritual-calculator-card__number {
  color: var(--sc-gold);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: 15px;
   letter-spacing: 2px;
 }
@@ -3372,7 +3372,7 @@ width: 38px;
 .spiritual-calculator-card h3 {
   margin: 0 0 13px;
  color: var(--sc-text);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: clamp(23px, 2.5vw, 29px);
   font-weight: 400;
   line-height: 1.35;
@@ -3446,7 +3446,7 @@ width: 38px;
   right: 14px;
   bottom: 3px;
  color: rgba(214, 182, 110, 0.065);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: 100px;
   font-weight: 700;
   line-height: 1;

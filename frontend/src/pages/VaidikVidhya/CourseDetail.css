@@ -1314,7 +1314,7 @@ font-size:28px;
 
 .section-title h2{
   margin: 0;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     font-size: 34px;
     /* font-style: italic; */
     margin-top: 10px;

@@ -6,7 +6,7 @@
 .cn-center { text-align: center; }
 .cn-muted {color: var(--c-muted); font-size: 14px; line-height: 1.6; margin: 4px 0; }
 .cn-h2 {    margin-bottom: 10px;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     font-size: 26px;
     text-align: center;
     line-height: 1.38;
@@ -478,7 +478,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
     font-weight: 600;
     font-family: var(--font-display), serif;
         font-size: 22px;
-    /* font-family: Georgia, "Times New Roman", serif; */
+    /* font-family: var(--font-display); */
     line-height: 1.2;
    color: var(--c-ink);
     text-align: left;

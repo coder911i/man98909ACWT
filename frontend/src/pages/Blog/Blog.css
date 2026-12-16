@@ -30,7 +30,7 @@
 }
 .blog-heading {
  color: var(--blog-navy);
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-display), var(--font-display);
   font-size: 27px;
   font-weight: 700;
   line-height: 1.2;
@@ -223,7 +223,7 @@
 }
 
 .blog-content h3 {
-font-family: Georgia, "Times New Roman", serif;
+font-family: var(--font-display);
    color: var(--blog-navy);
     font-size: 14px;
     font-weight: 400;
@@ -613,7 +613,7 @@ font-family: Georgia, "Times New Roman", serif;
  color: var(--nr-gold);
 }
 .nrBlogHeading {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     font-size: 33px;
     font-weight: 600;
    color: var(--nr-ink);
@@ -696,7 +696,7 @@ font-family: Georgia, "Times New Roman", serif;
 }
 
 .nrFeaturedTitle {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     font-size: 14px;
     line-height: 1.28;
    color: var(--nr-ink);
@@ -768,7 +768,7 @@ font-family: Georgia, "Times New Roman", serif;
 }
 
 .nrPopularHeading {
-font-family: Georgia, "Times New Roman", serif;
+font-family: var(--font-display);
    color: var(--nr-ink);
     font-size: 17px;
     font-weight: 400;
@@ -905,7 +905,7 @@ font-family: Georgia, "Times New Roman", serif;
 }
 
 .featureText h4 {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     margin: 0;
     font-size: 13px;
     font-weight: 400;
@@ -1297,7 +1297,7 @@ font-family: Georgia, "Times New Roman", serif;
 .blog-article-header h1 {
   margin: 10px 0 16px;
  color: var(--c-blue-900);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: clamp(30px, 4vw, 44px);
   font-weight: 500;
   line-height: 1.3;
@@ -1367,7 +1367,7 @@ font-family: Georgia, "Times New Roman", serif;
 
 .blog-content-section h2 {
   margin: 0 0 14px;
- color: var(--c-blue-900);  font-family: Georgia, "Times New Roman", serif;
+ color: var(--c-blue-900);  font-family: var(--font-display);
   font-size: 25px;
   font-weight: 500;
   line-height: 1.5;
@@ -1425,7 +1425,7 @@ font-family: Georgia, "Times New Roman", serif;
 .blog-highlights h2 {
     margin: 0 0 22px;
    color: var(--c-blue-900);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     font-size: 26px;
     font-weight: 500;
     line-height: 1.35;
@@ -1505,7 +1505,7 @@ font-family: Georgia, "Times New Roman", serif;
 
 .blog-details-footer p {
   margin: 0 0 14px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: 23px;
 }
 
@@ -1523,7 +1523,7 @@ font-family: Georgia, "Times New Roman", serif;
 }
 
 .blog-details-message h2 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
 }
 
 .blog-details-message .back-to-blogs {
@@ -1643,7 +1643,7 @@ font-family: Georgia, "Times New Roman", serif;
 .blog-detail-title {
   margin: 0 0 20px;
  color: var(--c-blue-900);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
       font-size: 30px;
   font-weight: 500;
   line-height: 1.35;
@@ -3523,7 +3523,7 @@ font-family: Georgia, "Times New Roman", serif;
 
 .support-content h2 {
     font-size: 28px;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     font-weight: 400;
  color: var(--c-ink);
   margin-bottom: 20px;
@@ -3673,7 +3673,7 @@ text-decoration: none;
 .spiritual-calculators__heading h2 {
   margin: 0;
  color: var(--sc-text);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: 28px;
   font-weight: 400;
   line-height: 1.35;
@@ -3819,7 +3819,7 @@ text-decoration: none;
 
 .spiritual-calculator-card__number {
  color: var(--sc-gold);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: 15px;
   letter-spacing: 2px;
 }
@@ -3839,7 +3839,7 @@ text-decoration: none;
 .spiritual-calculator-card h3 {
   margin: 0 0 13px;
  color: var(--sc-text);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: clamp(23px, 2.5vw, 29px);
   font-weight: 400;
   line-height: 1.35;
@@ -3913,7 +3913,7 @@ text-decoration: none;
   right: 14px;
   bottom: 3px;
  color: rgba(214, 182, 110, 0.065);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: 100px;
   font-weight: 700;
   line-height: 1;
