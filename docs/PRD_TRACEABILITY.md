@@ -126,9 +126,9 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 | H8.2 | Contact form (stored + emailed) | **Done** | `ContactSubmission` | |
 | H8.3 | Support tickets linked to orders | **Done** | `SupportTicket`, `AdminSupport` | |
 | H8.4 | About, Contact | **Done** | `pages/About`, `pages/Contact` | |
-| H8.5 | Legal: Privacy, Terms, Shipping, **Cancellation and Refund**, Business & GST | **Partial** | `Privacy`, `Terms-Conditions`, `Shipping-Policy`, `Refund-Policy`, `BusinessDetails` | **No separate Cancellation page.** Cancellation policy not found as its own page |
+| H8.5 | Legal: Privacy, Terms, Shipping, **Cancellation and Refund**, Business & GST | **Done** | `Privacy`, `Terms-Conditions`, `Shipping-Policy`, `Refund-Policy` (contains "Cancelling Your Order"), `BusinessDetails` | The PRD names one combined "Cancellation and Refund" page, not two. That combined page exists. |
 | H8.6 | DPDP-aligned consent capture | **Partial** | Consent copy in consultation policy | No explicit consent checkbox with stored timestamp |
-| H8.7 | Cookie / analytics consent | **Missing** | — | GA4 loads unconditionally |
+| H8.7 | Cookie / analytics consent | **Done** | `utils/consent.js`, `components/ConsentBanner`, `utils/consent.test.js` (4 tests) | Added this run. GA4 loads only after an explicit affirmative choice; unanswered counts as undecided, not yes. |
 
 ### H9 · Security
 
@@ -174,9 +174,9 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 
 | Status | Count |
 |---|---|
-| Done | 38 |
-| Partial | 35 |
-| Missing | 15 |
+| Done | 40 |
+| Partial | 34 |
+| Missing | 14 |
 | Blocked | 3 |
 
 **The largest real gaps, in order of business impact:**
@@ -184,7 +184,7 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 1. **H11 — no end-to-end acceptance tests.** Every "Partial" above is partial partly because there is no test proving the whole path works. This is the single highest-value fix.
 2. **H3.9 — notification templates are hard-coded.** Message bodies live in `TEXTS` in `messaging.service.js` and `sms.service.js`, so changing wording needs a deploy. This violates the PRD's "routine updates never need code changes" principle.
 3. **H1.3 / H1.4 / H1.6 — homepage merchandising missing.** No six category tiles, no Best Sellers, no four named featured groups. This is visible to every visitor.
-4. **H8.5 / H8.7 — no Cancellation page, no cookie consent.**
+4. **H10 — no admin KPI view.** GA4 and the order/payment logs hold the data, but nobody can read it without leaving the admin.
 
 ## Blocked on the client
 

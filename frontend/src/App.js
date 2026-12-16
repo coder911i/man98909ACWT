@@ -1,3 +1,4 @@
+import ConsentBanner from "./components/ConsentBanner/ConsentBanner";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { trackPageView } from "./utils/analytics";
@@ -173,6 +174,8 @@ function App() {
           <Route path="/order-confirmation" element={<OrderConfirmation />} />
           <Route path="/confirm-order/:token" element={<ConfirmOrder />} />
         </Routes>
+        {/* Sits outside <main> so it never enters the page's reading order. */}
+        <ConsentBanner />
         </main>
       </AuthProvider>
     </BrowserRouter>
