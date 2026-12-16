@@ -3,6 +3,7 @@ import { useLocation, useNavigate, Link } from "react-router-dom";
 import { FaUser, FaMapMarkerAlt, FaCheckCircle, FaPlus } from "react-icons/fa";
 import { FiCreditCard, FiTruck, FiShield } from "react-icons/fi";
 
+import { trackBeginCheckout } from "../../utils/analytics";
 import { submitPayuForm } from "../../utils/payu";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
@@ -52,7 +53,11 @@ export default function Checkout() {
   useEffect(() => {
     if (!Array.isArray(checkoutItems) || checkoutItems.length === 0) {
       navigate("/", { replace: true });
+      return;
     }
+
+    // GA4 begin_checkout. Fired once, on arrival, so the funnel has its middle step.
+    trackBeginCheckout(checkoutItems);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

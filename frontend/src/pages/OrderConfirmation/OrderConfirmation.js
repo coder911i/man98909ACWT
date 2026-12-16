@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
 
+import { trackPurchase } from "../../utils/analytics";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import Loader from "../../components/Loader/Loader";
@@ -29,6 +30,9 @@ export default function OrderConfirmation() {
         const result = await response.json();
         if (result?.success) {
           setOrderInfo(result.data);
+          // GA4 purchase. The helper existed but was never called, so completed
+          // orders never reached analytics.
+          trackPurchase(orderId, result.data?.total, result.data?.items || []);
         }
       } catch (err) {
         console.error("Order confirmation: failed to load order info", err);

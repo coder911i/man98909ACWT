@@ -11,7 +11,7 @@ import RudrakshaVideos from "../components/RudrakshaSection/RudrakshaVideos";
 import Loader from "../components/Loader/Loader";
 import { useAuth } from "../context/AuthContext";
 import { getWishlistIds, addToWishlist, removeFromWishlist } from "../api/wishlistApi";
-import { trackWishlistToggle } from "../utils/analytics";
+import { trackWishlistToggle, trackViewItem, trackAddToCart } from "../utils/analytics";
 import "../styles/wishlist.css";
 import StockBadge from "../components/ProductStock/StockBadge";
 import ProductSpecs from "../components/ProductSpecs/ProductSpecs";
@@ -261,6 +261,10 @@ export default function ProductDetails() {
         }
 
         setProduct(productData);
+
+        // GA4 view_item. The helper existed but nothing ever called it, so the
+        // ecommerce funnel had no first step.
+        trackViewItem(productData);
 
         const apiImages = Array.isArray(productData.images)
           ? productData.images
@@ -555,6 +559,15 @@ export default function ProductDetails() {
       unitPrice: totalPrice,
       selectedChoiceIds: chosenChoiceIds,
       optionsLabel: selectionText,
+    });
+
+    // GA4 add_to_cart. Fired after the item is actually in the cart, so the
+    // funnel cannot count an add that never happened.
+    trackAddToCart({
+      id: product.id,
+      name: productTitle,
+      price: totalPrice,
+      quantity,
     });
   };
   const handleRemoveCoupon = () => {
