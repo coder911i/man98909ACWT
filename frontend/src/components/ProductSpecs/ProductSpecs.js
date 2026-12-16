@@ -22,6 +22,12 @@ const ProductSpecs = ({ product }) => {
     { key: "bracelet", label: t("product.braceletSize"), value: product.braceletSizes },
     { key: "material", label: t("product.material"), value: product.material },
     { key: "origin", label: t("product.origin"), value: product.origin },
+    // PRD 17 category-specific fields. Each renders only when filled, so a
+    // gemstone does not show an empty "Bead count" row.
+    { key: "carat", label: t("product.carat", "Carat"), value: product.carat },
+    { key: "colour", label: t("product.colour", "Colour"), value: product.colour },
+    { key: "beadCount", label: t("product.beadCount", "Bead count"), value: product.beadCount },
+    { key: "length", label: t("product.length", "Length"), value: product.lengthMm },
   ].filter((row) => isFilled(row.value));
 
   const hasCertificate = Boolean(product.isCertified || isFilled(product.certificationUrl));

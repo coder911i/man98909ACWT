@@ -288,6 +288,12 @@ model Product {
   certificateLab    String?            @map("certificate_lab") @db.VarChar(120)
   certificateNumber String?            @map("certificate_number") @db.VarChar(80)
   certificateDate   DateTime?          @map("certificate_date")
+  // PRD feature 17 - Origin & Material Details, the category-specific fields that
+  // were still missing: gemstone carat/colour, rudraksha bead count, and length.
+  carat            String?              @db.VarChar(40)
+  colour           String?              @db.VarChar(60)
+  beadCount        Int?                 @map("bead_count")
+  lengthMm         String?              @map("length_mm") @db.VarChar(30)
   beadSizeMm       String?              @map("bead_size_mm") @db.VarChar(20)
   // Bracelets are sold in S/M/L/XL plus custom sizes; stored as a comma
   // separated list so a product can offer several without a join table.

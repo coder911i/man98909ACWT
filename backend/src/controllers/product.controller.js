@@ -72,6 +72,11 @@ const createProduct = async (req, res, next) => {
       certificateLab,
       certificateNumber,
       certificateDate,
+      // PRD 17
+      carat,
+      colour,
+      beadCount,
+      lengthMm,
       beadSizeMm,
       braceletSizes,
       material,
@@ -137,6 +142,10 @@ const createProduct = async (req, res, next) => {
         certificateLab: certificateLab || null,
         certificateNumber: certificateNumber || null,
         certificateDate: certificateDate ? new Date(certificateDate) : null,
+        carat: carat || null,
+        colour: colour || null,
+        beadCount: beadCount === undefined || beadCount === '' ? null : Number(beadCount),
+        lengthMm: lengthMm || null,
         beadSizeMm: beadSizeMm || null,
         braceletSizes: braceletSizes || null,
         material: material || null,
@@ -720,6 +729,11 @@ const updateProduct = async (req, res, next) => {
       certificateLab,
       certificateNumber,
       certificateDate,
+      // PRD 17
+      carat,
+      colour,
+      beadCount,
+      lengthMm,
       beadSizeMm,
       // These two are written below; without them here every product update
       // threw "braceletSizes is not defined" and returned 500.
@@ -857,6 +871,10 @@ const updateProduct = async (req, res, next) => {
     if (certificateLab !== undefined) data.certificateLab = certificateLab || null;
     if (certificateNumber !== undefined) data.certificateNumber = certificateNumber || null;
     if (certificateDate !== undefined) data.certificateDate = certificateDate ? new Date(certificateDate) : null;
+    if (carat !== undefined) data.carat = carat || null;
+    if (colour !== undefined) data.colour = colour || null;
+    if (beadCount !== undefined) data.beadCount = beadCount === '' ? null : Number(beadCount);
+    if (lengthMm !== undefined) data.lengthMm = lengthMm || null;
       data.certificationUrl = certificationUrl || null;
     }
 
