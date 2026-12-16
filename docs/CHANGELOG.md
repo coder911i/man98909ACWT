@@ -6,7 +6,31 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — Customer report export
+## (this commit) — Coupon report export
+
+**Type:** feature · **Scope:** backend · **Migration:** none
+
+`GET /coupons/admin/export` — code, description, type, value, caps, applicability,
+active, **times used**, expiry and created date. Same rules as the other three
+reports: shared CSV implementation, 5000-row cap, `private, no-store`, and an audit
+row as `coupons.export`.
+
+`usedCount` is in the report on purpose: it shows what a campaign actually did,
+not only what was configured.
+
+**Tests:** 5 new (admin-only, header and usage column, formula neutralisation,
+audit row, cache header). Backend 727 tests / 49 suites (verified in three
+batches); frontend 545 / 59.
+
+**Process note:** twice in this run I checked "is the import present?" against the
+whole file and got a false positive because the identifier also appeared in the
+code I had just written — first with `csvRow`, then with `recordAudit`. Both times
+a test caught it, and both times the check is now made against the actual
+`require(...)` line.
+
+---
+
+## `2c841f3` — Customer report export
 
 **Type:** feature · **Scope:** backend · **Migration:** none
 

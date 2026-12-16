@@ -21,3 +21,6 @@ router.put('/:id', protect, restrictTo('ADMIN'), couponController.updateCoupon);
 router.delete('/:id', protect, restrictTo('ADMIN'), couponController.deleteCoupon);
 
 module.exports = router;
+
+// Coupon report as CSV (Admin Only)
+router.get('/admin/export', protect, restrictTo('ADMIN'), couponController.exportCouponsCsv);
