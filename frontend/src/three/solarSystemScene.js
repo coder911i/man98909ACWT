@@ -201,6 +201,11 @@ export const createScene = (canvas, { quality = QUALITY.HIGH, onHover } = {}) =>
   // ------------------------------------------------------------- the planets
   const ringTexture = track(makeRingTexture(THREE, { size: isLow ? 256 : 512, low: isLow }));
 
+  // Round dots: an untextured point renders as a square, which reads as a broken
+  // pixel rather than a star. Declared before the bodies loop because the orbit
+  // pulses reuse it.
+  const starTexture = track(makeStarTexture(THREE, { size: isLow ? 32 : 64 }));
+
   const bodies = PLANETS.map((planet, i) => {
     const texture = track(makePlanetTexture(THREE, planet.texture, { size: isLow ? 128 : 512, low: isLow }));
 
@@ -244,8 +249,44 @@ export const createScene = (canvas, { quality = QUALITY.HIGH, onHover } = {}) =>
     const orbit = new THREE.Mesh(orbitGeometry, orbitMaterial);
     // Har orbit ka apna halka tilt: bina iske saare planets ek hi plane me ek
     // seedhi line bana dete hain aur 3D depth gayab ho jaati hai.
-    orbit.rotation.x = Math.PI / 2 + THREE.MathUtils.degToRad((planet.distance * 1.7) % 9 - 4.5);
+    const orbitTilt = Math.PI / 2 + THREE.MathUtils.degToRad((planet.distance * 1.7) % 9 - 4.5);
+    orbit.rotation.x = orbitTilt;
     system.add(orbit);
+
+    // Pulses travelling along the ring. One Points object per orbit, rotated as a
+    // whole - cheaper than animating each particle, and on a circle the two are
+    // visually identical.
+    let pulseGeometry = null;
+    let pulseMaterial = null;
+    let pulsePoints = null;
+    if (!isLow && starTexture) {
+      const pulses = 4;
+      const positions = new Float32Array(pulses * 3);
+      for (let p = 0; p < pulses; p += 1) {
+        const a = (p / pulses) * Math.PI * 2;
+        positions[p * 3] = Math.cos(a) * planet.distance;
+        positions[p * 3 + 1] = 0;
+        positions[p * 3 + 2] = Math.sin(a) * planet.distance;
+      }
+
+      pulseGeometry = new THREE.BufferGeometry();
+      pulseGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+
+      pulseMaterial = new THREE.PointsMaterial({
+        size: 0.11,
+        map: starTexture,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        color: new THREE.Color(0xffd980),
+        opacity: 0.85,
+        alphaTest: 0.02
+      });
+
+      pulsePoints = new THREE.Points(pulseGeometry, pulseMaterial);
+      pulsePoints.rotation.x = orbitTilt;
+      system.add(pulsePoints);
+    }
 
     let ringGeometry = null;
     let ringMaterial = null;
@@ -277,6 +318,9 @@ export const createScene = (canvas, { quality = QUALITY.HIGH, onHover } = {}) =>
       ringGeometry,
       ringMaterial,
       speed: planet.speed,
+      pulsePoints,
+      pulseGeometry,
+      pulseMaterial,
       // Har planet ka apna starting angle. Bina iske saare 0 se shuru hote hain aur
       // screenshot ke waqt ek hi taraf cluster dikhte hain.
       phase: (i * 2.399) % (Math.PI * 2)
@@ -284,9 +328,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH, onHover } = {}) =>
   });
 
   // -------------------------------------------------------------- star field
-  // Round dots: an untextured point renders as a square, which reads as a broken
-  // pixel rather than a star.
-  const starTexture = track(makeStarTexture(THREE, { size: isLow ? 32 : 64 }));
+
   const starBudget = isLow ? 700 : 3000;
   const starPositions = new Float32Array(starBudget * 3);
   const starColors = new Float32Array(starBudget * 3);
@@ -458,6 +500,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH, onHover } = {}) =>
       const body = bodies[i];
       body.pivot.rotation.y = t * body.speed + body.phase;
       body.mesh.rotation.y = t * 0.35;
+      if (body.pulsePoints) body.pulsePoints.rotation.y = -t * body.speed * 1.8;
     }
 
     // Hover: cast once per frame against the body meshes and ease the hovered one
@@ -548,7 +591,8 @@ export const createScene = (canvas, { quality = QUALITY.HIGH, onHover } = {}) =>
       constellationStarGeometry,
       ...bodies.map((body) => body.geometry),
       ...bodies.map((body) => body.orbitGeometry),
-      ...bodies.map((body) => body.ringGeometry)
+      ...bodies.map((body) => body.ringGeometry),
+      ...bodies.map((body) => body.pulseGeometry)
     ];
     geometries.forEach((geometry) => geometry && geometry.dispose());
 
@@ -560,7 +604,8 @@ export const createScene = (canvas, { quality = QUALITY.HIGH, onHover } = {}) =>
       nebulaMaterial,
       ...bodies.map((body) => body.material),
       ...bodies.map((body) => body.orbitMaterial),
-      ...bodies.map((body) => body.ringMaterial)
+      ...bodies.map((body) => body.ringMaterial),
+      ...bodies.map((body) => body.pulseMaterial)
     ];
     materials.forEach((material) => material && material.dispose());
 
