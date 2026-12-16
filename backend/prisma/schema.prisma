@@ -687,6 +687,10 @@ model ConsultantService {
   serviceId    String              @map("service_id")
   service      ConsultationService @relation(fields: [serviceId], references: [id], onDelete: Cascade)
   fee          Decimal?            @db.Decimal(10, 2)
+  // PRD H7.5 - payment is a per-service switch, not a global one. A free
+  // introductory call and a paid chart reading live side by side, so the toggle
+  // belongs on the pairing of consultant and service rather than on either alone.
+  requiresPayment Boolean          @default(true) @map("requires_payment")
 
   @@id([consultantId, serviceId])
   @@map("consultant_services")
