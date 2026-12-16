@@ -5,6 +5,7 @@ import { useNavigate, useLocation, Link } from "react-router-dom";
 
 import Header from "../components/Header/Header";
 import ConsultationHistory from "../components/ConsultationHistory/ConsultationHistory";
+import AddressBook from "../components/AddressBook/AddressBook";
 import Footer from "../components/Footer/Footer";
 import { addressLine } from "../components/AddressFields/AddressFields";
 import Loader from "../components/Loader/Loader";
@@ -1070,6 +1071,8 @@ useEffect(() => {
             {orderError}
           </div>
         )}
+
+        <AddressBook token={accessToken} />
 
         <ConsultationHistory token={accessToken} />
 
