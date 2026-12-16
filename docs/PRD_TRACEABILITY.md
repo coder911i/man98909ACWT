@@ -3,7 +3,7 @@
 **PRD source:** AstroLogical_Solutions_Complete_PRD v3.0 — 33 pages, 14 Dec 2026
 **Repository:** `coder911i/man98909ACWT` · branch `main`
 **Preview platform:** Vercel (frontend only — the Express backend needs a Node host)
-**Last updated at:** commit `f81e78f`
+**Last updated at:** commit `0d5da78`
 
 Every status below is backed by code and a test, or it says plainly what is missing.
 Nothing is marked Done because a component exists.
@@ -32,7 +32,7 @@ Nothing is marked Done because a component exists.
 | R08 | Customer Reviews | **Done** | `components/Reviews` — was six invented testimonials + a fake "4.9 / 400+ reviews"; now real rows from `GET /reviews/latest` |
 | R09 | Why Choose Us | **Done** | `components/WhyChooseUs` — only claims the site already publishes |
 | R10 | WhatsApp Support | **Done** | Floating button + footer, both reading `constants/socialLinks` |
-| R11 | Newsletter Subscription | **Done** | Footer form → `POST /newsletter` |
+| R11 | Newsletter Subscription | **Done** | Footer form → `POST /newsletter`, plus an admin list with unsubscribe (the endpoints existed, the screen did not) |
 | — | React + Three.js 3D layer | **Done** | Solar intro, PDP viewer, featured backdrop — one shared lifecycle (`useThreeScene`) |
 
 ## 2. Commerce
@@ -63,7 +63,7 @@ Nothing is marked Done because a component exists.
 | Area | Status | Evidence / remainder |
 |---|---|---|
 | Registration, login, Google Identity | **Partial** | Email/password done; Google needs credentials |
-| Profile, address book | **Done** | |
+| Profile, address book | **Done** | Address list with inline edit and remove — `updateAddress`/`deleteAddress` existed and were never called |
 | Wishlist | **Done** | |
 | **Support tickets** | **Done** | Was entirely missing; now ticket + replies, guest entry, admin queue |
 | **Consultation history** | **Done** | Was unreadable — only `GET /bookings/:id` existed; now `GET /bookings/my` + account section |
