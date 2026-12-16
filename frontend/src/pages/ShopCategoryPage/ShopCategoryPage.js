@@ -205,13 +205,13 @@ export default function ShopCategoryPage() {
     rudrakshas: ["Mukhi", "Origin", "Bead Size", "Certification", "Price"],
     shivling: ["Origin", "Certification", "Price"],
     gemstones: ["Origin", "Bead Size", "Certification", "Price"],
-    crystals: ["Origin", "Color", "Size", "Price"],
+    crystals: ["Origin", "Size", "Price"],
     "shankh-sea-shells": ["Origin", "Size", "Price"],
-    // Direction, Placement, Room and Metal are not columns on Product, so those
-    // groups could only ever say "No options available". They come back the day
-    // the catalogue stores them — not before.
-    "vastu-products": ["Purpose", "Material", "Price"],
-    tulsi: ["Product Type", "Bead Size", "Color", "Price"],
+    // Direction, Placement, Room, Metal, Purpose and Color are not columns on
+    // Product, so those groups could only ever say "No options available". They
+    // come back the day the catalogue stores them — not before.
+    "vastu-products": ["Material", "Price"],
+    tulsi: ["Product Type", "Bead Size", "Price"],
     shaligram: ["Origin", "Certification", "Price"],
     pooja: ["Product Type", "Material", "Size", "Price"],
     perfumes: ["Origin", "Certification", "Price"],
@@ -227,12 +227,8 @@ export default function ShopCategoryPage() {
     Origin: ["origin", "Origin"],
     "Bead Size": ["beadSizeMm", "beadSize", "size"],
     Certification: ["certification", "certificate", "isCertified"],
-    Stone: ["stone", "gemstone"],
-    Planet: ["planet", "rulingPlanet"],
-    Color: ["color", "colour"],
     Size: ["size", "beadSizeMm"],
     "Product Type": ["productType", "type", "subcategory"],
-    Purpose: ["purpose", "intention"],
     Material: ["material"],
   };
   const getFilterValue = (product, filterName) => {
