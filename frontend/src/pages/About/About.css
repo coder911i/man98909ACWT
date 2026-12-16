@@ -3147,12 +3147,12 @@ width: 38px;
 /* ===== ROYAL SPIRITUAL CALCULATORS ===== */
 
 .spiritual-calculators {
-  --sc-gold: #d6b66e;
-  --sc-gold-light: #f0dba4;
-  --sc-navy: #101d32;
-  --sc-card: #192940;
-  --sc-text: #fff7e8;
-  --sc-muted: #c1c8d3;
+  --sc-gold: var(--c-yellow-500);
+  --sc-gold-light: var(--c-yellow-200);
+  --sc-navy: var(--c-blue-900);
+  --sc-card: var(--c-blue-800);
+  --sc-text: #FFFFFF;
+  --sc-muted: var(--c-blue-200);
 
   position: relative;
   isolation: isolate;

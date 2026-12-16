@@ -5402,7 +5402,7 @@
 .product-description blockquote {
   margin: 16px 0;
   padding: 12px 18px;
- border-left: 3px solid #d6b66e;
+ border-left: 3px solid var(--c-yellow-500);
  background: #faf7ef;
 }
 

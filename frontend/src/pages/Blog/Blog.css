@@ -1,9 +1,9 @@
 .blog-section {
-  --blog-bg: #fdfbf5;
-  --blog-gold: #c49a36;
-  --blog-border: #e9ddc3;
-  --blog-navy: #102f50;
-  --blog-text: #344252;
+  --blog-bg: var(--c-blue-50);
+  --blog-gold: var(--c-yellow-500);
+  --blog-border: var(--c-line);
+  --blog-navy: var(--c-blue-800);
+  --blog-text: var(--c-muted);
  background: var(--blog-bg);
   padding: 16px 0 35px;
   font-family: "var(--font-sans)", sans-serif;
@@ -562,9 +562,9 @@ font-family: Georgia, "Times New Roman", serif;
 /* blog  */
 .nrBlogWrapper {
   --nr-ivory: var(--c-blue-50);
-  --nr-ivory-2: #f5f0e3;
-  --nr-gold: #c99b2e;
-  --nr-ink: #102d4c;
+  --nr-ivory-2: var(--c-blue-100);
+  --nr-gold: var(--c-yellow-500);
+  --nr-ink: var(--c-blue-800);
   --nr-muted: #647080;
   --nr-line: #e9e0cd;
 
@@ -3619,12 +3619,12 @@ text-decoration: none;
 /* ===== ROYAL SPIRITUAL CALCULATORS ===== */
 
 .spiritual-calculators {
-  --sc-gold: #d6b66e;
-  --sc-gold-light: #f0dba4;
-  --sc-navy: #101d32;
-  --sc-card: #192940;
-  --sc-text: #fff7e8;
-  --sc-muted: #c1c8d3;
+  --sc-gold: var(--c-yellow-500);
+  --sc-gold-light: var(--c-yellow-200);
+  --sc-navy: var(--c-blue-900);
+  --sc-card: var(--c-blue-800);
+  --sc-text: #FFFFFF;
+  --sc-muted: var(--c-blue-200);
 
   position: relative;
   isolation: isolate;
