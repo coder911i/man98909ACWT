@@ -3,6 +3,7 @@ import { useLocation, useNavigate, Link } from "react-router-dom";
 import { FaUser, FaMapMarkerAlt, FaCheckCircle, FaPlus } from "react-icons/fa";
 import { FiCreditCard, FiTruck, FiShield } from "react-icons/fi";
 
+import { submitPayuForm } from "../../utils/payu";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import Loader from "../../components/Loader/Loader";
@@ -307,22 +308,6 @@ export default function Checkout() {
     return "";
   };
 
-  const submitPayuForm = ({ action, params }) => {
-    const form = document.createElement("form");
-    form.method = "POST";
-    form.action = action;
-
-    Object.entries(params || {}).forEach(([key, value]) => {
-      const input = document.createElement("input");
-      input.type = "hidden";
-      input.name = key;
-      input.value = value == null ? "" : String(value);
-      form.appendChild(input);
-    });
-
-    document.body.appendChild(form);
-    form.submit();
-  };
 
   const handlePlaceOrder = async (e) => {
     e.preventDefault();

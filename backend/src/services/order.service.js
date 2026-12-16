@@ -403,8 +403,72 @@ const getUserOrders = async (userId) => {
   });
 };
 
+
+/**
+ * Rebuild the PayU form for an order whose payment never completed.
+ *
+ * A buyer who closes the tab mid-payment leaves the order in `pending` with no
+ * way back: the checkout page is gone and the order is unreachable. This lets the
+ * owner resume it.
+ *
+ * A **fresh txnid** is issued, because PayU treats a txnid as one attempt and the
+ * previous attempt was never completed. The old txnid is replaced, so a late
+ * postback for the abandoned attempt cannot be matched to this order and cannot
+ * double-credit it.
+ */
+const retryPayment = async (userId, orderId) => {
+  const order = await Order.findUnique({ where: { id: orderId } });
+  if (!order) {
+    const error = new Error('Order not found');
+    error.statusCode = 404;
+    throw error;
+  }
+
+  // Ownership is checked here, not in the controller, so no caller can skip it.
+  if (order.userId !== userId) {
+    const error = new Error('Order not found');
+    error.statusCode = 404;
+    throw error;
+  }
+
+  if (order.status !== 'pending') {
+    const error = new Error(`This order is ${order.status}; there is nothing left to pay`);
+    error.statusCode = 409;
+    throw error;
+  }
+
+  const amountDue = Number(order.advanceAmount) > 0 ? Number(order.advanceAmount) : Number(order.total);
+  if (!(amountDue > 0)) {
+    const error = new Error('This order has no amount due');
+    error.statusCode = 409;
+    throw error;
+  }
+
+  const txnid = crypto.randomBytes(10).toString('hex');
+  await Order.update({ where: { id: order.id }, data: { payuTxnId: txnid } });
+
+  const payer = await User.findUnique({ where: { id: userId } });
+  const firstname = (payer && payer.name) || order.guestName || 'Customer';
+  const email = (payer && payer.email) || order.guestEmail;
+  const phone = (payer && payer.phone) || order.guestPhone || '';
+
+  const payuPayment = payuService.createPaymentRequest({
+    txnid,
+    amount: amountDue,
+    productinfo: Number(order.advanceAmount) > 0
+      ? `Order ${order.orderNumber} advance`
+      : `Order ${order.orderNumber}`,
+    firstname,
+    email,
+    phone
+  });
+
+  return { orderId: order.id, orderNumber: order.orderNumber, amountDue, payuPayment };
+};
+
 module.exports = {
   createOrder,
   verifyAndCompleteOrder,
-  getUserOrders
+  getUserOrders,
+  retryPayment
 };

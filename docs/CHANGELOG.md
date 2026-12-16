@@ -6,7 +6,33 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — Reports tab: the five exports finally have buttons
+## (this commit) — Resume an abandoned payment
+
+**Type:** feature · **Scope:** backend + frontend · **Migration:** none
+
+A buyer who closed the tab mid-payment left the order in `pending` with **no way
+back**: the checkout page was gone and nothing in the account could reach the
+order again. The money was never taken and the order was never retried.
+
+- `POST /orders/:orderId/retry-payment` (owner only) rebuilds the PayU form for a
+  pending order.
+- **A fresh txnid is issued** and replaces the old one. PayU treats a txnid as one
+  attempt, and replacing it also means a late postback from the abandoned attempt
+  cannot be matched to this order and cannot double-credit it.
+- Ownership is checked in the service, not the controller, so no caller can skip
+  it. Another customer's order returns **404, not 403** — the endpoint does not
+  confirm that a stranger's order exists.
+- Charges the advance when the order has one, the full total otherwise.
+- Account page shows "This order is not paid yet" with a **Pay now** button.
+- `submitPayuForm` moved out of Checkout into `utils/payu.js`; the checkout and the
+  retry flow now share one implementation.
+
+**Tests:** 6 new. Backend 738 tests / 51 suites (verified in three batches);
+frontend 550 / 60.
+
+---
+
+## `0a6b4ea` — Reports tab: the five exports finally have buttons
 
 **Type:** feature · **Scope:** frontend · **Migration:** none
 

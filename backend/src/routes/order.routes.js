@@ -22,6 +22,9 @@ router.post('/:orderId/cancel', protect, orderController.cancelMyOrder);
 router.put('/:orderId/address', protect, orderController.updateMyOrderAddress);
 router.post('/:orderId/reschedule', protect, orderController.rescheduleMyOrderDelivery);
 
+// Resume a payment the buyer never finished (owner only)
+router.post('/:orderId/retry-payment', protect, orderController.retryMyOrderPayment);
+
 // Automated PDF invoice (owner or admin only)
 router.get('/:orderId/invoice', protect, invoiceController.downloadInvoice);
 router.get('/:orderId/invoice/meta', protect, invoiceController.invoiceMeta);

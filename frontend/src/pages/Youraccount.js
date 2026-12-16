@@ -1,4 +1,5 @@
-import { downloadInvoice } from "../api/orderApi";
+import { downloadInvoice, retryOrderPayment } from "../api/orderApi";
+import { submitPayuForm } from "../utils/payu";
 import React, { useEffect, useState } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 
@@ -150,6 +151,22 @@ const handleChangePassword = async (e) => {
     setPasswordError(error.message || "Could not change password.");
   } finally {
     setChangingPassword(false);
+  }
+};
+
+// A buyer who closed the tab mid-payment leaves the order pending with no way
+// back. This resumes it with a fresh attempt.
+const [retryingOrderId, setRetryingOrderId] = useState("");
+
+const handleRetryPayment = async (order) => {
+  setRetryingOrderId(order.id);
+  const result = await retryOrderPayment(order.id, accessToken);
+  setRetryingOrderId("");
+
+  if (result.ok && result.data && result.data.payuPayment) {
+    submitPayuForm(result.data.payuPayment);
+  } else {
+    setOrderError(result.message || "Could not restart the payment.");
   }
 };
 
@@ -1149,6 +1166,22 @@ useEffect(() => {
                 </div>
 
                 <OrderBreakdown order={order} />
+
+                {/* A pending order is one whose payment never finished — the buyer
+                    closed the tab, or PayU redirected back before capture. */}
+                {String(order.status || "").toLowerCase() === "pending" && (
+                  <div className="order-retry-payment">
+                    <p>This order is not paid yet.</p>
+                    <button
+                      type="button"
+                      className="retry-payment-btn"
+                      disabled={retryingOrderId === order.id}
+                      onClick={() => handleRetryPayment(order)}
+                    >
+                      {retryingOrderId === order.id ? "Restarting..." : "Pay now"}
+                    </button>
+                  </div>
+                )}
 
                 <OrderActions
                   order={order}

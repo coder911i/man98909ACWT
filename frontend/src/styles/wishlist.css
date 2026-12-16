@@ -113,3 +113,35 @@
   margin-top: 32px;
   color: var(--c-muted);
 }
+
+/* Pending order: the payment never finished, so offer a way back. */
+.order-retry-payment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  margin: var(--space-3) 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--c-warning-tint);
+  border-radius: var(--radius-md);
+}
+
+.order-retry-payment p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--c-ink);
+}
+
+.retry-payment-btn {
+  min-height: 40px;
+  padding: 0 var(--space-5);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--c-navy);
+  color: var(--c-ivory);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.retry-payment-btn:disabled { opacity: 0.55; cursor: not-allowed; }

@@ -622,12 +622,25 @@ const markRefunded = async (req, res, next) => {
   }
 };
 
+
+/** POST /orders/:orderId/retry-payment (owner only) — resume an abandoned payment. */
+const retryMyOrderPayment = async (req, res, next) => {
+  try {
+    const data = await orderService.retryPayment(req.user.id, req.params.orderId);
+    return successResponse(res, 'Payment retry ready', data);
+  } catch (error) {
+    if (error.statusCode) return errorResponse(res, error.message, error.statusCode);
+    return next(error);
+  }
+};
+
 module.exports = {
   getCodConfirmation,
   confirmCodOrder,
   cancelMyOrder,
   updateMyOrderAddress,
   rescheduleMyOrderDelivery,
+  retryMyOrderPayment,
   createOrder,
   getMyOrders,
   getAllOrders,

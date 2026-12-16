@@ -114,3 +114,20 @@ export const exportOrdersCsv = async (token, { from = "", to = "" } = {}) => {
 
   return { ok: true, status: response.status };
 };
+
+/**
+ * Rebuilds the PayU form for an order whose payment never completed.
+ * The server issues a fresh txnid, so the abandoned attempt cannot be replayed.
+ */
+export const retryOrderPayment = async (orderId, token) => {
+  try {
+    const response = await fetch(`${BASE_URL}/orders/${orderId}/retry-payment`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    const result = await response.json().catch(() => ({}));
+    return { ok: response.ok, status: response.status, ...result };
+  } catch {
+    return { ok: false, status: 0 };
+  }
+};
