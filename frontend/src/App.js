@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { trackPageView } from "./utils/analytics";
 import SolarIntro from "./components/SolarIntro/SolarIntro";
+import WhatsAppButton from "./components/WhatsAppButton/WhatsAppButton";
 import Home from "./pages/Home/Home";
 import Blog from "./pages/Blog/Blog";
 import BlogDetails from "./pages/Blog/BlogDetails";
@@ -93,6 +94,8 @@ function App() {
       {/* Shown once per session, always dismissible, and only over the store —
           the homepage is already mounted underneath. */}
       <SolarIntro />
+      {/* PRD: "All pages — sticky header, footer, floating WhatsApp button". */}
+      <WhatsAppButton />
       <AuthProvider>
         <LoginOfferPopup />
         <main id="main-content">
