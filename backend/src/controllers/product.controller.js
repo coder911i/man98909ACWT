@@ -1,5 +1,6 @@
 const { v4: uuidv4 } = require('uuid');
 const { prisma, Product, Category, Subcategory, OrderItem, Review } = require('../models');
+const { importProducts } = require('../services/productImport.service');
 const { successResponse, errorResponse } = require('../utils/response');
 const { getCheckoutSettings } = require('../services/settings.service');
 const { buildAuditData, recordAudit } = require('../services/audit.service');
@@ -1253,6 +1254,57 @@ const getFeaturedProducts = async (req, res, next) => {
 
 
 /**
+ * POST /products/admin/import (Admin Only)
+ *
+ * PRD B3: the counterpart to the CSV export. Dry run unless `commit=true`, and
+ * rows are matched by SKU - a name is a label, a SKU is an identity.
+ */
+const importProductsCsv = async (req, res, next) => {
+  try {
+    // Accept either a raw text body (what a script sends) or a JSON { csv } field
+    // (what the admin screen sends after reading the file in the browser).
+    const csvText = typeof req.body === 'string' ? req.body : req.body?.csv;
+
+    if (!csvText || typeof csvText !== 'string') {
+      return errorResponse(res, 'Send the CSV as a JSON { csv } field', 400);
+    }
+
+    const commit = req.body?.commit === true || req.body?.commit === 'true';
+
+    const result = await importProducts({
+      csvText,
+      commit,
+      actorId: req.user?.id || null
+    });
+
+    if (!result.ok) {
+      return errorResponse(res, result.error, 400);
+    }
+
+    // Every import is audited: who, when, and how many rows changed.
+    await AuditLog.create({
+      data: {
+        actorId: req.user?.id || null,
+        action: commit ? 'PRODUCT_IMPORT_COMMIT' : 'PRODUCT_IMPORT_DRY_RUN',
+        entity: 'Product',
+        entityId: null,
+        detail: JSON.stringify(result.summary)
+      }
+    }).catch(() => {
+      // The audit write must never fail the import that already happened.
+    });
+
+    return successResponse(
+      res,
+      commit ? 'Import applied' : 'Dry run complete - nothing was written',
+      { committed: result.committed, summary: result.summary, report: result.report }
+    );
+  } catch (error) {
+    return next(error);
+  }
+};
+
+/**
  * GET /products/admin/export (Admin Only)
  *
  * Products as a CSV, for the "Reports: products" requirement. Same safety rules
@@ -1312,6 +1364,7 @@ module.exports = {
   createProduct,
   getProducts,
   getBestSellers,
+  importProductsCsv,
   getTopRatedProducts,
   suggestProducts,
   getAddOns,

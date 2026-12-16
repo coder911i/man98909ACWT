@@ -41,6 +41,8 @@ router.patch('/admin/inventory', protect, restrictTo('ADMIN'), productController
 
 // Catalogue report as CSV (Admin Only)
 router.get('/admin/export', protect, restrictTo('ADMIN'), productController.exportProductsCsv);
+// PRD B3: bulk import. Dry run unless commit=true.
+router.post('/admin/import', protect, restrictTo('ADMIN'), productController.importProductsCsv);
 
 router.get('/:id', optionalAuth, productController.getProductById);
 
