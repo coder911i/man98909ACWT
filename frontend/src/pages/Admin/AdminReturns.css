@@ -163,3 +163,17 @@
     flex: 1 1 auto;
   }
 }
+
+/* Role selector in the users table: the badge and the control are the same
+   element, so the colour still tells you what the role is. */
+.role-select {
+  border: var(--border-strong);
+  cursor: pointer;
+  font-family: inherit;
+  padding: var(--space-1) var(--space-2);
+}
+
+.role-select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

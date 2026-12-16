@@ -6,7 +6,30 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — Support UI + a real WhatsApp number conflict
+## (this commit) — Role management: the third role existed but could not be assigned
+
+**Type:** feature · **Scope:** backend + frontend · **Migration:** none
+
+`Role` has three values (USER, ASTROLOGER, ADMIN) and the admin screen displayed
+them, but there was **no endpoint to change one**. An astrologer could not be
+created and a second admin could not be appointed without editing the database.
+
+- `PATCH /users/:id/role` — admin only, validated against the enum, audited as
+  `user.role_changed` with the from/to values.
+- Two guards, because both failure modes are unrecoverable from the UI: an admin
+  **cannot change their own role**, and **the last admin cannot be demoted**
+  (nobody would be left who could promote anyone back).
+- A no-op change writes no audit row and no update.
+- The users table badge is now a selector.
+
+**Tests:** 6 new. Backend 689 tests / 41 suites; frontend 518 / 53.
+
+**Note:** one backend run crashed with a segfault under memory pressure and
+passed on re-run (689/689). Recorded rather than hidden.
+
+---
+
+## `9500b31` — Support UI + a real WhatsApp number conflict
 
 **Type:** feature + fix · **Scope:** frontend · **Migration:** none
 

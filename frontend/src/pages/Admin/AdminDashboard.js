@@ -127,6 +127,8 @@ const AdminDashboard = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
   // Sales report export: the button is disabled while the CSV is being built.
   const [exportingOrders, setExportingOrders] = useState(false);
+  const [roleBusyId, setRoleBusyId] = useState("");
+  const [usersError, setUsersError] = useState("");
   const [ordersError, setOrdersError] = useState("");
   const [adminUser, setAdminUser] = useState(null);
   const [users, setUsers] = useState([]);
@@ -1888,6 +1890,37 @@ const AdminDashboard = () => {
     );
   };
 
+  // Role changes are the most dangerous button on this screen, so the server
+  // guards them too (no self-change, no demoting the last admin).
+  const changeUserRole = async (id, role) => {
+    setRoleBusyId(id);
+    try {
+      const token = localStorage.getItem("adminToken");
+      const response = await fetch(`${API}/users/${id}/role`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ role }),
+      });
+      const data = await response.json().catch(() => ({}));
+
+      if (response.ok) {
+        setUsers((current) =>
+          current.map((u) => (u.id === id ? { ...u, role } : u))
+        );
+        setUsersError("");
+      } else {
+        setUsersError(data.message || "Could not change the role.");
+      }
+    } catch {
+      setUsersError("Could not change the role.");
+    } finally {
+      setRoleBusyId("");
+    }
+  };
+
   const deleteUser = async (id) => {
     if (
       !window.confirm(
@@ -2133,9 +2166,17 @@ const AdminDashboard = () => {
                     </td>
                     <td>{u.phone || "N/A"}</td>
                     <td>
-                      <span className={`role-badge ${u.role.toLowerCase()}`}>
-                        {u.role}
-                      </span>
+                      <select
+                        className={`role-select role-badge ${u.role.toLowerCase()}`}
+                        value={u.role}
+                        disabled={roleBusyId === u.id}
+                        aria-label={`Role for ${u.email}`}
+                        onChange={(event) => changeUserRole(u.id, event.target.value)}
+                      >
+                        <option value="USER">USER</option>
+                        <option value="ASTROLOGER">ASTROLOGER</option>
+                        <option value="ADMIN">ADMIN</option>
+                      </select>
                     </td>
                     <td>{new Date(u.createdAt).toLocaleDateString()}</td>
                     <td>
