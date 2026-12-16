@@ -1079,6 +1079,8 @@ useEffect(() => {
         {/* The returns workflow is reachable from the orders it applies to. */}
         <p className="account-returns-link">
           Need to return something? <Link to="/returns">Start a return or track a request</Link>
+          {" · "}
+          Stuck with an order? <Link to="/support">Raise a support ticket</Link>
         </p>
 
         {/* LOADING */}
