@@ -75,3 +75,40 @@
   .new-arrivals { padding: var(--space-8) var(--space-3); }
   .new-arrivals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
 }
+
+/* PRD H1.5 — "New Arrival" badge.
+   Sits on the tile, top-left, clear of the discount badge (which is top-right on
+   the shop grid) so the two never collide. */
+.new-arrival-card {
+  position: relative;
+}
+
+.new-arrival-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+
+  padding: 4px 11px;
+  border-radius: 999px;
+
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  color: var(--c-blue-900);
+  background: var(--gradient-gold);
+  border: 1px solid rgba(255, 244, 200, 0.7);
+  box-shadow: 0 4px 14px rgba(232, 185, 58, 0.35);
+}
+
+@media (max-width: 767px) {
+  .new-arrival-badge {
+    top: 14px;
+    left: 14px;
+    padding: 3px 9px;
+    font-size: 0.58rem;
+  }
+}

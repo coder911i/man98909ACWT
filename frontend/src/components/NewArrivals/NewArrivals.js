@@ -11,6 +11,23 @@ import "./NewArrivals.css";
  * The product API already sorts newest-first by default, so this asks for the
  * first page and renders it — no new endpoint, no invented ordering.
  */
+/**
+ * PRD H1.5: the "New Arrival" badge, with an optional auto-expiry.
+ *
+ * A product is new for a window measured from its own createdAt, so the badge
+ * ages out on its own and nobody has to remember to remove it. When createdAt is
+ * missing the badge is not shown: guessing "new" is worse than staying quiet.
+ */
+const NEW_WINDOW_DAYS = 30;
+
+const isNewArrival = (item) => {
+  if (!item?.createdAt) return false;
+  const created = new Date(item.createdAt);
+  if (Number.isNaN(created.getTime())) return false;
+  const ageDays = (Date.now() - created.getTime()) / (1000 * 60 * 60 * 24);
+  return ageDays >= 0 && ageDays <= NEW_WINDOW_DAYS;
+};
+
 const NewArrivals = ({ limit = 8 }) => {
   const navigate = useNavigate();
   const [products, setProducts] = useState([]);
@@ -71,6 +88,9 @@ const NewArrivals = ({ limit = 8 }) => {
                 onClick={() => navigate(`/product/${item.slug || item.id}`)}
               >
                 <ProductImage slot="new-arrival" />
+                {isNewArrival(item) && (
+                  <span className="new-arrival-badge">New Arrival</span>
+                )}
                 <div className="cardBody">
                   <h4>{item.name || item.title}</h4>
                   <h5>₹{Number(item.price || 0).toLocaleString("en-IN")}</h5>
