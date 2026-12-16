@@ -227,9 +227,16 @@ body {
   margin: 0;
   /* background: var(--c-ivory); */
   /* color: var(--c-ink); */
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  /* PRD Phase D: one pairing, declared once.
+     SF Pro is the design target (the user's own instruction), and it is present
+     by name on Apple platforms — -apple-system alone resolves to the UI font, not
+     necessarily to SF Pro Text/Display. The rest is a real fallback stack so a
+     Windows or Android visitor never lands on a serif default.
+     'Noto Sans Devanagari' is the Devanagari leg the PRD asks for: without it,
+     Hindi text renders in whatever the OS picks and the line height jumps. */
+  font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont,
+    'Segoe UI Variable', 'Segoe UI', Roboto, 'Noto Sans Devanagari',
+    'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
