@@ -5,7 +5,7 @@ const menuData = [
     link: "/",
   },
   {
-    title: "Our Philosophy",
+    title: "About Us",
     link: "/About",
   },
   {
@@ -14,7 +14,7 @@ const menuData = [
 
 
 
-    title: "The Shoppe",
+    title: "Shop",
     megaMenu: true,
     categories: [
       {
@@ -823,9 +823,20 @@ const menuData = [
       },
     ],
   },
+  // PRD H1.1 lists Astrology, Numerology and Vastu as separate nav entries, not
+  // one "Consultations" bucket. They all resolve to the same consultation route
+  // with a different category.
   {
-    title: "Consultations Offered",
-    link: "/consultation",
+    title: "Astrology",
+    link: "/consultation/astrology",
+  },
+  {
+    title: "Numerology",
+    link: "/consultation/numerology",
+  },
+  {
+    title: "Vastu",
+    link: "/consultation/vastu",
   },
   {
     title: "Blog",
@@ -837,6 +848,35 @@ const menuData = [
   },
    
 ];
+
+/**
+ * PRD H1.1 fixes the nav order: Home, Shop, Astrology, Numerology, Vastu, About
+ * Us, Contact Us. The array above is grouped by authoring convenience, so the
+ * order is applied once here rather than relying on where a block happens to sit.
+ *
+ * My Account and Cart are header icons, not nav items, so they are not in this
+ * list — see Header.js.
+ *
+ * Anything not named by the PRD (Blog) keeps its place at the end rather than
+ * being dropped: the page exists and removing the link would only hide it.
+ */
+const PRD_NAV_ORDER = [
+  "Home",
+  "Shop",
+  "Astrology",
+  "Numerology",
+  "Vastu",
+  "About Us",
+  "Contact Us"
+];
+
+const rank = (title) => {
+  const index = PRD_NAV_ORDER.indexOf(title);
+  return index === -1 ? PRD_NAV_ORDER.length : index;
+};
+
+// Stable: entries outside the PRD list keep their relative order after the rest.
+menuData.sort((a, b) => rank(a.title) - rank(b.title));
 
 export default menuData;
 
