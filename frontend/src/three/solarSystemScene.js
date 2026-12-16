@@ -6,6 +6,7 @@ import {
   makePlanetTexture,
   makeRingTexture,
   makeSunRaysTexture,
+  makeStarTexture,
   makeSunTexture
 } from "./planetTextures";
 
@@ -87,10 +88,18 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
 
   // The sun is the only light source, so the planets are lit from the centre out —
   // which is what makes them read as spheres rather than coloured discs.
-  const sunLight = new THREE.PointLight(0xffd9a0, 3.2, 60, 1.6);
+  // decay 1.6 se roshni tezi se gir jaati thi aur planets kaale silhouette ban jaate
+  // the. decay 1.0 + zyada intensity se unki surface dikhti hai.
+  const sunLight = new THREE.PointLight(0xffd9a0, 9, 90, 1.0);
   sunLight.position.set(0, 0, 0);
   scene.add(sunLight);
-  scene.add(new THREE.AmbientLight(0x4a5a86, 0.55));
+  // Fill light: bina iske sun ke saamne wale planets sirf kaale dots lagte hain.
+  scene.add(new THREE.AmbientLight(0x8fb8d8, 1.6));
+
+  // A soft key from the camera side so the near hemisphere is never black.
+  const fill = new THREE.DirectionalLight(0xbfe4ff, 0.9);
+  fill.position.set(4, 6, 12);
+  scene.add(fill);
 
   // Corona: an inner hot glow and a wider, cooler halo.
   const glowTexture = track(makeGlowTexture(THREE, { size: 256 }));
@@ -231,6 +240,9 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
   });
 
   // -------------------------------------------------------------- star field
+  // Round dots: an untextured point renders as a square, which reads as a broken
+  // pixel rather than a star.
+  const starTexture = track(makeStarTexture(THREE, { size: isLow ? 32 : 64 }));
   const starBudget = isLow ? 700 : 3000;
   const starPositions = new Float32Array(starBudget * 3);
   const starColors = new Float32Array(starBudget * 3);
@@ -259,12 +271,14 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
   starGeometry.setAttribute("color", new THREE.BufferAttribute(starColors, 3));
 
   const starMaterial = new THREE.PointsMaterial({
-    size: isLow ? 0.16 : 0.11,
+    size: isLow ? 0.11 : 0.07,
     transparent: true,
     opacity: 0.9,
     sizeAttenuation: true,
     depthWrite: false,
-    vertexColors: true
+    vertexColors: true,
+    map: starTexture || null,
+    alphaTest: 0.02
   });
   const stars = new THREE.Points(starGeometry, starMaterial);
   scene.add(stars);
@@ -375,12 +389,14 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
   constellationStarGeometry.setAttribute("position", new THREE.BufferAttribute(constellationVertices, 3));
   const constellationStarMaterial = new THREE.PointsMaterial({
     color: 0xfff3cf,
-    size: isLow ? 0.24 : 0.18,
+    size: isLow ? 0.16 : 0.12,
     transparent: true,
     opacity: 0.95,
     sizeAttenuation: true,
     depthWrite: false,
-    blending: THREE.AdditiveBlending
+    blending: THREE.AdditiveBlending,
+    map: starTexture || null,
+    alphaTest: 0.02
   });
   const constellationStars = new THREE.Points(constellationStarGeometry, constellationStarMaterial);
   scene.add(constellationStars);

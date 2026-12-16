@@ -382,6 +382,36 @@ export const makeSunRaysTexture = (THREE, { size = 512, rays = 64, low = false }
   return texture;
 };
 
+
+/**
+ * A round dot for point clouds.
+ *
+ * PointsMaterial renders an untextured point as a square, which reads as a broken
+ * pixel rather than a star. A tiny radial sprite fixes that.
+ */
+export const makeStarTexture = (THREE, { size = 64 } = {}) => {
+  const made = createCanvas(size);
+  if (!made) return null;
+
+  const { canvas, ctx } = made;
+  const c = size / 2;
+
+  const g = ctx.createRadialGradient(c, c, 0, c, c, c);
+  g.addColorStop(0, "rgba(255,255,255,1)");
+  g.addColorStop(0.35, "rgba(255,255,255,0.85)");
+  g.addColorStop(0.7, "rgba(255,255,255,0.25)");
+  g.addColorStop(1, "rgba(255,255,255,0)");
+
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(c, c, c, 0, Math.PI * 2);
+  ctx.fill();
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+};
+
 /** A soft radial glow sprite, used for the corona and the nebula. */
 export const makeGlowTexture = (THREE, { size = 256, stops } = {}) => {
   const made = createCanvas(size);
