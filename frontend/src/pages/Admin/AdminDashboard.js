@@ -227,6 +227,8 @@ const AdminDashboard = () => {
   const [prodIsFeatured, setProdIsFeatured] = useState(false);
   const [prodCertificationUrl, setProdCertificationUrl] = useState("");
   const [prodBeadSizeMm, setProdBeadSizeMm] = useState("");
+  const [prodBraceletSizes, setProdBraceletSizes] = useState("");
+  const [prodMaterial, setProdMaterial] = useState("");
   const [prodStockQuantity, setProdStockQuantity] = useState("");
   const [prodStatus, setProdStatus] = useState("draft");
   const [prodImages, setProdImages] = useState([]);
@@ -1520,6 +1522,8 @@ const AdminDashboard = () => {
           ? prodCertificationUrl.trim()
           : undefined,
         beadSizeMm: prodBeadSizeMm.trim() ? prodBeadSizeMm.trim() : undefined,
+        braceletSizes: prodBraceletSizes.trim() ? prodBraceletSizes.trim() : undefined,
+        material: prodMaterial.trim() ? prodMaterial.trim() : undefined,
         stockQuantity: prodStockQuantity ? parseInt(prodStockQuantity, 10) : 0,
         status: prodStatus,
       };
@@ -1618,6 +1622,8 @@ const AdminDashboard = () => {
       isFeatured: !!prod.isFeatured,
       certificationUrl: prod.certificationUrl || "",
       beadSizeMm: prod.beadSizeMm || "",
+      braceletSizes: prod.braceletSizes || "",
+      material: prod.material || "",
       stockQuantity:
         prod.stockQuantity != null ? String(prod.stockQuantity) : "",
       status: prod.status || "draft",
@@ -1686,6 +1692,8 @@ const AdminDashboard = () => {
         isFeatured: editProductForm.isFeatured,
         certificationUrl: editProductForm.certificationUrl.trim(),
         beadSizeMm: editProductForm.beadSizeMm.trim(),
+        braceletSizes: editProductForm.braceletSizes.trim(),
+        material: editProductForm.material.trim(),
         stockQuantity:
           editProductForm.stockQuantity !== ""
             ? parseInt(editProductForm.stockQuantity, 10)
@@ -4429,6 +4437,28 @@ const AdminDashboard = () => {
               </div>
 
               <div className="form-group">
+                <label htmlFor="prod-bracelet">Bracelet Sizes (Optional)</label>
+                <input
+                  id="prod-bracelet"
+                  type="text"
+                  placeholder="e.g. 6,7,8"
+                  value={prodBraceletSizes}
+                  onChange={(e) => setProdBraceletSizes(e.target.value)}
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="prod-material">Material (Optional)</label>
+                <input
+                  id="prod-material"
+                  type="text"
+                  placeholder="e.g. Rudraksha, cotton thread"
+                  value={prodMaterial}
+                  onChange={(e) => setProdMaterial(e.target.value)}
+                />
+              </div>
+
+              <div className="form-group">
                 <label htmlFor="prod-stock">Stock Quantity *</label>
                 <input
                   id="prod-stock"
@@ -5619,6 +5649,32 @@ const AdminDashboard = () => {
                     value={editProductForm.beadSizeMm}
                     onChange={(e) =>
                       handleEditProductFieldChange("beadSizeMm", e.target.value)
+                    }
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="edit-prod-bracelet">Bracelet Sizes (Optional)</label>
+                  <input
+                    id="edit-prod-bracelet"
+                    type="text"
+                    placeholder="e.g. 6,7,8"
+                    value={editProductForm.braceletSizes || ""}
+                    onChange={(e) =>
+                      handleEditProductFieldChange("braceletSizes", e.target.value)
+                    }
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="edit-prod-material">Material (Optional)</label>
+                  <input
+                    id="edit-prod-material"
+                    type="text"
+                    placeholder="e.g. Rudraksha, cotton thread"
+                    value={editProductForm.material || ""}
+                    onChange={(e) =>
+                      handleEditProductFieldChange("material", e.target.value)
                     }
                   />
                 </div>
