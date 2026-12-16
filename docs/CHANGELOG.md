@@ -6,7 +6,42 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — Consultation history: the customer could not see their own bookings
+## (this commit) — Fabricated homepage reviews replaced with real ones
+
+**Type:** fix (honesty) · **Scope:** backend + frontend · **Migration:** none
+
+The homepage reviews carousel held **six invented testimonials** ("Ramesh K.",
+stock portrait photos from randomuser.me) and a hardcoded claim of
+**"4.9 rating of 400+ reviews"**. Both were fabricated customer feedback, shown
+to every visitor.
+
+- `GET /reviews/latest` (public): the most recent real reviews, newest first, with
+  the author reduced to a **first name on the server** — a public page has no
+  business publishing a full name.
+- `Reviews` rewritten to render those rows: the star count comes from each
+  review's own rating, the product name replaces the fake "country" line, and the
+  summary reports the average of the reviews actually shown (or asks for the first
+  review when there are none). No stock photos, no invented numbers.
+- Loading, empty and failure states added; the carousel no longer autoplays when
+  there is nothing to scroll.
+
+### A mistake I made and corrected in the same batch
+I first deleted this component believing it was dead code — my grep filtered out
+the very import that used it, and the App suite caught it. Restored from git and
+fixed properly instead of removed.
+
+Also deleted `data/shopByConcernData.js`: 18 products with `via.placeholder.com`
+images and **no importer anywhere** — genuinely dead.
+
+**Tests:** 6 backend + 5 frontend. Backend 700 tests / 44 suites;
+frontend 528 / 55.
+
+**Environment note:** the full backend suite now aborts under the sandbox's 1.6 GB
+memory ceiling. It was verified in two halves (361 + 339 = 700, all passing).
+
+---
+
+## `6c8b669` — Consultation history: the customer could not see their own bookings
 
 **Type:** feature (PRD section 10, "Consultation History — Past and upcoming bookings", P2)
 **Scope:** backend + frontend · **Migration:** none

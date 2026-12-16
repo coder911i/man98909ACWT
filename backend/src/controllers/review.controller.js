@@ -244,11 +244,53 @@ const getAllReviews = async (req, res, next) => {
   }
 };
 
+
+/**
+ * GET /reviews/latest (public)
+ *
+ * The most recent reviews across products, for the homepage. Only the author's
+ * first name is exposed — a public page has no business publishing a customer's
+ * full name or email.
+ */
+const getLatestReviews = async (req, res, next) => {
+  try {
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 6, 1), 24);
+
+    const reviews = await Review.findMany({
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      take: limit,
+      select: {
+        id: true,
+        rating: true,
+        comment: true,
+        createdAt: true,
+        product: { select: { name: true, slug: true } },
+        user: { select: { name: true } }
+      }
+    });
+
+    // Trim the author to a first name before it leaves the server.
+    const items = reviews.map((review) => ({
+      id: review.id,
+      rating: review.rating,
+      comment: review.comment,
+      createdAt: review.createdAt,
+      product: review.product,
+      authorName: review.user && review.user.name ? String(review.user.name).trim().split(/\s+/)[0] : 'Customer'
+    }));
+
+    return successResponse(res, 'Latest reviews retrieved successfully', { items });
+  } catch (error) {
+    return next(error);
+  }
+};
+
 module.exports = {
   createReview,
   getProductReviews,
   getMyReview,
   updateReview,
   deleteReview,
-  getAllReviews
+  getAllReviews,
+  getLatestReviews
 };

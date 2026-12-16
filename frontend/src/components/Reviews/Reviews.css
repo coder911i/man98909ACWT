@@ -400,3 +400,22 @@
     }
 
 }
+/* Real ratings: a star is filled only up to the review's own score, so the
+   card cannot imply a better rating than the customer gave. */
+.card-stars .star-on,
+.stars .star-on {
+  color: var(--c-gold);
+}
+
+.card-stars .star-off,
+.stars .star-off {
+  color: var(--c-line);
+}
+
+/* States for when there is nothing to show. */
+.reviews-empty {
+  margin: var(--space-6) 0;
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--c-muted);
+}

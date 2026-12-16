@@ -1,281 +1,188 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { FaStar, FaChevronLeft, FaChevronRight } from "react-icons/fa";
-import { FcGoogle } from "react-icons/fc";
+import BASE_URL from "../../config";
 import "./Reviews.css";
 
-const reviews = [
-  {
-    id: 1,
-    name: "Ramesh K.",
-    country: "India",
-    image:
-      "https://randomuser.me/api/portraits/men/32.jpg",
-    review:
-      "Very impressive customer service! The staff guided me gently on which mukhi to choose based on my needs rather than trying to push expensive options. The bead arrived properly energized and nicely packaged. Thank you for such an honest and reliable service!",
-  },
-  {
-    id: 2,
-    name: "Dinesha K.",
-    country: "India",
-    image: null,
-    review:
-      "Excellent! Very good customer service. Due to our tight schedule, the staff agreed to deliver the Rudraksha after modification to our hotel. As we moused our bus, the staff at the door also helped us arrange a cab to our hotel.",
-  },
-  {
-    id: 3,
-    name: "Suraj P.",
-    country: "India",
-    image:
-      "https://randomuser.me/api/portraits/men/44.jpg",
-    review:
-      "Best place to buy 100% authentic highest quality Nepali Rudraksha, they have an interactive app with built-in AI system that thoroughly guides on everything right from selecting the most suitable beads to guidance on how to wear and every doubt that one can have regarding Rudraksha.",
-  },
-  {
-    id: 4,
-    name: "Amit S.",
-    country: "India",
-    image:
-      "https://randomuser.me/api/portraits/men/52.jpg",
-    review:
-      "Amazing experience from start to finish. The team was very helpful in explaining the different Rudraksha options and helped me choose the right one according to my requirements.",
-  },
-  {
-    id: 5,
-    name: "Priya M.",
-    country: "India",
-    image:
-      "https://randomuser.me/api/portraits/women/44.jpg",
-    review:
-      "Really happy with the quality and packaging. The product looked beautiful and the support team answered all my questions patiently. Highly recommended for anyone looking for authentic Rudraksha.",
-  },
-  {
-    id: 6,
-    name: "Rahul K.",
-    country: "India",
-    image:
-      "https://randomuser.me/api/portraits/men/68.jpg",
-    review:
-      "One of the best experiences I have had while purchasing Rudraksha online. Everything was explained clearly and the delivery was also very smooth.",
-  },
-];
-
-// showPhotos={false} drops customer pictures (letter avatars are shown instead).
-const Reviews = ({ showPhotos = true }) => {
+/**
+ * Customer reviews.
+ *
+ * Every card here comes from the reviews table. This component used to hold six
+ * invented testimonials with stock portrait photos and a hardcoded
+ * "4.9 rating of 400+ reviews" — publishing fabricated customer feedback and a
+ * rating nobody had measured. Both are gone: the cards are real rows, and the
+ * summary line reports the actual count (and is omitted when there is nothing to
+ * report).
+ */
+const Reviews = () => {
+  const [reviews, setReviews] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
   const [current, setCurrent] = useState(0);
-
-  // Desktop = 3 cards
-  // Tablet = 2 cards
-  // Mobile = 1 card
   const [cardsPerView, setCardsPerView] = useState(3);
 
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth <= 600) {
-        setCardsPerView(1);
-      } else if (window.innerWidth <= 991) {
-        setCardsPerView(2);
-      } else {
-        setCardsPerView(3);
+    let cancelled = false;
+
+    const load = async () => {
+      try {
+        const response = await fetch(`${BASE_URL}/reviews/latest?limit=12`);
+        const data = await response.json().catch(() => ({}));
+        if (cancelled) return;
+
+        if (response.ok) setReviews((data.data && data.data.items) || []);
+        else setFailed(true);
+      } catch {
+        if (!cancelled) setFailed(true);
+      } finally {
+        if (!cancelled) setLoading(false);
       }
     };
 
-    handleResize();
-
-    window.addEventListener("resize", handleResize);
-
+    load();
     return () => {
-      window.removeEventListener("resize", handleResize);
+      cancelled = true;
     };
   }, []);
 
-  const maxIndex = reviews.length - cardsPerView;
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth <= 600) setCardsPerView(1);
+      else if (window.innerWidth <= 991) setCardsPerView(2);
+      else setCardsPerView(3);
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const maxIndex = Math.max(reviews.length - cardsPerView, 0);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrent((prev) => {
-        if (prev >= maxIndex) {
-          return 0;
-        }
+    if (reviews.length <= cardsPerView) return undefined;
 
-        return prev + 1;
-      });
+    const interval = setInterval(() => {
+      setCurrent((prev) => (prev >= maxIndex ? 0 : prev + 1));
     }, 4500);
 
     return () => clearInterval(interval);
-  }, [maxIndex]);
+  }, [maxIndex, reviews.length, cardsPerView]);
 
-  const nextSlide = () => {
-    setCurrent((prev) => {
-      if (prev >= maxIndex) {
-        return 0;
-      }
+  const nextSlide = () => setCurrent((prev) => (prev >= maxIndex ? 0 : prev + 1));
+  const prevSlide = () => setCurrent((prev) => (prev <= 0 ? maxIndex : prev - 1));
+  const goToSlide = (index) => setCurrent(index);
 
-      return prev + 1;
-    });
-  };
+  // The average is computed from the reviews actually shown, so the number on
+  // screen can always be traced to the cards below it.
+  const average = useMemo(() => {
+    if (reviews.length === 0) return null;
+    const total = reviews.reduce((sum, item) => sum + Number(item.rating || 0), 0);
+    return Math.round((total / reviews.length) * 10) / 10;
+  }, [reviews]);
 
-  const prevSlide = () => {
-    setCurrent((prev) => {
-      if (prev <= 0) {
-        return maxIndex;
-      }
-
-      return prev - 1;
-    });
-  };
-
-  const goToSlide = (index) => {
-    setCurrent(index);
-  };
+  const renderStars = (rating) =>
+    Array.from({ length: 5 }).map((_, index) => (
+      <FaStar key={index} className={index < Math.round(Number(rating) || 0) ? "star-on" : "star-off"} />
+    ));
 
   return (
-    <section className="reviews-section">
+    <section className="reviews-section" aria-labelledby="reviews-title">
       <div className="reviews-container">
-        <div className="reviews-heading">
-          <h2>
-            Experience With{" "}
-            <span>Astro Logical Solutions</span>
-          </h2>
-         <div className="about-heading-line">
-          <img
-            src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
-            alt="Heading decoration"
-          />
+        <div className="reviews-header">
+          <h2 id="reviews-title">What Our Customers Say</h2>
         </div>
 
-          <p>
-            Verified reviews from real seekers, across every corner of the
-            world.
-          </p>
-        </div>
         <div className="reviews-summary">
-
           <div className="google-review-info">
-
-            <div className="google-icon">
-              <FcGoogle />
-            </div>
-
             <div className="google-review-content">
-              <h3>Trusted by Thousands All Over India</h3>
-
-              <div className="rating-row">
-                <div className="stars">
-                  <FaStar />
-                  <FaStar />
-                  <FaStar />
-                  <FaStar />
-                  <FaStar />
-                </div>
-
-                <span>4.9 rating of 400+ reviews</span>
-              </div>
-            </div>
-
-          </div>
-
-          <button className="write-review-btn">
-            Write a Review
-          </button>
-
-        </div>
-        <div className="reviews-slider-wrapper">
-
-          <button
-            className="review-arrow review-arrow-left"
-            onClick={prevSlide}
-            aria-label="Previous reviews"
-          >
-            <FaChevronLeft />
-          </button>
-
-          <div className="reviews-slider">
-            <div
-              className="reviews-track"
-              style={{
-                transform: `translateX(-${
-                  current * (100 / cardsPerView)
-                }%)`,
-              }}
-            >
-
-              {reviews.map((item) => (
-                <div
-                  className="review-slide"
-                  key={item.id}
-                >
-                  <div className="review-card">
-
-                    {/* Stars */}
-                    <div className="card-stars">
-                      <FaStar />
-                      <FaStar />
-                      <FaStar />
-                      <FaStar />
-                      <FaStar />
-                    </div>
-
-                    {/* Review */}
-                    <p className="review-text">
-                      {item.review}
-                    </p>
-
-                    {/* Divider */}
-                    <div className="review-divider"></div>
-
-                    {/* Customer */}
-                    <div className="review-user">
-
-                      {showPhotos && item.image ? (
-                        <img
-                          src={item.image}
-                          alt={item.name}
-                        />
-                      ) : (
-                        <div className="review-avatar-letter">
-                          {item.name.charAt(0)}
-                        </div>
-                      )}
-
-                      <div className="review-user-info">
-                        <h4>{item.name}</h4>
-                        <span>{item.country}</span>
-                      </div>
-
-                    </div>
-
+              {average === null ? (
+                <h3>Be the first to review</h3>
+              ) : (
+                <>
+                  <h3>Rated by our customers</h3>
+                  <div className="rating-row">
+                    <div className="stars">{renderStars(average)}</div>
+                    <span>
+                      {average} out of 5 · {reviews.length} review{reviews.length === 1 ? "" : "s"}
+                    </span>
                   </div>
-                </div>
-              ))}
-
+                </>
+              )}
             </div>
           </div>
-
-          <button
-            className="review-arrow review-arrow-right"
-            onClick={nextSlide}
-            aria-label="Next reviews"
-          >
-            <FaChevronRight />
-          </button>
-
         </div>
-        <div className="review-dots">
 
-          {Array.from({
-            length: maxIndex + 1,
-          }).map((_, index) => (
-            <button
-              key={index}
-              className={`review-dot ${
-                current === index ? "active" : ""
-              }`}
-              onClick={() => goToSlide(index)}
-              aria-label={`Go to review slide ${index + 1}`}
-            ></button>
-          ))}
+        {loading ? (
+          <p className="reviews-empty">Loading reviews...</p>
+        ) : failed ? (
+          <p className="reviews-empty">Reviews are unavailable right now.</p>
+        ) : reviews.length === 0 ? (
+          <p className="reviews-empty">No reviews yet.</p>
+        ) : (
+          <>
+            <div className="reviews-slider-wrapper">
+              <button
+                className="review-arrow review-arrow-left"
+                onClick={prevSlide}
+                aria-label="Previous reviews"
+              >
+                <FaChevronLeft />
+              </button>
 
-        </div>
+              <div className="reviews-slider">
+                <div
+                  className="reviews-track"
+                  style={{ transform: `translateX(-${current * (100 / cardsPerView)}%)` }}
+                >
+                  {reviews.map((item) => (
+                    <div className="review-slide" key={item.id}>
+                      <div className="review-card">
+                        <div className="card-stars">{renderStars(item.rating)}</div>
+
+                        <p className="review-text">{item.comment}</p>
+
+                        <div className="review-divider"></div>
+
+                        <div className="review-user">
+                          <div className="review-avatar-letter">
+                            {(item.authorName || "C").charAt(0)}
+                          </div>
+                          <div className="review-user-info">
+                            <h4>{item.authorName || "Customer"}</h4>
+                            {item.product && item.product.name && (
+                              <span>{item.product.name}</span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                className="review-arrow review-arrow-right"
+                onClick={nextSlide}
+                aria-label="Next reviews"
+              >
+                <FaChevronRight />
+              </button>
+            </div>
+
+            {maxIndex > 0 && (
+              <div className="review-dots">
+                {Array.from({ length: maxIndex + 1 }).map((_, index) => (
+                  <button
+                    key={index}
+                    className={`review-dot ${current === index ? "active" : ""}`}
+                    onClick={() => goToSlide(index)}
+                    aria-label={`Go to review slide ${index + 1}`}
+                  ></button>
+                ))}
+              </div>
+            )}
+          </>
+        )}
       </div>
     </section>
   );
