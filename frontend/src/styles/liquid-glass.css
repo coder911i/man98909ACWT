@@ -1,0 +1,276 @@
+/* ============================================================================
+   Liquid glass
+   ============================================================================
+
+   One translucent material for the whole site: buttons, cards, panels, inputs,
+   the header and the footer. The look is a frosted pane over the space gradient —
+   a soft blur, a hairline light border, an inner highlight along the top edge and
+   a diffuse shadow underneath.
+
+   Performance is the real constraint here. `backdrop-filter` forces the browser to
+   re-sample everything behind the element, so it is deliberately:
+
+     - capped at 18px. Beyond that the cost climbs and the difference stops being
+       visible.
+     - switched off on small screens, where the glass is over a solid background
+       anyway and the blur only costs battery.
+     - switched off entirely when the visitor asks for reduced transparency.
+     - never combined with an animation on the same element.
+
+   Anything that must stay fully opaque (modals over content, dropdowns with text
+   on busy backgrounds) opts into `.glass--solid`, which trades the blur for a
+   near-opaque tint and keeps the same border and highlight.
+   ========================================================================== */
+
+:root {
+  /* Surface tints. The alpha is what lets the background read through. */
+  --glass-bg: rgba(255, 255, 255, 0.07);
+  --glass-bg-strong: rgba(255, 255, 255, 0.12);
+  --glass-bg-solid: rgba(16, 22, 40, 0.88);
+
+  /* Hairline edges: a light top rim and a darker bottom, which is what sells
+     thickness. A single uniform border reads as a flat box. */
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-border-strong: rgba(255, 255, 255, 0.28);
+  --glass-rim-top: rgba(255, 255, 255, 0.42);
+  --glass-rim-bottom: rgba(255, 255, 255, 0.06);
+
+  --glass-blur: 18px;
+  --glass-saturate: 165%;
+
+  --glass-shadow: 0 8px 32px rgba(6, 10, 24, 0.38);
+  --glass-shadow-hover: 0 14px 44px rgba(6, 10, 24, 0.5);
+
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --glass-highlight-strong: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+
+  --glass-radius: 18px;
+  --glass-radius-pill: 999px;
+}
+
+/* ------------------------------------------------------------------ base ---- */
+
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+.glass--strong {
+  background: var(--glass-bg-strong);
+  border-color: var(--glass-border-strong);
+  box-shadow: var(--glass-highlight-strong), var(--glass-shadow);
+}
+
+/* Text sits on a busy background here, so the tint carries it instead of blur. */
+.glass--solid {
+  background: var(--glass-bg-solid);
+  border-color: var(--glass-border-strong);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* --------------------------------------------------------------- buttons ---- */
+
+/*
+ * The site has dozens of hand-written button classes (learn-btn, premium-cart-btn,
+ * ac-save, afq-save, hero-banner-cta, ...). Rather than editing every one, the
+ * material is applied to the element and each class keeps its own colour by
+ * setting `--glass-tint`. Buttons that already declare a background keep it; the
+ * glass only supplies the surface, border, blur and shadow.
+ */
+button,
+.btn,
+[class*="-btn"],
+[class*="-button"] {
+  --glass-tint: var(--glass-bg);
+
+  background: var(--glass-tint);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border-radius: var(--glass-radius-pill);
+  transition:
+    background var(--dur-fast, 160ms) var(--ease-out, ease-out),
+    box-shadow var(--dur-fast, 160ms) var(--ease-out, ease-out),
+    transform var(--dur-fast, 160ms) var(--ease-out, ease-out);
+}
+
+button:hover:not(:disabled),
+.btn:hover:not(:disabled),
+[class*="-btn"]:hover:not(:disabled),
+[class*="-button"]:hover:not(:disabled) {
+  --glass-tint: var(--glass-bg-strong);
+
+  background: var(--glass-tint);
+  box-shadow: var(--glass-highlight-strong), var(--glass-shadow-hover);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:focus-visible,
+.btn:focus-visible,
+[class*="-btn"]:focus-visible,
+[class*="-button"]:focus-visible {
+  outline: 2px solid var(--c-gold, #c9a227);
+  outline-offset: 3px;
+}
+
+/* A solid brand fill must not be washed out by the generic glass tint. */
+[class*="cta--primary"],
+[class*="-primary"]:not([class*="--ghost"]) {
+  --glass-tint: linear-gradient(180deg, rgba(244, 220, 149, 0.95) 0%, rgba(216, 181, 82, 0.95) 55%, rgba(184, 145, 47, 0.95) 100%);
+
+  background: var(--glass-tint);
+  border-color: rgba(255, 240, 190, 0.55);
+  color: #1a1206;
+  box-shadow:
+    var(--glass-highlight-strong),
+    0 10px 34px rgba(201, 162, 39, 0.35);
+}
+
+/* ----------------------------------------------------------------- cards ---- */
+
+[class*="-card"],
+[class*="-panel"],
+[class*="-modal"],
+[class*="-drawer"],
+[class*="-sheet"] {
+  --glass-tint: var(--glass-bg);
+
+  background: var(--glass-tint);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border-radius: var(--glass-radius);
+}
+
+/* Modals and drawers cover content, so text must not compete with what is behind. */
+[class*="-modal"],
+[class*="-drawer"],
+[class*="-sheet"] {
+  background: var(--glass-bg-solid);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ---------------------------------------------------------------- inputs ---- */
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+textarea,
+select {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  transition: border-color var(--dur-fast, 160ms) var(--ease-out, ease-out),
+    background var(--dur-fast, 160ms) var(--ease-out, ease-out);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+textarea:focus,
+select:focus {
+  background: var(--glass-bg-strong);
+  border-color: var(--glass-border-strong);
+  outline: none;
+  box-shadow: var(--glass-highlight-strong), 0 0 0 3px rgba(201, 162, 39, 0.18);
+}
+
+/* --------------------------------------------------- header, footer, nav ---- */
+
+.navbar,
+header nav,
+[class*="site-header"] {
+  background: rgba(10, 14, 30, 0.55);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), 0 6px 26px rgba(6, 10, 24, 0.35);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+footer {
+  background: rgba(10, 14, 30, 0.45);
+  border-top: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
+
+/* ------------------------------------------------------------------ chips --- */
+
+[class*="badge"],
+[class*="chip"],
+[class*="pill"],
+[class*="tag"] {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ------------------------------------------------------- performance guards -- */
+
+/*
+ * A phone painting a full-screen blur over a WebGL canvas drops frames, and the
+ * glass is barely visible over a solid background anyway.
+ */
+@media (max-width: 720px) {
+  button,
+  .btn,
+  [class*="-btn"],
+  [class*="-button"],
+  [class*="-card"],
+  [class*="-panel"],
+  .navbar,
+  footer,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--glass-bg-solid);
+  }
+}
+
+/* The visitor has asked the OS for less transparency: honour it, keep the shape. */
+@media (prefers-reduced-transparency: reduce) {
+  button,
+  .btn,
+  [class*="-btn"],
+  [class*="-button"],
+  [class*="-card"],
+  [class*="-panel"],
+  [class*="-modal"],
+  [class*="-drawer"],
+  .navbar,
+  footer,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--glass-bg-solid);
+  }
+}
+
+/* Older browsers without backdrop-filter would render a nearly invisible box. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  button,
+  .btn,
+  [class*="-btn"],
+  [class*="-button"],
+  [class*="-card"],
+  [class*="-panel"],
+  .navbar,
+  footer {
+    background: var(--glass-bg-solid);
+  }
+}
