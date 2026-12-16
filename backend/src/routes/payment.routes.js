@@ -1,4 +1,6 @@
 const express = require('express');
+const { protect } = require('../middleware/auth');
+const { restrictTo } = require('../middleware/role');
 const router = express.Router();
 const paymentController = require('../controllers/payment.controller');
 
@@ -8,5 +10,13 @@ const paymentController = require('../controllers/payment.controller');
 // the request as genuinely coming from PayU (see payu.service.js).
 router.post('/payu/success', paymentController.handleSuccess);
 router.post('/payu/failure', paymentController.handleFailure);
+
+// PRD H6.9: payment reconciliation. Admin only - it is the shop's money.
+router.get(
+  '/admin/reconciliation',
+  protect,
+  restrictTo('ADMIN'),
+  require('../controllers/paymentReconciliation.controller').getReconciliation
+);
 
 module.exports = router;
