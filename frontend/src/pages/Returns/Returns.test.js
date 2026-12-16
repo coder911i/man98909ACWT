@@ -1,5 +1,6 @@
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import Returns from "./Returns";
 import { createReturn, getMyReturns } from "../../api/returnsApi";
 
@@ -30,23 +31,23 @@ describe("Returns (customer)", () => {
 
   it("asks a signed-out visitor to sign in", async () => {
     mockUseAuth.mockReturnValue({ accessToken: null });
-    render(<Returns />);
+    render(<MemoryRouter><Returns /></MemoryRouter>);
     expect(await screen.findByText(/sign in to request a return/i)).toBeInTheDocument();
   });
 
   it("states the published window and timelines", async () => {
-    render(<Returns />);
+    render(<MemoryRouter><Returns /></MemoryRouter>);
     expect(await screen.findByText(/within 7 days of delivery/i)).toBeInTheDocument();
     expect(screen.getByText(/5–7 working days/i)).toBeInTheDocument();
   });
 
   it("shows an empty state when nothing has been requested", async () => {
-    render(<Returns />);
+    render(<MemoryRouter><Returns /></MemoryRouter>);
     expect(await screen.findByText(/have not requested a return yet/i)).toBeInTheDocument();
   });
 
   it("rejects a reason that is too short before calling the API", async () => {
-    render(<Returns />);
+    render(<MemoryRouter><Returns /></MemoryRouter>);
     await screen.findByText(/have not requested a return yet/i);
 
     fireEvent.change(screen.getByLabelText(/order number/i), { target: { value: "ORD-1" } });
@@ -58,7 +59,7 @@ describe("Returns (customer)", () => {
   });
 
   it("submits a valid request and reloads the list", async () => {
-    render(<Returns />);
+    render(<MemoryRouter><Returns /></MemoryRouter>);
     await screen.findByText(/have not requested a return yet/i);
 
     fireEvent.change(screen.getByLabelText(/order number/i), { target: { value: "ORD-1" } });
@@ -78,7 +79,7 @@ describe("Returns (customer)", () => {
   it("surfaces the server's reason instead of a generic failure", async () => {
     createReturn.mockResolvedValue({ ok: false, message: "The 7-day return window closed 3 day(s) ago." });
 
-    render(<Returns />);
+    render(<MemoryRouter><Returns /></MemoryRouter>);
     await screen.findByText(/have not requested a return yet/i);
 
     fireEvent.change(screen.getByLabelText(/order number/i), { target: { value: "ORD-1" } });
@@ -96,7 +97,7 @@ describe("Returns (customer)", () => {
       data: { requests: [request({ status: "restocked", decisionNote: "Verified the damage photo" })] },
     });
 
-    render(<Returns />);
+    render(<MemoryRouter><Returns /></MemoryRouter>);
 
     expect(await screen.findByText(/refund in progress/i)).toBeInTheDocument();
     expect(screen.getByText(/Verified the damage photo/)).toBeInTheDocument();
@@ -107,7 +108,7 @@ describe("Returns (customer)", () => {
   it("offers a retry when the list fails to load", async () => {
     getMyReturns.mockResolvedValue({ ok: false, message: "Could not load your return requests." });
 
-    render(<Returns />);
+    render(<MemoryRouter><Returns /></MemoryRouter>);
     expect(await screen.findByRole("alert")).toHaveTextContent(/could not load/i);
 
     fireEvent.click(screen.getByRole("button", { name: /try again/i }));

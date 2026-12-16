@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { createReturn, getMyReturns } from "../../api/returnsApi";
+import Footer from "../../components/Footer/Footer";
 import "./Returns.css";
 
 // Timelines published on /refund-Policy (docs/WEBSITE_POLICY_AUDIT.md). They are
@@ -102,7 +103,8 @@ const Returns = () => {
   }
 
   return (
-    <main className="returns-page">
+    <>
+      <main className="returns-page">
       <h1 className="returns-title">Returns &amp; refunds</h1>
       <p className="returns-lede">
         You can request a return, exchange or refund within 7 days of delivery. Prepaid
@@ -195,7 +197,10 @@ const Returns = () => {
           </ul>
         )}
       </section>
-    </main>
+      </main>
+
+      <Footer />
+    </>
   );
 };
 

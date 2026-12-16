@@ -1,5 +1,6 @@
 import React from "react";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import Support from "./Support";
 import { createTicket, getMyTickets, replyToTicket } from "../../api/supportApi";
 
@@ -20,10 +21,13 @@ describe("Support (customer)", () => {
   });
 
   it("lets a guest raise a ticket, asking only for an email", async () => {
-    render(<Support />);
+    render(<MemoryRouter><Support /></MemoryRouter>);
 
-    expect(screen.getByLabelText(/your email/i)).toBeInTheDocument();
-    fireEvent.change(screen.getByLabelText(/your email/i), { target: { value: "guest@example.com" } });
+    // The footer also has an email field now, so scope to the support form.
+    const page = document.querySelector(".support-page");
+    const emailField = within(page).getByLabelText(/your email/i);
+    expect(emailField).toBeInTheDocument();
+    fireEvent.change(emailField, { target: { value: "guest@example.com" } });
     fireEvent.change(screen.getByLabelText(/subject/i), { target: { value: "Order never arrived" } });
     fireEvent.change(screen.getByLabelText(/message/i), {
       target: { value: "It has been three weeks since dispatch." },
@@ -35,7 +39,7 @@ describe("Support (customer)", () => {
   });
 
   it("rejects a guest without a valid email before calling the API", async () => {
-    render(<Support />);
+    render(<MemoryRouter><Support /></MemoryRouter>);
 
     fireEvent.change(screen.getByLabelText(/subject/i), { target: { value: "Order never arrived" } });
     fireEvent.change(screen.getByLabelText(/message/i), {
@@ -48,8 +52,10 @@ describe("Support (customer)", () => {
   });
 
   it("shows the published WhatsApp link from the shared constant", async () => {
-    render(<Support />);
-    const link = screen.getByRole("link", { name: /whatsapp/i });
+    render(<MemoryRouter><Support /></MemoryRouter>);
+    // The footer carries a WhatsApp link too; the support page's own link is the
+    // one this test is about.
+    const link = within(document.querySelector(".support-page")).getByRole("link", { name: /whatsapp/i });
     expect(link.getAttribute("href")).toContain("wa.me/917351519573");
   });
 
@@ -72,7 +78,7 @@ describe("Support (customer)", () => {
       },
     });
 
-    render(<Support />);
+    render(<MemoryRouter><Support /></MemoryRouter>);
 
     expect(await screen.findByText("Order never arrived")).toBeInTheDocument();
     expect(screen.getByText("Still waiting.")).toBeInTheDocument();
@@ -87,7 +93,7 @@ describe("Support (customer)", () => {
       data: { tickets: [{ id: "t1", subject: "Done", status: "closed", messages: [] }] },
     });
 
-    render(<Support />);
+    render(<MemoryRouter><Support /></MemoryRouter>);
     await screen.findByText("Done");
     expect(screen.queryByLabelText(/reply to done/i)).not.toBeInTheDocument();
   });

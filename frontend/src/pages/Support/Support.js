@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { createTicket, getMyTickets, replyToTicket } from "../../api/supportApi";
 import { WHATSAPP_NUMBER } from "../../constants/socialLinks";
+import Footer from "../../components/Footer/Footer";
 import "./Support.css";
 
 // The PRD asks for a WhatsApp link alongside the ticket form. The number comes
@@ -112,7 +113,8 @@ const Support = () => {
   };
 
   return (
-    <main className="support-page">
+    <>
+      <main className="support-page">
       <h1 className="support-title">Support</h1>
       <p className="support-lede">
         Raise a ticket and we will reply here and by email. Prefer to talk?{" "}
@@ -224,7 +226,10 @@ const Support = () => {
           )}
         </section>
       )}
-    </main>
+      </main>
+
+      <Footer />
+    </>
   );
 };
 
