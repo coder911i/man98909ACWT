@@ -36,11 +36,22 @@
 }
 
 .astroFooterLogo {
-    width: 170px;
-    height: 140px;
-    display: block;
-    object-fit: contain;
-    margin-bottom: 25px;
+  /* The logo is now a placeholder div, not an <img>. `.product-image` sets
+     width:100% + aspect-ratio:1/1 at the same specificity, so whichever
+     stylesheet loads last won and the mark filled the whole column. Scoping it
+     under the footer container settles the tie. */
+  width: 170px;
+  height: 140px;
+  aspect-ratio: auto;
+  display: block;
+  object-fit: contain;
+  margin-bottom: 25px;
+}
+
+.astroFooterContainer .astroFooterLogo {
+  width: 170px;
+  height: 140px;
+  flex: 0 0 auto;
 }
 
 .astroFooterCol h3 {

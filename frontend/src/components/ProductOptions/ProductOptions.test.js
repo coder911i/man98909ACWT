@@ -60,7 +60,14 @@ describe("ProductOptions - step by step", () => {
     userEvent.selectOptions(screen.getByRole("combobox", { name: "Metal" }), "Copper");
     expect(within(screen.getByRole("button", { name: /RD1/ })).getByText("+ ₹3,000")).toBeInTheDocument();
     expect(within(screen.getByRole("button", { name: /RD2/ })).getByText("+ ₹2,500")).toBeInTheDocument();
-    expect(screen.getAllByRole("img").every((img) => img.getAttribute("src").startsWith("https://img.example/"))).toBe(true);
+    // Artwork is pending, so each image is a placeholder. What still has to be
+    // true is that the right source is wired to the right option — that is the
+    // part that would break silently if the mapping regressed.
+    expect(
+      screen
+        .getAllByRole("img")
+        .every((img) => img.getAttribute("data-image-src").startsWith("https://img.example/"))
+    ).toBe(true);
   });
 
   it("changing the metal clears the design and the size that went with it", () => {

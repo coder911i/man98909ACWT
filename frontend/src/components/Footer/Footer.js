@@ -377,10 +377,6 @@ const Footer = () => {
         <span className="atelier-text">Ask Astro-Logical</span>
 
         <span className="atelier-arrow">→</span>
-        <PlaceholderImg slot="footer"
-          src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1793266238/chat-bead_jdckha.png"
-          alt=""
-        />
       </a>
     </>
   );

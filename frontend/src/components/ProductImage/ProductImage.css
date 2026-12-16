@@ -71,3 +71,29 @@
 .product-image--compact .product-image-slot {
   font-size: 0.62rem;
 }
+
+/* ---------------------------------------------------------- section banners -- */
+
+/*
+ * A placeholder rendered where a wide section banner used to be must not take its
+ * height from its own width. An <img> with aspect-ratio:auto and height:auto
+ * grows to whatever the column is wide, which is how one mark ended up covering
+ * most of a phone screen. These cap it to the banner's real proportions.
+ */
+.swiper-slide > .product-image,
+.right-products .product-image,
+[class*="-section"] .swiper-slide .product-image {
+  aspect-ratio: 16 / 7;
+  max-height: 260px;
+  height: auto;
+  object-fit: cover;
+}
+
+@media (max-width: 767px) {
+  .swiper-slide > .product-image,
+  .right-products .product-image,
+  [class*="-section"] .swiper-slide .product-image {
+    aspect-ratio: 16 / 9;
+    max-height: 180px;
+  }
+}
