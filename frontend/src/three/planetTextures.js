@@ -37,27 +37,29 @@ export const makeSunTexture = (THREE, { size = 512, low = false } = {}) => {
   const { canvas, ctx } = made;
   const random = makeRandom(0x5eed);
 
+  // Base: hot white core falling to deep orange at the limb. The reference sun
+  // reads as a light source, so the centre has to be nearly white.
   const base = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  base.addColorStop(0, "#fffdf0");
-  base.addColorStop(0.45, "#ffd166");
-  base.addColorStop(0.78, "#f59e2c");
-  base.addColorStop(1, "#e07a12");
+  base.addColorStop(0, "#FFFFFF");
+  base.addColorStop(0.22, "#FFF3C4");
+  base.addColorStop(0.5, "#FFC94D");
+  base.addColorStop(0.78, "#F08A18");
+  base.addColorStop(1, "#C2520A");
   ctx.fillStyle = base;
   ctx.fillRect(0, 0, size, size);
 
-  // Convection cells: soft bright blobs over the base, wrapped so the seam at the
-  // edge of the texture does not show on the sphere.
-  const cells = low ? 90 : 220;
+  // Granulation: small bright cells packed across the surface, wrapped at the seam.
+  const cells = low ? 220 : 620;
   for (let i = 0; i < cells; i += 1) {
     const x = random() * size;
     const y = random() * size;
-    const r = (0.02 + random() * 0.09) * size;
+    const r = (0.008 + random() * 0.032) * size;
 
     for (const dx of [-size, 0, size]) {
       const gradient = ctx.createRadialGradient(x + dx, y, 0, x + dx, y, r);
-      gradient.addColorStop(0, `rgba(255, 250, 214, ${0.20 + random() * 0.35})`);
-      gradient.addColorStop(0.55, `rgba(255, 196, 70, ${0.10 + random() * 0.14})`);
-      gradient.addColorStop(1, "rgba(240, 140, 20, 0)");
+      gradient.addColorStop(0, `rgba(255, 253, 235, ${0.35 + random() * 0.45})`);
+      gradient.addColorStop(0.5, `rgba(255, 214, 110, ${0.18 + random() * 0.22})`);
+      gradient.addColorStop(1, "rgba(240, 138, 24, 0)");
       ctx.fillStyle = gradient;
       ctx.beginPath();
       ctx.arc(x + dx, y, r, 0, Math.PI * 2);
@@ -65,15 +67,33 @@ export const makeSunTexture = (THREE, { size = 512, low = false } = {}) => {
     }
   }
 
-  // Darker granulation, so the surface is not uniformly bright.
-  const spots = low ? 25 : 70;
+  // Darker lanes between the cells - this is what makes it look like plasma
+  // rather than an orange ball.
+  const lanes = low ? 70 : 200;
+  for (let i = 0; i < lanes; i += 1) {
+    const x = random() * size;
+    const y = random() * size;
+    const r = (0.01 + random() * 0.045) * size;
+    ctx.fillStyle = `rgba(196, 92, 12, ${0.06 + random() * 0.14})`;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Sunspots: a few dark cores with a penumbra.
+  const spots = low ? 6 : 16;
   for (let i = 0; i < spots; i += 1) {
     const x = random() * size;
     const y = random() * size;
-    const r = (0.01 + random() * 0.035) * size;
-    ctx.fillStyle = `rgba(198, 92, 12, ${0.10 + random() * 0.18})`;
+    const r = (0.008 + random() * 0.02) * size;
+
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r * 2.2);
+    g.addColorStop(0, "rgba(120, 44, 4, 0.55)");
+    g.addColorStop(0.45, "rgba(168, 70, 8, 0.28)");
+    g.addColorStop(1, "rgba(200, 110, 20, 0)");
+    ctx.fillStyle = g;
     ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.arc(x, y, r * 2.2, 0, Math.PI * 2);
     ctx.fill();
   }
 

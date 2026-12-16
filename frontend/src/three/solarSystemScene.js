@@ -61,7 +61,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
   // Far enough back that the outermost gemstone orbit (7.45) still clears the
   // frame edge at 16:9. Closer and the gems sit off-screen on a laptop.
   camera.position.set(0, 6.6, 19);
-  camera.lookAt(0, 1.9, 0);
+  camera.lookAt(0, 2.6, 0);
 
   // The whole system is tipped so the orbits read as ellipses, the way the eye
   // expects a sky chart to sit on the page.
@@ -434,7 +434,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
     // A very slow camera drift keeps the frame alive without motion sickness.
     camera.position.x = Math.sin(t * 0.05) * 1.2;
     camera.position.y = 6.6 + Math.sin(t * 0.04) * 0.5;
-    camera.lookAt(0, 1.9, 0);
+    camera.lookAt(0, 2.6, 0);
 
     renderer.render(scene, camera);
   };
