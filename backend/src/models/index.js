@@ -10,6 +10,8 @@ module.exports = {
   Subcategory: prisma.subcategory,
   Product: prisma.product,
   ProductImage: prisma.productImage,
+  Cart: prisma.cart,
+  CartItem: prisma.cartItem,
   Address: prisma.address,
   OrderTracking: prisma.orderTracking,
   EmailLog: prisma.emailLog,

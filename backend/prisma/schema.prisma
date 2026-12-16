@@ -87,6 +87,7 @@ model User {
   mobileNumerologyReports MobileNumerologyReport[]
   rudrakshaReports RudrakshaReport[]
   wishlistItems WishlistItem[]
+  cart          Cart?
 }
 
 // One row per issued refresh token. We store a SHA-256 hash (not the raw
@@ -313,6 +314,8 @@ model Product {
   video            ProductVideo?
 
   wishlistItems    WishlistItem[]
+
+  cartItems     CartItem[]
 
   @@map("products")
 }
@@ -1048,4 +1051,45 @@ model ContentPoint {
 
   @@index([section, isActive, sortOrder])
   @@map("content_points")
+}
+
+// ---------------------------------------------------------------------------
+// Cart
+//
+// The guest cart lives in localStorage; this is the account cart. On login the
+// guest cart is merged into it (POST /cart/merge), so a customer who adds
+// something before signing in does not lose it.
+//
+// `key` mirrors the frontend's line identity — productId plus the sorted option
+// choice ids — so the same variant always collapses into one line rather than
+// appearing twice.
+// ---------------------------------------------------------------------------
+model Cart {
+  id        String     @id @default(uuid())
+  userId    String     @unique @map("user_id")
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     CartItem[]
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
+
+  @@map("carts")
+}
+
+model CartItem {
+  id          String   @id @default(uuid())
+  cartId      String   @map("cart_id")
+  cart        Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productId   String   @map("product_id")
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  // Sorted option-choice ids, joined. Empty string when the product has none.
+  choiceIds   String   @default("") @map("choice_ids") @db.VarChar(500)
+  // productId + ":" + choiceIds — the same identity the client uses.
+  lineKey     String   @map("line_key") @db.VarChar(600)
+  quantity    Int      @default(1)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@unique([cartId, lineKey])
+  @@index([cartId])
+  @@map("cart_items")
 }
