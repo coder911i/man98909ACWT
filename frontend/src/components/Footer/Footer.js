@@ -217,6 +217,7 @@ const Footer = () => {
               <li>
                 <Link to="/contact">Contact Us</Link>
                 <Link to="/support">Support</Link>
+                <Link to="/business-details">Business Details</Link>
               </li>
               <li>
                 <Link to="/faq">FAQ</Link>
