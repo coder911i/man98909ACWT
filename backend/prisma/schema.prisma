@@ -508,6 +508,12 @@ model EmailLog {
   statusLabel   String?  @map("status_label") @db.VarChar(100)
   status        String   @default("sent") @db.VarChar(20)
   errorMessage  String?  @map("error_message") @db.Text
+  // PRD H3.10 - failures are retried with backoff rather than lost. An email that
+  // never went out is a customer who never heard from us, and nobody notices until
+  // they complain.
+  attemptCount  Int      @default(1) @map("attempt_count")
+  nextAttemptAt DateTime? @map("next_attempt_at")
+  lastAttemptAt DateTime? @map("last_attempt_at")
   createdAt     DateTime @default(now()) @map("created_at")
 
   @@index([orderId])

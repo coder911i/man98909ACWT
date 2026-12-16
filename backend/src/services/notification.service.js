@@ -90,7 +90,7 @@ const escapeHtml = (value) =>
 
 const logEmailAttempt = async ({ orderId, recipient, recipientType, subject, statusLabel, status, errorMessage }) => {
   try {
-    await EmailLog.create({
+    const log = await EmailLog.create({
       data: {
         orderId: orderId || null,
         recipient,
@@ -98,9 +98,15 @@ const logEmailAttempt = async ({ orderId, recipient, recipientType, subject, sta
         subject,
         statusLabel: statusLabel || null,
         status,
-        errorMessage: errorMessage || null
+        errorMessage: errorMessage || null,
+        // PRD H3.10: a failure is scheduled for retry rather than dropped. The
+        // scheduling is best-effort and must never mask the original failure.
+        nextAttemptAt:
+          status === 'failed' ? new Date(Date.now() + 2 * 60 * 1000) : null,
+        lastAttemptAt: new Date()
       }
     });
+    return log;
   } catch (error) {
     console.error('[Notification Service]: Failed to persist email log:', error.message);
   }
