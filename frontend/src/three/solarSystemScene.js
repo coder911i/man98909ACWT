@@ -261,6 +261,27 @@ export const createScene = (canvas, { quality = QUALITY.HIGH, onHover } = {}) =>
     mesh.userData.vedicName = planet.name;
     mesh.rotation.z = planet.tilt || 0;
 
+    // PRD Phase C: Earth with a moon. It is the one detail that makes the scale
+    // read as real — a planet with something going round it — so it is worth the
+    // two extra meshes even on the low-power path.
+    let moonPivot = null;
+    if (planet.name === 'Earth') {
+      const moonGeometry = new THREE.SphereGeometry(planet.radius * 0.27, isLow ? 10 : 20, isLow ? 8 : 16);
+      const moonMaterial = new THREE.MeshStandardMaterial({
+        color: 0xd8d8d8,
+        roughness: 0.95,
+        metalness: 0.02
+      });
+      const moon = new THREE.Mesh(moonGeometry, moonMaterial);
+      moon.position.x = planet.radius * 2.6;
+
+      moonPivot = new THREE.Object3D();
+      moonPivot.add(moon);
+      // A slight inclination so the moon does not trace the same line as the orbit.
+      moonPivot.rotation.x = THREE.MathUtils.degToRad(5.1);
+      mesh.add(moonPivot);
+    }
+
     const pivot = new THREE.Object3D();
     // Pivot orbit ke tilt se match karta hai, warna planet ring se bahar nikal
     // jaata hai.
@@ -351,6 +372,8 @@ export const createScene = (canvas, { quality = QUALITY.HIGH, onHover } = {}) =>
       mesh,
       geometry,
       material,
+      // Null for every planet except Earth; the render loop checks before using it.
+      moonPivot,
       orbitGeometry,
       orbitMaterial,
       ringGeometry,
@@ -548,6 +571,9 @@ export const createScene = (canvas, { quality = QUALITY.HIGH, onHover } = {}) =>
       body.pivot.rotation.y = t * body.speed + body.phase;
       body.mesh.rotation.y = t * 0.35;
       if (body.pulsePoints) body.pulsePoints.rotation.y = -t * body.speed * 1.8;
+      // The moon goes round roughly twelve times per Earth year, which is close
+      // enough to real to read as a moon rather than a decoration.
+      if (body.moonPivot) body.moonPivot.rotation.y = t * 1.1;
     }
 
     // Hover: cast once per frame against the body meshes and ease the hovered one
