@@ -3,7 +3,7 @@
 **PRD source:** AstroLogical_Solutions_Complete_PRD v3.0 — 33 pages, 14 Dec 2026
 **Repository:** `coder911i/man98909ACWT` · branch `main`
 **Preview platform:** Vercel (frontend only — the Express backend needs a Node host)
-**Last updated at:** commit `0d5da78`
+**Last updated at:** commit `a51ec13`
 
 Every status below is backed by code and a test, or it says plainly what is missing.
 Nothing is marked Done because a component exists.
@@ -31,8 +31,9 @@ Nothing is marked Done because a component exists.
 | R07 | Consultation Section | **Done** | `components/ConsultationSection` — real services and starting fees |
 | R08 | Customer Reviews | **Done** | `components/Reviews` — was six invented testimonials + a fake "4.9 / 400+ reviews"; now real rows from `GET /reviews/latest` |
 | R09 | Why Choose Us | **Done** | `components/WhyChooseUs` — only claims the site already publishes |
-| R10 | WhatsApp Support | **Done** | Floating button + footer, both reading `constants/socialLinks` |
+| R10 | WhatsApp Support | **Done** | Floating button now mounted in the app shell, so it is on every page (it was commented out on the home page only) |
 | R11 | Newsletter Subscription | **Done** | Footer form → `POST /newsletter`, plus an admin list with unsubscribe (the endpoints existed, the screen did not) |
+| — | Sticky header, footer, floating WhatsApp button | **Done** | Header is `position: sticky` (was `relative`, so it scrolled away); footer added to the policy, Returns and Support pages; button mounted globally |
 | — | React + Three.js 3D layer | **Done** | Solar intro, PDP viewer, featured backdrop — one shared lifecycle (`useThreeScene`) |
 
 ## 2. Commerce
@@ -89,7 +90,7 @@ Nothing is marked Done because a component exists.
 |---|---|
 | Privacy, Terms, Shipping, Refund policies | **Done** (existing pages, audited in `WEBSITE_POLICY_AUDIT.md`) |
 | GST invoice | **Blocked** — seller GSTIN and legal entity name exist nowhere in the repo |
-| GST/business page | **Blocked** — same two fields |
+| Business details page | **Done** | Built from the verified registered office and support address; the GSTIN row renders only when a real value is configured |
 | GA4 | **Unverified** — events wired, no measurement ID |
 | Security (CSV injection, authz, audit, redaction) | **Done** |
 
