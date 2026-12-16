@@ -42,7 +42,9 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 32px 22px 12px;
+  /* Compact on a phone: the form has to be reachable without a scroll, so the
+     brand block gives up its vertical air below 900px and gets it back above. */
+  padding: 24px 20px 4px;
 }
 
 .auth-brand-logo {
@@ -147,15 +149,23 @@
   position: relative;
   width: 100%;
   max-width: 440px;
-  padding: 26px 22px 24px;
-  border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  background: linear-gradient(150deg, rgba(250, 247, 238, 0.92) 0%, rgba(250, 247, 238, 0.78) 100%);
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  padding: 24px 20px 22px;
+  border-radius: 26px;
+  /* Aqua glass rather than the old ivory tint: on a deep navy page the cool tint
+     reads as glass, the warm one reads as a paper card pasted on top. */
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  background: linear-gradient(
+    155deg,
+    rgba(240, 251, 254, 0.94) 0%,
+    rgba(214, 244, 251, 0.86) 55%,
+    rgba(255, 255, 255, 0.90) 100%
+  );
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
   box-shadow:
-    0 24px 60px rgba(4, 12, 24, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(8, 145, 178, 0.10),
+    0 24px 60px rgba(4, 12, 24, 0.50);
 }
 
 .auth-back {
