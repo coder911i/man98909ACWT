@@ -6,7 +6,8 @@ const {
   prisma,
   ConsultationService,
   Consultant,
-  ConsultationBooking
+  ConsultationBooking,
+  AuditLog
 } = require('../models');
 const { successResponse, errorResponse } = require('../utils/response');
 const { csvDocument } = require('../utils/csv');
@@ -509,6 +510,31 @@ const adminDeleteService = async (req, res, next) => {
 // Admin: bookings
 // ---------------------------------------------------------------------------
 
+/**
+ * PRD H9.8 - birth details are the most sensitive thing we store: a date, a time
+ * and a place of birth together identify a person far more precisely than a name.
+ * Every admin read of them is recorded, so "who looked at whose chart" has an
+ * answer.
+ *
+ * The write is fire-and-forget: an audit failure must not deny an admin the
+ * record they legitimately need.
+ */
+const recordBirthDataAccess = async (req, scope, count = 1) => {
+  try {
+    await AuditLog.create({
+      data: {
+        actorId: req.user?.id || null,
+        action: 'BIRTH_DATA_READ',
+        entity: 'ConsultationBooking',
+        entityId: null,
+        detail: JSON.stringify({ scope, count })
+      }
+    });
+  } catch {
+    // Never block a legitimate read on an audit write.
+  }
+};
+
 const adminListBookings = async (req, res, next) => {
   try {
     const page = Math.max(1, parseInt(req.query.page, 10) || 1);
@@ -542,6 +568,9 @@ const adminListBookings = async (req, res, next) => {
         }
       })
     ]);
+
+    // The list carries dateOfBirth/timeOfBirth/placeOfBirth for every row.
+    if (bookings.length) await recordBirthDataAccess(req, 'admin-list', bookings.length);
 
     return successResponse(res, 'Bookings retrieved successfully', {
       bookings,
