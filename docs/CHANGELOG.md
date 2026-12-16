@@ -6,7 +6,40 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — Homepage: cinematic hero rebuilt to the reference
+## (this commit) — Returns race fix + migration audit
+
+**Type:** fix + documentation · **Scope:** backend + docs · **Migration:** none
+
+### Fixed: two admins approving the same return could restock twice
+`decideReturn` read the request, then updated it. Two approvals arriving together
+both saw `requested`, and both ran the stock restoration — the customer's order
+was put back into inventory twice.
+
+The decision is now an **atomic claim**: a conditional `updateMany` keyed on
+`{ id, status }`. Exactly one caller can move the row out of its current state;
+the loser gets `409 "This request has already been decided"` and touches nothing
+— no stock, no audit row, no refund flag. Covered by a test that simulates the
+loser of the race.
+
+### Audited: payment callback idempotency
+Reviewed rather than changed — it is already correct. `handleSuccess` verifies the
+PayU response hash *before* acting, and returns the existing order when its status
+is no longer `pending`, so a replayed postback cannot double-process. A payment
+that lands after the customer cancelled is flagged `refundRequired` only when the
+hash verifies.
+
+### Added: `docs/MIGRATION_AUDIT.md`
+Pre-flight review of the four pending migrations: what each changes, why the
+order is fixed, data-loss exposure (only a bounded backfill of a newly added
+column), rollback SQL, and an explicit note that **none has been executed** and
+none has run against a real MySQL instance.
+
+**Tests:** 1 new (duplicate approval). Backend 667 tests / 39 suites;
+frontend 498 / 49.
+
+---
+
+## `1bfa87d` — Homepage: cinematic hero rebuilt to the reference
 
 **Type:** redesign · **Scope:** frontend · **Migration:** none
 

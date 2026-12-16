@@ -104,6 +104,24 @@ const decideReturn = async (req, res, next) => {
       return errorResponse(res, `Cannot move a return from "${request.status}" to "${status}"`, 409);
     }
 
+    // Claim the request atomically before doing any work. A conditional update
+    // means only one caller can move it out of its current state, so two admins
+    // clicking Approve at the same moment cannot both restore the same stock.
+    const decidedAt = new Date();
+    const claim = await ReturnRequest.updateMany({
+      where: { id: request.id, status: request.status },
+      data: {
+        status,
+        decidedBy: req.user.id,
+        decidedAt,
+        decisionNote: note || null
+      }
+    });
+
+    if (!claim || claim.count === 0) {
+      return errorResponse(res, 'This request has already been decided', 409);
+    }
+
     if (status === 'approved') {
       const order = await Order.findUnique({ where: { id: request.orderId } });
       if (!order) return errorResponse(res, 'Order not found', 404);
@@ -111,13 +129,7 @@ const decideReturn = async (req, res, next) => {
       const restock = await restockOrderItems(order, req.user, req);
       const updated = await ReturnRequest.update({
         where: { id: request.id },
-        data: {
-          status: 'restocked',
-          decidedBy: req.user.id,
-          decidedAt: new Date(),
-          decisionNote: note || null,
-          restockedAt: new Date()
-        }
+        data: { status: 'restocked', restockedAt: new Date() }
       });
 
       // Money still has to go back to the buyer; that is the existing manual path.
@@ -129,15 +141,7 @@ const decideReturn = async (req, res, next) => {
       });
     }
 
-    const updated = await ReturnRequest.update({
-      where: { id: request.id },
-      data: {
-        status,
-        decidedBy: req.user.id,
-        decidedAt: new Date(),
-        decisionNote: note || null
-      }
-    });
+    const updated = await ReturnRequest.findUnique({ where: { id: request.id } });
 
     return successResponse(res, 'Return request updated', { request: updated });
   } catch (error) {

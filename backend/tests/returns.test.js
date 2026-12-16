@@ -122,6 +122,8 @@ describe("return decisions — admin side", () => {
     mockModels.Product.update = jest.fn(async ({ where, data }) => ({ id: where.id, ...data }));
     mockModels.AuditLog.create = jest.fn(async ({ data }) => ({ id: 'a1', ...data }));
     mockModels.ReturnRequest.update = jest.fn(async ({ where, data }) => ({ id: where.id, ...data }));
+    mockModels.ReturnRequest.updateMany = jest.fn(async () => ({ count: 1 }));
+    mockModels.ReturnRequest.findUnique = async () => ({ id: 'r1', orderId: 'o1', status: 'requested' });
   });
 
   it("is admin only", async () => {
@@ -162,6 +164,23 @@ describe("return decisions — admin side", () => {
     expect(res.body.data.restock.restocked).toBe(1);
   });
 
+  it("cannot approve the same request twice — no second stock restoration", async () => {
+    // Simulates the loser of a race: the row has already moved on, so the
+    // conditional update matches nothing.
+    mockModels.ReturnRequest.updateMany = jest.fn(async () => ({ count: 0 }));
+
+    const res = await request(app)
+      .patch('/api/v1/returns/r1')
+      .set(asAdmin())
+      .send({ status: 'approved' })
+      .expect(409);
+
+    expect(res.body.message).toMatch(/already been decided/i);
+    expect(mockModels.Product.update).not.toHaveBeenCalled();
+    expect(mockModels.AuditLog.create).not.toHaveBeenCalled();
+    expect(mockModels.Order.update).not.toHaveBeenCalled();
+  });
+
   it("rejects a request without touching stock", async () => {
     mockModels.ReturnRequest.findUnique = async () => ({ id: 'r1', orderId: 'o1', status: 'requested' });
 
@@ -171,7 +190,9 @@ describe("return decisions — admin side", () => {
       .send({ status: 'rejected', note: 'Outside the 7-day window' })
       .expect(200);
 
-    expect(res.body.data.request.status).toBe('rejected');
+    expect(mockModels.ReturnRequest.updateMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { id: 'r1', status: 'requested' } })
+    );
     expect(mockModels.Product.update).not.toHaveBeenCalled();
     expect(mockModels.Order.update).not.toHaveBeenCalled();
   });
