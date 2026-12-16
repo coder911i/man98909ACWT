@@ -15,7 +15,9 @@ const money = (value) =>
  * Everything comes from /consultations/services — title, description, image and
  * the real starting fee. No invented prices and no "expert astrologers" claims.
  */
-const ConsultationSection = ({ limit = 3 }) => {
+// PRD H1.7 names four services: Astrology, Numerology, Mobile Numerology and
+// Vastu. Three was showing an incomplete set.
+const ConsultationSection = ({ limit = 4 }) => {
   const navigate = useNavigate();
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);

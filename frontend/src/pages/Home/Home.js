@@ -209,7 +209,7 @@ const Home = () => {
       </div>
       <NewArrivals limit={8} />
       <FeaturedProducts limit={4} />
-      <ConsultationSection limit={3} />
+      <ConsultationSection limit={4} />
       <WhyChooseUs />
       <CategoryGate slugs={["rudraksha"]}>
         <RudrakshaSection />
