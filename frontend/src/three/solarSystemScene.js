@@ -74,11 +74,20 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
   // are the smoothed values the camera actually uses.
   const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
 
+  // Hover: a raycast against the bodies so a graha reacts under the cursor. The
+  // scene is decorative, so this is feedback only - nothing is clickable.
+  const raycaster = new THREE.Raycaster();
+  const pointerNdc = new THREE.Vector2(-2, -2);
+  let hovered = null;
+
   const onPointerMove = (event) => {
     const w = window.innerWidth || 1;
     const h = window.innerHeight || 1;
     pointer.targetX = (event.clientX / w) * 2 - 1;
     pointer.targetY = (event.clientY / h) * 2 - 1;
+
+    pointerNdc.x = pointer.targetX;
+    pointerNdc.y = -(event.clientY / h) * 2 + 1;
   };
 
   const onPointerLeave = () => {
@@ -448,6 +457,30 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
       const body = bodies[i];
       body.pivot.rotation.y = t * body.speed + body.phase;
       body.mesh.rotation.y = t * 0.35;
+    }
+
+    // Hover: cast once per frame against the body meshes and ease the hovered one
+    // up. Easing rather than snapping keeps it from feeling like a jump-cut.
+    if (!isLow) {
+      raycaster.setFromCamera(pointerNdc, camera);
+      const hit = raycaster.intersectObjects(bodies.map((b) => b.mesh), false)[0];
+      const next = hit ? hit.object : null;
+
+      if (next !== hovered) {
+        if (hovered) hovered.userData.hoverTarget = 1;
+        hovered = next;
+        if (hovered) hovered.userData.hoverTarget = 1.16;
+      }
+
+      for (let i = 0; i < bodies.length; i += 1) {
+        const mesh = bodies[i].mesh;
+        const target = mesh.userData.hoverTarget || 1;
+        const current = mesh.scale.x;
+        if (Math.abs(current - target) > 0.001) {
+          const eased = current + (target - current) * 0.16;
+          mesh.scale.setScalar(eased);
+        }
+      }
     }
 
     // A very slow camera drift keeps the frame alive without motion sickness, and
