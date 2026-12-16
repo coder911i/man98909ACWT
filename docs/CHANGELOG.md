@@ -6,7 +6,28 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — New Arrivals section (PRD R05)
+## (this commit) — Consultation section on the homepage (PRD R07)
+
+**Type:** feature · **Scope:** frontend · **Migration:** none
+
+R07 "Consultation Section" had no presence on the homepage at all, even though the
+consultation service, slots and booking flow all existed behind `/consultation`.
+
+- `ConsultationSection`: the first three services from `/consultations/services`,
+  showing the **real** title, description, image, astrologer count and starting
+  fee that the API returns. No invented prices, no "expert astrologers" claim.
+- A service with no configured fee shows no price rather than "from ₹0".
+- "View details" goes to the actual booking route (`/consultation/book/:slug`) —
+  checked against the router, because the first version pointed at a path that
+  does not exist.
+- Hides itself when there are no services or the request fails.
+
+**Tests:** 5 new. Frontend 537 tests / 57 suites; backend 700 / 44 (verified in
+two halves).
+
+---
+
+## `7aec6c8` — New Arrivals section (PRD R05)
 
 **Type:** feature · **Scope:** frontend · **Migration:** none
 

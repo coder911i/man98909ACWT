@@ -5,6 +5,7 @@ import Header from "../../components/Header/Header";
 import "./HeroBanner.css";
 import Featured3D from "../../components/Featured3D/Featured3D";
 import NewArrivals from "../../components/NewArrivals/NewArrivals";
+import ConsultationSection from "../../components/ConsultationSection/ConsultationSection";
 import Footer from "../../components/Footer/Footer";
 import Slider from "../../pages/Home/Slider";
 import BlogData from "../../pages/Home/BlogData";
@@ -214,6 +215,7 @@ const Home = () => {
       </section>
       <CategorySection />
       <NewArrivals limit={8} />
+      <ConsultationSection limit={3} />
       <CategoryGate slugs={["rudraksha"]}>
         <RudrakshaSection />
       </CategoryGate>
