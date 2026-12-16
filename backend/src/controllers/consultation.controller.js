@@ -573,12 +573,46 @@ const adminUpdateBooking = async (req, res, next) => {
   }
 };
 
+
+/**
+ * GET /consultations/bookings/my (signed-in customer)
+ *
+ * The customer's own consultation history, split into upcoming and past. The PRD
+ * asks for "past and upcoming bookings" in the account area; the only existing
+ * endpoint was GET /bookings/:id, which needs the id beforehand — so a customer
+ * had no way to find their own bookings at all.
+ */
+const listMyBookings = async (req, res, next) => {
+  try {
+    const now = new Date();
+
+    const bookings = await ConsultationBooking.findMany({
+      where: { userId: req.user.id },
+      orderBy: [{ slotStart: 'desc' }, { id: 'desc' }],
+      include: {
+        consultant: { select: { id: true, name: true } },
+        service: { select: { id: true, title: true } }
+      }
+    });
+
+    const upcoming = bookings
+      .filter((booking) => new Date(booking.slotStart) >= now)
+      .sort((a, b) => new Date(a.slotStart) - new Date(b.slotStart));
+    const past = bookings.filter((booking) => new Date(booking.slotStart) < now);
+
+    return successResponse(res, 'Bookings retrieved successfully', { upcoming, past });
+  } catch (error) {
+    return next(error);
+  }
+};
+
 module.exports = {
   listServices,
   getService,
   getConsultantSlots,
   createBooking,
   getBooking,
+  listMyBookings,
   adminListConsultants,
   adminCreateConsultant,
   adminUpdateConsultant,

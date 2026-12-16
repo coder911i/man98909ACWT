@@ -115,3 +115,11 @@ export const adminUpdateBooking = async (id, payload, token) =>
       body: JSON.stringify(payload),
     })
   );
+
+/** The signed-in customer's own consultation history, split by the server. */
+export const getMyBookings = async (token) =>
+  json(
+    await fetch(`${BASE_URL}/consultations/bookings/my`, {
+      headers: authHeaders(token),
+    })
+  );

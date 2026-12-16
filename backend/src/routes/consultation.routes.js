@@ -26,6 +26,9 @@ router.get('/consultants/:id/slots', controller.getConsultantSlots);
 // Public (guests allowed): start a booking, read a booking by its unguessable id
 // Each booking holds a slot for 15 minutes, so bound per-IP creation.
 router.post('/bookings', contactLimiter, optionalAuth, controller.createBooking);
+// The customer's own history. Must be declared before '/bookings/:id', or the
+// literal "my" would be read as a booking id.
+router.get('/bookings/my', protect, controller.listMyBookings);
 router.get('/bookings/:id', controller.getBooking);
 
 // Admin

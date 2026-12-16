@@ -6,7 +6,37 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — Role management: the third role existed but could not be assigned
+## (this commit) — Consultation history: the customer could not see their own bookings
+
+**Type:** feature (PRD section 10, "Consultation History — Past and upcoming bookings", P2)
+**Scope:** backend + frontend · **Migration:** none
+
+Consultations could be booked and paid for, but the only endpoint to read one was
+`GET /bookings/:id`, which needs the id beforehand. **A customer had no way to
+list their own consultations at all.**
+
+- `GET /consultations/bookings/my` — the signed-in customer's bookings, split by
+  the **server** into upcoming (soonest first) and past, so the split can never
+  disagree with the timezone the booking was made in.
+- Declared **before** `/bookings/:id`, or the literal `my` would be read as an id.
+- Account page gains a Consultations section: service, consultant, slot, status
+  and amount, with loading, empty, error and retry states.
+
+### A regression I caused and fixed
+I wrote `api/consultationApi.js` as a new file — but it **already existed** with 14
+exports used by the admin consultation screens. Overwriting it broke 16 admin
+tests. The original was restored from git and the new function appended instead.
+The suite is green again; the mistake is recorded rather than quietly repaired.
+
+**Tests:** 5 backend + 5 frontend. Backend 694 tests / 41 suites;
+frontend 523 / 54.
+
+**Environment note:** the backend suite segfaulted twice under memory pressure and
+passes reliably with `--max-old-space-size=700` (694/694). Sandbox limit, not code.
+
+---
+
+## `729521c` — Role management: the third role existed but could not be assigned
 
 **Type:** feature · **Scope:** backend + frontend · **Migration:** none
 
