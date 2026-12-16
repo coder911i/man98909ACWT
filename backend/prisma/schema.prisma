@@ -74,6 +74,11 @@ enum CouponApplicability {
 }
 
 model User {
+  // PRD H9.3 - brute-force protection is per account, not just per IP. IP rate
+  // limiting already exists (authLimiter); this is the other half: an attacker
+  // spreading attempts across many IPs still gets locked out of one account.
+  failedLoginAttempts Int       @default(0) @map("failed_login_attempts")
+  lockedUntil         DateTime? @map("locked_until")
   id            String         @id @default(uuid())
   email         String         @unique
   password      String

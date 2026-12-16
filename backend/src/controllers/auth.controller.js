@@ -146,6 +146,28 @@ const signup = async (req, res, next) => {
 /**
  * User Login
  */
+/** Lockout policy. Five failures, then fifteen minutes. */
+const MAX_FAILED_ATTEMPTS = 5;
+const LOCKOUT_MINUTES = 15;
+
+/**
+ * Count a failed password attempt and lock the account once the limit is hit.
+ *
+ * A failure to record the failure must never turn a 401 into a 500 — the caller
+ * still gets the same generic message either way.
+ */
+const registerFailedLogin = async (user) => {
+  const attempts = Number(user.failedLoginAttempts || 0) + 1;
+  const data = { failedLoginAttempts: attempts };
+
+  if (attempts >= MAX_FAILED_ATTEMPTS) {
+    data.lockedUntil = new Date(Date.now() + LOCKOUT_MINUTES * 60 * 1000);
+    data.failedLoginAttempts = 0; // the lock is the punishment, not the counter
+  }
+
+  await User.update({ where: { id: user.id }, data }).catch(() => {});
+};
+
 const login = async (req, res, next) => {
   try {
     const { email, password } = req.body;
@@ -163,9 +185,30 @@ const login = async (req, res, next) => {
       return genericError();
     }
 
+    // PRD H9.3: per-account lockout. IP limiting is already in front of this
+    // route; this catches the attacker who rotates IPs to hammer one account.
+    if (user.lockedUntil && new Date(user.lockedUntil) > new Date()) {
+      const minutes = Math.max(1, Math.ceil((new Date(user.lockedUntil) - Date.now()) / 60000));
+      return errorResponse(
+        res,
+        `Too many failed attempts. Please try again in ${minutes} minute${minutes === 1 ? '' : 's'}.`,
+        429
+      );
+    }
+
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
+      await registerFailedLogin(user);
       return genericError();
+    }
+
+    // A good password clears the counter, so an honest user who mistyped twice
+    // does not carry those failures around.
+    if (user.failedLoginAttempts || user.lockedUntil) {
+      await User.update({
+        where: { id: user.id },
+        data: { failedLoginAttempts: 0, lockedUntil: null }
+      }).catch(() => {});
     }
 
     if (needsPhoneVerification(user)) {
