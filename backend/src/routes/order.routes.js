@@ -26,6 +26,10 @@ router.post('/:orderId/reschedule', protect, orderController.rescheduleMyOrderDe
 router.get('/:orderId/invoice', protect, invoiceController.downloadInvoice);
 router.get('/:orderId/invoice/meta', protect, invoiceController.invoiceMeta);
 
+// Orders whose money still has to go back to the buyer (Admin Only)
+router.get('/admin/refunds', protect, restrictTo('ADMIN'), orderController.getRefundQueue);
+router.patch('/admin/refunds/:id', protect, restrictTo('ADMIN'), orderController.markRefunded);
+
 // Sales report as CSV, date range inclusive (Admin Only)
 router.get('/admin/export', protect, restrictTo('ADMIN'), orderController.exportOrdersCsv);
 

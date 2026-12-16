@@ -6,7 +6,32 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — Returns race fix + migration audit
+## (this commit) — Refund queue: the flag finally has a reader
+
+**Type:** feature (fixes a dead end) · **Scope:** backend + frontend · **Migration:** none
+
+`order.refundRequired` was written by cancellation and by return approval, and
+**nothing ever read it**. An admin had no way to discover which orders still owed
+a customer money — the flag sat in the database and the refund never happened.
+
+- `GET /orders/admin/refunds` — the queue, admin only.
+- `PATCH /orders/admin/refunds/:id` — records that the money was returned, clears
+  the flag, and writes an `order.refund_recorded` audit row carrying the reference
+  (UTR, cheque number). `409` if the order is not actually waiting for a refund.
+- Admin **Refunds** tab. The screen states plainly that it does not move money —
+  there is no PayU refund API in this repository, so the transfer happens outside
+  the system and this records that it did.
+
+Also fixed while wiring it: the new stylesheet reused the `.ar-*` class names from
+`AdminReturns.css`. CRA styles are global, so the two would have overwritten each
+other; the refund screen now uses `.rf-*`.
+
+**Tests:** 4 backend + 5 frontend. Backend 671 tests / 40 suites;
+frontend 503 / 50.
+
+---
+
+## `0f7be07` — Returns race fix + migration audit
 
 **Type:** fix + documentation · **Scope:** backend + docs · **Migration:** none
 

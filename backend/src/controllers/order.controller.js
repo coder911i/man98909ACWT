@@ -570,6 +570,87 @@ const exportOrdersCsv = async (req, res, next) => {
   }
 };
 
+
+/* ------------------------------------------------------- refund queue */
+
+/**
+ * GET /orders/admin/refunds
+ *
+ * Orders whose money still has to go back to the buyer. The flag is set by
+ * cancellation and by return approval; until this endpoint existed nothing ever
+ * read it, so refunds were invisible to the admin.
+ *
+ * This queue is a to-do list, not a payment action: the repository has no PayU
+ * refund API, so the money moves outside the system and an admin records that it
+ * did. Nothing here claims a refund happened on its own.
+ */
+const getRefundQueue = async (req, res, next) => {
+  try {
+    const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 50, 1), 200);
+
+    const where = { refundRequired: true };
+
+    const [orders, total] = await Promise.all([
+      Order.findMany({
+        where,
+        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+        skip: (page - 1) * limit,
+        take: limit,
+        select: {
+          id: true,
+          orderNumber: true,
+          total: true,
+          status: true,
+          paymentMethod: true,
+          cancelledAt: true,
+          createdAt: true,
+          user: { select: { name: true, email: true } },
+          guestName: true,
+          guestEmail: true
+        }
+      }),
+      Order.count({ where })
+    ]);
+
+    return successResponse(res, 'Refund queue retrieved successfully', { orders, total, page, limit });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+/**
+ * PATCH /orders/admin/refunds/:id
+ *
+ * Records that the money was actually returned. Clears the flag so the order
+ * leaves the queue; the audit row is what makes the claim attributable.
+ */
+const markRefunded = async (req, res, next) => {
+  try {
+    const order = await Order.findUnique({ where: { id: req.params.id }, select: { id: true, refundRequired: true } });
+    if (!order) return errorResponse(res, 'Order not found', 404);
+    if (!order.refundRequired) return errorResponse(res, 'This order is not awaiting a refund', 409);
+
+    const updated = await Order.update({
+      where: { id: order.id },
+      data: { refundRequired: false }
+    });
+
+    await recordAudit({
+      actor: req.user,
+      action: 'order.refund_recorded',
+      entityType: 'order',
+      entityId: order.id,
+      metadata: { note: String((req.body && req.body.note) || '').slice(0, 300) },
+      req
+    });
+
+    return successResponse(res, 'Refund recorded', { order: { id: updated.id, refundRequired: updated.refundRequired } });
+  } catch (error) {
+    return next(error);
+  }
+};
+
 module.exports = {
   getCodConfirmation,
   confirmCodOrder,
@@ -580,6 +661,8 @@ module.exports = {
   getMyOrders,
   getAllOrders,
   exportOrdersCsv,
+  getRefundQueue,
+  markRefunded,
   deleteOrder,
   deleteOrders,
   addTrackingUpdate,
