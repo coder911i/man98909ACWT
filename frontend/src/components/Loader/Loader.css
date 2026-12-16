@@ -105,7 +105,10 @@
     transparent
   );
   background-size: 220% 100%;
+  /* transform-based: background-position animate karne se har frame repaint hota
+     tha. translateX GPU pe chalta hai. */
   animation: astroShimmer 1.6s linear infinite;
+  will-change: transform;
 }
 
 /* ---------- keyframes ---------- */
@@ -139,10 +142,10 @@
 
 @keyframes astroShimmer {
   from {
-    background-position: 140% 0;
+    transform: translateX(-60%);
   }
   to {
-    background-position: -60% 0;
+    transform: translateX(60%);
   }
 }
 
