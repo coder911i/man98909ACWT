@@ -131,6 +131,27 @@ const SolarIntro = ({ storage = typeof window !== "undefined" ? window.sessionSt
       <span className="solar-intro-ornament solar-intro-ornament--left" aria-hidden="true" />
       <span className="solar-intro-ornament solar-intro-ornament--right" aria-hidden="true" />
 
+      {/* The reference frame carries the nav inside the opening: a glass pill with
+          the mark, the sections and the account/cart affordances. Decorative here —
+          the real nav is mounted underneath — so it is aria-hidden and inert. */}
+      <nav className="solar-intro-nav" aria-hidden="true">
+        <span className="solar-intro-nav-mark">✦</span>
+
+        <span className="solar-intro-nav-links">
+          <span>Solutions</span>
+          <span>The Nine Grahas</span>
+          <span>Consultations</span>
+          <span>Rudraksha</span>
+          <span>Gemstones</span>
+          <span>About</span>
+        </span>
+
+        <span className="solar-intro-nav-icons">
+          <span className="solar-intro-nav-icon">◯</span>
+          <span className="solar-intro-nav-icon">▢</span>
+        </span>
+      </nav>
+
       <div className="solar-intro-copy">
         <p className="solar-intro-eyebrow">
           <span className="solar-intro-rule" aria-hidden="true" />

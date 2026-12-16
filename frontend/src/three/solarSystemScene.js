@@ -61,7 +61,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
   // Far enough back that the outermost gemstone orbit (7.45) still clears the
   // frame edge at 16:9. Closer and the gems sit off-screen on a laptop.
   camera.position.set(0, 6.6, 19);
-  camera.lookAt(0, 0, 0);
+  camera.lookAt(0, 1.9, 0);
 
   // The whole system is tipped so the orbits read as ellipses, the way the eye
   // expects a sky chart to sit on the page.
@@ -144,7 +144,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
       transparent: true,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
-      opacity: 0.85
+      opacity: 0.55
     });
     rays = new THREE.Sprite(raysMaterial);
     rays.scale.setScalar(isLow ? 8.5 : 10.5);
@@ -183,6 +183,9 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
     mesh.rotation.z = planet.tilt || 0;
 
     const pivot = new THREE.Object3D();
+    // Pivot orbit ke tilt se match karta hai, warna planet ring se bahar nikal
+    // jaata hai.
+    pivot.rotation.x = THREE.MathUtils.degToRad((planet.distance * 1.7) % 9 - 4.5);
     mesh.position.x = planet.distance;
     pivot.add(mesh);
     system.add(pivot);
@@ -203,7 +206,9 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
       depthWrite: false
     });
     const orbit = new THREE.Mesh(orbitGeometry, orbitMaterial);
-    orbit.rotation.x = Math.PI / 2;
+    // Har orbit ka apna halka tilt: bina iske saare planets ek hi plane me ek
+    // seedhi line bana dete hain aur 3D depth gayab ho jaati hai.
+    orbit.rotation.x = Math.PI / 2 + THREE.MathUtils.degToRad((planet.distance * 1.7) % 9 - 4.5);
     system.add(orbit);
 
     let ringGeometry = null;
@@ -426,7 +431,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
     // A very slow camera drift keeps the frame alive without motion sickness.
     camera.position.x = Math.sin(t * 0.05) * 1.2;
     camera.position.y = 6.6 + Math.sin(t * 0.04) * 0.5;
-    camera.lookAt(0, 0, 0);
+    camera.lookAt(0, 1.9, 0);
 
     renderer.render(scene, camera);
   };
