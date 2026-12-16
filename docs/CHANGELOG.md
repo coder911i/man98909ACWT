@@ -6,7 +6,26 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — Featured products (R06) + a broken product-update bug
+## (this commit) — Featured row on the homepage (R06, frontend half)
+
+**Type:** feature · **Scope:** frontend · **Migration:** none
+
+The backend flag shipped in the previous commit; this puts it on the page.
+
+- `FeaturedProducts`: the curated row, reading `GET /products/featured`. The server
+  filters on `isFeatured AND isActive`, so this row cannot quietly promote
+  anything an admin did not choose.
+- Hides itself when nothing is featured or the request fails — an empty "Featured"
+  band is worse than no band.
+- Reuses `productCard` classes and the shared `getImageSrc`, so it matches the rest
+  of the catalogue and adds no second copy of the image logic.
+
+**Tests:** 4 new. Frontend 545 tests / 59 suites; backend 738 / 48 (verified in
+two halves).
+
+---
+
+## `9a4b70b` — Featured products (R06) + a broken product-update bug
 
 **Type:** feature + fix · **Scope:** backend + frontend · **Migration:** `20261216220000_add_product_featured` — **created, not executed**
 

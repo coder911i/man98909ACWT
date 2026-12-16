@@ -7,6 +7,7 @@ import Featured3D from "../../components/Featured3D/Featured3D";
 import NewArrivals from "../../components/NewArrivals/NewArrivals";
 import ConsultationSection from "../../components/ConsultationSection/ConsultationSection";
 import WhyChooseUs from "../../components/WhyChooseUs/WhyChooseUs";
+import FeaturedProducts from "../../components/FeaturedProducts/FeaturedProducts";
 import Footer from "../../components/Footer/Footer";
 import Slider from "../../pages/Home/Slider";
 import BlogData from "../../pages/Home/BlogData";
@@ -216,6 +217,7 @@ const Home = () => {
       </section>
       <CategorySection />
       <NewArrivals limit={8} />
+      <FeaturedProducts limit={4} />
       <ConsultationSection limit={3} />
       <WhyChooseUs />
       <CategoryGate slugs={["rudraksha"]}>
