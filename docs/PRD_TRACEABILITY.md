@@ -3,7 +3,7 @@
 **PRD source:** AstroLogical_Solutions_Complete_PRD v3.0 — 33 pages, 14 Dec 2026
 **Repository:** `coder911i/man98909ACWT` · branch `main`
 **Preview platform:** Vercel (frontend only — the Express backend needs a Node host)
-**Last updated at:** commit `b0f4ad0`
+**Last updated at:** commit `4b5102c`
 
 Every status below is backed by code and a test, or it says plainly what is missing.
 Nothing is marked Done because a component exists.
@@ -69,7 +69,7 @@ Nothing is marked Done because a component exists.
 | Wishlist | **Done** | |
 | **Support tickets** | **Done** | Was entirely missing; now ticket + replies, guest entry, admin queue |
 | **Consultation history** | **Done** | Was unreadable — only `GET /bookings/:id` existed; now `GET /bookings/my` + account section |
-| Notifications (email/WhatsApp) | **Blocked** | Needs SMTP and WhatsApp Business credentials |
+| Notifications (email/WhatsApp) | **Blocked on credentials** | Code complete: order status, consultation confirmation, and (new) return status mail, all logged to EmailLog. Needs SMTP and WhatsApp Business credentials to actually send |
 
 ## 5. Admin
 
