@@ -46,7 +46,9 @@ router.delete('/admin/services/:id', protect, restrictTo('ADMIN'), controller.ad
 // read as a booking id.
 router.get('/admin/bookings/export', protect, restrictTo('ADMIN'), controller.exportBookingsCsv);
 
-router.get('/admin/bookings', protect, restrictTo('ADMIN'), controller.adminListBookings);
-router.patch('/admin/bookings/:id', protect, restrictTo('ADMIN'), controller.adminUpdateBooking);
+// PRD H9.4: support can see and reschedule a booking, but cannot edit the
+// consultant roster or the service catalogue - that stays with an admin.
+router.get('/admin/bookings', protect, restrictTo('ADMIN', 'SUPPORT'), controller.adminListBookings);
+router.patch('/admin/bookings/:id', protect, restrictTo('ADMIN', 'SUPPORT'), controller.adminUpdateBooking);
 
 module.exports = router;

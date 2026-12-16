@@ -23,6 +23,10 @@ enum Role {
   USER
   ASTROLOGER
   ADMIN
+  // PRD H9.4 - a support/operations account that can do the daily work (look up
+  // an order, answer a ticket, reschedule a consultation) without being able to
+  // move money or change the shop's rules. Least privilege, in one place.
+  SUPPORT
 }
 
 enum OrderStatus {

@@ -37,7 +37,8 @@ router.patch('/admin/refunds/:id', protect, restrictTo('ADMIN'), orderController
 router.get('/admin/export', protect, restrictTo('ADMIN'), orderController.exportOrdersCsv);
 
 // List all orders, with search/status filter and pagination (Admin Only)
-router.get('/', protect, restrictTo('ADMIN'), orderController.getAllOrders);
+// PRD H9.4: support can look up orders - that is the job - but cannot refund or delete.
+router.get('/', protect, restrictTo('ADMIN', 'SUPPORT'), orderController.getAllOrders);
 
 // Permanently delete several orders at once - body { orderIds: [...] } (Admin Only)
 router.post('/bulk-delete', protect, restrictTo('ADMIN'), orderController.deleteOrders);
@@ -46,13 +47,13 @@ router.post('/bulk-delete', protect, restrictTo('ADMIN'), orderController.delete
 router.delete('/:orderId', protect, restrictTo('ADMIN'), orderController.deleteOrder);
 
 // Add a tracking timeline event to an order (Admin Only)
-router.post('/:orderId/tracking', protect, restrictTo('ADMIN'), orderController.addTrackingUpdate);
+router.post('/:orderId/tracking', protect, restrictTo('ADMIN', 'SUPPORT'), orderController.addTrackingUpdate);
 
 // Push an order to Shiprocket to create its shipment (Admin Only)
 router.post('/:orderId/shiprocket/create', protect, restrictTo('ADMIN'), orderController.createShipment);
 
 // View order-status email delivery history — sent/failed/skipped per recipient (Admin Only)
-router.get('/:orderId/email-logs', protect, restrictTo('ADMIN'), orderController.getOrderEmailLogs);
+router.get('/:orderId/email-logs', protect, restrictTo('ADMIN', 'SUPPORT'), orderController.getOrderEmailLogs);
 
 // Get tracking timeline history for an order (Public / Guest / User)
 router.get('/:orderId/tracking', orderController.getOrderTrackingTimeline);

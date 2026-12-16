@@ -13,7 +13,8 @@ router.get('/:id', protect, controller.getTicket);
 router.post('/:id/reply', protect, controller.replyToTicket);
 
 // Admin
-router.get('/', protect, restrictTo('ADMIN'), controller.listTickets);
-router.patch('/:id', protect, restrictTo('ADMIN'), controller.setTicketStatus);
+// PRD H9.4: answering tickets is exactly what a support account is for.
+router.get('/', protect, restrictTo('ADMIN', 'SUPPORT'), controller.listTickets);
+router.patch('/:id', protect, restrictTo('ADMIN', 'SUPPORT'), controller.setTicketStatus);
 
 module.exports = router;
