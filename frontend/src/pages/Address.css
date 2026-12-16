@@ -215,7 +215,7 @@
   padding: 13px 14px;
  border: 1px solid var(--c-line);
   border-radius: 6px;
- background: #fff;
+ background: rgba(255, 255, 255, 0.78);
  color: var(--c-navy-2);
   font-family: inherit;
   font-size: 14px;
@@ -919,7 +919,7 @@ font-family: var(--font-sans);    font-size: 14px;
 
   border-radius: 4px;
 
- background: #ffffff;
+ background: rgba(255, 255, 255, 0.78)fff;
 
  color: var(--c-navy-2);
 
@@ -1113,7 +1113,7 @@ font-family: var(--font-sans);    font-size: 14px;
 
   border-radius: 4px;
 
- background: #ffffff;
+ background: rgba(255, 255, 255, 0.78)fff;
 
  color: var(--c-navy-2);
 
@@ -1451,7 +1451,7 @@ font-family: var(--font-sans);    font-size: 14px;
 
   border-radius: 4px;
 
- background: #fff;
+ background: rgba(255, 255, 255, 0.78);
 
   padding: 10px 12px;
 

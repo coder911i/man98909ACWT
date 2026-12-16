@@ -1093,7 +1093,7 @@ width:420px;
 .search-box{
 height:48px;
 display:flex;
-align-items:center;background:#fff;border: 1px solid var(--c-line);
+align-items:center;background: rgba(255, 255, 255, 0.78);border: 1px solid var(--c-line);
 border-radius:8px;
 padding:0 15px;
 }
@@ -1572,7 +1572,7 @@ color:#fff;
 
 .languageBox select option {
  color: #000;
- background: #fff;
+ background: rgba(255, 255, 255, 0.78);
 }
 
 /* ================================

@@ -259,7 +259,7 @@ text-decoration: none;
 .faq-search {
   width: 90%;
   height: 53px;
- background: #fff;
+ background: rgba(255, 255, 255, 0.78);
   border-radius: 16px;
   display: flex;
   align-items: center;
@@ -322,7 +322,7 @@ text-decoration: none;
   .faq-search {
         width: 62%;
     height: 53px;
-   background: #fff;
+   background: rgba(255, 255, 255, 0.78);
     border-radius: 16px;
     display: flex;
     align-items: center;

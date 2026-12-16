@@ -540,7 +540,7 @@
   padding: 12px 14px;
  border: 1px solid var(--c-line);
   border-radius: 8px;
- background: #ffffff;
+ background: rgba(255, 255, 255, 0.78)fff;
   font-size: 0.95rem;
  color: var(--c-blue-900);
   font-family: inherit;

@@ -25,7 +25,7 @@
 .oa-small { font-size: 13px;color: var(--c-muted); }
 .oa-form { display: flex; flex-direction: column; gap: 12px; }
 .oa-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600;color: var(--c-ink); }
-.oa-field input, .oa-field select { width: 100%; box-sizing: border-box; min-height: 46px; padding: 8px 12px;border: 1.5px solid var(--c-line); border-radius: 10px;background: #fff;color: var(--c-ink); font-family: inherit; font-size: 16px; }
+.oa-field input, .oa-field select { width: 100%; box-sizing: border-box; min-height: 46px; padding: 8px 12px;border: 1.5px solid var(--c-line); border-radius: 10px;background: rgba(255, 255, 255, 0.78);color: var(--c-ink); font-family: inherit; font-size: 16px; }
 .oa-pin-ok {color: var(--c-success); font-weight: 500; }
 .oa-error { margin: 0;color: var(--c-danger); font-size: 13px; }
 .oa-dates { display: flex; flex-wrap: wrap; gap: 8px; }
