@@ -1,16 +1,14 @@
 .astroFooter {
     position: relative;
     overflow: hidden;
-   background: linear-gradient(
-        135deg,
-        var(--c-navy) 0%,
-        var(--c-navy-2) 45%,
-        var(--c-aqua) 70%,
-        var(--c-gold) 100%
-    );
-    background-size: 400% 400%;
-    animation: gradientMove 12s ease infinite;
-   color: #fff;
+   /* Deep aqua field with a soft glow, instead of an animated four-stop gradient.
+      Animating background-position repaints the whole footer every frame for an
+      effect nobody asked for. */
+   background:
+       radial-gradient(900px 420px at 12% 0%, rgba(56, 211, 232, 0.18) 0%, rgba(56, 211, 232, 0) 60%),
+       radial-gradient(700px 380px at 88% 10%, rgba(232, 185, 58, 0.12) 0%, rgba(232, 185, 58, 0) 58%),
+       linear-gradient(160deg, var(--c-blue-900) 0%, var(--c-blue-800) 55%, var(--c-blue-900) 100%);
+   color: var(--c-white);
     padding:30px 5% 50px;
 }
 
