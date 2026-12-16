@@ -3,7 +3,36 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-top: 10px;
+  margin-top: 12px;
+  /* A drawn rule: two hairlines meeting a small gold diamond. No image needed,
+     so no empty box under the heading. */
+  height: 12px;
+}
+
+.about-heading-line::before,
+.about-heading-line::after {
+  content: "";
+  display: block;
+  width: clamp(56px, 14vw, 96px);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(232, 185, 58, 0), rgba(232, 185, 58, 0.75));
+}
+
+.about-heading-line::after {
+  background: linear-gradient(90deg, rgba(232, 185, 58, 0.75), rgba(232, 185, 58, 0));
+}
+
+.about-heading-line > * {
+  display: none;
+}
+
+/* The diamond sits between the two rules. */
+.about-heading-line {
+  gap: 10px;
+}
+
+.about-heading-line::before {
+  margin-right: 0;
 }
 
 .about-heading-line img {

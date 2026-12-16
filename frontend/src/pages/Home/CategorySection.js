@@ -149,12 +149,10 @@ export default function CategorySection() {
           <h1>
             New <span>Arrivals</span>
 
-            <div className="about-heading-line">
-              <PlaceholderImg slot="category-section"
-                src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
-                alt="Heading decoration"
-              />
-            </div>
+            {/* Decorative rule. This was a flower-divider image, which is an
+                ornament, not content — a placeholder for it only ever added a
+                large empty box under the heading. Drawn in CSS instead. */}
+            <div className="about-heading-line" aria-hidden="true" />
           </h1>
         </div>
 
