@@ -6,7 +6,7 @@
 .mnp h1,
 .mnp h2,
 .mnp h3 {
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display), serif;
 }
 .mnp-wrap {
   max-width: 1100px;

@@ -35,13 +35,13 @@ body {
   padding-left: 2px;
   margin-bottom: 12px;
   font-size:15px;
-  line-height: 1.8;  font-family: Mulish, sans-serif;
+  line-height: 1.8;  font-family: var(--font-sans);
 }
 .policy-card li::marker {
   font-size: 11px;
 }
 .policy-card strong {
-  font-weight: 700; font-family: Mulish, sans-serif;
+  font-weight: 700; font-family: var(--font-sans);
 }
 
 .bottom-text {

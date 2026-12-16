@@ -16,7 +16,7 @@
   background: #fff;
   border: 1px solid var(--c-line);
   border-radius: 8px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   cursor: pointer;
   transition: .3s;
   font-size: 15px;
@@ -54,13 +54,13 @@
 .astroFaq-question h4 {
   margin: 0;
   font-size: 18px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .astroFaq-answer {
   padding-bottom: 20px;
   color: var(--c-muted);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.8;
 }
 
@@ -86,7 +86,7 @@
     .astroFaq-category-btn {
         padding: 8px;
         font-size: 12px;
-        font-family: Mulish, sans-serif;
+        font-family: var(--font-sans);
         font-weight: 600;
     }
 
@@ -132,7 +132,7 @@
     font-size: 15px;
     color: var(--c-ink);
     margin-bottom: 35px;
-    font-family: 'Mulish';
+    font-family: var(--font-sans);
 }
 
 .support-btn {
@@ -244,7 +244,7 @@ text-decoration: none;
   font-size: 40px;
   font-weight: 600;
   margin-bottom: 20px;
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display), serif;
 }
 
 
@@ -252,7 +252,7 @@ text-decoration: none;
   font-size: 15px;
   line-height: 1.8;
   margin-bottom: 35px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   color: #ffffff;
 }
 

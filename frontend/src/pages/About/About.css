@@ -79,7 +79,7 @@
   text-decoration: none;
   transition: 0.3s;
   font-size: 14px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
 }
 
@@ -90,13 +90,13 @@
 .breadcrumb span {
   color: black;
   font-size: 14px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
 }
 
 .breadcrumb .active {
   color: var(--c-gold-ink);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
   font-weight: 600;
 }
@@ -145,7 +145,7 @@
   font-size: 14px;
   margin-bottom: 6px;
   color: var(--c-navy);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
   font-weight: 600;
 }
@@ -224,7 +224,7 @@
   color: #fff;
   font-size: 17px;
   font-weight: 600;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
   margin-right: 70px;
 }
@@ -309,7 +309,7 @@
 .rs-why-title {
   text-align: center;
   font-size: 36px;
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display), serif;
 
   font-weight: 600;
   color: var(--c-ink);
@@ -364,14 +364,14 @@
 .rs-why-card h3 {
   font-size: 18px;
   color: var(--c-navy-2);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   margin-bottom: 14px;
   font-weight: 700;
 }
 
 .rs-why-card p {
   color: var(--c-muted);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.9;
 }
@@ -453,7 +453,7 @@
   color: var(--c-navy);
   line-height: 1.8;
   font-size: 14px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .top-tags {
@@ -468,7 +468,7 @@
   background: var(--c-navy);
   color: #fff;
   padding: 12px 22px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
   border-radius: 30px;
   font-size: 15px;
@@ -542,7 +542,7 @@
 .card h3 {
   margin-bottom: 12px;
   font-size: 15px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
   color: var(--c-ink);
 }
@@ -551,7 +551,7 @@
   color: var(--c-muted);
   line-height: 1.7;
   font-size: 13px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
 }
 
@@ -689,7 +689,7 @@
 .our-approach {
   max-width: 1180px;
   margin: 30px auto;
-  font-family: "Mulish", sans-serif;
+  font-family: "var(--font-sans)", sans-serif;
 }
 
 .our-approach h2 {
@@ -707,7 +707,7 @@
   font-size: 28px;
   color: var(--c-gold-ink);
   text-align: center;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
   font-weight: 600;
   margin-bottom: 45px;
@@ -717,14 +717,14 @@
   font-size: 15px;
   line-height: 1.5;
   color: var(--c-ink);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   margin-bottom: 30px;
   text-align: justify;
 }
 
 .our-approach p strong {
   display: block;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-size: 17px;
   color: var(--c-navy);
   margin-bottom: 12px;
@@ -747,7 +747,7 @@
 
   .our-approach {
     padding: 0px 23px;
-    font-family: "Mulish", sans-serif;
+    font-family: "var(--font-sans)", sans-serif;
   }
 
   .our-approach h2 {
@@ -800,7 +800,7 @@
   font-weight: 600;
   color: var(--c-ink);
   margin-bottom: 20px;
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display), serif;
 }
 
 .line {
@@ -821,7 +821,7 @@
   font-weight: 700;
   margin-top: -20%;
   color: var(--c-navy);
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display), serif;
 
   text-align: center;
   margin-bottom: 10px;
@@ -841,7 +841,7 @@
   font-size: 15px;
   line-height: 1.5;
   color: var(--c-ink);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   margin-bottom: 30px;
   text-align: justify;
 }
@@ -864,7 +864,7 @@
     line-height: 1.9;
     font-size: 14px;
     text-align: justify;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     margin-bottom: 15px;
 }
 
@@ -971,7 +971,7 @@
   font-weight: 600;
   color: var(--c-ink);
   margin-bottom: 20px;
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display), serif;
 }
 
 .certificate-description {
@@ -1176,7 +1176,7 @@
 
 .about-faq-question span {
   text-align: left;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-size: 15px;
 }
 
@@ -1208,7 +1208,7 @@
   color: var(--c-muted);
   line-height: 1.8;
   font-size: 14px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .about-consultation-card {
@@ -1275,13 +1275,13 @@
   line-height: 1.8;
   margin-bottom: 28px;
   font-size: 14px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
 }
 
 .about-consult-btn {
   border: none;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   padding: 12px 20px;
   border-radius: 50px;
   background: linear-gradient(90deg, var(--c-gold), var(--c-gold-dark));
@@ -1364,7 +1364,7 @@
   display: block;
   color: black;
      font-size: 14px;
-    font-family: 'Mulish';
+    font-family: var(--font-sans);
   margin-top: 2px;
 }
 
@@ -1504,7 +1504,7 @@
     line-height: 1.8;
     margin-bottom: 14px;
     font-size: 14px;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
   }
 
   .about-consultation-image {
@@ -1742,7 +1742,7 @@ width: 38px;
 }
 
 .about-contact-item span {
-    font-family: 'Mulish';
+    font-family: var(--font-sans);
     display: block;
     font-weight: 700;
     margin-bottom: 9px;
@@ -1803,7 +1803,7 @@ width: 38px;
   width: 100%;
   margin: 0 0 22px;
   color: var(--c-ink);
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display), serif;
     font-size: 28px;
   font-weight: 500;
   line-height: 1.25;
@@ -1813,7 +1813,7 @@ width: 38px;
 .pwStoryLeft p {
   margin: 0 0 22px;
   color: var(--c-ink-soft);
-  font-family: "Mulish", sans-serif;
+  font-family: "var(--font-sans)", sans-serif;
   font-size: 15px;
   font-weight: 400;
   line-height: 1.9;
@@ -1887,7 +1887,7 @@ width: 38px;
 .pwStoryCard h4 {
   margin: 12px 0 0;
   padding: 0 4px;
-  font-family: "Mulish", sans-serif;
+  font-family: "var(--font-sans)", sans-serif;
   font-size: 15px;
   font-weight: 600;
   line-height: 1.5;
@@ -1995,7 +1995,7 @@ width: 38px;
   margin: 15px 0 0;
   padding: 0 4px;
   color: var(--c-ink);
-  font-family: "Mulish", sans-serif;
+  font-family: "var(--font-sans)", sans-serif;
   font-size: 15px;
   font-weight: 600;
   line-height: 1.5;
@@ -2688,7 +2688,7 @@ width: 38px;
 .whyList li {
   margin-bottom: 18px;
   font-size: 14px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.7;
 }
 
@@ -2712,7 +2712,7 @@ width: 38px;
   color: var(--c-ink-soft);
   line-height: 1.9;
   font-size: 14px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
   margin-bottom: 15px;
 }
@@ -2720,7 +2720,7 @@ width: 38px;
 .founderText h4 {
   margin-top: 20px;
   font-size: 15px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
   color: var(--c-ink);
 }
@@ -2789,7 +2789,7 @@ width: 38px;
     text-align: left;
     line-height: 1.9;
     font-size: 15px;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     margin-bottom: 15px;
   }
 
@@ -2797,7 +2797,7 @@ width: 38px;
     margin-top: 20px;
     font-size: 15px;
     text-align: left;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     color: var(--c-ink);
   }
 
@@ -2878,7 +2878,7 @@ width: 38px;
   font-size: 15px;
   line-height: 1.5;
   color: var(--c-ink);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   margin-bottom: 30px;
   text-align: justify;
 }
@@ -2916,7 +2916,7 @@ width: 38px;
   position: relative;
 
   margin: 0 0 14px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
   padding-left: 18px;
 
@@ -2944,7 +2944,7 @@ width: 38px;
 
 .difference-content-block p {
   margin: 0;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.8;
 
@@ -3189,7 +3189,7 @@ width: 38px;
   display: block;
   margin-bottom: 18px;
   color: var(--sc-gold);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 2.5px;
@@ -3232,7 +3232,7 @@ width: 38px;
   max-width: 570px;
   margin: 0 auto;
   color: var(--sc-muted);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.9;
 }
@@ -3355,7 +3355,7 @@ width: 38px;
 .spiritual-calculator-card__tag {
   margin-bottom: 11px;
   color: var(--sc-gold);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.8px;
@@ -3375,7 +3375,7 @@ width: 38px;
   max-width: 410px;
   margin: 0 0 26px;
   color: var(--sc-muted);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
   line-height: 1.9;
 }
@@ -3398,7 +3398,7 @@ width: 38px;
   border-radius: 8px;
   background: var(--sc-gold);
   color: #172237;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 800;
   line-height: 1.5;
@@ -3475,7 +3475,7 @@ width: 38px;
 .spiritual-calculators__footer {
   margin-top: 31px;
   color: var(--sc-gold);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;

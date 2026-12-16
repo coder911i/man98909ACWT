@@ -43,7 +43,7 @@ body {
   text-align: center;
   color: #fff;
     font-size: 14px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-weight: 500;
 }
 
@@ -54,7 +54,7 @@ body {
 }
 .offerbar-text strong {
   font-weight: 700;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 }
 /*
 .offerbar-btn button {
@@ -63,7 +63,7 @@ body {
   gap: 8px;
   border: none;
   outline: none;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   cursor: pointer;
   background: #fff;
   color: ink;
@@ -118,20 +118,20 @@ body {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     padding-right: 10px;
   }
 
   .offerbar-btn button {
     padding: 7px 12px;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     font-size: 12px;
     gap: 5px;
   }
 
   .offerbar-btn button svg {
     font-size: 12px;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
   }
 
 } */
@@ -178,7 +178,7 @@ body {
   background: #fff;
   color: var(--c-ink);
   border-radius: 30px;    margin-left: 8px;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
   padding: 5px 20px;
   cursor: pointer;
   font-size: 13px;
@@ -328,7 +328,7 @@ body {
 
   background: transparent;
 
-  font-family: "Mulish", sans-serif;
+  font-family: "var(--font-sans)", sans-serif;
 
   font-size: 13px;
   font-weight: 500;
@@ -437,10 +437,14 @@ body {
 
   height: 52px;
 
-    background: linear-gradient(90deg, var(--c-ivory), var(--c-ivory-2));
-  border-top: 1px solid var(--c-gold);
-
-  border-bottom: 1px solid var(--c-gold);
+  /* Light glass bar on a white site: the nav carries dark aqua text, not white.
+     White here was invisible against this background. */
+  background: rgba(255, 255, 255, 0.78);
+  border-top: 1px solid rgba(8, 145, 178, 0.14);
+  border-bottom: 1px solid rgba(8, 145, 178, 0.14);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 22px rgba(7, 72, 92, 0.07);
 
   /* PRD: "All pages — sticky header". relative left it scrolling away. */
   position: sticky;
@@ -468,7 +472,7 @@ body {
     align-items: center;
     gap: 5px;
     padding: 0 32px;
-        font-family: Mulish, sans-serif;
+        font-family: var(--font-sans);
     cursor: pointer;
     font-size: 16px;
     color: ink;
@@ -486,7 +490,7 @@ body {
 
 .navLink {
   display: flex;
-  align-items: center;    font-family: Mulish, sans-serif;
+  align-items: center;    font-family: var(--font-sans);
   justify-content: center;
   width: 100%;
   height: 100%;
@@ -1433,7 +1437,7 @@ color:#fff;
     font-size: 20px;
     font-weight: 700;
     color: var(--c-gold);
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display), serif;
     line-height: 1.3;
 }
 
@@ -1510,7 +1514,7 @@ color:#fff;
 }
 
 .offerbar-text {
-  font-size: 14px;    font-family: Mulish, sans-serif;
+  font-size: 14px;    font-family: var(--font-sans);
   font-weight: 500;
   letter-spacing: .5px;
 }
@@ -1606,7 +1610,7 @@ color:#fff;
   padding: 5px 12px;
   cursor: pointer;
   outline: none;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
 }
 

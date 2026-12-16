@@ -33,7 +33,7 @@
 
 .reviews-heading p {
     margin: 7px 0 0;
-    color: var(--c-muted);  font-family: Mulish, sans-serif;
+    color: var(--c-muted);  font-family: var(--font-sans);
     font-size: 14px;
     line-height: 1.5;
 }
@@ -75,7 +75,7 @@
 
 .google-review-content h3 {
     margin: 0 0 5px;
-    font-family: Arial, sans-serif;
+    font-family: var(--font-sans);
     font-size: 19px;
     font-weight: 500;
     color: var(--c-ink);
@@ -100,7 +100,7 @@
 
 .rating-row span {
     color: var(--c-ink-soft);
-    font-family: Arial, sans-serif;
+    font-family: var(--font-sans);
     font-size: 12px;
 }
 
@@ -172,7 +172,7 @@
 .review-text {
     margin: 0;
     color: var(--c-ink-soft);
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     font-size: 14px;
     line-height: 1.55;
     flex: 1;
@@ -204,23 +204,24 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--c-line);
-    color: #fff;
-    font-family: Arial, sans-serif;
+    /* Light chip, so the letter is deep aqua. White on this tint was invisible. */
+    background: var(--c-blue-200);
+    color: var(--c-blue-900);
+    font-family: var(--font-sans);
     font-size: 19px;
 }
 
 .review-user-info h4 {
     margin: 0 0 4px;
     color: var(--c-gold);
-    font-family: Arial, sans-serif;
+    font-family: var(--font-sans);
     font-size: 12px;
     font-weight: 500;
 }
 
 .review-user-info span {
     color: var(--c-ink-soft);
-    font-family: Arial, sans-serif;
+    font-family: var(--font-sans);
     font-size: 10px;
 }
 

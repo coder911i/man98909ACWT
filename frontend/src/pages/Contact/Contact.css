@@ -48,7 +48,7 @@
 .banner-content h1 {
     font-size: 50px;
     text-align: center;
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-display), serif;
     font-weight: 600;
     margin-bottom: 20px
 }
@@ -131,7 +131,7 @@
     margin-top: -2px;
     font-size: 15px;
     color: var(--c-ink);
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     line-height: 1.8;
     margin-bottom: 32px
 }
@@ -139,7 +139,7 @@
 .info-item h3,
 .info-item span {
     color: #fff;
-    font-family: Mulish, sans-serif
+    font-family: var(--font-sans)
 }
 
 .contact-info-box {
@@ -260,7 +260,7 @@
     border: none;
     padding: 13px 20px;
     font-size: 15px;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     border-radius: 24px;
     cursor: pointer;
     transition: .3s
@@ -483,14 +483,14 @@
 .offer-cardg h2 {
     color: var(--c-navy-2);
     font-size: 18px;
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-display), serif;
     margin-bottom: 19px;
     font-weight: 800
 }
 
 .offer-cardg p,
 .viewAll {
-    font-family: Mulish, sans-serif
+    font-family: var(--font-sans)
 }
 
 .offer-cardg p {
@@ -555,7 +555,7 @@
     }
 
     .contact-left p {
-        font-family: Mulish;
+        font-family: var(--font-sans);
         font-size: 14px
     }
 
@@ -685,7 +685,7 @@
     .offer-cardg h2 {
         color: var(--c-navy-2);
         font-size: 19px;
-        font-family: "Cormorant Garamond", serif;
+        font-family: var(--font-display), serif;
         margin-bottom: 19px;
         font-weight: 800
     }
@@ -695,7 +695,7 @@
         width: 220px;
         color: var(--c-ink-soft);
         line-height: 1.8;
-        font-family: Mulish;
+        font-family: var(--font-sans);
         font-size: 15px;
         margin-bottom: 24px
     }
@@ -1931,7 +1931,7 @@
 .sr-only {
     margin-bottom: 7px;
     font-size: 15px;
-    font-family: Mulish;
+    font-family: var(--font-sans);
     position: relative;
     overflow: hidden;
     clip: rect(0, 0, 0, 0);

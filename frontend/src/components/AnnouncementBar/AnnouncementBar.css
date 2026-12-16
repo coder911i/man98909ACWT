@@ -47,7 +47,7 @@
 .ab-item {
   display: inline-block;
 
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
   padding: 7px 0;
   font-size: 14px;

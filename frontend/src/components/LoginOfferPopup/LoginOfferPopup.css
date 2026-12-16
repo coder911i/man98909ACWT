@@ -63,7 +63,7 @@
 
 .lo-modal h2 {
   margin: 0;
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display), serif;
   font-size: 28px;
   line-height: 1.2;
   color: var(--c-ink);

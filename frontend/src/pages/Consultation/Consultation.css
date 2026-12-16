@@ -28,11 +28,11 @@
 
 /* ----- hero ----- */
 .cn-hero { background: linear-gradient(135deg, var(--c-navy), var(--c-navy-2) 60%, var(--c-aqua)); color: #fff; padding: 44px 0; text-align: center; }
-.cn-hero-inner { max-width: 1120px; margin: 0 auto; font-family: Mulish, sans-serif;  padding: 0 16px; }
-.cn-hero h1 { font-family: "Cormorant Garamond", serif;    font-size: 45px;
+.cn-hero-inner { max-width: 1120px; margin: 0 auto; font-family: var(--font-sans);  padding: 0 16px; }
+.cn-hero h1 { font-family: var(--font-display), serif;    font-size: 45px;
  line-height: 1.15; margin: 8px 0 12px; color: #fff; }
 .cn-hero p { max-width: 640px; margin: 0 auto 18px;     color: white;
-    font-family: Mulish, sans-serif; font-size: 16px; line-height: 1.7; }
+    font-family: var(--font-sans); font-size: 16px; line-height: 1.7; }
 .cn-hero-left { text-align: left; }
 .cn-hero-split { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
 .cn-hero-img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; border: 2px solid var(--c-gold); display: block; }
@@ -48,28 +48,28 @@
 /* ----- tabs ----- */
 .cn-tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 .cn-tab { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; border: 2px solid var(--c-line); background: #fff; color: var(--c-navy); font-family: inherit; font-weight: 700; font-size: 15px; line-height: 1; cursor: pointer; }
-.cn-tab.is-active {  font-family: Mulish, sans-serif;  background: var(--c-navy); border-color: var(--c-navy); color: var(--c-gold-light); }
+.cn-tab.is-active {  font-family: var(--font-sans);  background: var(--c-navy); border-color: var(--c-navy); color: var(--c-gold-light); }
 .cn-tab-symbol { color: var(--c-gold); font-size: 18px; }
-.cn-tab-blurb { font-family: Mulish, sans-serif;  text-align: center; color: var(--c-ink-soft); margin: 14px 0 22px; }
+.cn-tab-blurb { font-family: var(--font-sans);  text-align: center; color: var(--c-ink-soft); margin: 14px 0 22px; }
 
 /* ----- service cards ----- */
 .cn-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
 .cn-card { background: #fff; border: 1px solid var(--c-line-soft); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 6px 18px rgba(6, 48, 61, .06); }
 .cn-card-img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; display: block; }
-.cn-card h3 { font-family: Mulish, sans-serif;  margin: 0; font-size: 17px; color: var(--c-ink); }
-.cn-card p { font-family: Mulish, sans-serif; margin: 0; color: var(--c-ink-soft); font-size: 14px; line-height: 1.6; flex: 1; }
+.cn-card h3 { font-family: var(--font-sans);  margin: 0; font-size: 17px; color: var(--c-ink); }
+.cn-card p { font-family: var(--font-sans); margin: 0; color: var(--c-ink-soft); font-size: 14px; line-height: 1.6; flex: 1; }
 .cn-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
 .cn-price { color: var(--c-gold-ink); font-weight: 800; font-size: 18px; }
-.cn-price small { font-family: Mulish, sans-serif;  font-weight: 600; font-size: 12px; color: var(--c-muted); }
-.cn-link { font-family: Mulish, sans-serif; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--c-aqua-ink); font-weight: 700; text-decoration: none; }
+.cn-price small { font-family: var(--font-sans);  font-weight: 600; font-size: 12px; color: var(--c-muted); }
+.cn-link { font-family: var(--font-sans); display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--c-aqua-ink); font-weight: 700; text-decoration: none; }
 
 /* ----- numbered funnel / steps ----- */
 .cn-funnel, .cn-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 14px; }
 .cn-funnel li, .cn-steps li { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid var(--c-line-soft); border-radius: 12px; padding: 14px; }
-.cn-funnel h4, .cn-steps h4 {font-family: Mulish, sans-serif;  margin: 0 0 4px; font-size: 16px; color: var(--c-ink); }
-.cn-funnel p, .cn-steps p { font-family: Mulish, sans-serif; margin: 0; font-size: 14px; line-height: 1.6; color: var(--c-ink-soft); }
+.cn-funnel h4, .cn-steps h4 {font-family: var(--font-sans);  margin: 0 0 4px; font-size: 16px; color: var(--c-ink); }
+.cn-funnel p, .cn-steps p { font-family: var(--font-sans); margin: 0; font-size: 14px; line-height: 1.6; color: var(--c-ink-soft); }
 .cn-funnel-num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--c-gold); color: var(--c-navy); display: grid; place-items: center; font-weight: 800; }
-.cn-assure {     font-family: Mulish, sans-serif;
+.cn-assure {     font-family: var(--font-sans);
 display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; text-align: center; margin: 20px 0 0; color: var(--c-aqua-ink); font-weight: 600; font-size: 14px; }
 
 /* ----- service detail ----- */
@@ -77,7 +77,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 .cn-prose p { font-size: 16px; line-height: 1.8; color: var(--c-ink-soft); margin: 0 0 12px; }
 .cn-provide { display: grid; grid-template-columns: 1fr; gap: 14px; }
 .cn-provide-card { position: relative; background: #fff; border: 1px solid var(--c-line-soft); border-left: 4px solid var(--c-gold); border-radius: 12px; padding: 18px 16px 16px; }
-.cn-provide-num { position: absolute; top: 12px; right: 14px; color: var(--c-line); font-family: "Cormorant Garamond", serif; font-weight: 800; font-size: 28px; line-height: 1; }
+.cn-provide-num { position: absolute; top: 12px; right: 14px; color: var(--c-line); font-family: var(--font-display), serif; font-weight: 800; font-size: 28px; line-height: 1; }
 .cn-provide-card h3 { margin: 0 40px 8px 0; font-size: 18px; color: var(--c-ink); }
 .cn-provide-card p { margin: 0 0 8px; font-size: 14px; line-height: 1.6; color: var(--c-ink-soft); }
 .cn-provide-card ul { margin: 0; padding-left: 18px; color: var(--c-ink-soft); font-size: 14px; line-height: 1.7; }
@@ -87,7 +87,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 .cn-receive li { display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 1px solid var(--c-line-soft); border-radius: 10px; padding: 12px 14px; color: var(--c-ink); font-size: 15px; }
 .cn-receive svg { flex: none; margin-top: 3px; color: var(--c-aqua-ink); }
 .cn-closing { background: var(--c-navy); color: #fff; text-align: center; padding: 44px 0; }
-.cn-closing h2 { font-family: "Cormorant Garamond", serif; font-size: 28px; color: var(--c-gold-light); margin: 0 0 10px; }
+.cn-closing h2 { font-family: var(--font-display), serif; font-size: 28px; color: var(--c-gold-light); margin: 0 0 10px; }
 .cn-closing p { max-width: 620px; margin: 0 auto 20px; color: var(--c-line); line-height: 1.7; }
 
 /* ----- chips ----- */
@@ -133,10 +133,10 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 .cn-stepper .is-done span { background: var(--c-navy); border-color: var(--c-navy); color: var(--c-gold-light); }
 .cn-book-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
 .cn-panel { background: #fff; border: 1px solid var(--c-line-soft); border-radius: 14px; padding: 18px 16px; min-width: 0; }
-.cn-panel h2 { margin: 0 0 10px; font-family: "Cormorant Garamond", serif; font-size: 26px; color: var(--c-ink); }
+.cn-panel h2 { margin: 0 0 10px; font-family: var(--font-display), serif; font-size: 26px; color: var(--c-ink); }
 .cn-consultants-1 { margin-top: 10px; }
 .cn-summary { background: var(--c-navy); color: #fff; border-radius: 14px; padding: 18px 16px; display: flex; flex-direction: column; gap: 10px; align-self: start; }
-.cn-summary h3 { margin: 0; color: var(--c-gold-light); font-family: "Cormorant Garamond", serif; font-size: 22px; }
+.cn-summary h3 { margin: 0; color: var(--c-gold-light); font-family: var(--font-display), serif; font-size: 22px; }
 .cn-summary-service { margin: 0; font-weight: 700; }
 .cn-summary-consultant { display: flex; gap: 10px; align-items: center; }
 .cn-summary-consultant small { display: block; color: var(--c-line); }
@@ -176,7 +176,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 .cn-hold { background: var(--c-ivory-2); border-radius: 10px; padding: 10px 12px; font-size: 14px; color: var(--c-ink-soft); }
 
 .cn-result { max-width: 640px; text-align: center; }
-.cn-result h1 { font-family: "Cormorant Garamond", serif; font-size: 32px; margin: 8px 0; color: var(--c-ink); }
+.cn-result h1 { font-family: var(--font-display), serif; font-size: 32px; margin: 8px 0; color: var(--c-ink); }
 .cn-result p { color: var(--c-ink-soft); line-height: 1.7; }
 .cn-result-icon { font-size: 64px; }
 .cn-result-icon.is-ok { color: #2e7d32; }
@@ -205,7 +205,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
   .cn-hero-compact { padding: 30px 0; }
   .cn-hero-compact h1 { font-size: 30px; }
   .cn-section { padding: 56px 0; }
-  .cn-h2 { font-size: 34px;font-family: "Cormorant Garamond", serif;
+  .cn-h2 { font-size: 34px;font-family: var(--font-display), serif;
  }
   .cn-grid { grid-template-columns: repeat(3, 1fr); }
   .cn-consultants { grid-template-columns: repeat(3, 1fr); }
@@ -240,11 +240,11 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 .cn-cta-section { background: var(--c-navy); }
 .cn-cta { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: start; }
 .cn-cta-copy { color: #fff; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.cn-cta-copy h2 { margin: 0; font-family: "Cormorant Garamond", serif; font-size: 30px; line-height: 1.2; color: var(--c-gold-light); }
+.cn-cta-copy h2 { margin: 0; font-family: var(--font-display), serif; font-size: 30px; line-height: 1.2; color: var(--c-gold-light); }
 .cn-cta-copy p { margin: 0; color: var(--c-line); line-height: 1.7; }
 .cn-cta-copy small { color: var(--c-line); }
 .cn-cta-form { background: var(--c-ivory); border-radius: 14px; padding: 20px 16px; display: flex; flex-direction: column; gap: 12px; }
-.cn-cta-form h3 { margin: 0; font-family: "Cormorant Garamond", serif; font-size: 24px; color: var(--c-ink); }
+.cn-cta-form h3 { margin: 0; font-family: var(--font-display), serif; font-size: 24px; color: var(--c-ink); }
 .cn-cta-done { margin: 0; padding: 14px; border-radius: 10px; background: #e8f5e9; color: #1b5e20; font-weight: 600; }
 
 /* testimonials */
@@ -277,7 +277,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
   align-items: center;
   justify-content: space-between;
   gap: 32px;
-  font-family: "Mulish", sans-serif;
+  font-family: "var(--font-sans)", sans-serif;
 }
 
 .cn-promo-content {
@@ -293,7 +293,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 }
 
 .cn-promo h2 {
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display), serif;
   font-size: 32px;
   line-height: 1.2;
   color: var(--c-navy);
@@ -437,28 +437,28 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 @media(max-width: 480px) {
 
 .cn-card h3 {
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     margin: 0;
     font-size: 14px;
     color: var(--c-ink);
 }
 
 .cn-hero h1 {
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-display), serif;
     font-size: 32px;
     line-height: 1.15;
     margin: 8px 0 12px;
     color: #fff;
 }
 .cn-promo h2 {
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-display), serif;
         font-size: 20px;
     color: var(--c-navy);
     margin: 13px 0;
 }
 .cn-h2 {
     font-weight: 600;
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-display), serif;
         font-size: 22px;
     /* font-family: Georgia, "Times New Roman", serif; */
     line-height: 1.2;
@@ -529,7 +529,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 }
 .cn-tab-blurb
  {
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     text-align: left;
     font-size: 14px;
     color: var(--c-ink-soft);

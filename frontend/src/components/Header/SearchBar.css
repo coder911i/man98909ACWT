@@ -57,7 +57,7 @@
   z-index: 1000;
   overflow: hidden;
   box-sizing: border-box;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 }
 
 /* Header search sits on the right — open the dropdown leftwards */

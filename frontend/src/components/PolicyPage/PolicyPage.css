@@ -6,7 +6,7 @@
 .policy-page .content-section > p {
   font-size: 15px;
   line-height: 1.85;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   color: var(--c-ink-soft);
   margin: 0 0 14px;
 }
@@ -14,7 +14,7 @@
 .policy-list {
   margin: 4px 0 14px;
   padding-left: 22px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.85;
   color: var(--c-ink-soft);
@@ -23,7 +23,7 @@
 .policy-signoff {
   margin: 40px 0 10px;
   text-align: center;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   color: var(--c-ink-soft);
   line-height: 1.7;
 }

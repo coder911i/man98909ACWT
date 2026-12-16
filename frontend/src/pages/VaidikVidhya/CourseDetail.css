@@ -1295,7 +1295,7 @@ font-size:28px;
 }
 
 .section-title span{
-    color: var(--c-gold-ink);  font-family: Mulish, sans-serif;
+    color: var(--c-gold-ink);  font-family: var(--font-sans);
     font-size: 13px;
     font-weight:800;
     letter-spacing:1px;

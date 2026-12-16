@@ -19,7 +19,7 @@
 
 .oa-overlay { position: fixed; inset: 0; z-index: 3000; background: rgba(6, 48, 61, 0.6); display: flex; align-items: flex-end; justify-content: center; }
 .oa-modal { position: relative; width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; box-sizing: border-box; background: var(--c-ivory); border-radius: 18px 18px 0 0; padding: 22px 18px calc(20px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 12px; }
-.oa-modal h3 { margin: 0 36px 0 0; font-family: "Cormorant Garamond", serif; font-size: 24px; color: var(--c-ink); }
+.oa-modal h3 { margin: 0 36px 0 0; font-family: var(--font-display), serif; font-size: 24px; color: var(--c-ink); }
 .oa-close { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; background: transparent; font-size: 26px; color: var(--c-ink); cursor: pointer; }
 .oa-text { margin: 0; font-size: 14px; line-height: 1.6; color: var(--c-ink-soft); }
 .oa-small { font-size: 13px; color: var(--c-muted); }

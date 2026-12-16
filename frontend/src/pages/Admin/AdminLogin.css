@@ -141,7 +141,7 @@
 
 .login-logo p {
   margin: 0 auto;
-  font-family: 'Mulish';
+  font-family: var(--font-sans);
   max-width: 330px;
   text-align: center;
   color: #cbd5df;

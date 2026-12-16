@@ -44,7 +44,7 @@
 }
 
 .cart-header span {
-  color: var(--c-muted);  font-family: Mulish, sans-serif;
+  color: var(--c-muted);  font-family: var(--font-sans);
 
   font-size: 13px;
 }
@@ -55,7 +55,7 @@
   background: transparent;
   font-size: 21px;
   cursor: pointer;
-  color: var(--c-ink);  font-family: Mulish, sans-serif;
+  color: var(--c-ink);  font-family: var(--font-sans);
 
 }
 
@@ -88,19 +88,19 @@
 .cart-item-info h3 {
   font-size: 15px;
   margin: 0 0 6px;
-  color: var(--c-ink);  font-family: Mulish, sans-serif;
+  color: var(--c-ink);  font-family: var(--font-sans);
 
 }
 
 .cart-item-info p {
-  font-size: 12px;  font-family: Mulish, sans-serif;
+  font-size: 12px;  font-family: var(--font-sans);
 
   color: var(--c-muted);
   margin: 0 0 8px;
 }
 
 .cart-item-info strong {
-  color: var(--c-aqua);  font-family: Mulish, sans-serif;
+  color: var(--c-aqua);  font-family: var(--font-sans);
 
 }
 

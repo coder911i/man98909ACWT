@@ -1,6 +1,6 @@
 /* Astro Logical Solutions — themed loading indicator.
    Palette matches the site: deep teal (aqua) + gold (gold),
-   on the brand's cream background. Font matches headings (Cormorant Garamond). */
+   on the brand's cream background. Font matches headings (var(--font-display)). */
 
 .astro-loader {
   --gold: var(--c-gold);
@@ -50,7 +50,7 @@
   min-height: 6px;
   margin: -4.5% 0 0 -1.5px;
   border-radius: 2px;
-  background: var(--gold);
+  background: var(--c-gold);
   transform-origin: 50% 50%;
   transform: rotate(calc(var(--i) * 30deg))
     translateY(calc(var(--astro-loader-size, 84px) / -2 + 3px));
@@ -64,7 +64,7 @@
   inset: 14%;
   border-radius: 50%;
   border: 3px solid transparent;
-  border-top-color: var(--gold);
+  border-top-color: var(--c-gold);
   border-right-color: var(--gold-soft);
   border-bottom-color: var(--teal-soft);
   animation: astroSpin 1.1s cubic-bezier(0.55, 0.1, 0.45, 0.9) infinite;
@@ -74,7 +74,7 @@
   position: absolute;
   inset: 40%;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, var(--c-gold-light), var(--gold) 70%);
+  background: radial-gradient(circle at 35% 30%, var(--c-gold-light), var(--c-gold) 70%);
   box-shadow: 0 0 12px 2px rgba(232, 185, 58, 0.55);
   animation: astroCorePulse 1.6s ease-in-out infinite alternate;
 }
@@ -86,7 +86,7 @@
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display), serif;
   font-style: italic;
   font-size: 16px;
   letter-spacing: 0.5px;
@@ -100,8 +100,8 @@
   background: linear-gradient(
     90deg,
     transparent,
-    var(--gold) 45%,
-    var(--gold) 55%,
+    var(--c-gold) 45%,
+    var(--c-gold) 55%,
     transparent
   );
   background-size: 220% 100%;

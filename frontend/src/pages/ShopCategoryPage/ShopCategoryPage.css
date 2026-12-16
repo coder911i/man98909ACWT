@@ -157,7 +157,7 @@
 
 .items-per-page label,
 .sort-by label {
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     font-size: 13px;
 
     font-weight: 600;
@@ -166,7 +166,7 @@
 .items-per-page select,
 .sort-by select {
     width: 176px;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     height: 36px;
     border: 1px solid var(--c-line);
     background: var(--surface-raised);
@@ -297,7 +297,7 @@
     align-items: center;
     cursor: pointer;
     color: var(--c-ink-soft);
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     font-weight: 700;
     font-size: 15px;
     margin: 0;
@@ -434,7 +434,7 @@
 
 .subcategory-placeholder {
   color: var(--c-aqua-ink);
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display), serif;
   font-size: 34px;
   font-weight: 600;
 }
@@ -513,7 +513,7 @@
     font-weight: 700;
     text-align: left;
     color: var(--c-ink);
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-display), serif;
     margin-bottom: 30px;
 }
 
@@ -547,7 +547,7 @@
     font-size: 16px;
   font-weight: 600;
   color: var(--c-ink);
-  line-height: 1.5;  font-family: Mulish, sans-serif;
+  line-height: 1.5;  font-family: var(--font-sans);
 
 }
 
@@ -569,7 +569,7 @@
 }
 
 .faq-content p {
-  margin-top: 18px;  font-family: Mulish, sans-serif;
+  margin-top: 18px;  font-family: var(--font-sans);
 
   color: var(--c-muted);
   font-size: 16px;
@@ -648,7 +648,7 @@ font-size:14px;
   display: flex;
   align-items: center;
     justify-content: flex-start;
-  gap: 28px;  font-family: Mulish, sans-serif;
+  gap: 28px;  font-family: var(--font-sans);
   padding: 14px 0;
 }
 
@@ -1766,7 +1766,7 @@ font-size:14px;
     font-size: 15px;
     color: var(--c-ink);
     margin-bottom: 35px;
-    font-family: 'Mulish';
+    font-family: var(--font-sans);
 }
 
 .support-btn {

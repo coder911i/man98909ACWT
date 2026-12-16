@@ -21,7 +21,7 @@ padding:40px 20px;
     font-size: 28px;
     font-family: Georgia, "Times New Roman", serif;
     font-weight: 400;
-    /* font-family: "Cormorant Garamond", serif; */
+    /* font-family: var(--font-display), serif; */
     text-align: center;
     margin-bottom: 20px;
 }
@@ -43,7 +43,7 @@ padding: 5px 10px;
     font-size: 12px;
     font-weight: 700;
     transition: .35s;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
 }
 
 .crystals-section .tabs button:hover,

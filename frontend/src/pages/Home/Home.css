@@ -42,7 +42,7 @@
   margin: 0;
   font-size: 12px;
   font-weight: 800;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
   color: var(--c-ink);
 }
@@ -51,7 +51,7 @@
   margin-top: 4px;
   font-size: 11px;
   color: var(--c-muted);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.5;
 }
 
@@ -123,7 +123,7 @@
   align-items: center;
   justify-content: center;
   color: #b84b4b;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-size: 18px;
 }
 
@@ -141,7 +141,7 @@
   line-height: 1.1;
   color: var(--c-ink);
   text-align: center;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   margin-bottom: 40px;
 
 }
@@ -522,12 +522,12 @@
   margin: 0;
   color: var(--c-ink);
   font-weight: 700;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .vvFeature-content p {
   margin-top: 5px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-size: 12px;
   color: var(--c-muted);
   line-height: 1.4;
@@ -613,7 +613,7 @@
   background-size: cover;
   /* background-position: center; */
   background-repeat: no-repeat;
-  /* background: linear-gradient(90deg, ivory, ivory-2); */
+  /* background: linear-gradient(90deg, var(--c-ivory), var(--c-ivory-2)); */
   overflow: hidden;
 }
 
@@ -699,7 +699,7 @@
 .rashi-card h4 {
   margin-top: 21px;
   font-size: 16px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-weight: 500;
   color: var(--c-ink);
 }
@@ -1239,7 +1239,7 @@
 .journal-intro {
   max-width: 600px;
   color: var(--c-ink-soft);
-  font-family: "Mulish", sans-serif;
+  font-family: "var(--font-sans)", sans-serif;
   font-size: 15px;
   line-height: 1.75;
 }
@@ -1297,7 +1297,7 @@
 
   color: var(--c-aqua-ink);
 
-  font-family: "Mulish", sans-serif;
+  font-family: "var(--font-sans)", sans-serif;
 
   font-size: 15px;
 
@@ -1326,7 +1326,7 @@
 
   color: var(--c-gold-ink);
 
-  font-family: "Mulish", sans-serif;
+  font-family: "var(--font-sans)", sans-serif;
 
   font-size: 12px;
 }
@@ -1391,7 +1391,7 @@
   color: var(--c-navy);
   border-radius: 10px;
   text-decoration: none;
-  font-family: "Mulish", sans-serif;
+  font-family: "var(--font-sans)", sans-serif;
   font-size: 14px;
   font-weight: 600;
   transition: 0.35s ease;
@@ -1481,7 +1481,7 @@
   border-radius: 11px;
   background: var(--c-gold);
   color: var(--c-navy);
-  font-family: "Mulish", sans-serif;
+  font-family: "var(--font-sans)", sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.2px;
@@ -1508,7 +1508,7 @@
 .journal-featured-content p {
   margin: 0 0 28px;
   color: rgba(255, 255, 255, 0.92);
-  font-family: "Mulish", sans-serif;
+  font-family: "var(--font-sans)", sans-serif;
   font-size: 15px;
   line-height: 1.8;
   max-width: 550px;
@@ -1531,7 +1531,7 @@
 
   border-radius: 30px;
 
-  font-family: "Mulish", sans-serif;
+  font-family: "var(--font-sans)", sans-serif;
 
   font-size: 14px;
 
@@ -2263,7 +2263,7 @@
 .rqf-section {
   width: 100%;
   background: linear-gradient(90deg, var(--c-ivory), var(--c-ivory-2));
-  /* background: linear-gradient(90deg, ivory, ivory-2); */
+  /* background: linear-gradient(90deg, var(--c-ivory), var(--c-ivory-2)); */
   padding: 50px 49px;
 }
 
@@ -2298,7 +2298,7 @@
 .rqf-title p {
   max-width: 740px;
   margin: auto;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   color: var(--c-ink-soft);
   margin-top: 16px;
 
@@ -2330,7 +2330,7 @@
   padding: 15px 0;
   font-size: 15px;
   color: var(--c-muted);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
   cursor: pointer;
   transition: .3s;
@@ -2340,14 +2340,14 @@
 
 .rqf-category-btn:hover {
   color: var(--c-gold);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
   padding-left: 10px;
 }
 
 .rqf-category-btn.rqf-active {
   color: var(--c-gold);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
   font-weight: 600;
 }
@@ -2357,7 +2357,7 @@
   position: absolute;
   left: 0;
   bottom: 8px;
-  width: 120px;  font-family: Mulish, sans-serif;
+  width: 120px;  font-family: var(--font-sans);
 
   height: 2px;
   background: gold;
@@ -2383,7 +2383,7 @@
   width: 100%;
   border: none;
   outline: none;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
   font-size: 15px;
   color: var(--c-ink-soft);
@@ -2392,7 +2392,7 @@
 
 .rqf-search svg {
   font-size: 20px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
   color: var(--c-muted-light);
 }
@@ -2419,7 +2419,7 @@
 .rqf-question span {
   font-size: 15px;
   color: var(--c-ink-soft);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-weight: 700;
 
   line-height: 28px;
@@ -2428,7 +2428,7 @@
 .rqf-question svg {
   font-size: 24px;
   color: var(--c-muted);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
   flex-shrink: 0;
 }
@@ -2437,7 +2437,7 @@
   padding: 0 25px 22px;
   line-height: 30px;
   color: var(--c-muted);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
   font-size: 15px;
   border-top: 1px solid var(--c-line-soft);
@@ -2781,7 +2781,7 @@
   background: var(--c-ivory);
   border: 1px solid var(--c-line-soft);
   text-align: center;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
   transition: .3s;
   cursor: pointer;
@@ -2812,7 +2812,7 @@
 .mukhi-card h4 {
   padding: 12px;
   font-size: 15px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   color: #000;
   font-weight: 500;
 }
@@ -2963,7 +2963,7 @@
   text-align: center;
   color: var(--c-muted);
   font-size: 15px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   max-width: 56%;
   margin-top: 13px;
   /* margin: auto; */
@@ -3048,7 +3048,7 @@
   margin-bottom: 12px;
   font-weight: 600;
   border: 1px solid var(--c-gold);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   background-color: white;
   color: black;
   padding: 10px;
@@ -3416,7 +3416,7 @@
 }
 
 .expert-feature span {
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 400;
   color: var(--c-ink);
@@ -3447,7 +3447,7 @@
   justify-content: center;
   gap: 12px;
   text-decoration: none;
-  font-family: Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 12px;
   letter-spacing: 0.3px;
   transition: all 0.3s ease;
@@ -3759,7 +3759,7 @@
 .feature-item p {
   margin: 0;
 
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 400;
 
@@ -3888,7 +3888,7 @@
 .headdd {
   font-size: 15px;
   margin-top: 20px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
 }
 
@@ -4033,7 +4033,7 @@
 }
 
 .premium-image-features p {
-  font-family: 'Mulish';
+  font-family: var(--font-sans);
   margin: 0;
   font-size: 13px;
   color: var(--c-ink-soft);
@@ -4064,7 +4064,7 @@
 .premium-rating {
   margin-top: 9px;
   display: flex;
-  font-family: 'Mulish';
+  font-family: var(--font-sans);
   align-items: center;
   flex-wrap: wrap;
   gap: 7px;
@@ -4083,7 +4083,7 @@
 }
 
 .premium-share-btn {
-  font-family: 'Mulish';
+  font-family: var(--font-sans);
   background: transparent;
   border: 0;
   color: var(--c-navy-2);
@@ -4171,7 +4171,7 @@
 }
 
 .premium-step h3 {
-  font-family: 'Mulish';
+  font-family: var(--font-sans);
   margin: 0 0 10px;
   display: flex;
   align-items: center;
@@ -4277,7 +4277,7 @@
   width: 100%;
   height: 38px;
   appearance: none;
-  font-family: 'Mulish';
+  font-family: var(--font-sans);
   border: 1px solid var(--c-line);
   border-radius: 8px;
   padding: 0 40px 0 12px;
@@ -4308,7 +4308,7 @@
 
 
 .design-help {
-  font-family: 'Mulish';
+  font-family: var(--font-sans);
   margin: -3px 0 10px;
   color: var(--c-muted);
   font-size: 13px;
@@ -4371,7 +4371,7 @@
 }
 
 .premium-price-summary>div {
-  font-family: 'Mulish';
+  font-family: var(--font-sans);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -4466,7 +4466,7 @@
 }
 
 .premium-secure-payment {
-  font-family: 'Mulish';
+  font-family: var(--font-sans);
   margin-top: 10px;
   text-align: center;
   border: 1px solid var(--c-gold-light);
@@ -4507,7 +4507,7 @@
 }
 
 .premium-offer-card p {
-  font-family: 'Mulish';
+  font-family: var(--font-sans);
   margin: 0 0 4px;
   font-size: 13px;
   color: var(--c-ink-soft);
@@ -4553,7 +4553,7 @@
 .premium-trust-item strong {
   display: block;
   font-size: 13px;
-  font-family: 'Mulish';
+  font-family: var(--font-sans);
   color: #fff;
 }
 
@@ -4739,7 +4739,7 @@
 .certificate-option-content strong {
   font-size: 14px;
   color: var(--c-ink);
-  font-family: 'Mulish';
+  font-family: var(--font-sans);
 }
 
 .certificate-option-content small {
@@ -4876,7 +4876,7 @@
   align-items: center;
   gap: 10px;
   margin-bottom: 20px;
-  font-family: 'Mulish';
+  font-family: var(--font-sans);
 }
 
 .reviews-summary-row .stars {
@@ -4927,7 +4927,7 @@
 }
 
 .review-card p {
-  font-family: 'Mulish';
+  font-family: var(--font-sans);
   font-size: 13px;
   color: var(--c-ink-soft);
   margin: 0;
@@ -4958,7 +4958,7 @@
   border: 1px solid var(--c-line);
   border-radius: 8px;
   padding: 10px 12px;
-  font-family: 'Mulish';
+  font-family: var(--font-sans);
   font-size: 13px;
   color: var(--c-ink);
   resize: vertical;
@@ -4975,7 +4975,7 @@
 
 .coupon-apply-box {
   margin: 10px 0;
-  font-family: 'Mulish';
+  font-family: var(--font-sans);
 }
 
 .coupon-input-row {
@@ -5098,7 +5098,7 @@
 }
 
 .coupon-card-body {
-  font-family: 'Mulish';
+  font-family: var(--font-sans);
 }
 
 .coupon-card-body strong {
@@ -5278,7 +5278,7 @@
   width: 100%;
   padding: 12px 20px;
   margin-top: 12px;
-  font-family: 'Mulish';
+  font-family: var(--font-sans);
 
 
   background: linear-gradient(135deg, #b8862d, #e4c477);
@@ -6821,7 +6821,7 @@ section {
     font-size: 15px;
     color: var(--c-ink);
     margin-bottom: 35px;
-    font-family: 'Mulish';
+    font-family: var(--font-sans);
 }
 
 .support-btn {

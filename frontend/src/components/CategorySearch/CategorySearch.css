@@ -9,7 +9,7 @@
   background: #fff;
   border: 1px solid var(--c-line);
   border-radius: 8px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .category-search:focus-within {

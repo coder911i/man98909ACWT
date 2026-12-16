@@ -661,7 +661,7 @@
 
 .account-intro p {
   margin: 6px 0 0;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
   color: #fff;
 
@@ -842,7 +842,7 @@
 .section-heading p{
     /* margin: 0; */
     color: var(--c-navy-2);
-font-family: Mulish, sans-serif;    font-size: 14px;
+font-family: var(--font-sans);    font-size: 14px;
 
     font-weight: 400;
     text-align: left;
@@ -923,7 +923,7 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   color: var(--c-navy-2);
 
-  font-family: Arial, sans-serif;
+  font-family: var(--font-sans);
 
   font-size: 13px;
 
@@ -1117,7 +1117,7 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   color: var(--c-navy-2);
 
-  font-family: Arial, sans-serif;
+  font-family: var(--font-sans);
 
   font-size: 13px;
 
@@ -1471,7 +1471,7 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   min-height: 85px;
 
-  font-family: Arial, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .address-field input:focus,
@@ -1917,7 +1917,7 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
 .edit-default-address{
   font-size: 14px;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     margin-top: 10px;
 margin-bottom: 10px;
 }
@@ -2038,7 +2038,7 @@ margin-bottom: 10px;
   gap: 6px;
 
   padding: 6px 10px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
   background: var(--c-ivory);
   color: var(--c-gold-ink);
@@ -2067,7 +2067,7 @@ margin-bottom: 10px;
 .saved-address-body p {
   margin: 0 0 9px;
 
-  font-size: 14px;  font-family: Mulish, sans-serif;
+  font-size: 14px;  font-family: var(--font-sans);
 
   line-height: 1.6;
 

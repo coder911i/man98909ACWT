@@ -49,7 +49,7 @@
     position: relative;
     display: inline-block;
     font-size: 18px;
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-display), serif;
     font-weight: 700;
     margin-bottom: 25px;
     color: var(--c-gold);
@@ -84,14 +84,14 @@
 .astroFooterCol p {
     font-size: 13px;
     line-height: 1.9;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     margin-bottom: 15px;
 }
 
 .astroFooterCol h4 {
     font-size: 13px;
     margin-top: 20px;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     font-weight: 500;
 }
 
@@ -104,7 +104,7 @@
 .astroFooterCol ul li {
     margin-bottom: 16px;
     cursor: pointer;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     font-size: 14px;
     transition: .3s;
 }
@@ -118,7 +118,7 @@
     margin: 18px 0 8px;
     font-size: 15px;
     font-weight: 600;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
 }
 
 .astroContactBox p {
@@ -164,7 +164,7 @@
 .astroNewsletterTitle {
     margin-bottom: 20px;
     font-size: 26px;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     font-weight: 500;
 }
 
@@ -179,7 +179,7 @@
     border: 1px solid var(--c-gold);
     padding: 0 15px;
     font-size: 14px;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
 }
 
 .astroNewsletter button {
@@ -190,7 +190,7 @@
     font-weight: 600;
     cursor: pointer;
     transition: .3s;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
 }
 
 .astroNewsletter button:hover {
@@ -202,7 +202,7 @@
     margin-top: 20px;
     font-weight: 400;
     font-size: 14px;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
 }
 
 .astroFooterCol:first-child {
@@ -280,7 +280,7 @@
     font-family: Georgia, "Times New Roman", serif;
     letter-spacing: .5px;
     font-weight: 400;
-    /* font-family: "Cormorant Garamond", serif; */
+    /* font-family: var(--font-display), serif; */
     text-transform: uppercase;
 }
 
@@ -289,7 +289,7 @@
     font-size: 13px;
     line-height: 1.7;
        color: #ffffff;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     font-weight: 400;
 }
 
@@ -311,7 +311,7 @@
     color: #ffffff;
     margin-left: 1px;
     font-size: 14px;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     font-weight: 400;
     line-height: 1;
     transition: .3s;
@@ -459,7 +459,7 @@
 .astroFooterCol p {
     font-size: 11px;
     line-height: 1.9;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     margin-bottom: 15px;
 }
     .astroFooterTopContainer{
@@ -557,7 +557,7 @@
   border-radius: 50px;
   text-decoration: none;
 
-  font-family: Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 600;
 

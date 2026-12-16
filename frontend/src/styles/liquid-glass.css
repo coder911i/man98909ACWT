@@ -221,14 +221,23 @@ header nav,
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
 }
 
+/* The nav bar is light glass, so its links are dark aqua. White here was the
+   white-on-white bug: invisible against the bar behind it. */
 .navbar a,
 header nav a {
-  color: var(--c-white);
+  color: var(--c-blue-800);
 }
 
 .navbar a:hover,
 header nav a:hover {
-  color: var(--c-yellow-400);
+  color: var(--c-blue-600);
+  text-decoration-color: var(--c-yellow-500);
+}
+
+/* The dark header band above the nav keeps white text — it is on deep aqua. */
+[class*="header-top"] a,
+[class*="header-top"] button {
+  color: var(--c-white);
 }
 
 footer {

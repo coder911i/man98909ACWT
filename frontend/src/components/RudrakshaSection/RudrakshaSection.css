@@ -32,7 +32,7 @@
     margin: 0;
     font-size: 36px;
     font-weight: 600;
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-display), serif;
     text-align: center;
     margin-bottom: 20px;
 }
@@ -54,7 +54,7 @@
     font-size: 12px;
     font-weight: 700;
     transition: .35s;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
 
 }
 
@@ -63,7 +63,7 @@
     background: var(--c-aqua);
     color: #fff;
     border-color: var(--c-aqua);
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
 
 }
 
@@ -533,7 +533,7 @@
     margin: 0;
     font-size: 36px;
     font-weight: 900;
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-display), serif;
     text-align: left;
     margin-bottom: 10px;
 }
@@ -567,20 +567,20 @@
     color: var(--c-aqua-ink);
     font-size: 21px;
     margin: 0;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
 
 }
 
 .price-box del {
     color: var(--c-muted-light);
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
 
 }
 
 .discount {
     background: var(--c-gold);
     color: var(--c-navy);
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     padding: 5px 30px;
     border-radius: 6px;
     font-size: 15px;
@@ -660,7 +660,7 @@
     background: linear-gradient(90deg, var(--c-ivory), var(--c-ivory-2));
     border: 1px solid var(--c-gold);
     padding: 15px;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     border-radius: 10px;
 
 }
@@ -673,7 +673,7 @@
     padding: 24px;
     width: 100%;
     margin-top: 7px;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     border-radius: 8px;
 }
 
@@ -867,7 +867,7 @@
     color: var(--c-ink);
     font-size: 15px;
     font-weight: 700;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     line-height: 1.5;
     margin-bottom: 12px;
     transition: .3s;
@@ -910,13 +910,13 @@
     color: var(--c-aqua-ink);
     font-size: 18px;
     font-weight: 700;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
 
 }
 
 .old-price {
     color: var(--c-muted-light);
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
 
     text-decoration: line-through;
     font-size: 14px;
@@ -1053,7 +1053,7 @@
     margin: 0;
     font-size: 32px;
     font-weight: 900;
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-display), serif;
     text-align: center;
     margin-bottom: 30px;
 }
@@ -1094,9 +1094,9 @@
     margin: 0;
     font-size: 17px;
     font-weight: 700;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     text-align: left;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
 
     margin-bottom: 10px;
 }
@@ -1110,7 +1110,7 @@
     color: var(--c-ink-soft);
     font-size: 14px;
     line-height: 1.6;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
 
 }
 
@@ -1120,7 +1120,7 @@
     height: 50px;
     border: 1px solid var(--c-gold);
     background: transparent;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     padding: 10px;
     color: var(--c-gold);
     cursor: pointer;
@@ -1355,13 +1355,13 @@
 .product-info-heading {
     /* font-size: 32px;
   font-weight: 700;
-  margin-bottom: 25px;font-family: Mulish, sans-serif;
+  margin-bottom: 25px;font-family: var(--font-sans);
 
   color: navy-2; */
     margin: 0;
     font-size: 36px;
     font-weight: 900;
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-display), serif;
     text-align: left;
     margin-bottom: 20px;
 }
@@ -1378,7 +1378,7 @@
     list-style: none;
     cursor: pointer;
     padding: 20px 25px;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
 
     font-size: 18px;
     font-weight: 600;

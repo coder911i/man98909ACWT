@@ -12,7 +12,7 @@
   padding: 48px 16px 40px;
 }
 .mn-hero h1 {
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display), serif;
   font-weight: 600;
   font-size: clamp(30px, 5vw, 46px);
   color: var(--c-gold-light);
@@ -137,7 +137,7 @@
   margin-top: 18px;
 }
 .mn-h {
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display), serif;
   font-size: 24px;
   margin: 26px 0 8px;
   color: var(--c-navy);

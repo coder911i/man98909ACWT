@@ -149,7 +149,7 @@
 
     max-width: 750px;
     margin: 20px auto 0;
-    color: var(--c-muted);    font-family: 'Mulish';
+    color: var(--c-muted);    font-family: var(--font-sans);
     line-height: 1.8;
 }
 
@@ -204,7 +204,7 @@
     max-width: 614px;
     margin: 20px auto 0;
     color: var(--c-muted);
-    font-family: 'Mulish';
+    font-family: var(--font-sans);
     line-height: 1.8;
 }
     .vv-hero {
@@ -355,7 +355,7 @@
 
     color: var(--c-navy);
     margin-bottom: 15px;
-    font-size: 18px;  font-family: Mulish, sans-serif;
+    font-size: 18px;  font-family: var(--font-sans);
 
 }
 
@@ -363,7 +363,7 @@
 font-size: 13px;
     color: var(--c-muted);
     line-height: 1.8;
-    margin-bottom: 20px;font-family: Mulish, sans-serif;
+    margin-bottom: 20px;font-family: var(--font-sans);
 }
 
 .course-content ul {
@@ -376,7 +376,7 @@ font-size: 13px;
 .course-content li {
 
     margin-bottom: 10px;
-    color: var(--c-ink-soft);font-family: Mulish, sans-serif;
+    color: var(--c-ink-soft);font-family: var(--font-sans);
     font-size: 13px;
 }
 
@@ -385,7 +385,7 @@ font-size: 13px;
     display: inline-block;
     padding: 12px 28px;
     background: var(--c-gold);
-    color: var(--c-navy);font-family: Mulish, sans-serif;
+    color: var(--c-navy);font-family: var(--font-sans);
     border-radius: 40px;
     text-decoration: none;
     font-weight: 600;
@@ -662,12 +662,12 @@ font-size: 13px;
 
 .category-content h3 {
     font-size: 19px;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
 }
 
 .category-arrow {
     font-size: 14px;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
 }
 
 .category-box:hover::before {
@@ -762,7 +762,7 @@ font-size: 13px;
 .ritual-heading p {
     max-width: 550px;
     margin: 9px auto 0;
-    font-family: 'Mulish';
+    font-family: var(--font-sans);
     font-size: 15px;
     line-height: 1.6;
     color: var(--c-ink-soft);
@@ -781,7 +781,7 @@ font-size: 13px;
 
 .ritual-heading span {
     color: var(--c-gold);
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     font-weight: 800;    font-size: 13px;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -938,7 +938,7 @@ font-size: 13px;
 
 .ritual-card-content p {
   max-width: 210px;
-    font-family: 'Mulish';
+    font-family: var(--font-sans);
 
   margin: 5px auto 0;
 
@@ -948,7 +948,7 @@ font-size: 13px;
   color: var(--c-ink-soft);
 }
 .ritual-price{
-    font-family: 'Mulish';
+    font-family: var(--font-sans);
 
   margin: 5px auto 0;
 
@@ -965,7 +965,7 @@ font-size: 13px;
   position: absolute;
 padding: 10px;
   bottom: 23px;
-    font-family: 'Mulish';
+    font-family: var(--font-sans);
 cursor: pointer;
   left: 50%;
   transform: translateX(-50%);

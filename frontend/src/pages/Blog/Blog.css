@@ -6,7 +6,7 @@
   --blog-text: #344252;
   background: var(--blog-bg);
   padding: 16px 0 35px;
-  font-family: "Mulish", sans-serif;
+  font-family: "var(--font-sans)", sans-serif;
   color: var(--blog-navy);
 }
 .blog-section,
@@ -30,7 +30,7 @@
 }
 .blog-heading {
   color: var(--blog-navy);
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display), Georgia, serif;
   font-size: 27px;
   font-weight: 700;
   line-height: 1.2;
@@ -106,7 +106,7 @@
   background: transparent;
   padding: 0 0 0 9px;
   color: var(--blog-navy);
-  font-family: "Mulish", sans-serif;
+  font-family: "var(--font-sans)", sans-serif;
   font-size: 10px;
 }
 .blog-search input::placeholder {
@@ -203,7 +203,7 @@
   align-items: center;
   gap: 10px;
   margin-bottom: 7px;
-  font-family: "Mulish", sans-serif;
+  font-family: "var(--font-sans)", sans-serif;
   font-size: 9px;
   color: #626e7a;
 }
@@ -236,7 +236,7 @@ font-family: Georgia, "Times New Roman", serif;
      font-weight: 600;
     color: inherit;
     font-size: 15px;
-    font-family: 'Mulish';
+    font-family: var(--font-sans);
     text-decoration: none;
 }
 
@@ -246,7 +246,7 @@ font-family: Georgia, "Times New Roman", serif;
 
 .blog-description {
   color: var(--blog-text);
-  font-family: "Mulish", sans-serif;
+  font-family: "var(--font-sans)", sans-serif;
     font-size: 13px;
   line-height: 1.55;
   margin: 0 0 10px;
@@ -278,7 +278,7 @@ font-family: Georgia, "Times New Roman", serif;
   background: #fffdf7;
   text-decoration: none;
   white-space: nowrap;
-  font-family: "Mulish", sans-serif;
+  font-family: "var(--font-sans)", sans-serif;
   font-size: 11px;
   transition: background 0.2s ease, color 0.2s ease;
 }
@@ -304,7 +304,7 @@ font-family: Georgia, "Times New Roman", serif;
   border: 0;
   border-radius: 50%;
   text-decoration: none;
-  font-family: Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
@@ -571,7 +571,7 @@ font-family: Georgia, "Times New Roman", serif;
   background: linear-gradient(100deg, var(--nr-ivory), var(--nr-ivory-2));
   padding: 18px 0 14px;
   color: var(--nr-ink);
-  font-family: "Mulish", Arial, sans-serif;
+  font-family: "var(--font-sans)", var(--font-sans);
 }
 
 .nrBlogWrapper * {
@@ -1260,7 +1260,7 @@ font-family: Georgia, "Times New Roman", serif;
     margin: 0 0 20px;
     padding: 21px 1px;
     color: var(--c-blue-900);
-    font-family: 'Mulish';
+    font-family: var(--font-sans);
     font-size: 15px;
     line-height: 1.8;
 }
@@ -1311,7 +1311,7 @@ font-family: Georgia, "Times New Roman", serif;
 }
 .blog-article-meta {
     margin-bottom: 18px;
-    font-family: 'Mulish';
+    font-family: var(--font-sans);
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
@@ -1385,7 +1385,7 @@ font-family: Georgia, "Times New Roman", serif;
 .blog-section-paragraph p {
     text-align: justify;
     margin: 0 0 18px;
-    font-family: 'Mulish';
+    font-family: var(--font-sans);
     font-size: 16px;
 }
 
@@ -1447,7 +1447,7 @@ font-family: Georgia, "Times New Roman", serif;
   gap: 11px;
   padding: 8px 0;
     color: #8a713e;
-    font-family: 'Mulish';
+    font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 600;
   line-height: 1.6;
@@ -1591,7 +1591,7 @@ font-family: Georgia, "Times New Roman", serif;
     color: #8a713e;
     display: flex;
     flex-wrap: wrap;
-    font-family: Mulish;
+    font-family: var(--font-sans);
     font-size: 13px;
     gap: 20px;
     margin-bottom: 18px;
@@ -1659,7 +1659,7 @@ font-family: Georgia, "Times New Roman", serif;
     border-radius: 10px;
     background: white;
     color: #46545d;
-    font-family: 'Mulish';
+    font-family: var(--font-sans);
     font-size: 16px;
     font-weight: 400;
     line-height: 1.85;
@@ -1676,7 +1676,7 @@ font-family: Georgia, "Times New Roman", serif;
         margin-bottom: 15px;
     }
     .blog-section-paragraph p {
-    font-family: Mulish;
+    font-family: var(--font-sans);
     font-size: 15px;
     margin: 0 0 18px;
     text-align: left;
@@ -1701,7 +1701,7 @@ font-family: Georgia, "Times New Roman", serif;
 .related-blogs-heading h2 {
   margin: 0 0 8px;
   color: var(--c-blue-900);
-  font-family: Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 26px;
   font-weight: 700;
 }
@@ -3532,7 +3532,7 @@ font-family: Georgia, "Times New Roman", serif;
     font-size: 15px;
     color: var(--c-ink);
     margin-bottom: 35px;
-    font-family: 'Mulish';
+    font-family: var(--font-sans);
 }
 
 .support-btn {
@@ -3661,7 +3661,7 @@ text-decoration: none;
   display: block;
   margin-bottom: 18px;
   color: var(--sc-gold);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 2.5px;
@@ -3704,7 +3704,7 @@ text-decoration: none;
   max-width: 570px;
   margin: 0 auto;
   color: var(--sc-muted);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.9;
 }
@@ -3827,7 +3827,7 @@ text-decoration: none;
 .spiritual-calculator-card__tag {
   margin-bottom: 11px;
   color: var(--sc-gold);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.8px;
@@ -3847,7 +3847,7 @@ text-decoration: none;
   max-width: 410px;
   margin: 0 0 26px;
   color: var(--sc-muted);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
   line-height: 1.9;
 }
@@ -3870,7 +3870,7 @@ text-decoration: none;
   border-radius: 8px;
   background: var(--sc-gold);
   color: #172237;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 800;
   line-height: 1.5;
@@ -3947,7 +3947,7 @@ text-decoration: none;
 .spiritual-calculators__footer {
   margin-top: 31px;
   color: var(--sc-gold);
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;

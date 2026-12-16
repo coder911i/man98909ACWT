@@ -13,7 +13,7 @@ background:  var(--c-navy) 0%;
   font-size: 36px;
   font-weight: 900;
   text-align: left;
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display), serif;
 
 }
 
@@ -73,7 +73,7 @@ background:  var(--c-navy) 0%;
   display: inline-block;
   font-size: 52px;
   font-weight: 900;
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display), serif;
   letter-spacing: 1.5px;
   background: linear-gradient(90deg,
       var(--c-navy-2),

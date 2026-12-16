@@ -8,7 +8,7 @@
   grid-template-columns: 1fr;
   grid-template-rows: auto 1fr;
   background: var(--c-ivory);
-  font-family: Mulish, "Inter", sans-serif;
+  font-family: var(--font-sans), "Inter", sans-serif;
 }
 
 /* ------------------------------------------------------------ brand panel */
@@ -31,7 +31,7 @@
 }
 .auth-brand h1 {
   margin: 4px 0 0;
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display), serif;
   font-size: 28px;
   font-weight: 600;
   line-height: 1.2;
@@ -101,7 +101,7 @@
 
 .customer-login-logo h2 {
   margin: 0;
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display), serif;
   font-size: 30px;
   font-weight: 700;
   line-height: 1.15;

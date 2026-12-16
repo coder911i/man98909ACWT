@@ -8,7 +8,7 @@
 .rc h1,
 .rc h3,
 .rc h4 {
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display), serif;
 }
 
 /* ------------------------------------------------------------------ hero */
