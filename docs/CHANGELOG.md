@@ -6,7 +6,37 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — Why Choose Us section (PRD R09)
+## (this commit) — Featured products (R06) + a broken product-update bug
+
+**Type:** feature + fix · **Scope:** backend + frontend · **Migration:** `20261216220000_add_product_featured` — **created, not executed**
+
+### R06 Featured Products
+Products had no way to be marked featured, so the homepage row could only ever be
+"whatever is top-rated". Now:
+
+- `products.is_featured` (default **false** — nothing is featured until someone
+  features it) plus its index;
+- `GET /products/featured` (public) returns only featured **and active** products;
+- the existing product-update endpoint accepts `isFeatured`, and leaves it
+  untouched when the field is not sent.
+
+### Fixed: every product edit returned 500
+Found while testing the above. `updateProduct` writes `braceletSizes` and
+`material`, but **neither was destructured from `req.body`** — so the line
+`if (braceletSizes !== undefined)` threw `ReferenceError: braceletSizes is not
+defined` and the endpoint answered 500 for any update that reached it. The admin
+product form was broken; adding either field to a product failed.
+
+This was pre-existing (confirmed against `HEAD`), not introduced here. Both fields
+are now destructured, with a comment saying why they must stay, and three
+regression tests cover present / absent / explicitly-cleared values.
+
+**Tests:** 6 featured + 3 regression. Backend 738 tests / 48 suites (verified in
+two halves); frontend 541 / 58.
+
+---
+
+## `1562869` — Why Choose Us section (PRD R09)
 
 **Type:** feature · **Scope:** frontend · **Migration:** none
 

@@ -273,6 +273,9 @@ model Product {
   mukhiCount       Int?                 @map("mukhi_count")
   origin           String?              @db.VarChar(100)
   isCertified      Boolean              @default(false) @map("is_certified")
+  // Curated by an admin for the homepage "Featured" row. Default false, so no
+  // product is featured until someone deliberately features it.
+  isFeatured       Boolean              @default(false) @map("is_featured")
   certificationUrl String?              @map("certification_url") @db.VarChar(255)
   beadSizeMm       String?              @map("bead_size_mm") @db.VarChar(20)
   // Bracelets are sold in S/M/L/XL plus custom sizes; stored as a comma

@@ -19,6 +19,10 @@ router.get('/', optionalAuth, productController.getProducts);
 // Top rated products (avg rating above 3) across all categories (Public) — must stay above '/:id'
 router.get('/top-rated', productController.getTopRatedProducts);
 
+// Admin-curated homepage row. Declared before '/:id' so it is never read as a
+// product id.
+router.get('/featured', productController.getFeaturedProducts);
+
 // Search type-ahead suggestions (Public) — must stay above '/:id'
 router.get('/suggest', productController.suggestProducts);
 

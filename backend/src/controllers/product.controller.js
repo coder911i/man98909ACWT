@@ -61,6 +61,7 @@ const createProduct = async (req, res, next) => {
       mukhiCount,
       origin,
       isCertified,
+      isFeatured,
       certificationUrl,
       beadSizeMm,
       braceletSizes,
@@ -118,6 +119,7 @@ const createProduct = async (req, res, next) => {
         mukhiCount: mukhiCount ? parseInt(mukhiCount, 10) : null,
         origin: origin || null,
         isCertified: isCertified === true || isCertified === 'true',
+        isFeatured: isFeatured === true || isFeatured === 'true',
         certificationUrl: certificationUrl || null,
         beadSizeMm: beadSizeMm || null,
         braceletSizes: braceletSizes || null,
@@ -206,6 +208,7 @@ const getProducts = async (req, res, next) => {
       status,
       mukhiCount,
       isCertified,
+      isFeatured,
       beadSizeMm,
       search,
       sortBy,
@@ -687,8 +690,13 @@ const updateProduct = async (req, res, next) => {
       mukhiCount,
       origin,
       isCertified,
+      isFeatured,
       certificationUrl,
       beadSizeMm,
+      // These two are written below; without them here every product update
+      // threw "braceletSizes is not defined" and returned 500.
+      braceletSizes,
+      material,
       stockQuantity,
       status
     } = req.body;
@@ -807,6 +815,10 @@ const updateProduct = async (req, res, next) => {
 
     if (isCertified !== undefined) {
       data.isCertified = isCertified === true || isCertified === 'true';
+    }
+
+    if (isFeatured !== undefined) {
+      data.isFeatured = isFeatured === true || isFeatured === 'true';
     }
 
     if (certificationUrl !== undefined) {
@@ -1069,6 +1081,31 @@ const adjustInventory = async (req, res, next) => {
   }
 };
 
+
+/**
+ * GET /products/featured (public)
+ *
+ * The admin-curated homepage row (PRD R06). A product is only here because
+ * someone marked it featured — there is no automatic rule that could quietly
+ * promote a product.
+ */
+const getFeaturedProducts = async (req, res, next) => {
+  try {
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 8, 1), 24);
+
+    const products = await Product.findMany({
+      where: { isFeatured: true, isActive: true },
+      orderBy: [{ updatedAt: 'desc' }, { id: 'desc' }],
+      take: limit,
+      include: { images: true, category: true, subcategory: true }
+    });
+
+    return successResponse(res, 'Featured products retrieved successfully', { products });
+  } catch (error) {
+    return next(error);
+  }
+};
+
 module.exports = {
   createProduct,
   getProducts,
@@ -1080,6 +1117,7 @@ module.exports = {
   updateProduct,
   deleteProduct,
   getInventory,
+  getFeaturedProducts,
   adjustInventory,
   // shared with the product-FAQ controller so both apply the same visibility rule
   isAdminRequest,
