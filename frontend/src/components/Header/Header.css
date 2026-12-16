@@ -181,8 +181,10 @@ body {
     gap: 12px;
 }
 .topLeft button {
- border: 2px solid var(--c-gold);
- background: #fff;
+ border: 2px solid rgba(232, 185, 58, 0.55);
+ background: rgba(255, 255, 255, 0.82);
+ backdrop-filter: blur(10px) saturate(140%);
+ -webkit-backdrop-filter: blur(10px) saturate(140%);
  color: var(--c-ink);
   border-radius: 30px;    margin-left: 8px;
     font-family: var(--font-sans);
@@ -1226,7 +1228,10 @@ padding:30px;
     left: 0;
     top: 100%;
     width: 760px;
-   background: #fff;
+   /* Near-solid: dropdown text must not compete with content behind it. */
+   background: rgba(255, 255, 255, 0.97);
+   backdrop-filter: blur(24px) saturate(180%);
+   -webkit-backdrop-filter: blur(24px) saturate(180%);
     display: flex;
     border-radius: 10px;
    box-shadow: 0 15px 40px rgba(0, 0, 0, .15);
