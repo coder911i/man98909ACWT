@@ -6,7 +6,24 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — Refund queue: the flag finally has a reader
+## (this commit) — Audit log viewer: the trail is finally readable
+
+**Type:** feature (fixes a dead end) · **Scope:** frontend · **Migration:** none
+
+`GET /audit` was built and tested in AD-11, but the admin had **no screen for it**.
+Rows were being written by inventory edits, exports, restocks and refunds, and
+nobody could read them — an audit trail only an engineer could reach with curl.
+
+- Admin **Audit Log** tab: time, actor, action, entity and a human summary of the
+  metadata ("2 products changed", "42 rows exported").
+- Filter by action (the five the application actually writes today) and paginate.
+- States the trail is read-only, because the API genuinely has no write route.
+
+**Tests:** 5 new. Frontend 508 tests / 51 suites; backend 671 / 40.
+
+---
+
+## `8b00020` — Refund queue: the flag finally has a reader
 
 **Type:** feature (fixes a dead end) · **Scope:** backend + frontend · **Migration:** none
 
