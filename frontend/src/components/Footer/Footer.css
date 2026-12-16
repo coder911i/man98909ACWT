@@ -60,24 +60,17 @@
     bottom: -8px;
     width: 60px;
     height: 2px;
+   /* Static gold rule. The old version slid a highlight by animating
+      background-position, which repaints every frame. */
    background: linear-gradient(
         90deg,
         transparent,
-        #fff,
+        var(--c-yellow-400),
         transparent
     );
-    background-size: 200% 100%;
-    animation: slideLine 2s linear infinite;
 }
 
-@keyframes slideLine {
-    from {
-        background-position: 200% 0;
-    }
-    to {
-        background-position: -200% 0;
-    }
-}
+
 
 .astroFooterCol p {
     font-size: 13px;
