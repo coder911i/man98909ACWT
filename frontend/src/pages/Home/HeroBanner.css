@@ -14,7 +14,7 @@
     homepage would cost more than it gives; this is the same scene, painted once. */
   background-image:
     linear-gradient(180deg, rgba(3, 6, 15, 0.42) 0%, rgba(3, 6, 15, 0.62) 58%, rgba(3, 6, 15, 0.88) 100%),
-    url("/hero-sky.png");
+    url("../../assets/images/hero-sky.png");
   background-size: cover, cover;
   background-position: center, center;
   background-repeat: no-repeat, no-repeat;

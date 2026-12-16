@@ -465,14 +465,14 @@
    background: rgba(255, 255, 255, 0.82);
     border-radius: 22px;
     transition: .35s;
-   box-shadow: 0 8px 30px rgba(0, 0, 0, .05)
+   box-shadow: 0 8px 30px rgba(0, 0, 0, .05);
   backdrop-filter: blur(14px) saturate(150%);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .offer-cardg:hover {
     transform: translateY(-8px);
-   box-shadow: 0 15px 35px rgba(0, 0, 0, .12)
+   box-shadow: 0 15px 35px rgba(0, 0, 0, .12);
 }
 
 .offer-icon {
@@ -771,7 +771,7 @@
     border-radius: 14px;
     overflow: hidden;
     transition: .35s;
-   border: 1px solid var(--c-line-soft)
+   border: 1px solid var(--c-line-soft);
   backdrop-filter: blur(14px) saturate(150%);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
