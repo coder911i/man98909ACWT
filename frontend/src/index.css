@@ -431,3 +431,72 @@ label {
     transform: none;
   }
 }
+
+/* ============================================================================
+   MOBILE FOUNDATIONS
+
+   The site is designed mobile-first. These rules are the floor every screen
+   stands on: no sideways scroll, comfortable tap targets, and content that
+   stays clear of notches and home indicators.
+   ========================================================================== */
+
+html {
+  /* A single wide element anywhere used to shift the whole page sideways on a
+     phone, which then felt broken. This contains it. */
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  /* Removes the grey flash on tap in favour of the explicit :active states the
+     components already define. */
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 767px) {
+  /* 44px is the smallest comfortable target on a touch screen; anything less is
+     a mis-tap waiting to happen. */
+  button,
+  [role="button"],
+  a[class*="btn"],
+  input[type="submit"],
+  input[type="button"] {
+    min-height: 44px;
+  }
+
+  /* iOS zooms the page when a focused field is under 16px. This is the single
+     most common mobile form annoyance and it costs one rule to avoid. */
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+
+  /* Body copy on a phone sits at 15-16px; anything smaller is unreadable at
+     arm's length. */
+  body {
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+
+  /* Full-bleed sections should not butt against the screen edge. */
+  .page,
+  main {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+}
+
+/* Respect the user's motion preference at the root, so a single declaration
+   covers components that forget to check it themselves. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
