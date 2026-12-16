@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BASE_URL from "../../config";
 import { getImageSrc } from "../../utils/image";
+import ProductImage from "../../components/ProductImage/ProductImage";
 import "./FeaturedProducts.css";
 
 /**
@@ -67,7 +68,7 @@ const FeaturedProducts = ({ limit = 4 }) => {
                 key={item.id}
                 onClick={() => navigate(`/product/${item.slug || item.id}`)}
               >
-                <img src={getImageSrc(image)} alt={item.name || "Product"} loading="lazy" />
+                <ProductImage slot="featured" />
                 <div className="cardBody">
                   <h4>{item.name || item.title}</h4>
                   <h5>₹{Number(item.price || 0).toLocaleString("en-IN")}</h5>

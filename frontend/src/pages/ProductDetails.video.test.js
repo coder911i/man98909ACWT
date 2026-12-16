@@ -77,13 +77,16 @@ const renderPage = async () => {
 
 const playThumb = () => screen.queryByRole("button", { name: "Play product video" });
 const player = () => screen.queryByLabelText("Blue Sapphire video");
-const mainPhoto = () => screen.queryByAltText("Blue Sapphire");
+// Product images are placeholders now, so the gallery is found by its slot name
+// rather than by an <img> src or alt.
+const mainPhoto = () => document.querySelector('[data-image-slot="product-main"]');
+const thumb = (n) => document.querySelector(`[data-image-slot="product-thumb-${n}"]`);
 
 describe("product page gallery with a video", () => {
   it("starts on the main photo and adds one video thumbnail after the photos", async () => {
     await renderPage();
     expect(await screen.findByRole("button", { name: "Play product video" })).toHaveAttribute("aria-pressed", "false");
-    expect(mainPhoto()).toHaveAttribute("src", `${HOST}/uploads/products/p1/a_full.webp`);
+    expect(mainPhoto()).toBeInTheDocument();
     expect(player()).not.toBeInTheDocument();
   });
 
@@ -97,10 +100,10 @@ describe("product page gallery with a video", () => {
     expect(mainPhoto()).not.toBeInTheDocument();
     expect(playThumb()).toHaveAttribute("aria-pressed", "true");
 
-    userEvent.click(screen.getByAltText("Blue Sapphire 2"));
+    userEvent.click(thumb(2));
 
     expect(player()).not.toBeInTheDocument();
-    expect(mainPhoto()).toHaveAttribute("src", `${HOST}/uploads/products/p1/b_full.webp`);
+    expect(mainPhoto()).toBeInTheDocument();
     expect(playThumb()).toHaveAttribute("aria-pressed", "false");
   });
 
@@ -126,7 +129,7 @@ describe("product page gallery with a video", () => {
     fireEvent.error(player());
 
     expect(screen.getByRole("alert")).toHaveTextContent(/can't be played/);
-    userEvent.click(screen.getByAltText("Blue Sapphire 1"));
+    userEvent.click(thumb(1));
     expect(mainPhoto()).toBeInTheDocument();
   });
 });

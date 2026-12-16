@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BASE_URL from "../../config";
-import { getImageSrc } from "../../utils/image";
+import ProductImage from "../../components/ProductImage/ProductImage";
 import "./ConsultationSection.css";
 
 const money = (value) =>
@@ -66,13 +66,7 @@ const ConsultationSection = ({ limit = 3 }) => {
         <div className="consultation-grid">
           {services.map((service) => (
             <article className="consultation-card" key={service.id}>
-              {service.imageUrl && (
-                <img
-                  src={getImageSrc(service.imageUrl)}
-                  alt={service.title}
-                  loading="lazy"
-                />
-              )}
+              <ProductImage slot="consultation" />
               <div className="consultation-card-body">
                 <h3>{service.title}</h3>
                 {service.shortDescription && (

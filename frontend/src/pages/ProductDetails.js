@@ -44,6 +44,7 @@ import { Helmet } from "react-helmet-async";
 import { ProductStructuredData } from "../seo/JsonLd";
 import Product3D from "../components/Product3D/Product3D";
 import DeliveryEstimate from "../components/DeliveryEstimate/DeliveryEstimate";
+import ProductImage from "../components/ProductImage/ProductImage";
 import { availableStock, isPurchasable } from "../utils/availability";
 import { useThreeQuality } from "../three/useThreeScene";
 import { QUALITY } from "../three/capabilities";
@@ -919,10 +920,7 @@ export default function ProductDetails() {
                         setShow3d(false);
                       }}
                     >
-                      <img
-                        src={getImageUrl(img)}
-                        alt={`${productTitle} ${index + 1}`}
-                      />
+                      <ProductImage slot={`product-thumb-${index + 1}`} className="product-image--compact" />
                     </button>
                   ))}
 
@@ -987,11 +985,7 @@ export default function ProductDetails() {
                       />
                     )
                   ) : (
-                    <img
-                      className="main-image premium-main-image"
-                      src={getImageUrl(mainImage)}
-                      alt={productTitle}
-                    />
+                    <ProductImage slot="product-main" className="main-image premium-main-image" />
                   )}
                 </div>
               </div>

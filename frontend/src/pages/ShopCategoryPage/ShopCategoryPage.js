@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import ProductImage from "../../components/ProductImage/ProductImage";
 import API from "../../config";
 import { getCategories } from "../../api/getCategories";
 import { getProducts } from "../../api/getProducts";
@@ -421,13 +422,11 @@ subcategories.sort((a, b) => {
     <>
       <Header />
       <section className="shop-banner">
-        {bannerImages[mainCategory] && (
-          <img
-            src={bannerImages[mainCategory]}
-            alt={currentCategory.name}
-            className="shop-banner-img"
-          />
-        )}
+        <ProductImage
+          slot={`category-banner-${mainCategory}`}
+          className="shop-banner-img"
+          aspect="16 / 5"
+        />
       </section>
       <div className="breadcrumb">
         <Link to="/">Home</Link>

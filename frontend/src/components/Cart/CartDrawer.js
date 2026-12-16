@@ -165,6 +165,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import ProductImage from "../../components/ProductImage/ProductImage";
 import {
   FiX,
   FiTrash2,
@@ -300,10 +301,7 @@ const CartDrawer = () => {
                   className="cart-item"
                   key={item.key}
                 >
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                  />
+                  <ProductImage slot="cart-thumb" className="product-image--compact" />
 
                   <div className="cart-item-info">
                     <h3>{item.title}</h3>
