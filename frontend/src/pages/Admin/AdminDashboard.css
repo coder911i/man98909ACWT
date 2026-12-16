@@ -1,21 +1,33 @@
 .admin-dashboard-container {
   display: flex;
   min-height: 100vh;
-  background-color: var(--c-ivory);
-  color: var(--c-navy-2);
+  color: var(--c-ink);
   font-family: 'Outfit', 'Inter', sans-serif;
+  /* Same aqua field as the storefront, so the panel reads as the same product. */
+  background:
+    radial-gradient(1100px 620px at 12% -8%, rgba(6, 182, 212, 0.18), transparent 58%),
+    radial-gradient(820px 520px at 92% 4%, rgba(232, 185, 58, 0.12), transparent 55%),
+    linear-gradient(180deg, var(--c-blue-50) 0%, #FFFFFF 40%, var(--c-blue-50) 100%);
+  background-attachment: fixed;
 }
 
-/* Sidebar Styling */
+/* Sidebar: a frosted pane rather than a flat white column. */
 .dashboard-sidebar {
   width: 280px;
-  background-color: #ffffff;
-  border-right: 1px solid var(--c-line-soft);
+  background: rgba(255, 255, 255, 0.72);
+  border-right: 1px solid rgba(8, 145, 178, 0.16);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.7), 4px 0 28px rgba(7, 72, 92, 0.06);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
   display: flex;
   flex-direction: column;
   padding: 30px 20px;
   box-sizing: border-box;
   flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
 }
 
 .sidebar-logo {
@@ -66,13 +78,19 @@
 
 .nav-item:hover {
   color: var(--c-ink);
-  background: var(--c-ivory);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
+/* The active tab carries the yellow accent, so the admin matches the storefront
+   instead of using a second colour language. */
 .nav-item.active {
-  color: var(--c-gold);
-  background: rgba(232, 185, 58, 0.08);
-  font-weight: 600;
+  color: var(--c-blue-900);
+  background: linear-gradient(180deg, rgba(251, 231, 164, 0.95) 0%, rgba(232, 185, 58, 0.92) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 6px 18px rgba(232, 185, 58, 0.28);
+  font-weight: 700;
 }
 
 .nav-item.active::before {
