@@ -27,7 +27,7 @@ Nothing is marked Done because a component exists.
 | R03 | Shop by Category | **Done** | `CategorySection` + 9 category sections |
 | R04 | Best Sellers | **Done** | "Our Product Collection" from `getTopRatedProducts` |
 | R05 | New Arrivals | **Done** | `components/NewArrivals` — API default order is newest-first |
-| R06 | Featured Products | **Partial** | The best-seller slider covers it, but products have **no "featured" flag**, so nothing can be curated as featured |
+| R06 | Featured Products | **Done** | `is_featured` column + `GET /products/featured` + `FeaturedProducts` row + admin checkbox in both product forms |
 | R07 | Consultation Section | **Done** | `components/ConsultationSection` — real services and starting fees |
 | R08 | Customer Reviews | **Done** | `components/Reviews` — was six invented testimonials + a fake "4.9 / 400+ reviews"; now real rows from `GET /reviews/latest` |
 | R09 | Why Choose Us | **Done** | `components/WhyChooseUs` — only claims the site already publishes |

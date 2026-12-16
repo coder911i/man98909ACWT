@@ -6,7 +6,31 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — Featured row on the homepage (R06, frontend half)
+## (this commit) — Product report export + one CSV implementation
+
+**Type:** feature + refactor · **Scope:** backend · **Migration:** none
+
+### Reports: products (PRD "Reports — Sales, products, customers…")
+`GET /products/admin/export` — the catalogue as CSV: name, slug, category,
+subcategory, price, MRP, stock, status, featured, mukhi, material, created. Capped
+at 5000 rows, ordered newest-first with a stable tiebreaker, `private, no-store`,
+and recorded in the audit trail as `products.export`.
+
+### One CSV implementation, not two
+The cell-quoting and formula-neutralisation logic lived inside the order
+controller. A second report needed exactly the same rules, so it moved to
+`utils/csv.js` (`csvCell`, `csvRow`, `csvDocument`) and the order controller now
+imports it. A copy would have drifted the first time one of them was fixed — the
+same mistake as `getImageSrc` earlier in this run.
+
+**Tests:** 7 new (admin-only, header, formula neutralisation, comma quoting, audit
+row, cache header, ordering). Backend 716 tests / 47 suites (verified in three
+batches — the full run exceeds the sandbox's memory and time ceiling);
+frontend 545 / 59.
+
+---
+
+## `9c038e6` — Featured row on the homepage (R06, frontend half)
 
 **Type:** feature · **Scope:** frontend · **Migration:** none
 

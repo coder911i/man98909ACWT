@@ -2,7 +2,8 @@ const { v4: uuidv4 } = require('uuid');
 const { prisma, Product, Category, Subcategory, OrderItem, Review } = require('../models');
 const { successResponse, errorResponse } = require('../utils/response');
 const { getCheckoutSettings } = require('../services/settings.service');
-const { buildAuditData } = require('../services/audit.service');
+const { buildAuditData, recordAudit } = require('../services/audit.service');
+const { csvDocument } = require('../utils/csv');
 const { AuditLog } = require('../models');
 const { removeAllVideoFiles } = require('../services/productVideoStorage');
 
@@ -1106,6 +1107,63 @@ const getFeaturedProducts = async (req, res, next) => {
   }
 };
 
+
+/**
+ * GET /products/admin/export (Admin Only)
+ *
+ * Products as a CSV, for the "Reports: products" requirement. Same safety rules
+ * as the sales report: one shared csv implementation, a row cap, and a private
+ * cache header because the file describes the catalogue.
+ */
+const exportProductsCsv = async (req, res, next) => {
+  try {
+    const MAX_ROWS = 5000;
+
+    const products = await Product.findMany({
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      take: MAX_ROWS,
+      include: { category: { select: { name: true } }, subcategory: { select: { name: true } } }
+    });
+
+    const header = [
+      'Name', 'Slug', 'Category', 'Subcategory', 'Price', 'MRP', 'Stock',
+      'Status', 'Featured', 'Mukhi', 'Material', 'Created'
+    ];
+
+    const rows = products.map((product) => [
+      product.name,
+      product.slug,
+      product.category ? product.category.name : '',
+      product.subcategory ? product.subcategory.name : '',
+      product.price,
+      product.mrp,
+      product.stockQuantity,
+      product.status,
+      product.isFeatured ? 'yes' : 'no',
+      product.mukhiCount,
+      product.material,
+      product.createdAt ? new Date(product.createdAt).toISOString() : ''
+    ]);
+
+    const csv = csvDocument(header, rows);
+
+    await recordAudit({
+      actor: req.user,
+      action: 'products.export',
+      entityType: 'product',
+      metadata: { rowCount: products.length, truncated: products.length === MAX_ROWS },
+      req
+    });
+
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="products.csv"');
+    res.setHeader('Cache-Control', 'private, no-store');
+    return res.send(csv);
+  } catch (error) {
+    return next(error);
+  }
+};
+
 module.exports = {
   createProduct,
   getProducts,
@@ -1118,6 +1176,7 @@ module.exports = {
   deleteProduct,
   getInventory,
   getFeaturedProducts,
+  exportProductsCsv,
   adjustInventory,
   // shared with the product-FAQ controller so both apply the same visibility rule
   isAdminRequest,

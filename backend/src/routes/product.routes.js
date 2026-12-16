@@ -37,6 +37,9 @@ router.get('/addons', productController.getAddOns);
 router.get('/admin/inventory', protect, restrictTo('ADMIN'), productController.getInventory);
 router.patch('/admin/inventory', protect, restrictTo('ADMIN'), productController.adjustInventory);
 
+// Catalogue report as CSV (Admin Only)
+router.get('/admin/export', protect, restrictTo('ADMIN'), productController.exportProductsCsv);
+
 router.get('/:id', optionalAuth, productController.getProductById);
 
 module.exports = router;
