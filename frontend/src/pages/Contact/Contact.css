@@ -290,7 +290,7 @@
 }
 
 .contact-form-error {
-    background: #fdecea;
+    background: rgba(163, 21, 21, 0.08);
     color: #c62828;
     border: 1px solid #f5c6c2
 }
@@ -1942,13 +1942,13 @@
 .contact-section,
 .offer-section {
     background-color: #fff;
-    color: #18303f
+    color: var(--c-blue-900)
 }
 
 .contact-subtitle,
 .offer-small-title {
     background-color: transparent;
-    color: #18303f !important
+    color: var(--c-blue-900) !important
 }
 
 .contact-subtitle {
@@ -1956,9 +1956,9 @@
 }
 
 .contact-section button[type=submit] {
-    background-color: #18303f;
+    background-color: var(--c-blue-900);
     color: #fff !important;
-    border: 2px solid #18303f;
+    border: 2px solid var(--c-blue-900);
     font-weight: 600;
     cursor: pointer;
     transition: .3s
@@ -1966,12 +1966,12 @@
 
 .contact-section button[type=submit]:hover {
     background-color: #fff;
-    color: #18303f !important;
-    border: 2px solid #18303f
+    color: var(--c-blue-900) !important;
+    border: 2px solid var(--c-blue-900)
 }
 
 .contact-section button[type=submit]:focus-visible {
-    outline: #B69A5B solid 3px;
+    outline: var(--c-yellow-500) solid 3px;
     outline-offset: 3px
 }
 

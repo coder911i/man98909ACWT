@@ -1243,7 +1243,7 @@ font-family: Georgia, "Times New Roman", serif;
     var(--c-ivory),
     var(--c-ivory-2)
   );
-  color: #18303f;
+  color: var(--c-blue-900);
 }
 
 .blog-details-inner {
@@ -1259,7 +1259,7 @@ font-family: Georgia, "Times New Roman", serif;
     gap: 10px;
     margin: 0 0 20px;
     padding: 21px 1px;
-    color: #18303f;
+    color: var(--c-blue-900);
     font-family: 'Mulish';
     font-size: 15px;
     line-height: 1.8;
@@ -1273,11 +1273,11 @@ font-family: Georgia, "Times New Roman", serif;
 }
 
 .blog-breadcrumb a:hover {
-  color: #b69a5b;
+  color: var(--c-yellow-500);
 }
 
 .breadcrumb-separator {
-  color: #b69a5b;
+  color: var(--c-yellow-500);
   font-size: 16px;
 }
 
@@ -1296,7 +1296,7 @@ font-family: Georgia, "Times New Roman", serif;
 
 .blog-article-header h1 {
   margin: 10px 0 16px;
-  color: #18303f;
+  color: var(--c-blue-900);
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(30px, 4vw, 44px);
   font-weight: 500;
@@ -1367,7 +1367,7 @@ font-family: Georgia, "Times New Roman", serif;
 
 .blog-content-section h2 {
   margin: 0 0 14px;
-  color: #18303f;  font-family: Georgia, "Times New Roman", serif;
+  color: var(--c-blue-900);  font-family: Georgia, "Times New Roman", serif;
   font-size: 25px;
   font-weight: 500;
   line-height: 1.5;
@@ -1392,7 +1392,7 @@ font-family: Georgia, "Times New Roman", serif;
 .blog-section-paragraph h2,
 .blog-section-paragraph h3 {
   margin: 22px 0 12px;
-  color: #18303f;
+  color: var(--c-blue-900);
 }
 
 .blog-section-paragraph ul,
@@ -1424,7 +1424,7 @@ font-family: Georgia, "Times New Roman", serif;
 
 .blog-highlights h2 {
     margin: 0 0 22px;
-    color: #18303f;
+    color: var(--c-blue-900);
     font-family: Georgia, "Times New Roman", serif;
     font-size: 26px;
     font-weight: 500;
@@ -1435,7 +1435,7 @@ font-family: Georgia, "Times New Roman", serif;
   display: flex;
   flex-direction: column;
   padding: 12px 18px;
-  border: 2px solid #18303f;
+  border: 2px solid var(--c-blue-900);
   border-radius: 12px;
   background: #fff;
   box-shadow: 0 4px 12px rgba(24, 48, 63, 0.05);
@@ -1456,12 +1456,12 @@ font-family: Georgia, "Times New Roman", serif;
 }
 
 .blog-highlights nav a:hover {
-  color: #18303f;
+  color: var(--c-blue-900);
 }
 
 .highlight-diamond {
   flex-shrink: 0;
-  color: #b69a5b;
+  color: var(--c-yellow-500);
   font-size: 10px;
 }
 
@@ -1482,7 +1482,7 @@ font-family: Georgia, "Times New Roman", serif;
   align-items: center;
   gap: 9px;
   margin-top: 20px;
-  color: #18303f;
+  color: var(--c-blue-900);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -1490,7 +1490,7 @@ font-family: Georgia, "Times New Roman", serif;
 }
 
 .back-to-blogs:hover {
-  color: #b69a5b;
+  color: var(--c-yellow-500);
 }
 
 /* Footer CTA */
@@ -1580,9 +1580,9 @@ font-family: Georgia, "Times New Roman", serif;
   }
   .blog-highlights nav {
     background: #fff;
-    border: 2px solid #18303f;
+    border: 2px solid var(--c-blue-900);
     border-radius: 12px;
-    box-shadow: 0 4px 12px #18303f0d;
+    box-shadow: 0 4px 12px var(--c-blue-900)0d;
     display: flex;
     flex-direction: column;
     padding: 4px 8px;
@@ -1642,7 +1642,7 @@ font-family: Georgia, "Times New Roman", serif;
 
 .blog-detail-title {
   margin: 0 0 20px;
-  color: #18303f;
+  color: var(--c-blue-900);
     font-family: Georgia, "Times New Roman", serif;
       font-size: 30px;
   font-weight: 500;
@@ -1655,7 +1655,7 @@ font-family: Georgia, "Times New Roman", serif;
     margin: 0 0 28px;
     padding: 20px 24px;
     border: 1px solid #eee2cd;
-    border-left: 4px solid #b69a5b;
+    border-left: 4px solid var(--c-yellow-500);
     border-radius: 10px;
     background: white;
     color: #46545d;
@@ -1700,7 +1700,7 @@ font-family: Georgia, "Times New Roman", serif;
 }
 .related-blogs-heading h2 {
   margin: 0 0 8px;
-  color: #18303f;
+  color: var(--c-blue-900);
   font-family: Arial, sans-serif;
   font-size: 26px;
   font-weight: 700;
@@ -1773,7 +1773,7 @@ font-family: Georgia, "Times New Roman", serif;
   line-height: 1.5;
 }
 .related-blog-content h3 a {
-  color: #18303f;
+  color: var(--c-blue-900);
   text-decoration: none;
 }
 .related-blog-content h3 a:hover {
@@ -1798,7 +1798,7 @@ font-family: Georgia, "Times New Roman", serif;
   text-decoration: none;
 }
 .related-blog-link:hover {
-  color: #18303f;
+  color: var(--c-blue-900);
   text-decoration: underline;
 }
 @media (max-width: 1000px) {
@@ -1837,7 +1837,7 @@ font-family: Georgia, "Times New Roman", serif;
 .blog-rendered-html h2,
 .blog-rendered-html h3,
 .blog-rendered-html h4 {
-  color: #18303f;
+  color: var(--c-blue-900);
   font-weight: 700;
   line-height: 1.4;
   margin: 28px 0 15px;
@@ -1886,7 +1886,7 @@ font-family: Georgia, "Times New Roman", serif;
   margin: 25px 0;
   padding: 15px 20px;
   background: #f8f5ed;
-  border-left: 4px solid #b69a5b;
+  border-left: 4px solid var(--c-yellow-500);
 }
 
 .blog-rendered-html table {
@@ -3145,7 +3145,7 @@ font-family: Georgia, "Times New Roman", serif;
     display: flex;
     flex-direction: column;
     padding: 7px 11px;
-    border: 1px solid #18303f;
+    border: 1px solid var(--c-blue-900);
     border-radius: 9px;
   }
 

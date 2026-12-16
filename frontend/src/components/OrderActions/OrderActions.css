@@ -8,14 +8,14 @@
 .oa-total { border-top: 2px solid var(--c-ink); margin-top: 6px; padding-top: 8px; font-weight: 800; color: var(--c-ink); font-size: 16px; }
 .oa-delivery p { margin: 0 0 4px; font-size: 14px; line-height: 1.6; color: var(--c-ink-soft); }
 .oa-pref { color: var(--c-gold-ink); }
-.oa-cancelled { margin: 0; padding: 10px 12px; border-radius: 8px; background: #fdecea; color: #8a1c14; font-size: 14px; line-height: 1.5; }
+.oa-cancelled { margin: 0; padding: 10px 12px; border-radius: 8px; background: rgba(163, 21, 21, 0.08); color: #8a1c14; font-size: 14px; line-height: 1.5; }
 .oa-notice { margin: 0; padding: 10px 12px; border-radius: 8px; background: #e8f5e9; color: #1b5e20; font-size: 14px; }
 
 .oa-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 .oa-btn { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--c-gold); background: transparent; color: var(--c-navy); font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
 .oa-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .oa-btn-gold { background: var(--c-gold); }
-.oa-btn-danger { border-color: #b3261e; color: #b3261e; }
+.oa-btn-danger { border-color: var(--c-danger); color: var(--c-danger); }
 
 .oa-overlay { position: fixed; inset: 0; z-index: 3000; background: rgba(6, 16, 41, 0.6); display: flex; align-items: flex-end; justify-content: center; }
 .oa-modal { position: relative; width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; box-sizing: border-box; background: var(--c-ivory); border-radius: 18px 18px 0 0; padding: 22px 18px calc(20px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 12px; }
@@ -27,7 +27,7 @@
 .oa-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--c-ink); }
 .oa-field input, .oa-field select { width: 100%; box-sizing: border-box; min-height: 46px; padding: 8px 12px; border: 1.5px solid var(--c-line); border-radius: 10px; background: #fff; color: var(--c-ink); font-family: inherit; font-size: 16px; }
 .oa-pin-ok { color: #2e7d32; font-weight: 500; }
-.oa-error { margin: 0; color: #b3261e; font-size: 13px; }
+.oa-error { margin: 0; color: var(--c-danger); font-size: 13px; }
 .oa-dates { display: flex; flex-wrap: wrap; gap: 8px; }
 .oa-date { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--c-line); background: #fff; color: var(--c-ink); font-family: inherit; font-weight: 600; font-size: 14px; cursor: pointer; }
 .oa-date.active { background: var(--c-navy); border-color: var(--c-navy); color: var(--c-gold-light); }

@@ -122,7 +122,7 @@
   margin-top: 12px;
   padding: 12px 14px;
   border-radius: 8px;
-  background: #fdecea;
+  background: rgba(163, 21, 21, 0.08);
   color: #8a1c13;
   border: 1px solid #f3b8b2;
   font-size: 14px;
@@ -163,7 +163,7 @@
 .mn-verdict.is-excellent { background: #14532d; border-color: #14532d; color: #fff; }
 .mn-verdict.is-good { background: #e3f6e8; border-color: #8fd19e; color: #14532d; }
 .mn-verdict.is-mixed { background: #fff6e0; border-color: #ecce80; color: #6b4a00; }
-.mn-verdict.is-bad { background: #fdecea; border-color: #f0aaa3; color: #8a1c13; }
+.mn-verdict.is-bad { background: rgba(163, 21, 21, 0.08); border-color: #f0aaa3; color: #8a1c13; }
 .mn-score { text-align: center; line-height: 1; }
 .mn-score strong { font-size: 34px; }
 .mn-score small { display: block; font-size: 12px; opacity: 0.75; margin-top: 4px; }
@@ -294,7 +294,7 @@
 .mn-chip.is-excellent { background: #14532d; color: #fff; }
 .mn-chip.is-good { background: #e3f6e8; color: #14532d; }
 .mn-chip.is-mixed { background: #fff6e0; color: #6b4a00; }
-.mn-chip.is-bad { background: #fdecea; color: #8a1c13; }
+.mn-chip.is-bad { background: rgba(163, 21, 21, 0.08); color: #8a1c13; }
 
 @media (max-width: 640px) {
   .mn-verdict { flex-direction: column; align-items: flex-start; }

@@ -140,7 +140,7 @@
 
 .site-search-item-stock {
   font-size: 11px;
-  color: #b3261e;
+  color: var(--c-danger);
 }
 
 .site-search-status {

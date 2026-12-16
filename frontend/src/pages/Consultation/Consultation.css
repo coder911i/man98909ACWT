@@ -16,7 +16,7 @@
     letter-spacing: -0.5px; }
 .cn-state { text-align: center; padding: 40px 16px; color: var(--c-ink-soft); }
 .cn-state h2 { margin: 0 0 16px; color: var(--c-ink); }
-.cn-error { color: #b3261e; font-size: 14px; margin: 12px 0 0; }
+.cn-error { color: var(--c-danger); font-size: 14px; margin: 12px 0 0; }
 
 /* ----- buttons ----- */
 .cn-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; border-radius: 999px; border: 2px solid transparent; font-family: inherit; font-weight: 700; font-size: 15px; line-height: 1; text-decoration: none; cursor: pointer; transition: transform .2s, background .2s; box-sizing: border-box; }
@@ -165,8 +165,8 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 .cn-field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--c-ink); font-weight: 600; min-width: 0; }
 .cn-field input, .cn-field textarea { width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 12px; border: 1.5px solid var(--c-line); border-radius: 10px; background: #fff; color: var(--c-ink); font-family: inherit; font-weight: 400; font-size: 16px; line-height: 1.4; }
 .cn-field input:focus, .cn-field textarea:focus { outline: 2px solid var(--c-aqua); border-color: var(--c-aqua); }
-.cn-field.has-error input, .cn-field.has-error textarea { border-color: #b3261e; }
-.cn-field em { font-style: normal; color: #b3261e; font-size: 13px; font-weight: 500; }
+.cn-field.has-error input, .cn-field.has-error textarea { border-color: var(--c-danger); }
+.cn-field em { font-style: normal; color: var(--c-danger); font-size: 13px; font-weight: 500; }
 .cn-sub { margin: 8px 0 0; font-size: 17px; color: var(--c-ink); }
 
 .cn-review { margin: 12px 0; display: grid; gap: 0; }
@@ -180,7 +180,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 .cn-result p { color: var(--c-ink-soft); line-height: 1.7; }
 .cn-result-icon { font-size: 64px; }
 .cn-result-icon.is-ok { color: #2e7d32; }
-.cn-result-icon.is-bad { color: #b3261e; }
+.cn-result-icon.is-bad { color: var(--c-danger); }
 
 /* ----- tablet / desktop ----- */
 @media (min-width: 640px) {

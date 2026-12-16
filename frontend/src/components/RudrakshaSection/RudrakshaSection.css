@@ -1523,7 +1523,7 @@
 
 /* Added state */
 .cart-btn.added {
-  background: #18303F;
+  background: var(--c-blue-900);
 }
 
 /* View button */
@@ -1537,7 +1537,7 @@
   justify-content: center;
 
   background: #c9a35a;
-  color: #18303f;
+  color: var(--c-blue-900);
   border-radius: 50%;
   text-decoration: none;
 
@@ -1550,7 +1550,7 @@
 }
 
 .view-btn:hover {
-  background: #b69a5b;
+  background: var(--c-yellow-500);
 }
 
 /* Tablet */
@@ -1603,6 +1603,6 @@
 /* Keyboard accessibility */
 .cart-btn:focus-visible,
 .view-btn:focus-visible {
-  outline: 3px solid #18303f;
+  outline: 3px solid var(--c-blue-900);
   outline-offset: 3px;
 }

@@ -371,7 +371,7 @@
 }
 .mnr-field small,
 .mnr-consents small {
-  color: #b3261e;
+  color: var(--c-danger);
   font-size: 13px;
 }
 .mnr-inline {
@@ -433,7 +433,7 @@
   margin: 0 0 12px;
   padding: 12px 14px;
   border-radius: 8px;
-  background: #fdecea;
+  background: rgba(163, 21, 21, 0.08);
   color: #8a1c13;
   border: 1px solid #f3b8b2;
   font-size: 14px;
