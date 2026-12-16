@@ -14,7 +14,7 @@
 
 .site-search .searchBox:focus-within {
   border-color: var(--c-aqua);
-  box-shadow: 0 0 0 2px rgba(30, 90, 168, 0.12);
+  box-shadow: 0 0 0 2px rgba(8, 145, 178, 0.12);
 }
 
 .site-search .searchBox input {
@@ -53,7 +53,7 @@
   background: #fff;
   border: 1px solid var(--c-line-soft);
   border-radius: 10px;
-  box-shadow: 0 12px 32px rgba(6, 16, 41, 0.14);
+  box-shadow: 0 12px 32px rgba(6, 48, 61, 0.14);
   z-index: 1000;
   overflow: hidden;
   box-sizing: border-box;

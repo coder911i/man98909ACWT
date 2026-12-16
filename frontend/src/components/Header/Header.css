@@ -227,7 +227,7 @@ body {
   border: 1px solid rgba(232, 185, 58, 0.35);
 
   box-shadow:
-    0 6px 20px rgba(16, 42, 92, 0.10);
+    0 6px 20px rgba(7, 72, 92, 0.10);
 
   overflow: hidden;
 }
@@ -350,7 +350,7 @@ body {
 
 .searchBox:hover {
   box-shadow:
-    0 10px 30px rgba(16, 42, 92, 0.16),
+    0 10px 30px rgba(7, 72, 92, 0.16),
     0 0 15px rgba(232, 185, 58, 0.18);
 }
 
@@ -367,7 +367,7 @@ body {
 .searchBox:focus-within {
   box-shadow:
     0 0 0 3px rgba(232, 185, 58, 0.16),
-    0 10px 30px rgba(16, 42, 92, 0.18);
+    0 10px 30px rgba(7, 72, 92, 0.18);
 }
 
 .searchBox:focus-within svg {

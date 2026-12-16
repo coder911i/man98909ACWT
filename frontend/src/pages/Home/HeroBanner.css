@@ -14,7 +14,7 @@
     radial-gradient(ellipse 55% 45% at 18% 80%, rgba(46, 90, 168, 0.34) 0%, rgba(58, 88, 150, 0) 60%),
     radial-gradient(ellipse 50% 40% at 82% 20%, rgba(120, 84, 170, 0.26) 0%, rgba(120, 82, 160, 0) 62%),
     radial-gradient(circle at 50% 45%, rgba(232, 185, 58, 0.14) 0%, rgba(232, 185, 58, 0) 52%),
-    linear-gradient(168deg, #03060F 0%, #061029 44%, #04091A 100%);
+    linear-gradient(168deg, #021A22 0%, #06303D 44%, #032430 100%);
 }
 
 /* A static star field: two layers of pin-pricks, no GPU cost. */

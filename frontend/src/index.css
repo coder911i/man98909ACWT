@@ -13,17 +13,18 @@
      Everything else is derived from these three.
      ================================================================ */
 
-  /* Blue — the base. Deep for backgrounds, mid for actions, light for tint. */
-  --c-blue-900: #061029;
-  --c-blue-800: #0A1B3D;
-  --c-blue-700: #102A5C;
-  --c-blue-600: #17407F;
-  --c-blue-500: #1E5AA8;   /* primary action */
-  --c-blue-400: #2E7BD6;
-  --c-blue-300: #5FA3EC;
-  --c-blue-200: #A8CBF5;
-  --c-blue-100: #DCEAFB;
-  --c-blue-50:  #F1F7FE;
+  /* Aqua blue — the base. Deep for text, mid for actions, light for tint.
+     Shifted from navy to aqua on request: the same ramp, rotated toward cyan. */
+  --c-blue-900: #06303D;
+  --c-blue-800: #07485C;
+  --c-blue-700: #086378;
+  --c-blue-600: #0787A0;
+  --c-blue-500: #0891B2;   /* primary action */
+  --c-blue-400: #06B6D4;
+  --c-blue-300: #38D3E8;
+  --c-blue-200: #A5E9F5;
+  --c-blue-100: #D6F4FB;
+  --c-blue-50:  #F0FBFE;
 
   /* Yellow — the accent. Never body text on white: it fails contrast. */
   --c-yellow-700: #8A6A05;  /* yellow TEXT on white (5.1:1) */
@@ -46,7 +47,7 @@
   --c-aqua: var(--c-blue-500);
   --c-aqua-ink: var(--c-blue-600);
   --c-aqua-light: var(--c-blue-300);
-  --c-aqua-glow: rgba(30, 90, 168, 0.35);
+  --c-aqua-glow: rgba(8, 145, 178, 0.35);
   --c-gold: var(--c-yellow-500);
   --c-gold-light: var(--c-yellow-300);
   --c-gold-dark: var(--c-yellow-600);
@@ -56,11 +57,11 @@
 
   /* ---- Text ------------------------------------------------------- */
   --c-ink: var(--c-blue-900);        /* body text on white */
-  --c-ink-soft: #24406B;
-  --c-muted: #4E6789;
-  --c-muted-light: #6E86A6;
-  --c-line: #C9DCF2;
-  --c-line-soft: #E4EEFA;
+  --c-ink-soft: #0B4E60;
+  --c-muted: #3E7183;
+  --c-muted-light: #5E8C9C;
+  --c-line: #BFE6F0;
+  --c-line-soft: #DFF3F9;
 
   /* ---- State ------------------------------------------------------ */
   --c-success: #14663C;
@@ -75,7 +76,7 @@
   --surface-raised: var(--c-white);
   --surface-sunken: var(--c-blue-100);
   --surface-inverse: var(--c-blue-900);
-  --surface-overlay: rgba(6, 16, 41, 0.62);
+  --surface-overlay: rgba(6, 48, 61, 0.62);
 
   /* ---- Glass ------------------------------------------------------
      One material, used by every surface. Tuned for a blue page: the
@@ -90,8 +91,8 @@
   --glass-rim-bottom: rgba(255, 255, 255, 0.10);
   --glass-blur: 20px;
   --glass-saturate: 170%;
-  --glass-shadow: 0 8px 32px rgba(6, 16, 41, 0.28);
-  --glass-shadow-hover: 0 16px 48px rgba(6, 16, 41, 0.38);
+  --glass-shadow: 0 8px 32px rgba(6, 48, 61, 0.28);
+  --glass-shadow-hover: 0 16px 48px rgba(6, 48, 61, 0.38);
   --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.45);
   --glass-highlight-strong: inset 0 1px 0 rgba(255, 255, 255, 0.65);
   --glass-radius: 20px;
@@ -99,8 +100,8 @@
 
   /* Glass on a light page needs a darker tint to stay readable. */
   --glass-light-bg: rgba(255, 255, 255, 0.72);
-  --glass-light-border: rgba(30, 90, 168, 0.16);
-  --glass-light-shadow: 0 8px 30px rgba(16, 42, 92, 0.10);
+  --glass-light-border: rgba(8, 145, 178, 0.20);
+  --glass-light-shadow: 0 8px 30px rgba(7, 72, 92, 0.12);
 
 /* ---- Typography --------------------------------------------------
      A single scale; headings clamp so they stay readable at 360px
@@ -152,9 +153,9 @@
   --border-subtle: var(--border-width) solid var(--c-line-soft);
   --border-strong: var(--border-width) solid var(--c-line);
 
-  --shadow-sm: 0 1px 2px rgba(6, 16, 41, 0.06);
-  --shadow-md: 0 4px 16px rgba(6, 16, 41, 0.08);
-  --shadow-lg: 0 12px 32px rgba(6, 16, 41, 0.12);
+  --shadow-sm: 0 1px 2px rgba(6, 48, 61, 0.06);
+  --shadow-md: 0 4px 16px rgba(6, 48, 61, 0.08);
+  --shadow-lg: 0 12px 32px rgba(6, 48, 61, 0.12);
 
   /* ---- Focus ------------------------------------------------------
      Visible on every surface: a gold ring plus a navy offset reads on

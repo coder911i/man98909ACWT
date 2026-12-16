@@ -140,7 +140,7 @@
   background: #fff;
   border: 1px solid var(--c-line-soft);
   border-radius: 12px;
-  box-shadow: 0 12px 35px rgba(6, 16, 41, 0.08);
+  box-shadow: 0 12px 35px rgba(6, 48, 61, 0.08);
 }
 
 .address-form-header {
@@ -353,7 +353,7 @@
 
 .address-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(6, 16, 41, 0.08);
+  box-shadow: 0 12px 30px rgba(6, 48, 61, 0.08);
 }
 
 .address-card.default-address {
@@ -1990,7 +1990,7 @@ margin-bottom: 10px;
 .saved-address-card:hover {
   transform: translateY(-3px);
   border-color: var(--c-gold);
-  box-shadow: 0 10px 28px rgba(6, 16, 41, 0.08);
+  box-shadow: 0 10px 28px rgba(6, 48, 61, 0.08);
 }
 
 

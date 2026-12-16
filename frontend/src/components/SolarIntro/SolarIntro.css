@@ -22,7 +22,7 @@
     radial-gradient(ellipse 60% 50% at 16% 82%, rgba(46, 90, 168, 0.30) 0%, rgba(46, 90, 168, 0) 62%),
     radial-gradient(ellipse 55% 45% at 84% 18%, rgba(120, 84, 170, 0.24) 0%, rgba(120, 84, 170, 0) 62%),
     radial-gradient(circle at 50% 48%, rgba(232, 185, 58, 0.12) 0%, rgba(232, 185, 58, 0) 54%),
-    linear-gradient(168deg, #03060F 0%, #061029 44%, #04091A 100%);
+    linear-gradient(168deg, #021A22 0%, #06303D 44%, #032430 100%);
   opacity: 1;
   transition: opacity 700ms var(--ease-out);
 }
