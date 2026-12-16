@@ -69,6 +69,7 @@ import AdminReports from "./AdminReports";
 import AdminNewsletter from "./AdminNewsletter";
 import AdminBanners from "./AdminBanners";
 import AdminFaqs from "./AdminFaqs";
+import AdminContent from "./AdminContent";
 import OrderEmailLogs from "../../components/OrderEmailLogs/OrderEmailLogs";
 import AdminSupport from "./AdminSupport";
 import AdminCheckoutSettings from "./AdminCheckoutSettings";
@@ -5093,6 +5094,15 @@ const AdminDashboard = () => {
             <FaBoxes /> Site FAQs
           </button>
           <button
+            className={`nav-item ${activeTab === "content" ? "active" : ""}`}
+            onClick={() => {
+              setActiveTab("content");
+              setSearchTerm("");
+            }}
+          >
+            <FaBoxes /> Homepage Copy
+          </button>
+          <button
             className={`nav-item ${activeTab === "contact" ? "active" : ""}`}
             onClick={() => {
               setActiveTab("contact");
@@ -5233,6 +5243,7 @@ const AdminDashboard = () => {
               {activeTab === "newsletter" && "Newsletter Subscribers"}
               {activeTab === "banners" && "Homepage Banners"}
               {activeTab === "faqs" && "Site FAQs"}
+              {activeTab === "content" && "Homepage Copy"}
               {activeTab === "reviews" && "Product Reviews"}
               {activeTab === "vaidikvidhya" && "Vaidik Vidhya Submissions"}
               {activeTab === "pod" && "Product On Demand Submissions"}
@@ -5289,6 +5300,9 @@ const AdminDashboard = () => {
           )}
           {activeTab === "faqs" && (
             <AdminFaqs token={localStorage.getItem("adminToken")} />
+          )}
+          {activeTab === "content" && (
+            <AdminContent token={localStorage.getItem("adminToken")} />
           )}
           {activeTab === "reviews" && renderReviewsPanel()}
           {activeTab === "vaidikvidhya" && renderVaidikVidhyaPanel()}
