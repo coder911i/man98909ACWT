@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Astro Logical — Design Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --c-blue-900:#06303D; --c-blue-800:#07485C; --c-blue-700:#086378; --c-blue-600:#0787A0;
+    --c-blue-500:#0891B2; --c-blue-400:#06B6D4; --c-blue-300:#38D3E8; --c-blue-200:#A5E9F5;
+    --c-blue-100:#D6F4FB; --c-blue-50:#F0FBFE;
+    --c-yellow-700:#8A6A05; --c-yellow-600:#B08A0A; --c-yellow-500:#E8B93A;
+    --c-yellow-400:#F5C542; --c-yellow-300:#FFD966; --c-yellow-200:#FFE9A8;
+    --c-ink:#06303D; --c-muted:#3E7183; --c-line:#BFE6F0;
+    --c-success:#14663C; --c-danger:#A31515; --c-warning:#8A5A05;
+    --font-display:'Fraunces', Georgia, serif;
+    --font-sans:'Outfit', -apple-system, sans-serif;
+    --glass-bg:rgba(255,255,255,0.10);
+    --glass-border:rgba(255,255,255,0.28);
+    --glass-light-bg:rgba(255,255,255,0.72);
+    --glass-light-border:rgba(8,145,178,0.20);
+    --glass-blur:20px;
+    --glass-radius:20px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; font-family:var(--font-sans); color:var(--c-ink);
+    background:
+      radial-gradient(900px 620px at 8% -8%, rgba(6,182,212,0.55), transparent 58%),
+      radial-gradient(760px 520px at 94% -2%, rgba(232,185,58,0.30), transparent 55%),
+      radial-gradient(900px 700px at 50% 112%, rgba(8,145,178,0.30), transparent 60%),
+      linear-gradient(180deg, #CDEFF9 0%, #E9F9FE 30%, #D8F2FA 68%, #C8EDF7 100%);
+    background-attachment: fixed;
+    padding: 40px 24px 80px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  h1 { font-family:var(--font-display); font-size:clamp(2rem,5vw,3.2rem); font-weight:500; margin:0 0 8px; letter-spacing:-0.01em; }
+  h2 { font-family:var(--font-display); font-size:1.5rem; font-weight:600; margin:44px 0 16px; }
+  .lede { color:var(--c-muted); margin:0 0 8px; font-size:1.05rem; }
+  .eyebrow { color:var(--c-yellow-700); font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:.72rem; }
+
+  .grid { display:grid; gap:16px; }
+  .g3 { grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+  .g4 { grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); }
+
+  .glass-card {
+    background:rgba(255,255,255,.55); border:1px solid rgba(255,255,255,.85);
+    border-radius:var(--glass-radius); padding:20px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(8,145,178,.08), 0 10px 34px rgba(7,72,92,.14);
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+  }
+  .glass-card h3 { margin:0 0 6px; font-size:1rem; font-weight:600; }
+  .glass-card p { margin:0; color:var(--c-muted); font-size:.9rem; line-height:1.5; }
+
+  /* dark glass demo */
+  .dark-panel {
+    background:
+      radial-gradient(900px 420px at 12% 0%, rgba(56,211,232,0.18) 0%, rgba(56,211,232,0) 60%),
+      linear-gradient(160deg, var(--c-blue-900) 0%, var(--c-blue-800) 55%, var(--c-blue-900) 100%);
+    color:#fff; border-radius:var(--glass-radius); padding:32px; margin-top:16px;
+  }
+  .dark-panel .glass-inner {
+    background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:16px; padding:18px;
+    backdrop-filter: blur(var(--glass-blur)) saturate(165%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(165%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 8px 32px rgba(6,48,61,.28);
+  }
+
+  button { font-family:var(--font-sans); cursor:pointer; border-radius:999px; padding:12px 26px; font-size:.95rem; font-weight:600; transition: all .18s ease; }
+  .btn-glass { background:var(--glass-light-bg); border:1px solid var(--glass-light-border); color:var(--c-blue-700); backdrop-filter: blur(14px) saturate(160%); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 8px 30px rgba(7,72,92,.10); }
+  .btn-glass:hover { background:rgba(255,255,255,.88); border-color:rgba(8,145,178,.34); }
+  .btn-primary { background:linear-gradient(180deg,#FBE7A4 0%,var(--c-yellow-500) 52%,#C79A16 100%); border:1px solid rgba(255,244,200,.65); color:#20180A; font-weight:700; box-shadow: inset 0 1px 0 rgba(255,255,255,.72), 0 10px 30px rgba(232,185,58,.38); }
+  .btn-primary:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 14px 40px rgba(232,185,58,.52), 0 0 0 3px rgba(8,145,178,.22); transform:translateY(-1px); }
+  .btn-dark { background:var(--glass-bg); border:1px solid var(--glass-border); color:#fff; backdrop-filter: blur(14px); }
+
+  .swatches { display:grid; grid-template-columns:repeat(auto-fit,minmax(96px,1fr)); gap:10px; }
+  .sw { border-radius:12px; height:78px; display:flex; align-items:flex-end; padding:6px; font-size:.62rem; font-weight:700; color:#fff; }
+  .sw span { background:rgba(0,0,0,.55); padding:2px 7px; border-radius:6px; letter-spacing:.02em; }
+  .sw.light span { background:rgba(255,255,255,.85); color:var(--c-blue-900); }
+
+  .type-row { padding:12px 0; border-bottom:1px solid var(--c-line); }
+  .type-row:last-child { border-bottom:none; }
+
+  input[type=text] { width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(8,145,178,.22); background:rgba(255,255,255,.8); font-family:var(--font-sans); font-size:.95rem; color:var(--c-ink); }
+  input[type=text]:focus { outline:none; border-color:var(--c-blue-500); box-shadow:0 0 0 3px rgba(8,145,178,.16); background:#fff; }
+
+  .ph { aspect-ratio:1/1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border-radius:16px; padding:10px;
+        background:radial-gradient(120% 90% at 30% 0%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 60%), linear-gradient(160deg, var(--c-blue-100) 0%, var(--c-blue-50) 55%, #fff 100%);
+        border:1px dashed rgba(8,145,178,.30); }
+  .ph span:first-child { color:var(--c-yellow-600); font-size:18px; }
+  .ph span:nth-child(2) { font-size:.66rem; font-weight:700; letter-spacing:.03em; color:var(--c-blue-700); text-transform:uppercase; line-height:1.2; text-align:center; }
+  .ph span:last-child { font-size:.6rem; color:var(--c-muted); line-height:1.2; }
+
+  .badge { display:inline-block; padding:6px 14px; border-radius:999px; font-size:.78rem; font-weight:600; background:rgba(8,145,178,.10); border:1px solid rgba(8,145,178,.22); color:var(--c-blue-600); }
+  .badge.ok { background:rgba(20,102,60,.10); border-color:rgba(20,102,60,.28); color:var(--c-success); }
+  .badge.no { background:rgba(163,21,21,.08); border-color:rgba(163,21,21,.28); color:var(--c-danger); }
+  .badge.warn { background:rgba(232,185,58,.16); border-color:rgba(232,185,58,.42); color:var(--c-warning); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Design system preview</p>
+  <h1>Your sky, mapped</h1>
+  <p class="lede">Blue and white base, yellow accent, liquid glass. This page renders the actual tokens — open it directly in a browser, no build needed.</p>
+
+  <h2>Colour</h2>
+  <div class="swatches">
+    <div class="sw" style="background:#06303D"><span>blue-900</span></div>
+    <div class="sw" style="background:#07485C"><span>blue-800</span></div>
+    <div class="sw" style="background:#0787A0"><span>blue-600</span></div>
+    <div class="sw" style="background:#0891B2"><span>blue-500</span></div>
+    <div class="sw" style="background:#06B6D4"><span>blue-400</span></div>
+    <div class="sw" style="background:#38D3E8"><span>blue-300</span></div>
+    <div class="sw light" style="background:#D6F4FB"><span>blue-100</span></div>
+    <div class="sw light" style="background:#F0FBFE"><span>blue-50</span></div>
+    <div class="sw" style="background:#B08A0A"><span>yellow-600</span></div>
+    <div class="sw" style="background:#E8B93A"><span>yellow-500</span></div>
+    <div class="sw light" style="background:#FFD966"><span>yellow-300</span></div>
+    <div class="sw light" style="background:#FFE9A8"><span>yellow-200</span></div>
+  </div>
+
+  <h2>Type</h2>
+  <div class="glass-card">
+    <div class="type-row"><span style="font-family:var(--font-display);font-size:2.2rem;font-weight:500;">Fraunces — headlines</span></div>
+    <div class="type-row"><span style="font-family:var(--font-display);font-size:1.4rem;font-weight:600;">Fraunces semibold — section titles</span></div>
+    <div class="type-row"><span style="font-size:1rem;">Outfit — body text, the interface face. Clean at small sizes.</span></div>
+    <div class="type-row"><span class="eyebrow">Outfit — eyebrow / accent label</span></div>
+  </div>
+
+  <h2>Buttons</h2>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+    <button class="btn-primary">Enter the store</button>
+    <button class="btn-glass">Secondary action</button>
+    <button class="btn-glass">Add to cart</button>
+  </div>
+
+  <h2>Glass cards</h2>
+  <div class="grid g3">
+    <div class="glass-card"><h3>100% Original</h3><p>Natural Rudraksha and gemstones, as described.</p></div>
+    <div class="glass-card"><h3>Lab Certified</h3><p>Certification details shown on the product page.</p></div>
+    <div class="glass-card"><h3>Secure Packaging</h3><p>Packed to survive the journey to you.</p></div>
+  </div>
+
+  <h2>Dark section + glass on dark</h2>
+  <div class="dark-panel">
+    <p class="eyebrow" style="color:var(--c-yellow-400);">Astro Logical Solutions</p>
+    <h3 style="font-family:var(--font-display);font-size:1.8rem;font-weight:500;margin:8px 0 16px;">Deep aqua field</h3>
+    <div class="glass-inner">
+      <p style="margin:0;font-size:.92rem;color:rgba(255,255,255,.88);">Glass on a dark surface: white tint at low alpha, hairline light border, inner top rim.</p>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:10px;">
+      <button class="btn-primary">Primary</button>
+      <button class="btn-dark">Ghost</button>
+    </div>
+  </div>
+
+  <h2>Image placeholders</h2>
+  <div class="grid g4">
+    <div class="ph"><span>✦</span><span>product-main</span><span>image pending</span></div>
+    <div class="ph"><span>✦</span><span>featured</span><span>image pending</span></div>
+    <div class="ph"><span>✦</span><span>new-arrival</span><span>image pending</span></div>
+    <div class="ph"><span>✦</span><span>gemstone-section</span><span>image pending</span></div>
+  </div>
+
+  <h2>Inputs and badges</h2>
+  <div class="glass-card">
+    <input type="text" placeholder="Enter your PIN code" />
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="badge">Default</span>
+      <span class="badge ok">In stock</span>
+      <span class="badge warn">Limited stock</span>
+      <span class="badge no">Out of stock</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
