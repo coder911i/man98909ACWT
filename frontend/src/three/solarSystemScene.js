@@ -78,7 +78,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
 
   // ---------------------------------------------------------------- the sun
   const sunTexture = track(makeSunTexture(THREE, { size: isLow ? 256 : 512, low: isLow }));
-  const sunGeometry = new THREE.SphereGeometry(1.55, isLow ? 32 : 80, isLow ? 22 : 60);
+  const sunGeometry = new THREE.SphereGeometry(1.35, isLow ? 32 : 80, isLow ? 22 : 60);
   const sunMaterial = new THREE.MeshBasicMaterial({
     map: sunTexture || null,
     color: sunTexture ? 0xffffff : 0xffc23c
@@ -128,7 +128,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
       blending: THREE.AdditiveBlending
     });
     glow = new THREE.Sprite(glowMaterial);
-    glow.scale.setScalar(isLow ? 6.0 : 7.2);
+    glow.scale.setScalar(isLow ? 4.4 : 5.2);
     scene.add(glow);
   }
 
@@ -147,7 +147,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
       opacity: 0.85
     });
     rays = new THREE.Sprite(raysMaterial);
-    rays.scale.setScalar(isLow ? 11 : 14);
+    rays.scale.setScalar(isLow ? 8.5 : 10.5);
     scene.add(rays);
   }
 
@@ -159,7 +159,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
       blending: THREE.AdditiveBlending
     });
     corona = new THREE.Sprite(coronaMaterial);
-    corona.scale.setScalar(isLow ? 12 : 15.5);
+    corona.scale.setScalar(isLow ? 9.5 : 12);
     scene.add(corona);
   }
 
@@ -409,9 +409,9 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
 
     sun.rotation.y = t * 0.045;
     // A slow breath in the glow keeps the sun feeling alive without pulsing.
-    if (glow) glow.scale.setScalar((isLow ? 6.0 : 7.2) * (1 + Math.sin(t * 0.6) * 0.03));
+    if (glow) glow.scale.setScalar((isLow ? 4.4 : 5.2) * (1 + Math.sin(t * 0.6) * 0.03));
     if (rays) rays.material.rotation = t * 0.02;
-    if (corona) corona.scale.setScalar((isLow ? 12 : 15.5) * (1 + Math.sin(t * 0.35) * 0.02));
+    if (corona) corona.scale.setScalar((isLow ? 9.5 : 12) * (1 + Math.sin(t * 0.35) * 0.02));
 
     stars.rotation.y = t * 0.005;
     constellations.rotation.y = t * 0.003;
