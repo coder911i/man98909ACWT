@@ -67,6 +67,7 @@ import AdminRefunds from "./AdminRefunds";
 import AdminAudit from "./AdminAudit";
 import AdminReports from "./AdminReports";
 import AdminNewsletter from "./AdminNewsletter";
+import OrderEmailLogs from "../../components/OrderEmailLogs/OrderEmailLogs";
 import AdminSupport from "./AdminSupport";
 import AdminCheckoutSettings from "./AdminCheckoutSettings";
 import AdminMobileNumerology from "./AdminMobileNumerology";
@@ -2540,6 +2541,7 @@ const AdminDashboard = () => {
                       {o.refundRequired && (
                         <div className="ac-warn">Refund due to customer</div>
                       )}
+                      <OrderEmailLogs orderId={o.id} token={localStorage.getItem("adminToken")} />
                     </td>
                     <td>
                       {o.shiprocketShipmentId ? (
