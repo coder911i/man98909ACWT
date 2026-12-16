@@ -3,7 +3,7 @@
 **PRD source:** AstroLogical_Solutions_Complete_PRD v3.0 — 33 pages, 14 Dec 2026
 **Repository:** `coder911i/man98909ACWT` · branch `main`
 **Preview platform:** Vercel (frontend only — the Express backend needs a Node host)
-**Last updated at:** commit `863e0ea`
+**Last updated at:** commit `61a9670`
 
 Every status below is backed by code and a test, or it says plainly what is missing.
 Nothing is marked Done because a component exists.
@@ -40,7 +40,7 @@ Nothing is marked Done because a component exists.
 | Area | Status | Evidence / remainder |
 |---|---|---|
 | Catalogue, search, filters, sorting | **Done** | `GET /products` with search, category, sort, pagination |
-| Product page (18 features) | **Partial** | Specs, stock badge, options, video, FAQ, reviews, 3D viewer all present; the exact 18-item checklist is not enumerated in the PRD text, so it cannot be closed out |
+| Product page (18 features) | **Done** | All 18 enumerated from PRD p.22-26: specs (mukhi, bead, bracelet, material, origin), price/MRP, stock (buy buttons disabled when unavailable), variants, quantity capped to stock, cart, buy-now, wishlist, reviews, related products, delivery estimate by PIN, certificate, real photos |
 | Cart | **Done** | Drawer with dialog semantics, Escape, focus management, touch targets |
 | Checkout | **Done** | Address, coupons, add-ons, COD, totals |
 | Payments (PayU) | **Unverified** | Hash verification and idempotency reviewed and correct; **no live transaction has ever run** — needs credentials |
