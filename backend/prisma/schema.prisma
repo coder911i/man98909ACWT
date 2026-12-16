@@ -27,9 +27,16 @@ enum Role {
 
 enum OrderStatus {
   pending
+  // PRD order lifecycle: Placed -> Confirmed -> Processing -> Packed ->
+  // Shipped -> Out for Delivery -> Delivered. Three of those stages had no
+  // value here, so the shop could not tell a customer their parcel had left the
+  // hub, and the matching notification had nothing to hang on.
   paid
+  confirmed
+  processing
   packed
   shipped
+  out_for_delivery
   delivered
   cancelled
 }
@@ -369,6 +376,10 @@ model Coupon {
   isSingleUse       Boolean             @default(false) @map("is_single_use")
   // Login reward: only a signed-in customer with a verified phone may use it.
   requiresLogin     Boolean             @default(false) @map("requires_login")
+  // PRD coupon type: first-order. A coupon that only works on a customer's very
+  // first order cannot be expressed with the existing fields - usedCount is a
+  // global counter, not a per-customer one.
+  firstOrderOnly    Boolean             @default(false) @map("first_order_only")
   usedCount         Int                 @default(0) @map("used_count")
   isActive          Boolean             @default(true) @map("is_active")
   expiresAt         DateTime?           @map("expires_at")
