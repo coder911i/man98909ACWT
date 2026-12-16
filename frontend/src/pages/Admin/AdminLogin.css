@@ -391,23 +391,19 @@
 }
 
 
+/* Sirf scale aur opacity animate hote hain. Pehle box-shadow bhi animate hota tha,
+   jo har frame repaint karta hai. Glow ab ek pseudo-element se aata hai. */
 @keyframes pulse {
 
   0%,
   100% {
     transform: scale(1);
-
-   box-shadow:
-      0 0 0 5px rgba(218, 164, 63, 0.06),
-      0 0 30px rgba(225, 167, 59, 0.25);
+    opacity: 1;
   }
 
   50% {
     transform: scale(1.04);
-
-   box-shadow:
-      0 0 0 8px rgba(218, 164, 63, 0.04),
-      0 0 40px rgba(225, 167, 59, 0.38);
+    opacity: 0.92;
   }
 }
 
