@@ -111,6 +111,16 @@ export const createScene = (canvas, { quality = QUALITY.HIGH, onHover } = {}) =>
     return texture;
   };
 
+  // Shared round-dot sprite: an untextured point renders as a square, which reads
+  // as a broken pixel rather than a star. Used by the orbit pulses and the stars,
+  // so it is built before either.
+  const starTexture = track(makeStarTexture(THREE, { size: isLow ? 32 : 64 }));
+
+  // Astrolabe rings are collected so dispose can release them and the loop can
+  // spin them.
+  const astrolabeRings = [];
+  let astrolabe = null;
+
   // ---------------------------------------------------------------- the sun
   const sunTexture = track(makeSunTexture(THREE, { size: isLow ? 256 : 512, low: isLow }));
   const sunGeometry = new THREE.SphereGeometry(1.35, isLow ? 32 : 80, isLow ? 22 : 60);
@@ -162,6 +172,37 @@ export const createScene = (canvas, { quality = QUALITY.HIGH, onHover } = {}) =>
       depthWrite: false,
       blending: THREE.AdditiveBlending
     });
+    // Astrolabe rings: thin brass circles around the sun, each tilted slightly
+    // differently. They are the "calibrated instrument" note the reference frame
+    // carries - without them the system is just planets.
+    if (!isLow) {
+      const astrolabeGroup = new THREE.Group();
+      const ringSpecs = [
+        { radius: 1.62, tube: 0.008, tilt: 0.5, speed: 0.05, opacity: 0.55 },
+        { radius: 1.78, tube: 0.006, tilt: -0.35, speed: -0.035, opacity: 0.42 },
+        { radius: 1.95, tube: 0.005, tilt: 0.9, speed: 0.026, opacity: 0.32 }
+      ];
+
+      for (let r = 0; r < ringSpecs.length; r += 1) {
+        const spec = ringSpecs[r];
+        const g = new THREE.TorusGeometry(spec.radius, spec.tube, 6, 96);
+        const m = new THREE.MeshBasicMaterial({
+          color: 0xe8c07a,
+          transparent: true,
+          opacity: spec.opacity,
+          depthWrite: false
+        });
+        const ring = new THREE.Mesh(g, m);
+        ring.rotation.x = Math.PI / 2 + spec.tilt;
+        ring.userData.spin = spec.speed;
+        astrolabeGroup.add(ring);
+        astrolabeRings.push({ geometry: g, material: m, mesh: ring });
+      }
+
+      system.add(astrolabeGroup);
+      astrolabe = astrolabeGroup;
+    }
+
     glow = new THREE.Sprite(glowMaterial);
     glow.scale.setScalar(isLow ? 4.4 : 5.2);
     scene.add(glow);
@@ -201,10 +242,6 @@ export const createScene = (canvas, { quality = QUALITY.HIGH, onHover } = {}) =>
   // ------------------------------------------------------------- the planets
   const ringTexture = track(makeRingTexture(THREE, { size: isLow ? 256 : 512, low: isLow }));
 
-  // Round dots: an untextured point renders as a square, which reads as a broken
-  // pixel rather than a star. Declared before the bodies loop because the orbit
-  // pulses reuse it.
-  const starTexture = track(makeStarTexture(THREE, { size: isLow ? 32 : 64 }));
 
   const bodies = PLANETS.map((planet, i) => {
     const texture = track(makePlanetTexture(THREE, planet.texture, { size: isLow ? 128 : 512, low: isLow }));
@@ -496,6 +533,15 @@ export const createScene = (canvas, { quality = QUALITY.HIGH, onHover } = {}) =>
     constellations.rotation.y = t * 0.003;
     constellationStars.rotation.y = t * 0.003;
 
+    // Astrolabe rings turn against each other, the way a real instrument's dials
+    // counter-rotate.
+    if (astrolabe) {
+      for (let r = 0; r < astrolabe.children.length; r += 1) {
+        const ring = astrolabe.children[r];
+        ring.rotation.z = t * (ring.userData.spin || 0);
+      }
+    }
+
     for (let i = 0; i < bodies.length; i += 1) {
       const body = bodies[i];
       body.pivot.rotation.y = t * body.speed + body.phase;
@@ -592,7 +638,8 @@ export const createScene = (canvas, { quality = QUALITY.HIGH, onHover } = {}) =>
       ...bodies.map((body) => body.geometry),
       ...bodies.map((body) => body.orbitGeometry),
       ...bodies.map((body) => body.ringGeometry),
-      ...bodies.map((body) => body.pulseGeometry)
+      ...bodies.map((body) => body.pulseGeometry),
+      ...astrolabeRings.map((r) => r.geometry)
     ];
     geometries.forEach((geometry) => geometry && geometry.dispose());
 
@@ -605,7 +652,8 @@ export const createScene = (canvas, { quality = QUALITY.HIGH, onHover } = {}) =>
       ...bodies.map((body) => body.material),
       ...bodies.map((body) => body.orbitMaterial),
       ...bodies.map((body) => body.ringMaterial),
-      ...bodies.map((body) => body.pulseMaterial)
+      ...bodies.map((body) => body.pulseMaterial),
+      ...astrolabeRings.map((r) => r.material)
     ];
     materials.forEach((material) => material && material.dispose());
 
