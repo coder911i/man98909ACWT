@@ -6,7 +6,31 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — Consultation section on the homepage (PRD R07)
+## (this commit) — Why Choose Us section (PRD R09)
+
+**Type:** feature · **Scope:** frontend · **Migration:** none
+
+R09 was the last homepage requirement with no presence. A "why choose us" block is
+exactly where invented claims creep in, so every line here is something the site
+**already publishes**:
+
+- the four trust points are the ones shown on every product page (100% Original,
+  Lab Certified, Premium Quality, Secure Packaging);
+- the shipping facts come from the published Shipping Policy (free across India,
+  dispatched within 4 business days);
+- the link goes to the real route, `/Shipping-Policy` — capitalised in the router,
+  so a lowercase link would have 404'd. Caught before commit, the same way the
+  consultation route was.
+
+A test asserts the section contains no award, no "years of experience" and no
+customer-count claim, so the invented-marketing pattern cannot come back quietly.
+
+**Tests:** 4 new. Frontend 541 tests / 58 suites; backend 700 / 44 (verified in
+two halves).
+
+---
+
+## `d55e5a7` — Consultation section on the homepage (PRD R07)
 
 **Type:** feature · **Scope:** frontend · **Migration:** none
 
