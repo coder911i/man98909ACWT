@@ -65,6 +65,7 @@ import AdminInventory from "./AdminInventory";
 import AdminReturns from "./AdminReturns";
 import AdminRefunds from "./AdminRefunds";
 import AdminAudit from "./AdminAudit";
+import AdminReports from "./AdminReports";
 import AdminSupport from "./AdminSupport";
 import AdminCheckoutSettings from "./AdminCheckoutSettings";
 import AdminMobileNumerology from "./AdminMobileNumerology";
@@ -5021,6 +5022,15 @@ const AdminDashboard = () => {
             <FaBoxes /> Support Tickets
           </button>
           <button
+            className={`nav-item ${activeTab === "reports" ? "active" : ""}`}
+            onClick={() => {
+              setActiveTab("reports");
+              setSearchTerm("");
+            }}
+          >
+            <FaBoxes /> Reports
+          </button>
+          <button
             className={`nav-item ${activeTab === "contact" ? "active" : ""}`}
             onClick={() => {
               setActiveTab("contact");
@@ -5157,6 +5167,7 @@ const AdminDashboard = () => {
               {activeTab === "refunds" && "Refund Queue"}
               {activeTab === "audit" && "Audit Log"}
               {activeTab === "support" && "Support Tickets"}
+              {activeTab === "reports" && "Reports"}
               {activeTab === "reviews" && "Product Reviews"}
               {activeTab === "vaidikvidhya" && "Vaidik Vidhya Submissions"}
               {activeTab === "pod" && "Product On Demand Submissions"}
@@ -5201,6 +5212,9 @@ const AdminDashboard = () => {
           )}
           {activeTab === "support" && (
             <AdminSupport token={localStorage.getItem("adminToken")} />
+          )}
+          {activeTab === "reports" && (
+            <AdminReports token={localStorage.getItem("adminToken")} />
           )}
           {activeTab === "reviews" && renderReviewsPanel()}
           {activeTab === "vaidikvidhya" && renderVaidikVidhyaPanel()}

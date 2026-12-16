@@ -6,7 +6,29 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — Consultation report export
+## (this commit) — Reports tab: the five exports finally have buttons
+
+**Type:** feature · **Scope:** frontend · **Migration:** none
+
+All five report endpoints existed, but only the sales report had a button — the
+other four could only be reached with curl. Same dead-end pattern as the refund
+queue and the audit log.
+
+- Admin **Reports** tab: Sales (with a date range), Products, Customers, Coupons,
+  Consultations — each downloads a file the server builds from real rows.
+- `api/reportsApi.js` holds one download helper for all of them. The sales report
+  used to carry its own copy of that blob-and-click logic; five copies would have
+  drifted.
+- Failures say so instead of silently doing nothing, and the button disables while
+  a report is being prepared.
+
+**Tests:** 5 new (all five listed, date range reaches the sales export, a report
+without a range, failure message, success confirmation). Frontend 550 tests / 60
+suites; backend 732 / 50.
+
+---
+
+## `424812e` — Consultation report export
 
 **Type:** feature · **Scope:** backend · **Migration:** none
 
