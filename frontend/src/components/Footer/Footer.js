@@ -14,7 +14,12 @@ import {
   FaGlobeAsia,
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import { INSTAGRAM_URL, FACEBOOK_URL } from "../../constants/socialLinks";
+import {
+  INSTAGRAM_URL,
+  FACEBOOK_URL,
+  WHATSAPP_NUMBER,
+  WHATSAPP_MESSAGE
+} from "../../constants/socialLinks";
 import { useHiddenCategories } from "../../api/hiddenCategories";
 import { subscribeToNewsletter } from "../../api/newsletterApi";
 import { trackNewsletterSignup } from "../../utils/analytics";
@@ -357,7 +362,7 @@ const Footer = () => {
         </h3>
       </footer>
       <a
-        href="https://api.whatsapp.com/send/?phone=917351739191&text=Hello+Astro+Logical+Solutions%2C+I+would+like+some+guidance.&type=phone_number&app_absent=0"
+        href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`}
         className="atelier-btn"
         target="_blank"
         rel="noopener noreferrer"

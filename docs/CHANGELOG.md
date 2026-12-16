@@ -6,7 +6,38 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — Support tickets: a PRD feature that did not exist
+## (this commit) — Support UI + a real WhatsApp number conflict
+
+**Type:** feature + fix · **Scope:** frontend · **Migration:** none
+
+### Support screens
+- `/support` (customer): raise a ticket, see your tickets as a thread, reply. A
+  **guest can raise a ticket** with just an email — losing a problem report because
+  someone did not want an account is the worse failure.
+- Admin **Support Tickets** tab: read the thread, reply, resolve, close. A closed
+  ticket hides the actions rather than failing on click.
+
+### Fixed: the site was publishing two different WhatsApp numbers
+`components/Footer/Footer.js` hardcoded `…739191` while
+`constants/socialLinks.js` — which the floating button uses — says `…519573`.
+Two numbers for the same brand: a customer clicking the footer reached a
+different line than one tapping the floating button.
+
+The footer now reads the shared constant, so there is one source. **Which number
+is correct is a business fact I cannot verify** — flagged in
+`docs/BLOCKED_AND_OPEN_ITEMS.md`. The constant's own comment calls it the single
+source of truth, which is why the footer was changed rather than the constant.
+
+Also worth recording: while building this I first wrote a placeholder WhatsApp
+number into the support page. That was invented, and it was removed before commit
+— the page now reads the same shared constant.
+
+**Tests:** 10 new (5 customer, 5 admin). Frontend 518 tests / 53 suites;
+backend 683 / 41.
+
+---
+
+## `22fa70e` — Support tickets: a PRD feature that did not exist
 
 **Type:** feature (PRD section 10, "Customer Support — Raise ticket, view replies", P2)
 **Scope:** backend + database · **Migration:** `20261216200000_add_support_tickets` — **created, not executed**
