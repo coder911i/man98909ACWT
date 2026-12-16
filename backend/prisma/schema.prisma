@@ -147,6 +147,11 @@ model Order {
   addressId      String          @map("address_id")
   address        Address         @relation(fields: [addressId], references: [uuid])
   orderNumber    String          @unique @map("order_number") @db.VarChar(30)
+  // PRD Phase G - double-click on "Place order" must not create two orders.
+  // The client sends a key per checkout attempt; the unique index makes the second
+  // request lose at the database, not at a race-prone check in application code.
+  // Nullable, so orders created without a key (admin, scripts) still work.
+  idempotencyKey String?         @unique @map("idempotency_key") @db.VarChar(80)
   subtotal       Decimal         @db.Decimal(10, 2)
   discountAmount Decimal         @default(0) @map("discount_amount") @db.Decimal(10, 2)
   couponId       String?         @map("coupon_id")

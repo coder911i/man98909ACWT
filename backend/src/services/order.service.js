@@ -30,7 +30,8 @@ const createOrder = async (userId, orderData) => {
     couponCode,
     deliveryPreferredDate,
     currency = 'INR',
-    paymentMethod = 'payu'
+    paymentMethod = 'payu',
+    idempotencyKey
   } = orderData;
 
   // Shipping and COD charges come from the admin's checkout settings, never
@@ -195,6 +196,8 @@ const createOrder = async (userId, orderData) => {
         guestPhone: guestPhone || null,
         addressId,
         orderNumber,
+        // Null when the client sent no key, which the unique index allows.
+        idempotencyKey: idempotencyKey ? String(idempotencyKey).slice(0, 80) : null,
         subtotal,
         discountAmount,
         couponId: appliedCoupon ? appliedCoupon.id : null,

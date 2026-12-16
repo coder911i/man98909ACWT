@@ -21,7 +21,8 @@ const createOrder = async (req, res, next) => {
       addressId,
       couponCode,
       currency = 'INR',
-      paymentMethod = 'payu'
+      paymentMethod = 'payu',
+      idempotencyKey
     } = req.body;
 
     // Check if logged in
@@ -73,6 +74,24 @@ const createOrder = async (req, res, next) => {
     const order = await orderService.createOrder(userId, orderData);
     return successResponse(res, 'Order initiated successfully', selfService.publicOrder(order), 201);
   } catch (error) {
+    // PRD Phase G: a double-click sends the same idempotency key twice. The second
+    // insert loses at the unique index, which is exactly the outcome we want — so
+    // it is answered with the order that already exists, not with an error. The
+    // customer pressed the button once; they should not see a failure.
+    if (error?.code === 'P2002' && String(error?.meta?.target || '').includes('idempotency')) {
+      try {
+        const existing = await Order.findFirst({
+          where: { idempotencyKey: String(req.body?.idempotencyKey || '') },
+          include: { orderItems: true }
+        });
+        if (existing) {
+          return successResponse(res, 'Order already placed', existing, 200);
+        }
+      } catch {
+        // Fall through to the generic handling below.
+      }
+    }
+
     if (error.statusCode) {
       return errorResponse(res, error.message, error.statusCode);
     }
