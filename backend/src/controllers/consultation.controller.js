@@ -164,11 +164,26 @@ const getConsultantSlots = async (req, res, next) => {
 
 const createBooking = async (req, res, next) => {
   try {
-    const { serviceId, consultantId, slotStart } = req.body || {};
+    const { serviceId, consultantId, slotStart, consent } = req.body || {};
     if (!serviceId || !consultantId || !slotStart) {
       return errorResponse(res, 'serviceId, consultantId and slotStart are required', 400);
     }
-    const data = await consultationService.createBooking(req.body, req.user);
+
+    // PRD H8.6 / DPDP: a date, time and place of birth is personal data, and
+    // submitting a form is not the same as agreeing to it being processed. The
+    // tick is required and the timestamp is stored with the booking.
+    if (consent !== true) {
+      return errorResponse(
+        res,
+        'Please agree to us using your birth details for this consultation.',
+        400
+      );
+    }
+
+    const data = await consultationService.createBooking(
+      { ...req.body, consentAt: new Date() },
+      req.user
+    );
     return successResponse(res, 'Booking created. Continue to payment.', data, 201);
   } catch (error) {
     return handle(res, next, error);

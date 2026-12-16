@@ -223,6 +223,8 @@ const createBooking = async (input, user) => {
         consultantId: consultant.id,
         userId: user ? user.id : null,
         ...details,
+        // PRD H8.6 - recorded consent, not implied consent.
+        consentAt: input.consentAt instanceof Date ? input.consentAt : new Date(),
         slotStart: slotDate,
         slotEnd: new Date(slotDate.getTime() + consultant.durationMinutes * 60000),
         durationMinutes: consultant.durationMinutes,

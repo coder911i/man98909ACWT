@@ -694,6 +694,10 @@ model ConsultationBooking {
   customerName    String                    @map("customer_name") @db.VarChar(150)
   customerEmail   String                    @map("customer_email") @db.VarChar(150)
   customerPhone   String                    @map("customer_phone") @db.VarChar(20)
+  // PRD H8.6 / DPDP - birth details are personal data, so the customer's consent
+  // is recorded with a timestamp rather than assumed from them having submitted
+  // the form. Stored on the booking itself so it travels with the data it covers.
+  consentAt       DateTime?                 @map("consent_at")
   dateOfBirth     String?                   @map("date_of_birth") @db.VarChar(20)
   timeOfBirth     String?                   @map("time_of_birth") @db.VarChar(20)
   placeOfBirth    String?                   @map("place_of_birth") @db.VarChar(200)
