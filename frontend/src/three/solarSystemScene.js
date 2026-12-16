@@ -50,8 +50,10 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
   renderer.toneMappingExposure = 1.15;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 400);
-  camera.position.set(0, 5.2, 13.5);
+  const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 400);
+  // Far enough back that the outermost gemstone orbit (7.45) still clears the
+  // frame edge at 16:9. Closer and the gems sit off-screen on a laptop.
+  camera.position.set(0, 6.6, 19);
   camera.lookAt(0, 0, 0);
 
   // The whole system is tipped so the orbits read as ellipses, the way the eye
@@ -69,7 +71,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
 
   // ---------------------------------------------------------------- the sun
   const sunTexture = track(makeSunTexture(THREE, { size: isLow ? 256 : 512, low: isLow }));
-  const sunGeometry = new THREE.SphereGeometry(0.92, isLow ? 24 : 64, isLow ? 18 : 48);
+  const sunGeometry = new THREE.SphereGeometry(1.25, isLow ? 28 : 72, isLow ? 20 : 54);
   const sunMaterial = new THREE.MeshBasicMaterial({
     map: sunTexture || null,
     color: sunTexture ? 0xffffff : 0xffc23c
@@ -111,7 +113,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
       blending: THREE.AdditiveBlending
     });
     glow = new THREE.Sprite(glowMaterial);
-    glow.scale.setScalar(isLow ? 4.6 : 5.4);
+    glow.scale.setScalar(isLow ? 6.0 : 7.2);
     scene.add(glow);
   }
 
@@ -123,7 +125,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
       blending: THREE.AdditiveBlending
     });
     corona = new THREE.Sprite(coronaMaterial);
-    corona.scale.setScalar(isLow ? 9.5 : 12);
+    corona.scale.setScalar(isLow ? 12 : 15.5);
     scene.add(corona);
   }
 
@@ -161,7 +163,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
     const orbitMaterial = new THREE.MeshBasicMaterial({
       color: PALETTE.gold,
       transparent: true,
-      opacity: 0.30,
+      opacity: 0.42,
       side: THREE.DoubleSide,
       blending: THREE.AdditiveBlending,
       depthWrite: false
@@ -366,8 +368,8 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
 
     sun.rotation.y = t * 0.045;
     // A slow breath in the glow keeps the sun feeling alive without pulsing.
-    if (glow) glow.scale.setScalar((isLow ? 4.6 : 5.4) * (1 + Math.sin(t * 0.6) * 0.03));
-    if (corona) corona.scale.setScalar((isLow ? 9.5 : 12) * (1 + Math.sin(t * 0.35) * 0.02));
+    if (glow) glow.scale.setScalar((isLow ? 6.0 : 7.2) * (1 + Math.sin(t * 0.6) * 0.03));
+    if (corona) corona.scale.setScalar((isLow ? 12 : 15.5) * (1 + Math.sin(t * 0.35) * 0.02));
 
     stars.rotation.y = t * 0.005;
     constellations.rotation.y = t * 0.003;
@@ -381,7 +383,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
 
     // A very slow camera drift keeps the frame alive without motion sickness.
     camera.position.x = Math.sin(t * 0.05) * 1.2;
-    camera.position.y = 5.2 + Math.sin(t * 0.04) * 0.45;
+    camera.position.y = 6.6 + Math.sin(t * 0.04) * 0.5;
     camera.lookAt(0, 0, 0);
 
     renderer.render(scene, camera);
