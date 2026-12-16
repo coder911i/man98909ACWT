@@ -6,7 +6,26 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (local commit) — Sprint 2 batch 5: PDP gallery polish + state audit
+## (local commit) — Policy & GST audit
+
+**Type:** documentation (read-only investigation) · **Scope:** docs · **Migration:** none
+
+- `docs/WEBSITE_POLICY_AUDIT.md`: the published site policies are far more
+  complete than the PRD suggested. Business identity (brand, registered office,
+  support email, domain) exists and is consistent across the footer, contact page
+  and terms. Return rules exist on `/refund-Policy`: **7 days** to raise a claim,
+  **5–7 working days** for prepaid refunds, **10–12** for others, **free
+  cancellation before dispatch**, refund to the original method.
+- **Corrected an earlier error:** `RETURNS_REFUND_ANALYSIS.md` claimed those rules
+  existed nowhere. They exist on the website; the PRD scan could not see them.
+- **GSTIN does not exist anywhere in the repository.** The only GST string is a
+  customer-supplied invoice field in the privacy policy. A GSTIN carries a
+  checksum and is issued by the GST Council, so none was generated — the seller
+  GSTIN and the legal entity type are recorded as blocked fields.
+
+---
+
+## `1a7786b` — Sprint 2 batch 5: PDP gallery polish + state audit
 
 **Type:** fix + UX · **Scope:** frontend · **Migration:** none
 

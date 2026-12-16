@@ -1,3 +1,24 @@
+> ## ⚠️ CORRECTION (see `docs/WEBSITE_POLICY_AUDIT.md`)
+>
+> This document was written before the website policy audit and its central claim
+> was **wrong**. It said the return rules "exist nowhere". They exist — on the
+> published website (`frontend/src/pages/Refund-Policy/refund-Policy.js`), not in
+> the PRD, which is why the PRD scan missed them.
+>
+> **Now sourced and implementable:**
+> - return/refund window: **7 days**
+> - prepaid refunds: **5–7 working days**; other approved refunds: **10–12 working days**
+> - cancellation before dispatch: **free of charge**
+> - refund method: **original payment method**
+>
+> **Still genuinely missing:** which specific gemstone products are
+> non-returnable (R-3), who pays return pickup (R-5), named customer-facing
+> refund stages (R-7).
+>
+> Everything below is kept for the record of what the PRD alone specified.
+
+---
+
 # RETURNS / REFUND — PRD REVIEW
 
 **Status:** analysis only. No code written, because the PRD defines the *shape* of the workflow but none of the *rules* that make it executable.
