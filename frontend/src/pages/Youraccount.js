@@ -224,7 +224,6 @@ const fetchOrders = async () => {
 
     const result = await response.json();
 
-    console.log("GET MY ORDERS RESPONSE:", result);
 
     if (!response.ok) {
       throw new Error(
@@ -285,10 +284,6 @@ const fetchOrders = async () => {
 
       const result = await response.json();
 
-      console.log(
-        "GET ADDRESSES RESPONSE:",
-        result
-      );
 
       if (!response.ok) {
         throw new Error(
@@ -456,10 +451,6 @@ useEffect(() => {
           addressForm.isDefault,
       };
 
-      console.log(
-        "POST ADDRESS BODY:",
-        requestBody
-      );
 
       const response = await fetch(
         `${API}/addresses`,
@@ -482,10 +473,6 @@ useEffect(() => {
       const result =
         await response.json();
 
-      console.log(
-        "POST ADDRESS RESPONSE:",
-        result
-      );
 
       if (!response.ok) {
         throw new Error(
@@ -530,10 +517,6 @@ useEffect(() => {
   // =====================================================
 
   const handleEditAddress = (address) => {
-    console.log(
-      "EDIT ADDRESS:",
-      address
-    );
 
     setEditingAddressId(
       address.uuid
@@ -656,15 +639,7 @@ useEffect(() => {
           editAddressForm.isDefault,
       };
 
-      console.log(
-        "UPDATE ADDRESS UUID:",
-        editingAddressId
-      );
 
-      console.log(
-        "UPDATE ADDRESS BODY:",
-        requestBody
-      );
 
       // PUT API
 
@@ -691,10 +666,6 @@ useEffect(() => {
       const result =
         await response.json();
 
-      console.log(
-        "UPDATE ADDRESS RESPONSE:",
-        result
-      );
 
       if (!response.ok) {
         throw new Error(
@@ -793,10 +764,6 @@ useEffect(() => {
       const result =
         await response.json();
 
-      console.log(
-        "DELETE ADDRESS RESPONSE:",
-        result
-      );
 
       if (!response.ok) {
         throw new Error(

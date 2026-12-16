@@ -583,7 +583,6 @@ export default function CrystalsSection() {
 
         const result = await getCategories();
 
-        console.log("All Categories:", result);
 
         if (!result?.success) {
 
@@ -601,7 +600,6 @@ export default function CrystalsSection() {
             CRYSTALS_CATEGORY_SLUG.toLowerCase()
         );
 
-        console.log("Crystals Category:", crystals);
 
         if (!crystals) {
 
@@ -628,10 +626,6 @@ export default function CrystalsSection() {
             crystals.subcategories
           );
 
-          console.log(
-            "Sorted Crystals Subcategories:",
-            sorted
-          );
 
           setSubcategories(sorted);
 
@@ -653,10 +647,6 @@ export default function CrystalsSection() {
 
           const subResult = await subResponse.json();
 
-          console.log(
-            "Crystals Subcategories API:",
-            subResult
-          );
 
           if (subResult?.success) {
 
@@ -664,10 +654,6 @@ export default function CrystalsSection() {
               subResult.data || []
             );
 
-            console.log(
-              "Sorted Crystals Subcategories:",
-              sorted
-            );
 
             setSubcategories(sorted);
 
@@ -721,10 +707,6 @@ export default function CrystalsSection() {
 
       });
 
-      console.log(
-        "All Crystals Products:",
-        result
-      );
 
       if (result?.success) {
 
@@ -785,10 +767,6 @@ export default function CrystalsSection() {
 
       });
 
-      console.log(
-        "Crystals Products By Subcategory:",
-        result
-      );
 
       if (result?.success) {
 

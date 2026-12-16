@@ -87,7 +87,6 @@ export default function CategorySection() {
 
         const result = await response.json();
 
-        console.log("Products API Response:", result);
 
         const productList =
           result?.data?.products || [];
@@ -113,10 +112,6 @@ export default function CategorySection() {
         // Show latest 8 products only
         setProducts(activeProducts.slice(0, 8));
 
-        console.log(
-          "Latest 8 New Arrivals:",
-          activeProducts.slice(0, 8)
-        );
 
       } catch (err) {
         if (err.name === "AbortError") return;

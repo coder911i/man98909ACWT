@@ -58,7 +58,6 @@ export default function ShopCategoryPage() {
         setLoading(true);
         setApiError("");
         const categoryResult = await getCategories();
-        console.log("CATEGORY API:", categoryResult);
         if (!categoryResult?.success) {
           throw new Error(
             categoryResult?.message || "Unable to load categories",
@@ -94,7 +93,6 @@ export default function ShopCategoryPage() {
           signal: controller.signal,
         });
 
-        console.log("PRODUCT API:", productResult);
 
         if (productResult.success) {
           setProducts(productResult.data?.products || []);

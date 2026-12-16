@@ -354,7 +354,6 @@ const AdminLogin = () => {
 
       const loginUrl = `${API}/auth/login`;
 
-      console.log("Login API URL:", loginUrl);
 
       const response = await fetch(loginUrl, {
         method: "POST",
@@ -370,7 +369,6 @@ const AdminLogin = () => {
         }),
       });
 
-      console.log("Login Status:", response.status);
 
       // ==============================
       // RESPONSE
@@ -378,7 +376,6 @@ const AdminLogin = () => {
 
       const resData = await response.json();
 
-      console.log("Login Response:", resData);
 
       if (!response.ok) {
         throw new Error(
@@ -405,8 +402,6 @@ const AdminLogin = () => {
         resData?.user ||
         null;
 
-      console.log("LOGIN TOKEN:", token);
-      console.log("LOGIN USER:", user);
 
       // ==============================
       // TOKEN CHECK
@@ -430,7 +425,6 @@ const AdminLogin = () => {
       // Admin ke liye bhi token save
       localStorage.setItem("adminToken", token);
 
-      console.log("TOKEN SAVED SUCCESSFULLY");
 
       // ==============================
       // SAVE USER
@@ -456,14 +450,12 @@ const AdminLogin = () => {
         user?.role || ""
       ).toUpperCase();
 
-      console.log("USER ROLE:", role);
 
       // ==============================
       // ADMIN LOGIN
       // ==============================
 
       if (role === "ADMIN") {
-        console.log("ADMIN LOGIN SUCCESS");
 
         navigate("/admin/dashboard");
 
@@ -475,7 +467,6 @@ const AdminLogin = () => {
       // ==============================
 
       if (role === "USER") {
-        console.log("USER LOGIN SUCCESS");
 
         navigate("/account");
 
@@ -486,9 +477,6 @@ const AdminLogin = () => {
       // ROLE NOT FOUND
       // ==============================
 
-      console.log(
-        "Login successful but role was not returned."
-      );
 
       navigate("/account");
     } catch (err) {

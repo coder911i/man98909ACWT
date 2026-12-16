@@ -518,7 +518,6 @@ export default function PerfumeSection() {
 
         const result = await getCategories();
 
-        console.log("All Categories:", result);
 
         if (!result?.success) {
           setPerfumeCategory(null);
@@ -534,7 +533,6 @@ export default function PerfumeSection() {
             PERFUME_CATEGORY_SLUG.toLowerCase()
         );
 
-        console.log("Perfume Category:", perfume);
 
         if (!perfume) {
           console.error("Perfumes category not found");
@@ -555,7 +553,6 @@ export default function PerfumeSection() {
             perfume.subcategories
           );
 
-          console.log("Sorted Perfume Subcategories:", sorted);
 
           setSubcategories(sorted);
         } else {
@@ -572,17 +569,12 @@ export default function PerfumeSection() {
 
           const subResult = await subResponse.json();
 
-          console.log("Perfume Subcategories API:", subResult);
 
           if (subResult?.success) {
             const sorted = sortSubcategories(
               subResult.data || []
             );
 
-            console.log(
-              "Sorted Perfume Subcategories:",
-              sorted
-            );
 
             setSubcategories(sorted);
           } else {
@@ -615,7 +607,6 @@ export default function PerfumeSection() {
         limit: 12,
       });
 
-      console.log("All Perfume Products:", result);
 
       if (result?.success) {
         setProducts(result?.data?.products || []);
@@ -644,10 +635,6 @@ export default function PerfumeSection() {
         limit: 12,
       });
 
-      console.log(
-        "Perfume Products By Subcategory:",
-        result
-      );
 
       if (result?.success) {
         setProducts(result?.data?.products || []);

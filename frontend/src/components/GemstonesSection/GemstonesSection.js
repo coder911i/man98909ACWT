@@ -54,7 +54,6 @@ export default function GemstonesSection() {
 
         const result = await getCategories();
 
-        console.log("All Categories:", result);
 
         if (!result?.success) {
           setGemstoneCategory(null);
@@ -70,7 +69,6 @@ export default function GemstonesSection() {
             GEMSTONE_CATEGORY_SLUG.toLowerCase()
         );
 
-        console.log("Gemstones Category:", gemstones);
 
         if (!gemstones) {
           console.error("Gemstones category not found");
@@ -88,7 +86,6 @@ export default function GemstonesSection() {
             gemstones.subcategories
           );
 
-          console.log("Sorted Gemstone Subcategories:", sorted);
 
           setSubcategories(sorted);
         } else {
@@ -99,14 +96,12 @@ export default function GemstonesSection() {
 
           const subResult = await subResponse.json();
 
-          console.log("Gemstone Subcategories:", subResult);
 
           if (subResult?.success) {
             const sorted = sortSubcategories(
               subResult.data || []
             );
 
-            console.log("Sorted Gemstone Subcategories:", sorted);
 
             setSubcategories(sorted);
           } else {
@@ -139,7 +134,6 @@ export default function GemstonesSection() {
         limit: 12,
       });
 
-      console.log("All Gemstone Products:", result);
 
       if (result?.success) {
         setProducts(result?.data?.products || []);
@@ -169,7 +163,6 @@ export default function GemstonesSection() {
         limit: 12,
       });
 
-      console.log("Products By Subcategory:", result);
 
       if (result?.success) {
         setProducts(result?.data?.products || []);

@@ -353,7 +353,6 @@ export default function VastuProductsSection() {
 
         const result = await getCategories();
 
-        console.log("All Categories:", result);
 
         if (!result?.success) {
           setVastuCategory(null);
@@ -369,7 +368,6 @@ export default function VastuProductsSection() {
             VASTU_CATEGORY_SLUG.toLowerCase()
         );
 
-        console.log("Vastu Category:", vastu);
 
         if (!vastu) {
           console.error("Vastu category not found");
@@ -390,7 +388,6 @@ export default function VastuProductsSection() {
             vastu.subcategories
           );
 
-          console.log("Sorted Vastu Subcategories:", sorted);
 
           setSubcategories(sorted);
         } else {
@@ -405,14 +402,12 @@ export default function VastuProductsSection() {
 
           const subResult = await subResponse.json();
 
-          console.log("Vastu Subcategories API:", subResult);
 
           if (subResult?.success) {
             const sorted = sortSubcategories(
               subResult.data || []
             );
 
-            console.log("Sorted Vastu Subcategories:", sorted);
 
             setSubcategories(sorted);
           } else {
@@ -445,7 +440,6 @@ export default function VastuProductsSection() {
         limit: 12,
       });
 
-      console.log("All Vastu Products:", result);
 
       if (result?.success) {
         setProducts(result?.data?.products || []);
@@ -474,7 +468,6 @@ export default function VastuProductsSection() {
         limit: 12,
       });
 
-      console.log("Vastu Products By Subcategory:", result);
 
       if (result?.success) {
         setProducts(result?.data?.products || []);

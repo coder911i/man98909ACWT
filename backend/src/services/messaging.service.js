@@ -90,6 +90,8 @@ const sendMessage = async (type, phone, params) => {
 
     if (driver === 'console') {
       if (config.NODE_ENV === 'production') return { sent: false, skipped: 'console messaging is not allowed in production' };
+      // The console driver exists to print the message in development; that is
+      // its entire job, so this log is behaviour, not debug noise.
       console.log(`[Messaging:console] to ${to}: ${TEXTS[type](params)}`);
       return { sent: true, driver: 'console' };
     }

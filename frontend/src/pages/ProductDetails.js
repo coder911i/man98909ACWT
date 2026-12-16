@@ -233,7 +233,6 @@ export default function ProductDetails() {
 
         const result = await getProductById(id);
 
-        console.log("Single Product API:", result);
 
         if (!result?.success) {
           setError(result?.message || "Product not found");

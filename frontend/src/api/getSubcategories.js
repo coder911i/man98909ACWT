@@ -18,7 +18,6 @@ export const getSubcategories = async (categoryId) => {
 
     const result = await response.json();
 
-    console.log("Subcategories API Result:", result);
 
     return result;
   } catch (error) {

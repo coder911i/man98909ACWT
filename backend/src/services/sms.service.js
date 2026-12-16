@@ -56,7 +56,6 @@ const sendOtpSms = async (phone, otp) => {
     throw new SmsError('SMS service is not configured', 503);
   }
 
-  console.log(`[SMS:console] OTP for ${phone}: ${otp}`);
   return { driver: 'console', devOtp: otp };
 };
 

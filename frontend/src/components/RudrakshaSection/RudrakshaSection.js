@@ -854,10 +854,6 @@ export default function RudrakshaSection() {
 
           const result = await getCategories();
 
-          console.log(
-            "ALL CATEGORIES:",
-            result
-          );
 
           if (!result?.success) {
             setRudrakshaCategory(null);
@@ -891,10 +887,6 @@ export default function RudrakshaSection() {
                 )
             );
 
-          console.log(
-            "RUDRAKSHA CATEGORY:",
-            rudraksha
-          );
 
           if (!rudraksha) {
             console.error(
@@ -946,10 +938,6 @@ export default function RudrakshaSection() {
             const subResult =
               await subResponse.json();
 
-            console.log(
-              "RUDRAKSHA SUBCATEGORIES:",
-              subResult
-            );
 
             if (
               subResult?.success &&
@@ -987,10 +975,6 @@ export default function RudrakshaSection() {
   // ==========================================
 
   const extractProducts = (result) => {
-    console.log(
-      "RAW PRODUCTS RESPONSE:",
-      result
-    );
 
     // Case 1:
     // { success: true, data: { products: [] } }
@@ -1054,28 +1038,16 @@ export default function RudrakshaSection() {
           limit: 12,
         });
 
-      console.log(
-        "ALL RUDRAKSHA PRODUCTS RESPONSE:",
-        result
-      );
 
       const productList =
         extractProducts(result);
 
-      console.log(
-        "ALL RUDRAKSHA PRODUCT LIST:",
-        productList
-      );
 
       const formattedProducts =
         productList
           .map(formatProduct)
           .filter(Boolean);
 
-      console.log(
-        "FORMATTED RUDRAKSHA PRODUCTS:",
-        formattedProducts
-      );
 
       setProducts(
         formattedProducts
@@ -1121,18 +1093,10 @@ export default function RudrakshaSection() {
             limit: 12,
           });
 
-        console.log(
-          "SUBCATEGORY PRODUCTS RESPONSE:",
-          result
-        );
 
         const productList =
           extractProducts(result);
 
-        console.log(
-          "SUBCATEGORY PRODUCT LIST:",
-          productList
-        );
 
         const formattedProducts =
           productList

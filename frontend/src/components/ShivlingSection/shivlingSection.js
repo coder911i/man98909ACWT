@@ -45,7 +45,6 @@ export default function ShivlingSection() {
       try {
         setLoadingCategories(true);
         const result = await getCategories();
-        console.log("All Categories:", result);
         if (!result?.success) {
           setShivlingCategory(null);
           setSubcategories([]);
@@ -57,7 +56,6 @@ export default function ShivlingSection() {
             category?.slug?.toLowerCase() ===
             SHIVLING_CATEGORY_SLUG.toLowerCase(),
         );
-        console.log("Shivling Category:", shivling);
         if (!shivling) {
           console.error("Shivling category not found");
           setShivlingCategory(null);
@@ -76,7 +74,6 @@ export default function ShivlingSection() {
 
           const subResult = await subResponse.json();
 
-          console.log("Shivling Subcategories:", subResult);
 
           if (subResult?.success) {
            setSubcategories(
@@ -113,7 +110,6 @@ export default function ShivlingSection() {
         limit: 12,
       });
 
-      console.log("All Shivling Products:", result);
 
       if (result?.success) {
         setProducts(result?.data?.products || []);
@@ -147,7 +143,6 @@ export default function ShivlingSection() {
         limit: 12,
       });
 
-      console.log("Shivling Products By Subcategory:", result);
 
       if (result?.success) {
         setProducts(result?.data?.products || []);

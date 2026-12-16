@@ -147,10 +147,6 @@ export default function RashiSection() {
             }
           );
 
-        console.log(
-          "Formatted Rashis:",
-          formattedRashis
-        );
 
         setRashiData(
           formattedRashis

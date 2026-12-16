@@ -83,10 +83,6 @@ export default function CategoryProducts() {
           return;
         }
 
-        console.log(
-          "MENU CATEGORY:",
-          menuCategory
-        );
 
         // ======================================
         // GET ALL CATEGORIES FROM API
@@ -94,10 +90,6 @@ export default function CategoryProducts() {
 
         const categoryResult = await getCategories();
 
-        console.log(
-          "CATEGORY API RESPONSE:",
-          categoryResult
-        );
 
         // ======================================
         // CHECK API RESPONSE
@@ -144,15 +136,7 @@ export default function CategoryProducts() {
             );
           });
 
-        console.log(
-          "CURRENT API CATEGORY:",
-          currentCategory
-        );
 
-        console.log(
-          "URL CATEGORY:",
-          mainCategory
-        );
 
         // ======================================
         // CATEGORY NOT FOUND
@@ -172,10 +156,6 @@ export default function CategoryProducts() {
         const categoryId =
           currentCategory.id;
 
-        console.log(
-          "CATEGORY ID:",
-          categoryId
-        );
 
         // ======================================
         // GET SUBCATEGORIES FROM CATEGORY
@@ -188,10 +168,6 @@ export default function CategoryProducts() {
             ? currentCategory.subcategories
             : [];
 
-        console.log(
-          "SUBCATEGORIES:",
-          subcategories
-        );
 
         // ======================================
         // FIND CURRENT SUBCATEGORY
@@ -226,10 +202,6 @@ export default function CategoryProducts() {
             }
           );
 
-        console.log(
-          "MATCHED SUBCATEGORY:",
-          matchedSubcategory
-        );
 
         // ======================================
         // SUBCATEGORY NOT FOUND
@@ -257,10 +229,6 @@ export default function CategoryProducts() {
         const subcategoryId =
           matchedSubcategory.id;
 
-        console.log(
-          "SUBCATEGORY ID:",
-          subcategoryId
-        );
 
         if (!subcategoryId) {
           setError(
@@ -283,10 +251,6 @@ export default function CategoryProducts() {
             signal: controller.signal,
           });
 
-        console.log(
-          "PRODUCT API RESPONSE:",
-          productResponse
-        );
 
         // ======================================
         // PRODUCT DATA
@@ -298,10 +262,6 @@ export default function CategoryProducts() {
         const productList =
           productData?.products || [];
 
-        console.log(
-          "PRODUCT LIST:",
-          productList
-        );
 
         setProducts(productList);
 
