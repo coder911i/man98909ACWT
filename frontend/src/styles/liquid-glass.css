@@ -153,6 +153,8 @@ button:focus-visible,
 [class*="-panel"],
 [class*="-box"],
 [class*="content-section"],
+[class*="product-list-item"],
+[class*="cart-item"],
 [class*="-modal"],
 [class*="-drawer"],
 [class*="-sheet"] {
@@ -279,6 +281,8 @@ h1, h2, h3 {
   [class*="-panel"],
   [class*="-box"],
   [class*="content-section"],
+  [class*="product-list-item"],
+  [class*="cart-item"],
   .navbar,
   footer,
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
@@ -295,7 +299,9 @@ h1, h2, h3 {
   [class*="-card"],
   [class*="-panel"],
   [class*="-box"],
-  [class*="content-section"] {
+  [class*="content-section"],
+  [class*="product-list-item"],
+  [class*="cart-item"] {
     background: rgba(255, 255, 255, 0.94);
   }
 }
@@ -309,6 +315,8 @@ h1, h2, h3 {
   [class*="-panel"],
   [class*="-box"],
   [class*="content-section"],
+  [class*="product-list-item"],
+  [class*="cart-item"],
   [class*="-modal"],
   [class*="-drawer"],
   .navbar,
@@ -327,7 +335,9 @@ h1, h2, h3 {
   [class*="-card"],
   [class*="-panel"],
   [class*="-box"],
-  [class*="content-section"] {
+  [class*="content-section"],
+  [class*="product-list-item"],
+  [class*="cart-item"] {
     background: rgba(255, 255, 255, 0.96);
   }
 }
@@ -340,7 +350,9 @@ h1, h2, h3 {
   [class*="-card"],
   [class*="-panel"],
   [class*="-box"],
-  [class*="content-section"] {
+  [class*="content-section"],
+  [class*="product-list-item"],
+  [class*="cart-item"] {
     background: rgba(255, 255, 255, 0.96);
   }
 }
