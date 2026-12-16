@@ -253,20 +253,14 @@ body {
 
   padding: 1.5px;
 
+ /* Static gold ring. The old version animated background-position, which
+    repaints the element every frame for a shimmer nobody asked for. */
  background: linear-gradient(
     90deg,
-    transparent 0%,
-    transparent 35%,
-    var(--c-gold) 45%,
+    var(--c-yellow-500) 0%,
     var(--c-yellow-300) 50%,
-    var(--c-gold) 55%,
-    transparent 65%,
-    transparent 100%
+    var(--c-yellow-500) 100%
   );
-
-  background-size: 250% 100%;
-
-  animation: movingLine 2.5s linear infinite;
 
   /* border ko sirf outline mein rakhta hai */
   -webkit-mask:
@@ -281,21 +275,6 @@ body {
 }
 
 
-/* =========================================
-   MOVING LINE ANIMATION
-========================================= */
-
-@keyframes movingLine {
-
-  0% {
-    background-position: 250% 0;
-  }
-
-  100% {
-    background-position: -250% 0;
-  }
-
-}
 
 
 /* =========================================
