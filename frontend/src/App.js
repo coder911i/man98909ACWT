@@ -43,6 +43,7 @@ import SearchResults from "./pages/Search/SearchResults";
 import MobileNumerology from "./pages/MobileNumerology/MobileNumerology";
 import MobileNumerologyPolicy from "./pages/MobileNumerology/MobileNumerologyPolicy";
 import RudrakshaCalculator from "./pages/RudrakshaCalculator/RudrakshaCalculator";
+import { ENABLE_RUDRAKSHA_CALCULATOR } from "./config/features";
 import { AuthProvider } from "./context/AuthContext";
 import { CartProvider } from "./context/CartContext";
 
@@ -134,7 +135,10 @@ function App() {
           />
           <Route path="/rashi/:rashi" element={<CategoryProducts />} />
           <Route path="/search" element={<SearchResults />} />
-          <Route path="/rudraksha-calculator" element={<RudrakshaCalculator />} />
+          {/* Not in the PRD and no agreed formula, so it stays behind a flag. */}
+          {ENABLE_RUDRAKSHA_CALCULATOR && (
+            <Route path="/rudraksha-calculator" element={<RudrakshaCalculator />} />
+          )}
           <Route path="/mobile-numerology" element={<MobileNumerology />} />
           <Route
             path="/mobile-numerology-policy"

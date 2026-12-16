@@ -1,3 +1,4 @@
+import { ENABLE_RUDRAKSHA_CALCULATOR } from "../../config/features";
 import React, { useState } from "react";
 import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import "./Footer.css";
@@ -156,7 +157,7 @@ const Footer = () => {
                 </li>
               )}
 
-              {!isCategoryHidden("rudrakshas") && (
+              {ENABLE_RUDRAKSHA_CALCULATOR && !isCategoryHidden("rudrakshas") && (
                 <li>
                   <Link to="/rudraksha-calculator">Rudraksha Calculator</Link>
                 </li>

@@ -1,3 +1,4 @@
+import { ENABLE_RUDRAKSHA_CALCULATOR } from "../../config/features";
 const menuData = [
   {
     title: "Home",
@@ -69,11 +70,16 @@ const menuData = [
             image:
               "https://i.pinimg.com/1200x/22/b5/89/22b589ccfcf45eaa92e68c249b7b6b60.jpg",
           },
-          {
-            title: "Rudraksha Calculator",
-            slug: "rudraksha-calculator",
-            link: "/rudraksha-calculator",
-          },
+          // Not in the PRD and no agreed formula; only listed when the flag is on.
+          ...(ENABLE_RUDRAKSHA_CALCULATOR
+            ? [
+                {
+                  title: "Rudraksha Calculator",
+                  slug: "rudraksha-calculator",
+                  link: "/rudraksha-calculator",
+                },
+              ]
+            : []),
         ],
       },
       // 2 Shivling
