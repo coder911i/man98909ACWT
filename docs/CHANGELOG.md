@@ -6,7 +6,26 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — Product report export + one CSV implementation
+## (this commit) — Customer report export
+
+**Type:** feature · **Scope:** backend · **Migration:** none
+
+`GET /users/admin/export` — the customer list as CSV: name, email, phone, role,
+phone-verified, joined. Same rules as the other two reports: shared CSV
+implementation, 5000-row cap, `private, no-store`, and an audit row as
+`users.export`.
+
+The `select` is explicit and a test asserts it: **no password hash, no refresh
+token, no session data**. A report is not a reason to move secrets out of the
+database, and a `findMany` without a select would have done exactly that.
+
+**Tests:** 6 new (admin-only, header, the select itself, formula neutralisation,
+audit row, cache header). Backend 722 tests / 48 suites (verified in three
+batches); frontend 545 / 59.
+
+---
+
+## `885f3f6` — Product report export + one CSV implementation
 
 **Type:** feature + refactor · **Scope:** backend · **Migration:** none
 

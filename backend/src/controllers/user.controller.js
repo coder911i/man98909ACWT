@@ -1,6 +1,7 @@
 const { User } = require('../models');
 const { successResponse, errorResponse } = require('../utils/response');
 const { recordAudit } = require('../services/audit.service');
+const { csvDocument } = require('../utils/csv');
 
 /**
  * Get all users, with search/role filter and pagination (Admin Only)
@@ -145,8 +146,64 @@ const updateUserRole = async (req, res, next) => {
   }
 };
 
+
+/**
+ * GET /users/admin/export (Admin Only)
+ *
+ * The customer list as CSV. Password hashes, tokens and refresh tokens are never
+ * selected — a report is not a reason to move secrets out of the database.
+ */
+const exportUsersCsv = async (req, res, next) => {
+  try {
+    const MAX_ROWS = 5000;
+
+    const users = await User.findMany({
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      take: MAX_ROWS,
+      select: {
+        name: true,
+        email: true,
+        phone: true,
+        role: true,
+        phoneVerified: true,
+        createdAt: true
+      }
+    });
+
+    const header = ['Name', 'Email', 'Phone', 'Role', 'Phone verified', 'Joined'];
+
+    const rows = users.map((user) => [
+      user.name,
+      user.email,
+      user.phone,
+      user.role,
+      user.phoneVerified ? 'yes' : 'no',
+      user.createdAt ? new Date(user.createdAt).toISOString() : ''
+    ]);
+
+    const csv = csvDocument(header, rows);
+
+    await recordAudit({
+      actor: req.user,
+      action: 'users.export',
+      entityType: 'user',
+      metadata: { rowCount: users.length, truncated: users.length === MAX_ROWS },
+      req
+    });
+
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="customers.csv"');
+    // This file is a list of customers: never let a shared cache keep a copy.
+    res.setHeader('Cache-Control', 'private, no-store');
+    return res.send(csv);
+  } catch (error) {
+    return next(error);
+  }
+};
+
 module.exports = {
   updateUserRole,
   getUsers,
-  deleteUser
+  deleteUser,
+  exportUsersCsv
 };
