@@ -1,5 +1,5 @@
-/* Full-screen opening sequence. It sits above the app but is always dismissible
-   — no content is hidden behind it, the storefront is already mounted below. */
+/* Full-screen opening. It sits above the app but is always dismissible — the
+   storefront is already mounted underneath, so nothing is blocked from loading. */
 .solar-intro {
   position: fixed;
   inset: 0;
@@ -8,10 +8,13 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  /* Deep space with two soft nebulae: the colour the sky actually has, rather
+     than a flat navy rectangle. */
   background:
-    radial-gradient(circle at 50% 45%, rgba(201, 162, 39, 0.12) 0%, rgba(201, 162, 39, 0) 55%),
-    radial-gradient(circle at 80% 15%, rgba(51, 181, 209, 0.08) 0%, rgba(51, 181, 209, 0) 45%),
-    linear-gradient(170deg, #050b16 0%, var(--c-navy) 55%, #050b16 100%);
+    radial-gradient(ellipse 55% 45% at 18% 78%, rgba(58, 88, 150, 0.28) 0%, rgba(58, 88, 150, 0) 60%),
+    radial-gradient(ellipse 50% 40% at 82% 22%, rgba(120, 82, 160, 0.22) 0%, rgba(120, 82, 160, 0) 62%),
+    radial-gradient(circle at 50% 46%, rgba(201, 162, 39, 0.10) 0%, rgba(201, 162, 39, 0) 52%),
+    linear-gradient(168deg, #04070f 0%, #071227 42%, #050b18 100%);
   opacity: 1;
   transition: opacity 700ms var(--ease-out);
 }
@@ -33,49 +36,79 @@
   height: 100%;
 }
 
-/* Static sky when WebGL is unavailable or motion is reduced: the same palette,
-   no GPU, and the copy still reads. */
+/* Static sky when WebGL is unavailable or motion is reduced: same palette,
+   no GPU, copy still readable. */
 .solar-intro-stage--poster {
   background:
-    radial-gradient(circle at 50% 42%, rgba(201, 162, 39, 0.28) 0%, rgba(201, 162, 39, 0) 38%),
-    radial-gradient(1px 1px at 12% 22%, rgba(243, 235, 221, 0.8) 50%, transparent 51%),
-    radial-gradient(1px 1px at 78% 30%, rgba(243, 235, 221, 0.7) 50%, transparent 51%),
-    radial-gradient(1px 1px at 34% 72%, rgba(243, 235, 221, 0.6) 50%, transparent 51%),
-    radial-gradient(1px 1px at 64% 82%, rgba(243, 235, 221, 0.7) 50%, transparent 51%);
+    radial-gradient(circle at 50% 44%, rgba(255, 196, 64, 0.34) 0%, rgba(255, 196, 64, 0.10) 22%, rgba(255, 196, 64, 0) 46%),
+    radial-gradient(1.5px 1.5px at 14% 26%, rgba(243, 235, 221, 0.9) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 79% 31%, rgba(243, 235, 221, 0.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 33% 71%, rgba(243, 235, 221, 0.7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 66% 84%, rgba(243, 235, 221, 0.75) 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 62%, rgba(243, 235, 221, 0.6) 50%, transparent 51%);
 }
 
 .solar-intro-copy {
   position: relative;
   z-index: 1;
-  max-width: 620px;
+  max-width: 760px;
   padding: var(--space-8) var(--space-6);
   text-align: center;
   color: var(--c-ivory);
 }
 
+/* ---- eyebrow with its ornamental rules ---- */
 .solar-intro-eyebrow {
-  margin: 0 0 var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
   font-size: var(--text-xs);
-  letter-spacing: 0.22em;
+  letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: var(--c-gold);
+  color: var(--c-gold-light);
 }
 
+.solar-intro-rule {
+  display: block;
+  width: clamp(28px, 8vw, 86px);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(201, 162, 39, 0) 0%, var(--c-gold) 100%);
+}
+
+.solar-intro-eyebrow .solar-intro-rule:last-child {
+  background: linear-gradient(90deg, var(--c-gold) 0%, rgba(201, 162, 39, 0) 100%);
+}
+
+.solar-intro-star {
+  color: var(--c-gold);
+  font-size: 0.7rem;
+}
+
+/* ---- headline: gold gradient serif ---- */
 .solar-intro-title {
   margin: 0 0 var(--space-4);
   font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-size: clamp(2.4rem, 7vw, 5rem);
   font-weight: var(--weight-regular);
-  line-height: var(--leading-tight);
-  letter-spacing: 0.01em;
+  line-height: 1.05;
+  letter-spacing: 0.005em;
+  background: linear-gradient(180deg, #fff6dc 0%, #f0d693 38%, #c9a227 72%, #9a7a12 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  /* A soft halo so the gold reads on the dark sky. */
+  filter: drop-shadow(0 2px 18px rgba(201, 162, 39, 0.35));
 }
 
 .solar-intro-text {
   margin: 0 auto var(--space-8);
-  max-width: 480px;
+  max-width: 520px;
   font-size: var(--text-base);
   line-height: var(--leading-relaxed);
-  color: rgba(250, 247, 238, 0.78);
+  color: rgba(250, 247, 238, 0.82);
 }
 
 .solar-intro-actions {
@@ -85,29 +118,37 @@
   gap: var(--space-3);
 }
 
+/* ---- the gold pill: double border and glow ---- */
 .solar-intro-enter {
-  min-height: 48px;
-  padding: 0 var(--space-8);
-  border: none;
+  min-height: 54px;
+  padding: 0 var(--space-10);
+  border: 1px solid rgba(255, 240, 190, 0.55);
   border-radius: var(--radius-pill);
-  background: var(--c-gold);
-  color: var(--c-navy);
-  font-size: var(--text-base);
+  background: linear-gradient(180deg, #f4dc95 0%, #d8b552 52%, #b8912f 100%);
+  color: #1a1206;
+  font-size: var(--text-lg);
   font-weight: var(--weight-semibold);
   cursor: pointer;
-  transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+  box-shadow:
+    0 0 0 4px rgba(201, 162, 39, 0.16),
+    0 10px 34px rgba(201, 162, 39, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
 
 .solar-intro-enter:hover {
   transform: translateY(-2px);
-  background: var(--c-gold-light);
+  box-shadow:
+    0 0 0 4px rgba(201, 162, 39, 0.24),
+    0 14px 40px rgba(201, 162, 39, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 .solar-intro-skip {
   padding: var(--space-2) var(--space-4);
   border: none;
   background: transparent;
-  color: rgba(250, 247, 238, 0.6);
+  color: rgba(250, 247, 238, 0.62);
   font-size: var(--text-sm);
   cursor: pointer;
   text-decoration: underline;
@@ -118,6 +159,21 @@
   color: var(--c-ivory);
 }
 
+/* ---- scroll cue ---- */
+.solar-intro-cue {
+  display: block;
+  margin-top: var(--space-8);
+  font-size: 1.4rem;
+  line-height: 1;
+  color: rgba(201, 162, 39, 0.7);
+  animation: solar-cue 2.4s var(--ease-in-out) infinite;
+}
+
+@keyframes solar-cue {
+  0%, 100% { transform: translateY(0); opacity: 0.55; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+
 @media (max-width: 480px) {
   .solar-intro-copy {
     padding: var(--space-6) var(--space-4);
@@ -125,6 +181,13 @@
 
   .solar-intro-enter {
     width: 100%;
+    min-height: 50px;
+    font-size: var(--text-base);
+  }
+
+  .solar-intro-eyebrow {
+    letter-spacing: 0.22em;
+    gap: var(--space-2);
   }
 }
 
@@ -135,5 +198,13 @@
 
   .solar-intro-canvas {
     display: none;
+  }
+
+  .solar-intro-cue {
+    animation: none;
+  }
+
+  .solar-intro-enter:hover {
+    transform: none;
   }
 }

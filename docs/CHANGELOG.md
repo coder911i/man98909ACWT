@@ -6,7 +6,39 @@ Baseline at the start of this engagement: repository contained `backend/` and `f
 
 ---
 
-## (this commit) — Returns UI: customer page and admin queue
+## (this commit) — Homepage: cinematic hero rebuilt to the reference
+
+**Type:** redesign · **Scope:** frontend · **Migration:** none
+
+The opening and the homepage hero now share one visual language: deep space with
+two soft nebulae, a gold gradient serif headline, ornamental eyebrow rules, a
+glowing gold pill and a scroll cue.
+
+### Opening scene
+- **Glowing sun**: a radial-gradient glow sprite (generated at runtime, no image
+  asset) replaces the flat sphere; it breathes by 2.5% so it feels alive without
+  pulsing.
+- **Nine grahas** instead of six, each with its own colour; the ninth is a cut
+  emerald — the brand's own note among the planets.
+- **Golden orbit ellipses** at higher opacity, and the whole system is tipped 66°
+  so the orbits read as ellipses the way a sky chart does.
+- **Constellation lines** scattered on the outer shell — the cheapest way to make
+  the sky feel charted rather than empty.
+- Star field denser (2,200 points, 500 on low-tier devices).
+
+### Homepage
+- Removed the generic carousel and the second 3D band. Two render loops on one
+  page was both wasteful and visually repetitive — the 3D belongs to the opening.
+- New `HeroBanner.css`: the same sky as static CSS (no GPU), gold gradient
+  serif title, gold pill primary + ghost secondary, 480px breakpoint.
+
+**Tests:** frontend 498 / 49 suites, unchanged and green. **Visual verification
+not possible in this environment** — build and dev server both fail at
+`Compiler.newCompilation` (wasm OOM), so this is described, not eyeballed.
+
+---
+
+## `274d958` — Returns UI: customer page and admin queue
 
 **Type:** feature (PRD section 08) · **Scope:** frontend · **Migration:** none
 

@@ -128,7 +128,13 @@ const SolarIntro = ({ storage = typeof window !== "undefined" ? window.sessionSt
       <SolarIntroStage />
 
       <div className="solar-intro-copy">
-        <p className="solar-intro-eyebrow">AstroLogical Solutions</p>
+        <p className="solar-intro-eyebrow">
+          <span className="solar-intro-rule" aria-hidden="true" />
+          <span className="solar-intro-star" aria-hidden="true">✦</span>
+          <span className="solar-intro-brand">AstroLogical Solutions</span>
+          <span className="solar-intro-star" aria-hidden="true">✦</span>
+          <span className="solar-intro-rule" aria-hidden="true" />
+        </p>
         <h1 className="solar-intro-title">Your sky, mapped</h1>
         <p className="solar-intro-text">
           Rudraksha, gemstones and Vedic consultations — read through the same
@@ -143,6 +149,8 @@ const SolarIntro = ({ storage = typeof window !== "undefined" ? window.sessionSt
             Skip intro
           </button>
         </div>
+
+        <span className="solar-intro-cue" aria-hidden="true">⌄</span>
       </div>
     </div>
   );
