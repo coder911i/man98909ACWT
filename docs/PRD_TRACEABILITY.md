@@ -174,10 +174,12 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 
 | Status | Count |
 |---|---|
-| Done | 40 |
-| Partial | 34 |
-| Missing | 14 |
+| Done | 47 |
+| Partial | 37 |
+| Missing | 12 |
 | Blocked | 3 |
+
+_Counted from the rows above (99 tracked requirements)._
 
 **The largest real gaps, in order of business impact:**
 
