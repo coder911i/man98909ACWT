@@ -11,10 +11,10 @@
   padding: 72px 20px 64px;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 55% 45% at 18% 80%, rgba(58, 88, 150, 0.28) 0%, rgba(58, 88, 150, 0) 60%),
-    radial-gradient(ellipse 50% 40% at 82% 20%, rgba(120, 82, 160, 0.22) 0%, rgba(120, 82, 160, 0) 62%),
-    radial-gradient(circle at 50% 45%, rgba(201, 162, 39, 0.12) 0%, rgba(201, 162, 39, 0) 52%),
-    linear-gradient(168deg, #04070f 0%, #071227 42%, #050b18 100%);
+    radial-gradient(ellipse 55% 45% at 18% 80%, rgba(46, 90, 168, 0.34) 0%, rgba(58, 88, 150, 0) 60%),
+    radial-gradient(ellipse 50% 40% at 82% 20%, rgba(120, 84, 170, 0.26) 0%, rgba(120, 82, 160, 0) 62%),
+    radial-gradient(circle at 50% 45%, rgba(232, 185, 58, 0.14) 0%, rgba(201, 162, 39, 0) 52%),
+    linear-gradient(168deg, #03060F 0%, #061029 44%, #04091A 100%);
 }
 
 /* A static star field: two layers of pin-pricks, no GPU cost. */
@@ -24,11 +24,11 @@
   inset: 0;
   z-index: -1;
   background-image:
-    radial-gradient(1.5px 1.5px at 12% 24%, rgba(243, 235, 221, 0.85) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 78% 30%, rgba(243, 235, 221, 0.75) 50%, transparent 51%),
-    radial-gradient(1px 1px at 34% 72%, rgba(243, 235, 221, 0.6) 50%, transparent 51%),
-    radial-gradient(1px 1px at 63% 82%, rgba(243, 235, 221, 0.7) 50%, transparent 51%),
-    radial-gradient(1px 1px at 88% 58%, rgba(243, 235, 221, 0.55) 50%, transparent 51%);
+    radial-gradient(1.5px 1.5px at 12% 24%, rgba(255, 255, 255, 0.85) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 30%, rgba(255, 255, 255, 0.75) 50%, transparent 51%),
+    radial-gradient(1px 1px at 34% 72%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 82%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 58%, rgba(255, 255, 255, 0.55) 50%, transparent 51%);
 }
 
 .hero-banner-content {
@@ -54,7 +54,7 @@
   font-size: clamp(2.1rem, 5.4vw, 4rem);
   font-weight: var(--weight-regular);
   line-height: 1.06;
-  background: linear-gradient(180deg, #fff6dc 0%, #f0d693 38%, var(--c-yellow-500) 72%, #9a7a12 100%);
+  background: linear-gradient(180deg, #FFF7DE 0%, #F7D98C 38%, var(--c-yellow-500) 72%, #B98F16 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -92,7 +92,7 @@
 
 .hero-banner-cta--primary {
   border: 1px solid rgba(255, 240, 190, 0.55);
-  background: linear-gradient(180deg, #f4dc95 0%, #d8b552 52%, #b8912f 100%);
+  background: linear-gradient(180deg, #FBE7A4 0%, #E8B93A 52%, #B98F16 100%);
   color: #1a1206;
   box-shadow:
     0 0 0 4px rgba(201, 162, 39, 0.14),
