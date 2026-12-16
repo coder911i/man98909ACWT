@@ -115,6 +115,38 @@ export const buildProductJsonLd = (product, { origin = "", path = "" } = {}) => 
     };
   }
 
+  // PRD Phase E: Review schema, from real reviews only.
+  //
+  // Google requires a review body and an author for a Review to be valid, so a
+  // review without either is skipped rather than padded with placeholder text. An
+  // invented review in structured data is a manual-action risk, not a shortcut.
+  const reviews = Array.isArray(product.reviews) ? product.reviews : [];
+  const usableReviews = reviews
+    .filter((review) => {
+      const body = String(review?.comment || "").trim();
+      const author = String(review?.authorName || review?.user?.name || "").trim();
+      const rating = Number(review?.rating);
+      return body && author && Number.isFinite(rating) && rating >= 1 && rating <= 5;
+    })
+    .slice(0, 10) // Google ignores more than this, and a huge block bloats the page
+    .map((review) => ({
+      "@type": "Review",
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: Number(review.rating),
+        bestRating: 5,
+        worstRating: 1
+      },
+      author: {
+        "@type": "Person",
+        name: String(review.authorName || review.user.name).trim()
+      },
+      reviewBody: String(review.comment).trim().slice(0, 2000),
+      ...(review.createdAt ? { datePublished: new Date(review.createdAt).toISOString().slice(0, 10) } : {})
+    }));
+
+  if (usableReviews.length) data.review = usableReviews;
+
   // Material and origin are real fields on the product row.
   const material = String(product.material || "").trim();
   if (material) data.material = material;
