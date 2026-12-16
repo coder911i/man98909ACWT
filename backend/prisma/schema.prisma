@@ -994,3 +994,22 @@ model Banner {
   @@index([isActive, sortOrder])
   @@map("banners")
 }
+
+// Site FAQs (PRD "Banner and Content — FAQs", P1).
+//
+// The FAQ page carried its questions in a frontend constant, so a wording fix or a
+// new policy question needed a deploy. Product-level FAQs already had their own
+// table; this is the site-wide list.
+model FaqEntry {
+  id        String   @id @default(uuid())
+  category  String   @db.VarChar(80)
+  question  String   @db.VarChar(300)
+  answer    String   @db.Text
+  sortOrder Int      @default(0) @map("sort_order")
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([isActive, category, sortOrder])
+  @@map("faq_entries")
+}

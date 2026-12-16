@@ -275,6 +275,7 @@ module.exports = {
   Coupon,
   AuditLog: genericDelegate(),
   Banner: genericDelegate(),
+  FaqEntry: genericDelegate(),
   ReturnRequest: genericDelegate(),
   SupportTicket: genericDelegate(),
   SupportMessage: genericDelegate(),

@@ -41,6 +41,7 @@ module.exports = {
   WishlistItem: prisma.wishlistItem,
   AuditLog: prisma.auditLog,
   Banner: prisma.banner,
+  FaqEntry: prisma.faqEntry,
   ReturnRequest: prisma.returnRequest,
   SupportTicket: prisma.supportTicket,
   SupportMessage: prisma.supportMessage
