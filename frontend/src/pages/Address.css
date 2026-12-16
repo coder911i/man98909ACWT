@@ -2634,3 +2634,17 @@ margin-bottom: 10px;
 
 
 
+
+/* Entry point from the order list into the returns workflow. */
+.account-returns-link {
+  margin: 0 0 16px;
+  font-size: var(--text-sm);
+  color: var(--c-muted);
+}
+
+.account-returns-link a {
+  color: var(--c-aqua-ink);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

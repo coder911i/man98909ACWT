@@ -1,6 +1,6 @@
 import { downloadInvoice } from "../api/orderApi";
 import React, { useEffect, useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
@@ -1052,6 +1052,11 @@ useEffect(() => {
             {orderError}
           </div>
         )}
+
+        {/* The returns workflow is reachable from the orders it applies to. */}
+        <p className="account-returns-link">
+          Need to return something? <Link to="/returns">Start a return or track a request</Link>
+        </p>
 
         {/* LOADING */}
 
