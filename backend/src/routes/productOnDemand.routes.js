@@ -7,7 +7,8 @@ const {
   submitProductOnDemandForm,
   getAllProductOnDemandSubmissions,
   updateProductOnDemandStatus,
-  deleteProductOnDemandSubmission
+  deleteProductOnDemandSubmission,
+  quoteSubmission, decideOnQuote, setProductionNotes
 } = require('../controllers/productOnDemand.controller');
 
 const upload = multer({
@@ -30,5 +31,11 @@ router.post('/', upload.single('image'), submitProductOnDemandForm);
 router.get('/', protect, restrictTo('ADMIN'), getAllProductOnDemandSubmissions);
 router.patch('/:id/status', protect, restrictTo('ADMIN'), updateProductOnDemandStatus);
 router.delete('/:id', protect, restrictTo('ADMIN'), deleteProductOnDemandSubmission);
+
+// PRD H2: the quote and approval flow.
+router.post('/admin/:id/quote', protect, restrictTo('ADMIN'), quoteSubmission);
+router.put('/admin/:id/production-notes', protect, restrictTo('ADMIN'), setProductionNotes);
+// The customer answers the quote. Signed-in, so the answer is attributable.
+router.post('/:id/decision', protect, decideOnQuote);
 
 module.exports = router;

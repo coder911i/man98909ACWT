@@ -618,6 +618,31 @@ model ProductOnDemandSubmission {
   description     String?  @db.Text
   imageUrl        String?  @map("image_url") @db.VarChar(500)
   status          String   @default("pending") @db.VarChar(50)
+
+  // PRD H2 - the admin quote. A request is not a sale until a human has priced it,
+  // so the price and the timeline are recorded with who quoted and when.
+  quoteAmount     Decimal? @map("quote_amount") @db.Decimal(10, 2)
+  quoteTimeline   String?  @map("quote_timeline") @db.VarChar(120)
+  quoteNote       String?  @map("quote_note") @db.Text
+  quotedAt        DateTime? @map("quoted_at")
+  quotedBy        String?  @map("quoted_by")
+
+  // PRD H2 - the customer's answer. Declining is a normal outcome, not an error,
+  // so it is recorded with a reason rather than deleted.
+  customerDecision String? @map("customer_decision") @db.VarChar(20)
+  decisionAt       DateTime? @map("decision_at")
+  declineReason    String? @map("decline_reason") @db.Text
+
+  // PRD H2 - production notes carried into the order once it is accepted, so the
+  // person packing knows what was promised without reading this thread.
+  productionNotes String?  @map("production_notes") @db.Text
+  orderId         String?  @map("order_id")
+
+  // PRD H2 - custom size and the extra charge for it. A bracelet made to measure
+  // costs more than the listed one, and that difference has to reach fulfilment.
+  customSize      String?  @map("custom_size") @db.VarChar(80)
+  customCharge    Decimal? @map("custom_charge") @db.Decimal(10, 2)
+
   createdAt       DateTime @default(now()) @map("created_at")
   updatedAt       DateTime @updatedAt @map("updated_at")
 
