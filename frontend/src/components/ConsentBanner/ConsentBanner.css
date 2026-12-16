@@ -86,6 +86,13 @@
     gap: 12px;
   }
 
+  /* In a column, flex-basis becomes HEIGHT. The 280px basis that sizes the text
+     column on desktop turned the banner into a 280px-tall slab covering the page
+     on a phone. Reset it to content height. */
+  .consent-text {
+    flex: 0 0 auto;
+  }
+
   .consent-actions {
     justify-content: center;
   }
