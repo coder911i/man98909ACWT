@@ -1,4 +1,5 @@
 
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import "./GemstonesSection.css";
 import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -270,7 +271,7 @@ export default function GemstonesSection() {
             >
               {banners.map((image, index) => (
                 <SwiperSlide key={index}>
-                  <img
+                  <PlaceholderImg slot="gemstone-section"
                     src={image}
                     alt="Gemstones"
                   />

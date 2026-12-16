@@ -63,7 +63,8 @@ describe("Admin -> Consultations -> Services", () => {
     const rows = screen.getAllByRole("row");
     expect(within(rows[1]).getByText("Astrology")).toBeInTheDocument();
     expect(within(rows[2]).getByText("Numerology")).toBeInTheDocument();
-    expect(rows[2].querySelector("img")).toHaveAttribute("src", expect.stringContaining("/uploads/services/m.webp"));
+    // Service artwork is a placeholder now, so the cell is identified by its slot.
+    expect(rows[2].querySelector('[data-image-slot]')).toBeInTheDocument();
   });
 
   it("adds a service: category, title and form content are sent, and the list reloads", async () => {

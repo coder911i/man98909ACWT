@@ -72,7 +72,7 @@
 //             <div className="cart-items">
 //               {cartItems.map((item) => (
 //                 <div className="cart-item" key={item.key}>
-//                   <img
+//                   <PlaceholderImg slot="cart-drawer"
 //                     src={item.image}
 //                     alt={item.title}
 //                   />
@@ -165,6 +165,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import ProductImage from "../../components/ProductImage/ProductImage";
 import {
   FiX,

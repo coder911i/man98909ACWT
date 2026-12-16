@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { FiCheck } from "react-icons/fi";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import Loader from "../../components/Loader/Loader";
@@ -156,7 +157,7 @@ function Testimonials({ block }) {
         {items.map((t) => (
           <article className="cn-testimonial" key={t.name + (t.summary || "")}>
             {t.photo ? (
-              <img className="cn-testimonial-photo" src={resolveImage(t.photo)} alt={t.name} loading="lazy" />
+              <PlaceholderImg slot="consultation-service" className="cn-testimonial-photo" src={resolveImage(t.photo)} alt={t.name} loading="lazy" />
             ) : (
               <span className="cn-testimonial-photo cn-photo-fallback" aria-hidden="true">{initials(t.name)}</span>
             )}
@@ -178,7 +179,7 @@ function Testimonials({ block }) {
             <button type="button" className="cn-modal-close" onClick={() => setOpen(null)} aria-label="Close">×</button>
             <div className="cn-consultant-head">
               {open.photo ? (
-                <img className="cn-photo cn-photo-lg" src={resolveImage(open.photo)} alt={open.name} />
+                <PlaceholderImg slot="consultation-service" className="cn-photo cn-photo-lg" src={resolveImage(open.photo)} alt={open.name} />
               ) : (
                 <span className="cn-photo cn-photo-lg cn-photo-fallback" aria-hidden="true">{initials(open.name)}</span>
               )}
@@ -487,7 +488,7 @@ export default function ConsultationService() {
               Choose your consultant &amp; book now
             </a>
           </div>
-          {service.imageUrl && <img className="cn-hero-img" src={resolveImage(service.imageUrl)} alt={service.title} />}
+          {service.imageUrl && <PlaceholderImg slot="consultation-service" className="cn-hero-img" src={resolveImage(service.imageUrl)} alt={service.title} />}
         </div>
       </section>
 

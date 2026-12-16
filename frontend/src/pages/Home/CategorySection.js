@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import "./Home.css";
 import { FiArrowRight, FiGrid } from "react-icons/fi";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -154,7 +155,7 @@ export default function CategorySection() {
             New <span>Arrivals</span>
 
             <div className="about-heading-line">
-              <img
+              <PlaceholderImg slot="category-section"
                 src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
                 alt="Heading decoration"
               />
@@ -223,18 +224,7 @@ export default function CategorySection() {
                       <div className="category-carda">
 
                         {imageUrl ? (
-                          <img
-                            src={imageUrl}
-                            alt={productName}
-                            loading="lazy"
-                            onError={(event) => {
-                              console.error(
-                                "Product image failed:",
-                                imageUrl
-                              );
-                              event.currentTarget.style.display = "none";
-                            }}
-                          />
+                          <PlaceholderImg slot="home-category" alt={productName} />
                         ) : (
                           <div className="new-arrivals-no-image">
                             No Image Available

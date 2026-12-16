@@ -69,6 +69,7 @@
 // export default MegaMenu;
 import React from "react";
 import { Link } from "react-router-dom";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import "./MegaMenu.css";
 
 const MegaMenu = ({ categories, onNavigate }) => {
@@ -88,7 +89,7 @@ const MegaMenu = ({ categories, onNavigate }) => {
             to={cat.link || `/shop/${cat.slug}`}
             className="mega-category-card"
           >
-            <img
+            <PlaceholderImg slot="mega-menu"
               src={cat.icon}
               alt={cat.title}
               className="mega-category-icon"
@@ -107,7 +108,7 @@ const MegaMenu = ({ categories, onNavigate }) => {
             to={cat.link || `/shop/${cat.slug}`}
             className="mega-category-card"
           >
-            <img
+            <PlaceholderImg slot="mega-menu"
               src={cat.icon}
               alt={cat.title}
               className="mega-category-icon"

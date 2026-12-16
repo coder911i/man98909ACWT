@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import Loader from "../../components/Loader/Loader";
@@ -93,7 +94,7 @@ const Wishlist = () => {
               const image = imageOf(product);
               return (
                 <article className="wishlist-card" key={item.id}>
-                  {image && <img src={image} alt={product.name || "Saved product"} loading="lazy" />}
+                  {image && <PlaceholderImg slot="wishlist" src={image} alt={product.name || "Saved product"} loading="lazy" />}
                   <div className="wishlist-card-body">
                     <Link to={`/product/${item.productId}`}>{product.name}</Link>
                     <span className="wishlist-card-price">

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
+import PlaceholderImg from "../components/ProductImage/PlaceholderImg";
 import BASE_URL from "../config";
 import "../pages/Home/Home.css";
 import { useCart } from "../context/CartContext";
@@ -938,7 +939,7 @@ export default function ProductDetails() {
                       aria-pressed={showVideo}
                     >
                       {uniqueImages.length > 0 && (
-                        <img src={getImageUrl(uniqueImages[0])} alt="" />
+                        <PlaceholderImg slot="product-details" src={getImageUrl(uniqueImages[0])} alt="" />
                       )}
                       <span className="premium-thumb-play" aria-hidden="true">
                         &#9654;
@@ -1452,7 +1453,7 @@ export default function ProductDetails() {
               <h2 className="related-heading">
                 More from {productSubCategory || "this Subcategory"}
                 <div className="about-heading-line">
-                  <img
+                  <PlaceholderImg slot="product-details"
                     src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
                     alt="Heading decoration"
                   />
@@ -1485,7 +1486,7 @@ export default function ProductDetails() {
             <h2 className="info-heading">
               Things you want to know before purchase
               <div className="about-heading-line">
-                <img
+                <PlaceholderImg slot="product-details"
                   src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
                   alt="Heading decoration"
                 />

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import "./Footer.css";
 import {
   FaFacebookF,
@@ -124,7 +125,7 @@ const Footer = () => {
       <footer className="astroFooter">
         <div className="astroFooterContainer">
           <div className="astroFooterCol">
-            <img
+            <PlaceholderImg slot="footer"
               src={logo}
               alt="Astro Logical Solutions"
               className="astroFooterLogo"
@@ -375,7 +376,7 @@ const Footer = () => {
         <span className="atelier-text">Ask Astro-Logical</span>
 
         <span className="atelier-arrow">→</span>
-        <img
+        <PlaceholderImg slot="footer"
           src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1793266238/chat-bead_jdckha.png"
           alt=""
         />

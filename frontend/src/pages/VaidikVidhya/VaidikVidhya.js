@@ -1,4 +1,5 @@
 import React from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import "./VaidikVidhya.css";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
@@ -15,7 +16,7 @@ const VaidikVidhya = () => {
     <>
       <Header />
       <section className="consultation-banner">
-        <img
+        <PlaceholderImg slot="vaidik-vidhya"
           src={consultationBanner}
           alt="Vaidik Vidhya - Professional Astrology Consultation"
         />
@@ -58,7 +59,7 @@ const VaidikVidhya = () => {
 
            Right Image 
           <div className="vaidikHero-image">
-            <img
+            <PlaceholderImg slot="vaidik-vidhya"
               src={require("../../assets/images/vedik.png")}
               alt="Vaidik Vidhya"
             />

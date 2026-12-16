@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Slider from "react-slick";
 import { Link } from "react-router-dom";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
@@ -49,7 +50,7 @@ const RitualEssentials = () => {
 
           <h2>Professional Astrology Consultation</h2>
           <div className="about-heading-line">
-            <img
+            <PlaceholderImg slot="services-section"
               src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
               alt="Heading decoration"
             />
@@ -69,7 +70,7 @@ const RitualEssentials = () => {
                 <div className="ritual-card">
                   {/* IMAGE */}
                   <div className="ritual-image">
-                    <img src={item.image} alt={item.title} />
+                    <PlaceholderImg slot="services-section" src={item.image} alt={item.title} />
 
                     <div className="ritual-image-overlay"></div>
                   </div>

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import "./Home.css";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
@@ -269,7 +270,7 @@ export default function RashiSection() {
 
               <div className="about-heading-line">
 
-                <img
+                <PlaceholderImg slot="rashi-section"
                   src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
                   alt="Heading decoration"
                 />
@@ -368,7 +369,7 @@ export default function RashiSection() {
 
                       {item.image ? (
 
-                        <img
+                        <PlaceholderImg slot="rashi-section"
                           src={item.image}
                           alt={item.name}
                         />

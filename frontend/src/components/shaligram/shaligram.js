@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { Autoplay, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
@@ -270,7 +271,7 @@ export default function Shaligram() {
             >
               {banners.map((image, index) => (
                 <SwiperSlide key={index}>
-                  <img
+                  <PlaceholderImg slot="shaligram-section"
                     src={image}
                     alt="Shaligram"
                   />

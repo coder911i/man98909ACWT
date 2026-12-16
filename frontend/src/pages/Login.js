@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import PlaceholderImg from "../components/ProductImage/PlaceholderImg";
 import { useAuth } from "../context/AuthContext";
 import OtpStep from "./OtpStep";
 import logo from "../assets/images/Logo-New.png";
@@ -96,7 +97,7 @@ const Login = () => {
     <div className="auth-page">
       <aside className="auth-brand">
         <Link to="/" className="auth-brand-logo" aria-label="Astro Logical Solutions home">
-          <img src={logo} alt="Astro Logical Solutions" />
+          <PlaceholderImg slot="login" src={logo} alt="Astro Logical Solutions" />
         </Link>
         <h1>
           Welcome to

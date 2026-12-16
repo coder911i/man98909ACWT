@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { useHiddenCategories } from "../../api/hiddenCategories";
 import "./VaidikVidhya.css";
 const categories = [
@@ -47,7 +48,7 @@ const CategoryButtons = () => {
 
           <h2>Find the Right Spiritual Products</h2>
           <div className="about-heading-line">
-            <img
+            <PlaceholderImg slot="category-buttons"
               src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
               alt="Heading decoration"
             />

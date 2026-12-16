@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import ProductImage from "../../components/ProductImage/ProductImage";
 import API from "../../config";
 import { getCategories } from "../../api/getCategories";
@@ -450,16 +451,7 @@ subcategories.sort((a, b) => {
             >
               <div className="subcategory-image">
                 {item.imageUrl ? (
-                  <img
-                    src={getSubcategoryImageSrc(item.imageUrl)}
-                    alt={item.name}
-                    loading="lazy"
-                    onError={(e) => {
-                      // Broken/missing file: fall back to the letter circle
-                      e.currentTarget.style.display = "none";
-                      e.currentTarget.nextElementSibling?.removeAttribute("hidden");
-                    }}
-                  />
+                  <PlaceholderImg slot="subcategory-tile" alt={item.name} />
                 ) : null}
                 <div
                   className="subcategory-placeholder"

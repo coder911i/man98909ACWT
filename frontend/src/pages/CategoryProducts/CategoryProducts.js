@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import {  FiHeadphones } from "react-icons/fi";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import ProductCard from "../../components/RudrakshaSection/ProductCard";
@@ -380,7 +381,7 @@ export default function CategoryProducts() {
 
     {/* {mainCategory === "pooja" ? (
   <section style={{ width: "100%" }}>
-    <img
+    <PlaceholderImg slot="category-products"
       src={poojaBanner}
       alt={menuCategory.title || "Pooja Essentials"}
       style={{

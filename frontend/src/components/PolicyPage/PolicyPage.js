@@ -1,4 +1,5 @@
 import React from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import Header from "../Header/Header";
 import Footer from "../Footer/Footer";
 import "../../pages/Shipping-Policy/Shipping-Policy.css";
@@ -20,7 +21,7 @@ export default function PolicyPage({ data }) {
           <h1 className="page-title">
             {data.pageTitle}
             <div className="about-heading-line">
-              <img src={DIVIDER} alt="Heading decoration" />
+              <PlaceholderImg slot="policy-page" src={DIVIDER} alt="Heading decoration" />
             </div>
           </h1>
 

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { getFaqs } from "../../api/faqApi";
 import "./Faq.css";
 import Header from "../../components/Header/Header";
@@ -420,7 +421,7 @@ function Refund() {
 
       <Header />
       <section className="faq-banner">
-        <img src={bannerImg} alt="FAQ Banner" className="faq-banner-img" />
+        <PlaceholderImg slot="faq" src={bannerImg} alt="FAQ Banner" className="faq-banner-img" />
 
         <div className="faq-overlay">
           <h1>Frequently Asked Question</h1>

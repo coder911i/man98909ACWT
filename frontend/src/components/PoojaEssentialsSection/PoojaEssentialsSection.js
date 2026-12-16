@@ -399,7 +399,7 @@
 //                     key={index}
 //                   >
 
-//                     <img
+//                     <PlaceholderImg slot="pooja-section"
 //                       src={image}
 //                       alt="Pooja Essentials"
 //                     />
@@ -506,6 +506,7 @@
 
 import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { Navigation, Autoplay } from "swiper/modules";
 
 import "swiper/css";
@@ -786,7 +787,7 @@ export default function PoojaSection() {
             >
               {banners.map((image, index) => (
                 <SwiperSlide key={index}>
-                  <img
+                  <PlaceholderImg slot="pooja-section"
                     src={image}
                     alt="Pooja Essentials"
                   />

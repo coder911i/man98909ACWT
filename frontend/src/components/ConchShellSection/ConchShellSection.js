@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { Autoplay, Navigation } from "swiper/modules";
 
 import "swiper/css";
@@ -285,7 +286,7 @@ export default function ShankhSeaShellsSection() {
             >
               {banners.map((image, index) => (
                 <SwiperSlide key={index}>
-                  <img
+                  <PlaceholderImg slot="conch-section"
                     src={image}
                     alt="Shankh & Sea Shells"
                   />

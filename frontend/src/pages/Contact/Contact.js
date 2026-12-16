@@ -1,3 +1,4 @@
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { INSTAGRAM_URL, FACEBOOK_URL } from "../../constants/socialLinks";
 import React, { useState } from "react";
 import "./Contact.css";
@@ -241,7 +242,7 @@ function Contact() {
         <h1 className="offer-title">
           Holistic Solutions for Your Well-being
           <div className="about-heading-line">
-            {/* <img
+            {/* <PlaceholderImg slot="contact"
               src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
               alt="Heading decoration" 
             /> */}

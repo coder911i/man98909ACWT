@@ -1,4 +1,5 @@
 import React from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 
 const PromiseSection = () => {
   return (
@@ -7,7 +8,7 @@ const PromiseSection = () => {
 
         {/* Left Image */}
         <div className="promise-image">
-          <img
+          <PlaceholderImg slot="benefits"
             src="https://cdn.shopify.com/s/files/1/0648/0514/2781/files/our_story_bannerimg_cp.jpg?v=1778493465"
             alt="Rudraksha"
           />

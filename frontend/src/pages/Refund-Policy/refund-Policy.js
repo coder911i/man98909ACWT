@@ -1,4 +1,5 @@
 import React from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import "./Refund.css";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
@@ -50,7 +51,7 @@ function Refund() {
           <h1 className="page-title">
             Refund Policy - Astro Logical Solutions
             <div className="about-heading-line">
-              <img
+              <PlaceholderImg slot="refund--policy"
                 src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
                 alt="Heading decoration"
               />

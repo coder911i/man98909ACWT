@@ -236,7 +236,7 @@
 //             >
 //               {banners.map((image, index) => (
 //                 <SwiperSlide key={index}>
-//                   <img src={image} alt="Vastu Products" />
+//                   <PlaceholderImg slot="vastu-section" src={image} alt="Vastu Products" />
 //                 </SwiperSlide>
 //               ))}
 //             </Swiper>
@@ -297,6 +297,7 @@
 
 import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { Autoplay, Navigation } from "swiper/modules";
 
 import "swiper/css";
@@ -572,7 +573,7 @@ export default function VastuProductsSection() {
             >
               {banners.map((image, index) => (
                 <SwiperSlide key={index}>
-                  <img src={image} alt="Vastu Products" />
+                  <PlaceholderImg slot="vastu-section" src={image} alt="Vastu Products" />
                 </SwiperSlide>
               ))}
             </Swiper>

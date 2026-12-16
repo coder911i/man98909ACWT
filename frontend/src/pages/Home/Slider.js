@@ -1,5 +1,6 @@
 import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { Autoplay, Pagination } from "swiper/modules";
 import { FiShield, FiClock, FiHome, FiMessageSquare } from "react-icons/fi";
 import "swiper/css";
@@ -105,13 +106,13 @@ export default function HeroSlider() {
           {visibleSlides.map((item, index) => (
             <SwiperSlide key={index}>
               {/* <Link to={`/shop/${item.mainCategory}`}>
-                <img src={item.image} alt="" className="als-bg" />
+                <PlaceholderImg slot="slider" src={item.image} alt="" className="als-bg" />
               </Link> */}
                <Link
       to={`/shop/${item.mainCategory}`}
       aria-label={`Explore ${item.mainCategory.replace(/-/g, " ")} collection`}
     >
-      <img
+      <PlaceholderImg slot="slider"
         src={item.image}
         alt={`${item.mainCategory.replace(/-/g, " ")} collection banner`}
         className="als-bg"

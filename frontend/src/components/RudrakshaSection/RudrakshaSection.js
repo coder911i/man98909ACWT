@@ -591,7 +591,7 @@
 //                   <SwiperSlide
 //                     key={index}
 //                   >
-//                     <img
+//                     <PlaceholderImg slot="rudraksha-section"
 //                       src={image}
 //                       alt="Original Rudraksha"
 //                     />
@@ -677,6 +677,7 @@
 // }
 
 
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import "./RudrakshaSection.css";
 import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -1295,7 +1296,7 @@ export default function RudrakshaSection() {
                   <SwiperSlide
                     key={index}
                   >
-                    <img
+                    <PlaceholderImg slot="rudraksha-section"
                       src={image}
                       alt="Original Rudraksha"
                     />

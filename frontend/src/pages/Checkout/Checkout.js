@@ -3,6 +3,7 @@ import { useLocation, useNavigate, Link } from "react-router-dom";
 import { FaUser, FaMapMarkerAlt, FaCheckCircle, FaPlus } from "react-icons/fa";
 import { FiCreditCard, FiTruck, FiShield } from "react-icons/fi";
 
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { trackBeginCheckout } from "../../utils/analytics";
 import { submitPayuForm } from "../../utils/payu";
 import Header from "../../components/Header/Header";
@@ -626,7 +627,7 @@ export default function Checkout() {
                           .filter((a) => !chosenAddOns.some((c) => c.id === a.id))
                           .map((addOn) => (
                             <div className="checkout-addon-card" key={addOn.id}>
-                              {addOn.image && <img src={addOn.image} alt="" loading="lazy" />}
+                              {addOn.image && <PlaceholderImg slot="checkout" src={addOn.image} alt="" loading="lazy" />}
                               <strong>{addOn.name}</strong>
                               <span>{money(addOn.price)}</span>
                               <button type="button" className="checkout-addon-btn" onClick={() => setChosenAddOns((list) => [...list, addOn])}>
@@ -728,7 +729,7 @@ export default function Checkout() {
 
               {summary?.title && (
                 <div className="checkout-summary-item">
-                  {summary.image && <img src={summary.image} alt={summary.title} />}
+                  {summary.image && <PlaceholderImg slot="checkout" src={summary.image} alt={summary.title} />}
                   <div>
                     <strong>{summary.title}</strong>
                     {summary.optionsLabel && <p>{summary.optionsLabel}</p>}
@@ -742,7 +743,7 @@ export default function Checkout() {
 
               {chosenAddOns.map((addOn) => (
                 <div className="checkout-summary-item checkout-summary-addon" key={addOn.id}>
-                  {addOn.image && <img src={addOn.image} alt="" />}
+                  {addOn.image && <PlaceholderImg slot="checkout" src={addOn.image} alt="" />}
                   <div>
                     <strong>{addOn.name}</strong>
                     <span>

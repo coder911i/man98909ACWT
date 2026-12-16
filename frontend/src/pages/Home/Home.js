@@ -1,3 +1,4 @@
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { getImageSrc } from "../../utils/image";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -265,13 +266,7 @@ const Home = () => {
             <div className="productSlider">
               {perfumeProducts.map((item) => (
                 <div className="productCard" key={item.id}>
-                  <img
-                    src={getImageSrc(
-                      item.images?.find((img) => img?.isPrimary)?.imageUrl ||
-                        item.images?.[0]?.imageUrl,
-                    )}
-                    alt={item.name || "Product"}
-                  />
+                  <PlaceholderImg slot="home-product" alt={item.name || "Product"} />
 
                   <div className="cardBody">
                     <h4>{item.name || item.title}</h4>

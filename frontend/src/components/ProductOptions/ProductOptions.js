@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import {
   activeGroupIds,
   cleanSelection,
@@ -82,7 +83,7 @@ function StepGroup({ group, selectedId, onPick, getImageUrl, showError }) {
                       onClick={() => pick(level, option)}
                     >
                       <div className={level === 0 ? "premium-style-image" : "premium-design-image"}>
-                        {option.image && <img src={getImageUrl(option.image)} alt={option.segment} />}
+                        {option.image && <PlaceholderImg slot="product-options" src={getImageUrl(option.image)} alt={option.segment} />}
                         {active && <span className="premium-selected-check">✓</span>}
                       </div>
                       <strong>{option.segment}</strong>

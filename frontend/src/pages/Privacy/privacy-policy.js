@@ -1,4 +1,5 @@
 import React from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import { Helmet } from "react-helmet-async";
@@ -49,7 +50,7 @@ function Privacy() {
           <h1 className="page-title">
             Privacy Policy - Astro Logical <br /> Solutions
             <div className="about-heading-line">
-              <img
+              <PlaceholderImg slot="privacy-policy"
                 src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
                 alt="Heading decoration"
               />

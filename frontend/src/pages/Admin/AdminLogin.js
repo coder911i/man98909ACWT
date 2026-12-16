@@ -240,7 +240,7 @@
 //           <div className="login-logo">
 //             <h2>Rudraksha Admin</h2>
 //             <div className="about-heading-line">
-//               <img
+//               <PlaceholderImg slot="admin-login"
 //                 src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
 //                 alt="Heading decoration"
 //               />
@@ -318,6 +318,7 @@
 
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import API from "../../config";
 import "./AdminLogin.css";
 
@@ -526,7 +527,7 @@ const AdminLogin = () => {
             <h2>Rudraksha Login</h2>
 
             <div className="about-heading-line">
-              <img
+              <PlaceholderImg slot="admin-login"
                 src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
                 alt="Heading decoration"
               />

@@ -1,5 +1,6 @@
 import React from "react";
 import { useParams, Link } from "react-router-dom";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import servicesData from "../../data/servicesData";
@@ -65,7 +66,7 @@ const ServiceDetail = () => {
 
           <div className="service-right">
 
-            <img
+            <PlaceholderImg slot="service-detail"
               src={service.image}
               alt={service.title}
             />

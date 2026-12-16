@@ -400,7 +400,7 @@
 //                     key={index}
 //                   >
 
-//                     <img
+//                     <PlaceholderImg slot="crystal-section"
 //                       src={image}
 //                       alt="Crystals & Healing Stones"
 //                     />
@@ -504,6 +504,7 @@
 import { useEffect, useState } from "react";
 
 import { Swiper, SwiperSlide } from "swiper/react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { Navigation, Autoplay } from "swiper/modules";
 
 import "swiper/css";
@@ -951,7 +952,7 @@ export default function CrystalsSection() {
 
                 <SwiperSlide key={index}>
 
-                  <img
+                  <PlaceholderImg slot="crystal-section"
                     src={image}
                     alt="Crystals & Healing Stones"
                   />

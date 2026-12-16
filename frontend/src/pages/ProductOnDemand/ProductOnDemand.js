@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useLocation, Link } from "react-router-dom";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import { submitProductOnDemandForm } from "../../api/productOnDemandApi";
@@ -305,7 +306,7 @@ export default function ProductOnDemand() {
 
           <div className="pod-hero-card">
             <div className="pod-card-badge">Bespoke Excellence</div>
-            <img
+            <PlaceholderImg slot="product-on-demand"
               src="https://i.pinimg.com/1200x/e1/2f/c1/e12fc192c5177766be8b5d71797dd1ab.jpg"
               alt="Product On Demand"
               className="pod-card-img"
@@ -336,7 +337,7 @@ export default function ProductOnDemand() {
           <h2>
             Why Choose Our Custom Services
             <div className="pod-heading-divider">
-              <img
+              <PlaceholderImg slot="product-on-demand"
                 src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
                 alt="Divider"
               />
@@ -394,7 +395,7 @@ export default function ProductOnDemand() {
           <h2>
             Customizable Categories
             <div className="pod-heading-divider">
-              <img
+              <PlaceholderImg slot="product-on-demand"
                 src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
                 alt="Divider"
               />
@@ -414,7 +415,7 @@ export default function ProductOnDemand() {
               }`}
             >
               <div className="pod-offering-image-wrap">
-                <img src={item.image} alt={item.title} />
+                <PlaceholderImg slot="product-on-demand" src={item.image} alt={item.title} />
                 <div className="pod-offering-icon">{item.icon}</div>
               </div>
               <div className="pod-offering-body">
@@ -469,7 +470,7 @@ export default function ProductOnDemand() {
               {imagePreview && (
                 <div className="pod-success-image">
                   <span>Attached Reference Image:</span>
-                  <img src={imagePreview} alt="Attached Reference" />
+                  <PlaceholderImg slot="product-on-demand" src={imagePreview} alt="Attached Reference" />
                 </div>
               )}
               <div className="pod-success-actions">
@@ -645,7 +646,7 @@ export default function ProductOnDemand() {
                       </label>
                     ) : (
                       <div className="pod-image-preview-card">
-                        <img src={imagePreview} alt="Uploaded Reference" />
+                        <PlaceholderImg slot="product-on-demand" src={imagePreview} alt="Uploaded Reference" />
                         <div className="pod-image-preview-details">
                           <span className="pod-image-name">{imageFile?.name}</span>
                           <span className="pod-image-size">
@@ -685,7 +686,7 @@ export default function ProductOnDemand() {
                 <div className="pod-summary-card">
                   <h3>Your Selected Specification</h3>
                   <div className="pod-summary-image">
-                    <img
+                    <PlaceholderImg slot="product-on-demand"
                       src={imagePreview || selectedCategoryObj.image}
                       alt={selectedCategoryObj.title}
                     />
@@ -727,7 +728,7 @@ export default function ProductOnDemand() {
           <h2>
             How Product On Demand Works
             <div className="pod-heading-divider">
-              <img
+              <PlaceholderImg slot="product-on-demand"
                 src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
                 alt="Divider"
               />
@@ -777,7 +778,7 @@ export default function ProductOnDemand() {
           <h2>
             What Buyers Say About Custom Orders
             <div className="pod-heading-divider">
-              <img
+              <PlaceholderImg slot="product-on-demand"
                 src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
                 alt="Divider"
               />
@@ -812,7 +813,7 @@ export default function ProductOnDemand() {
           <h2>
             Frequently Asked Questions
             <div className="pod-heading-divider">
-              <img
+              <PlaceholderImg slot="product-on-demand"
                 src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
                 alt="Divider"
               />

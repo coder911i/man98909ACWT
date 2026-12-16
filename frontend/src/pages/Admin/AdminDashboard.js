@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { CKEditor } from "@ckeditor/ckeditor5-react";
 
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import {
   ClassicEditor,
   Essentials,
@@ -4125,7 +4126,7 @@ const AdminDashboard = () => {
                   {(catImagePreview ||
                     (catExistingImage && !catRemoveImage)) && (
                     <div className="cat-image-preview">
-                      <img
+                      <PlaceholderImg slot="admin-dashboard"
                         src={
                           catImagePreview ||
                           getUploadedImageSrc(catExistingImage)
@@ -4269,7 +4270,7 @@ const AdminDashboard = () => {
                             <div className="inv-title-cell indent">
                               <span className="inv-branch">↳</span>
                               {sub.imageUrl ? (
-                                <img
+                                <PlaceholderImg slot="admin-dashboard"
                                   className="inv-thumb round"
                                   src={getUploadedImageSrc(sub.imageUrl)}
                                   alt={sub.name}
@@ -4787,7 +4788,7 @@ const AdminDashboard = () => {
                         <td>
                           <div className="inv-title-cell">
                             {imgUrl ? (
-                              <img
+                              <PlaceholderImg slot="admin-dashboard"
                                 src={imgUrl}
                                 alt={prod.name}
                                 className="inv-thumb"
@@ -6076,7 +6077,7 @@ const AdminDashboard = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <img
+                      <PlaceholderImg slot="admin-dashboard"
                         src={
                           selectedPodModal.imageUrl.startsWith("http")
                             ? selectedPodModal.imageUrl

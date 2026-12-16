@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import "./VaidikVidhya.css";
 import coursesData from "../../data/coursesData";
 
@@ -15,7 +16,7 @@ const CoursesSection = () => {
 
           <h2>Learn Ancient Vedic Sciences</h2>
   <div className="about-heading-line">
-              <img
+              <PlaceholderImg slot="courses-section"
                 src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
                 alt="Heading decoration"
               />
@@ -36,7 +37,7 @@ const CoursesSection = () => {
 
               <div className="course-image">
 
-                <img src={course.image} alt={course.title} />
+                <PlaceholderImg slot="courses-section" src={course.image} alt={course.title} />
 
               </div>
 
