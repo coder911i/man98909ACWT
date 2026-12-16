@@ -3,7 +3,7 @@
 **PRD source:** AstroLogical_Solutions_Complete_PRD v3.0 — 33 pages, 14 Dec 2026
 **Repository:** `coder911i/man98909ACWT` · branch `main`
 **Preview platform:** Vercel (frontend only — the Express backend needs a Node host)
-**Last updated at:** commit `1562869`
+**Last updated at:** commit `863e0ea`
 
 Every status below is backed by code and a test, or it says plainly what is missing.
 Nothing is marked Done because a component exists.
@@ -44,7 +44,7 @@ Nothing is marked Done because a component exists.
 | Cart | **Done** | Drawer with dialog semantics, Escape, focus management, touch targets |
 | Checkout | **Done** | Address, coupons, add-ons, COD, totals |
 | Payments (PayU) | **Unverified** | Hash verification and idempotency reviewed and correct; **no live transaction has ever run** — needs credentials |
-| Payment failure / retry | **Partial** | Failure callback handled; interrupted-checkout recovery is not implemented |
+| Payment failure / retry | **Done** | Failure callback handled; `POST /orders/:id/retry-payment` resumes an abandoned payment with a fresh txnid |
 | OTP guest checkout | **Blocked** | Needs MSG91 credentials and a DLT-approved template |
 
 ## 3. Orders, Shipping, Returns
@@ -81,7 +81,7 @@ Nothing is marked Done because a component exists.
 | Refund queue | **Done** |
 | Support tickets | **Done** |
 | **Role management** | **Done** — was impossible; now guarded against self-change and last-admin demotion |
-| Reports beyond CSV | **Partial** — CSV only |
+| Reports (sales, products, customers, coupons, consultations) | **Done** — five exports, one Reports tab, shared CSV implementation |
 
 ## 6. Legal, Tax, Integrations
 
