@@ -65,7 +65,9 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
   const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 400);
   // Far enough back that the outermost gemstone orbit (7.45) still clears the
   // frame edge at 16:9. Closer and the gems sit off-screen on a laptop.
-  camera.position.set(0, 6.6, 19);
+  // Closer than before: at 19 the outermost orbit only filled half the frame,
+  // while the reference spreads the rings nearly edge to edge.
+  camera.position.set(0, 5.4, 15.5);
   camera.lookAt(0, 2.6, 0);
 
   // Pointer parallax state. targetX/targetY are the raw normalised position; x/y
@@ -456,7 +458,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
     pointer.y += (pointer.targetY - pointer.y) * 0.045;
 
     camera.position.x = Math.sin(t * 0.05) * 1.2 + pointer.x * 1.9;
-    camera.position.y = 6.6 + Math.sin(t * 0.04) * 0.5 + pointer.y * 1.1;
+    camera.position.y = 5.4 + Math.sin(t * 0.04) * 0.4 + pointer.y * 0.9;
     camera.lookAt(0, 2.6, 0);
 
     renderer.render(scene, camera);
