@@ -1,3 +1,4 @@
+import AdminKpi from "../../components/AdminKpi/AdminKpi";
 import React, { useState } from "react";
 import { exportOrdersCsv } from "../../api/orderApi";
 import {
@@ -67,6 +68,9 @@ const AdminReports = ({ token }) => {
 
   return (
     <section className="admin-reports">
+      {/* PRD H10: the numbers an owner checks before exporting anything. */}
+      <AdminKpi token={token} />
+
       <div className="rp-range">
         <div className="rp-field">
           <label htmlFor="rp-from">From</label>

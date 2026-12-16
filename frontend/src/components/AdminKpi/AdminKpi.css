@@ -1,0 +1,139 @@
+/* Admin KPI panel (PRD H10). Dense, readable, no decoration. */
+
+.admin-kpi {
+  margin-bottom: 28px;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(8, 145, 178, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 24px rgba(7, 72, 92, 0.08);
+}
+
+.kpi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.kpi-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--c-blue-900);
+}
+
+.kpi-range {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--c-muted);
+}
+
+.kpi-range select {
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(8, 145, 178, 0.24);
+  background: #fff;
+  font-family: inherit;
+  font-size: 0.82rem;
+  color: var(--c-blue-900);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 14px 15px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid rgba(8, 145, 178, 0.14);
+}
+
+.kpi-card--primary {
+  background: linear-gradient(150deg, rgba(232, 185, 58, 0.14), rgba(255, 255, 255, 0.9));
+  border-color: rgba(232, 185, 58, 0.4);
+}
+
+.kpi-card--muted {
+  opacity: 0.75;
+}
+
+.kpi-label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--c-blue-900);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-note {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--c-muted);
+}
+
+/* The three numbers we cannot honestly compute. Shown as a stated gap. */
+.kpi-unavailable {
+  grid-column: 1 / -1;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(8, 145, 178, 0.06);
+  border: 1px dashed rgba(8, 145, 178, 0.3);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--c-blue-900);
+}
+
+.kpi-unavailable strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.kpi-unavailable ul {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.6;
+}
+
+.kpi-status {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  color: var(--c-muted);
+}
+
+.kpi-status--error {
+  color: var(--c-danger);
+}
+
+@media (max-width: 640px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-value { font-size: 1.15rem; }
+}
