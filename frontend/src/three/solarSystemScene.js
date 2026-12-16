@@ -68,6 +68,25 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
   camera.position.set(0, 6.6, 19);
   camera.lookAt(0, 2.6, 0);
 
+  // Pointer parallax state. targetX/targetY are the raw normalised position; x/y
+  // are the smoothed values the camera actually uses.
+  const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+
+  const onPointerMove = (event) => {
+    const w = window.innerWidth || 1;
+    const h = window.innerHeight || 1;
+    pointer.targetX = (event.clientX / w) * 2 - 1;
+    pointer.targetY = (event.clientY / h) * 2 - 1;
+  };
+
+  const onPointerLeave = () => {
+    pointer.targetX = 0;
+    pointer.targetY = 0;
+  };
+
+  window.addEventListener("pointermove", onPointerMove, { passive: true });
+  window.addEventListener("pointerleave", onPointerLeave, { passive: true });
+
   // The whole system is tipped so the orbits read as ellipses, the way the eye
   // expects a sky chart to sit on the page.
   const system = new THREE.Group();
@@ -429,9 +448,15 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
       body.mesh.rotation.y = t * 0.35;
     }
 
-    // A very slow camera drift keeps the frame alive without motion sickness.
-    camera.position.x = Math.sin(t * 0.05) * 1.2;
-    camera.position.y = 6.6 + Math.sin(t * 0.04) * 0.5;
+    // A very slow camera drift keeps the frame alive without motion sickness, and
+    // the pointer adds a small offset on top so the scene reads as a real space
+    // rather than a picture. The offset is smoothed, not applied raw - raw pointer
+    // deltas feel twitchy.
+    pointer.x += (pointer.targetX - pointer.x) * 0.045;
+    pointer.y += (pointer.targetY - pointer.y) * 0.045;
+
+    camera.position.x = Math.sin(t * 0.05) * 1.2 + pointer.x * 1.9;
+    camera.position.y = 6.6 + Math.sin(t * 0.04) * 0.5 + pointer.y * 1.1;
     camera.lookAt(0, 2.6, 0);
 
     renderer.render(scene, camera);
@@ -467,6 +492,10 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
 
   const dispose = () => {
     stop();
+
+    // Listeners are on window, so they outlive the canvas unless removed here.
+    window.removeEventListener("pointermove", onPointerMove);
+    window.removeEventListener("pointerleave", onPointerLeave);
 
     const geometries = [
       sunGeometry,
