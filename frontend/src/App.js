@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { trackPageView } from "./utils/analytics";
 import SolarIntro from "./components/SolarIntro/SolarIntro";
 import WhatsAppButton from "./components/WhatsAppButton/WhatsAppButton";
+import Ambient3D from "./components/Ambient3D/Ambient3D";
 import Home from "./pages/Home/Home";
 import Blog from "./pages/Blog/Blog";
 import BlogDetails from "./pages/Blog/BlogDetails";
@@ -94,6 +95,9 @@ function App() {
       {/* Shown once per session, always dismissible, and only over the store —
           the homepage is already mounted underneath. */}
       <SolarIntro />
+      {/* Site-wide 3D field. Fixed behind every route, aria-hidden, never
+          interactive — decoration only, so nothing about the page changes. */}
+      <Ambient3D />
       {/* PRD: "All pages — sticky header, footer, floating WhatsApp button". */}
       <WhatsAppButton />
       <AuthProvider>
