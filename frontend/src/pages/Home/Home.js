@@ -1,3 +1,4 @@
+import CategoryTiles from "../../components/CategoryTiles/CategoryTiles";
 import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { getImageSrc } from "../../utils/image";
 import React, { useEffect, useState } from "react";
@@ -198,6 +199,8 @@ const Home = () => {
       {/* Premium hero band. The 3D layer is decorative and falls back to a CSS
           poster on devices without WebGL or with reduced motion enabled. */}
       <HeroBanner />
+      {/* PRD H1.3: the six category tiles, above the product rails. */}
+      <CategoryTiles />
       <CategorySection />
       <NewArrivals limit={8} />
       <FeaturedProducts limit={4} />
