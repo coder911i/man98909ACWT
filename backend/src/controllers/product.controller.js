@@ -64,6 +64,14 @@ const createProduct = async (req, res, next) => {
       isCertified,
       isFeatured,
       certificationUrl,
+      // PRD 15/16
+      authenticityStatus,
+      sourceInfo,
+      qualityGrade,
+      testingInfo,
+      certificateLab,
+      certificateNumber,
+      certificateDate,
       beadSizeMm,
       braceletSizes,
       material,
@@ -122,6 +130,13 @@ const createProduct = async (req, res, next) => {
         isCertified: isCertified === true || isCertified === 'true',
         isFeatured: isFeatured === true || isFeatured === 'true',
         certificationUrl: certificationUrl || null,
+        authenticityStatus: authenticityStatus || null,
+        sourceInfo: sourceInfo || null,
+        qualityGrade: qualityGrade || null,
+        testingInfo: testingInfo || null,
+        certificateLab: certificateLab || null,
+        certificateNumber: certificateNumber || null,
+        certificateDate: certificateDate ? new Date(certificateDate) : null,
         beadSizeMm: beadSizeMm || null,
         braceletSizes: braceletSizes || null,
         material: material || null,
@@ -697,6 +712,14 @@ const updateProduct = async (req, res, next) => {
       isCertified,
       isFeatured,
       certificationUrl,
+      // PRD 15/16
+      authenticityStatus,
+      sourceInfo,
+      qualityGrade,
+      testingInfo,
+      certificateLab,
+      certificateNumber,
+      certificateDate,
       beadSizeMm,
       // These two are written below; without them here every product update
       // threw "braceletSizes is not defined" and returned 500.
@@ -827,6 +850,13 @@ const updateProduct = async (req, res, next) => {
     }
 
     if (certificationUrl !== undefined) {
+    if (authenticityStatus !== undefined) data.authenticityStatus = authenticityStatus || null;
+    if (sourceInfo !== undefined) data.sourceInfo = sourceInfo || null;
+    if (qualityGrade !== undefined) data.qualityGrade = qualityGrade || null;
+    if (testingInfo !== undefined) data.testingInfo = testingInfo || null;
+    if (certificateLab !== undefined) data.certificateLab = certificateLab || null;
+    if (certificateNumber !== undefined) data.certificateNumber = certificateNumber || null;
+    if (certificateDate !== undefined) data.certificateDate = certificateDate ? new Date(certificateDate) : null;
       data.certificationUrl = certificationUrl || null;
     }
 

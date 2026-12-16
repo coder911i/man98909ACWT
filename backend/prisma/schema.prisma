@@ -277,6 +277,17 @@ model Product {
   // product is featured until someone deliberately features it.
   isFeatured       Boolean              @default(false) @map("is_featured")
   certificationUrl String?              @map("certification_url") @db.VarChar(255)
+  // PRD feature 15 - Authenticity Information. Only evidence-supported claims:
+  // no "100% Genuine" or "Guaranteed" wording anywhere in the UI.
+  authenticityStatus String?           @map("authenticity_status") @db.VarChar(40)
+  sourceInfo         String?           @map("source_info") @db.VarChar(200)
+  qualityGrade       String?           @map("quality_grade") @db.VarChar(80)
+  testingInfo        String?           @map("testing_info") @db.VarChar(200)
+  // PRD feature 16 - Certificate Availability. A lab, a number and a date are
+  // what make a certificate checkable; the file itself is certificationUrl.
+  certificateLab    String?            @map("certificate_lab") @db.VarChar(120)
+  certificateNumber String?            @map("certificate_number") @db.VarChar(80)
+  certificateDate   DateTime?          @map("certificate_date")
   beadSizeMm       String?              @map("bead_size_mm") @db.VarChar(20)
   // Bracelets are sold in S/M/L/XL plus custom sizes; stored as a comma
   // separated list so a product can offer several without a join table.

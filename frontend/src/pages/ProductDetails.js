@@ -16,6 +16,7 @@ import { trackWishlistToggle, trackViewItem, trackAddToCart } from "../utils/ana
 import "../styles/wishlist.css";
 import StockBadge from "../components/ProductStock/StockBadge";
 import ProductSpecs from "../components/ProductSpecs/ProductSpecs";
+import ProductAuthenticity from "../components/ProductAuthenticity/ProductAuthenticity";
 import DOMPurify from "dompurify";
 import { FiHeadphones, FiShare2 } from "react-icons/fi";
 import { FiTruck, FiPackage, FiCreditCard } from "react-icons/fi";
@@ -1269,6 +1270,7 @@ export default function ProductDetails() {
           <h2 className="product-info-heading">Product Information</h2>
 
           <ProductSpecs product={product} />
+          <ProductAuthenticity product={product} />
           {/* <details open className="info-accordion">
             <summary>Description</summary>
 
