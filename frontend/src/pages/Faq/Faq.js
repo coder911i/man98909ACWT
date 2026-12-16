@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { getFaqs } from "../../api/faqApi";
 import "./Faq.css";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
@@ -288,7 +289,32 @@ const faqData = {
 };
 
 function Refund() {
-  const categories = Object.keys(faqData);
+  // Published FAQs win; the built-in list stays as the fallback so an empty table
+  // or a failed request never leaves the page blank.
+  const [liveFaqs, setLiveFaqs] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    getFaqs().then((result) => {
+      if (cancelled) return;
+      if (result.ok && result.data && Object.keys(result.data).length > 0) {
+        setLiveFaqs(result.data);
+        // The active category was taken from the built-in list. A published set
+        // uses its own category names, so point at the first one or the page shows
+        // nothing at all.
+        setActiveCategory(Object.keys(result.data)[0]);
+        setOpenIndex(0);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const data = liveFaqs || faqData;
+  const categories = Object.keys(data);
 
   const [activeCategory, setActiveCategory] = useState(categories[0]);
   const [openIndex, setOpenIndex] = useState(0);
@@ -377,7 +403,7 @@ function Refund() {
             name: "Astrology FAQ: Vastu, Numerology & Rudraksha Answers | Astro",
             description:
               "Find answers to common questions about astrology, Vastu, numerology, Rudraksha, gemstones and spiritual remedies.",
-            mainEntity: Object.values(faqData)
+            mainEntity: Object.values(data)
               .flat()
               .map((faq) => ({
                 "@type": "Question",
@@ -426,7 +452,7 @@ function Refund() {
         </div>
 
         <div className="astroFaq-list">
-          {faqData[activeCategory].map((faq, index) => (
+          {data[activeCategory].map((faq, index) => (
             <div className="astroFaq-item" key={index}>
               <div
                 className="astroFaq-question"
