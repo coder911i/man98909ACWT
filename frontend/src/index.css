@@ -120,8 +120,18 @@
   --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
+  /* Wider jumps between the display sizes. Luxury pages read as calm because the
+     gap between body and headline is large; a compressed scale reads as a form. */
   --text-2xl: clamp(1.5rem, 2.2vw, 1.875rem);
   --text-3xl: clamp(1.875rem, 3vw, 2.5rem);
+  --text-4xl: clamp(2.25rem, 4.2vw, 3.4rem);
+
+  /* Headlines sit tighter than body. This is the single biggest reason SF Pro
+     headlines read as "designed" rather than "default". */
+  --tracking-display: -0.022em;
+  --tracking-heading: -0.014em;
+  --tracking-body: 0;
+  --tracking-caps: 0.16em;
 
   --weight-regular: 400;
   --weight-medium: 500;
@@ -157,9 +167,17 @@
   --border-subtle: var(--border-width) solid var(--c-line-soft);
   --border-strong: var(--border-width) solid var(--c-line);
 
-  --shadow-sm: 0 1px 2px rgba(6, 48, 61, 0.06);
-  --shadow-md: 0 4px 16px rgba(6, 48, 61, 0.08);
-  --shadow-lg: 0 12px 32px rgba(6, 48, 61, 0.12);
+  /* Two-layer shadows: a tight contact shadow plus a wide ambient one. A single
+     large blur reads as a grey smudge; the pair reads as a lifted surface. */
+  --shadow-sm:
+    0 1px 2px rgba(6, 48, 61, 0.06),
+    0 1px 3px rgba(6, 48, 61, 0.04);
+  --shadow-md:
+    0 2px 6px rgba(6, 48, 61, 0.06),
+    0 8px 24px rgba(6, 48, 61, 0.07);
+  --shadow-lg:
+    0 4px 12px rgba(6, 48, 61, 0.07),
+    0 18px 48px rgba(6, 48, 61, 0.11);
 
   /* ---- Focus ------------------------------------------------------
      Visible on every surface: a gold ring plus a navy offset reads on

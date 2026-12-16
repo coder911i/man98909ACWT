@@ -278,7 +278,27 @@ footer a:hover {
 /* ---------------------------------------------------------------- headings -- */
 
 h1, h2, h3 {
- color: var(--c-ink);
+  color: var(--c-ink);
+  /* Tight negative tracking is what separates a designed headline from a default
+     one. Size-scaled: the bigger the type, the tighter it wants to be. */
+  letter-spacing: var(--tracking-heading, -0.014em);
+}
+
+h1 {
+  letter-spacing: var(--tracking-display, -0.022em);
+  font-weight: 600;
+  line-height: 1.08;
+}
+
+h2 {
+  letter-spacing: var(--tracking-display, -0.022em);
+  font-weight: 600;
+  line-height: 1.14;
+}
+
+h3 {
+  font-weight: 600;
+  line-height: 1.28;
 }
 
 /* Yellow is the accent for labels, eyebrows and small emphasis — never body
