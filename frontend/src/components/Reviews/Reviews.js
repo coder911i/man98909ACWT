@@ -148,7 +148,17 @@ const Reviews = () => {
                             {(item.authorName || "C").charAt(0)}
                           </div>
                           <div className="review-user-info">
-                            <h4>{item.authorName || "Customer"}</h4>
+                            <h4>
+                              {item.authorName || "Customer"}
+                              {/* PRD H1.8: shown only when the server confirmed a
+                                  completed order for this product. Never inferred
+                                  here - the badge is evidence, not decoration. */}
+                              {item.isVerifiedPurchase === true && (
+                                <span className="review-verified" title="Bought this product">
+                                  Verified Purchase
+                                </span>
+                              )}
+                            </h4>
                             {item.product && item.product.name && (
                               <span>{item.product.name}</span>
                             )}

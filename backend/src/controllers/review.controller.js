@@ -1,10 +1,12 @@
-const { Review, Product } = require('../models');
+const { Review, Product, OrderItem } = require('../models');
 const { successResponse, errorResponse } = require('../utils/response');
 
 const REVIEWER_SELECT = {
   id: true,
   rating: true,
   comment: true,
+  // PRD H1.8: the badge has to reach the shopper, so it travels with the review.
+  isVerifiedPurchase: true,
   createdAt: true,
   updatedAt: true,
   user: {
@@ -43,12 +45,24 @@ const createReview = async (req, res, next) => {
       return errorResponse(res, 'You have already reviewed this product', 400);
     }
 
+    // PRD H1.8: the badge is evidence, so the server decides it. A completed
+    // order for this product by this reviewer is the only thing that earns it -
+    // never a field the reviewer can set.
+    const completedPurchase = await OrderItem.findFirst({
+      where: {
+        productId,
+        order: { userId: req.user.id, status: 'delivered' }
+      },
+      select: { id: true }
+    });
+
     const review = await Review.create({
       data: {
         productId,
         userId: req.user.id,
         rating: parsedRating,
-        comment: comment.trim()
+        comment: comment.trim(),
+        isVerifiedPurchase: Boolean(completedPurchase)
       },
       select: REVIEWER_SELECT
     });

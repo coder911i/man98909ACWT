@@ -424,3 +424,32 @@
   font-size: var(--text-sm);
  color: var(--c-muted);
 }
+
+/* PRD H1.8 — "Verified Purchase" badge.
+   Quiet by design: it is a fact, not a decoration, so it sits next to the name
+   rather than shouting from the card. */
+.review-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+
+  color: var(--c-success);
+  background: rgba(20, 102, 60, 0.10);
+  border: 1px solid rgba(20, 102, 60, 0.28);
+}
+
+.review-verified::before {
+  content: "✓";
+  font-size: 0.7em;
+  line-height: 1;
+}

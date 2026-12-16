@@ -406,6 +406,10 @@ model Review {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   rating    Int
   comment   String   @db.Text
+  // PRD H1.8: "Verified Purchase" shows only when the reviewer actually bought
+  // this product on a completed order. Computed on the server at write time and
+  // never accepted from the client - a badge the reviewer can set means nothing.
+  isVerifiedPurchase Boolean @default(false) @map("is_verified_purchase")
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
