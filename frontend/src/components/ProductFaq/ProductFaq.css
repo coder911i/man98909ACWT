@@ -24,12 +24,14 @@
 }
 
 .pfaq-card {
- background: #fff;
+ background: rgba(255, 255, 255, 0.82);
  border: 1px solid var(--c-line-soft);
   border-radius: 8px;
   margin-bottom: 12px;
   overflow: hidden;
   transition: border-color 0.2s, box-shadow 0.2s;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 .pfaq-card:hover,
 .pfaq-card.is-open {

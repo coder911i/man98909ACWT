@@ -138,7 +138,7 @@
 }
 
 .feature-card {
- background: #fff;
+ background: rgba(255, 255, 255, 0.82);
   padding: 28px;
   border-radius: 15px;
   text-align: center;
@@ -147,6 +147,8 @@
  color: var(--c-navy);
  box-shadow: 0 10px 25px rgba(0,0,0,.08);
   transition: .35s;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .feature-card:hover {
@@ -202,7 +204,7 @@
 }
 
 .benefit-cardf{
-   background:#fff;
+   background: rgba(255, 255, 255, 0.82);
     padding:30px;
     border-radius:15px;
     text-align:center;
@@ -212,6 +214,8 @@
     font-weight:600;
    color: var(--c-navy);
    border-top: 4px solid var(--c-gold);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .benefit-cardf:hover{
@@ -618,12 +622,14 @@ font-size:28px;
 }
 
 .record-card{
-   background:#fff;
+   background: rgba(255, 255, 255, 0.82);
     padding:30px;
     border-radius:18px;
     text-align:center;
    box-shadow:0 12px 30px rgba(0,0,0,.08);
     transition:.35s;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .record-card:hover{
@@ -939,12 +945,14 @@ font-size:28px;
 }
 
 .batch-card{
-   background:#fff;
+   background: rgba(255, 255, 255, 0.82);
     padding:30px;
     border-radius:18px;
     text-align:center;
    box-shadow:0 12px 30px rgba(0,0,0,.08);
     transition:.35s;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .batch-card:hover{
@@ -972,12 +980,14 @@ font-size:28px;
 }
 
 .feature-card{
-   background:#fff;
+   background: rgba(255, 255, 255, 0.82);
     padding:30px;
     border-radius:18px;
     text-align:center;
    box-shadow:0 12px 30px rgba(0,0,0,.08);
     transition:.35s;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 /* .feature-card:hover{
@@ -1342,13 +1352,15 @@ font-size:28px;
 }
 
 .service-card{
-   background:#fff;
+   background: rgba(255, 255, 255, 0.82);
     padding:30px;
     border-radius:15px;
     text-align:center;
    box-shadow:0 10px 25px rgba(0,0,0,.08);
     transition:.35s;
     font-weight:600;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 /* .service-card:hover{
@@ -1371,11 +1383,13 @@ font-size:28px;
 }
 
 .process-card{
-   background:#fff;
+   background: rgba(255, 255, 255, 0.82);
     padding:30px;
     text-align:center;
     border-radius:18px;
    box-shadow:0 10px 25px rgba(0,0,0,.08);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .process-card h3{

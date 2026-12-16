@@ -115,11 +115,13 @@
   align-items: flex-start;
   gap: 15px;
   padding: 18px;
- background: #fff;
+ background: rgba(255, 255, 255, 0.82);
   border-radius: 12px;
  border: 1px solid var(--c-line-soft);
   transition: .4s;
  box-shadow: 0 8px 20px rgba(0, 0, 0, .06);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .feature-box:hover {
@@ -489,7 +491,7 @@
 
 .card {
 
- background: #fff;
+ background: rgba(255, 255, 255, 0.82);
 
   border-radius: 18px;
 
@@ -500,7 +502,8 @@
   transition: .4s;
 
  border-top: 5px solid var(--c-gold);
-
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .card :hover {
@@ -526,13 +529,15 @@
 
 .card {
 
- background: #fff;
+ background: rgba(255, 255, 255, 0.82);
   padding: 25px;
   border-radius: 15px;
 
  box-shadow: 0 12px 30px rgba(0, 0, 0, .15);
 
   transition: .3s;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .card:hover {
@@ -659,12 +664,14 @@
     border-radius: 18px;
     padding: 25px 20px;
 
-   background: #fff;
+   background: rgba(255, 255, 255, 0.82);
 
    box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
 
     transition: .3s;
-  }
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
 
   .card h3 {
     font-size: 15px;

@@ -137,10 +137,12 @@
   max-width: 1200px;
   margin: 0 auto 45px;
   padding: 30px;
- background: #fff;
+ background: rgba(255, 255, 255, 0.82);
  border: 1px solid var(--c-line-soft);
   border-radius: 12px;
  box-shadow: 0 12px 35px rgba(6, 48, 61, 0.08);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .address-form-header {
@@ -344,11 +346,13 @@
 }
 
 .address-card {
- background: #fff;
+ background: rgba(255, 255, 255, 0.82);
  border: 1px solid var(--c-line-soft);
   border-radius: 10px;
   padding: 22px;
   transition: 0.3s ease;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .address-card:hover {
@@ -1351,6 +1355,8 @@ font-family: var(--font-sans);    font-size: 14px;
  background: #ffffff;
 
   margin-bottom: 35px;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .address-form-header {
@@ -1678,7 +1684,9 @@ font-family: var(--font-sans);    font-size: 14px;
 
   border-radius: 7px;
 
- background: #fff;
+ background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .address-card.default-address {
@@ -1782,7 +1790,7 @@ font-family: var(--font-sans);    font-size: 14px;
 
  border: 1px solid var(--c-line);
 
- background: #fff;
+ background: rgba(255, 255, 255, 0.82);
 
  color: var(--c-ink-soft);
 
@@ -1793,6 +1801,8 @@ font-family: var(--font-sans);    font-size: 14px;
   font-size: 10px;
 
   cursor: pointer;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .address-card-actions button:hover {
@@ -1985,6 +1995,8 @@ margin-bottom: 10px;
   box-sizing: border-box;
   transition: all 0.3s ease;
   position: relative;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .saved-address-card:hover {
@@ -2279,6 +2291,8 @@ margin-bottom: 10px;
   padding: 30px;
   width: 100%;
   box-sizing: border-box;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 /* Order heading */
@@ -2405,6 +2419,8 @@ margin-bottom: 10px;
   border-radius: 8px;
   overflow: hidden;
   transition: all 0.25s ease;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .order-card:hover {
@@ -2481,6 +2497,8 @@ margin-bottom: 10px;
 
   padding: 20px;
  background: #ffffff;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .order-card-body > div {
@@ -2516,6 +2534,8 @@ margin-bottom: 10px;
 
  border-top: 1px solid var(--c-line-soft);
  background: #ffffff;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 

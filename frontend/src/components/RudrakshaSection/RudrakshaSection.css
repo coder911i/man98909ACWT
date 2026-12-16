@@ -1294,7 +1294,9 @@
     text-decoration: none;
    color: var(--c-ink);
     transition: .3s;
-   background: #fff;
+   background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .related-card:hover {

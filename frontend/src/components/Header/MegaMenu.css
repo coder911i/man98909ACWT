@@ -5,7 +5,7 @@
     transform:translateX(-50%);
 
     width:800px;
-   background:#fff;
+   background: rgba(255, 255, 255, 0.82);
 
     display:flex;
 
@@ -14,6 +14,8 @@
 
    box-shadow:0 12px 35px rgba(0,0,0,.12);
     z-index:999;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .mega-column{

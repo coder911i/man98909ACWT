@@ -54,7 +54,10 @@
 
 /* ----- service cards ----- */
 .cn-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-.cn-card {background: #fff;border: 1px solid var(--c-line-soft); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px;box-shadow: 0 6px 18px rgba(6, 48, 61, .06); }
+.cn-card {background: rgba(255, 255, 255, 0.82);border: 1px solid var(--c-line-soft); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px;box-shadow: 0 6px 18px rgba(6, 48, 61, .06);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
 .cn-card-img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; display: block; }
 .cn-card h3 { font-family: var(--font-sans);  margin: 0; font-size: 17px;color: var(--c-ink); }
 .cn-card p { font-family: var(--font-sans); margin: 0;color: var(--c-ink-soft); font-size: 14px; line-height: 1.6; flex: 1; }
@@ -76,7 +79,10 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 .cn-prose { max-width: 760px; }
 .cn-prose p { font-size: 16px; line-height: 1.8;color: var(--c-ink-soft); margin: 0 0 12px; }
 .cn-provide { display: grid; grid-template-columns: 1fr; gap: 14px; }
-.cn-provide-card { position: relative;background: #fff;border: 1px solid var(--c-line-soft);border-left: 4px solid var(--c-gold); border-radius: 12px; padding: 18px 16px 16px; }
+.cn-provide-card { position: relative;background: rgba(255, 255, 255, 0.82);border: 1px solid var(--c-line-soft);border-left: 4px solid var(--c-gold); border-radius: 12px; padding: 18px 16px 16px;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
 .cn-provide-num { position: absolute; top: 12px; right: 14px;color: var(--c-line); font-family: var(--font-display), serif; font-weight: 800; font-size: 28px; line-height: 1; }
 .cn-provide-card h3 { margin: 0 40px 8px 0; font-size: 18px;color: var(--c-ink); }
 .cn-provide-card p { margin: 0 0 8px; font-size: 14px; line-height: 1.6;color: var(--c-ink-soft); }
@@ -94,7 +100,10 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 .cn-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 .cn-chips-center { justify-content: center; margin-top: 18px; }
 .cn-chip { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px;background: var(--c-ivory-2);border: 1px solid var(--c-line);color: var(--c-ink); font-size: 13px; }
-.cn-chip-btn { min-height: 44px; padding: 0 16px; font-family: inherit; font-weight: 600; font-size: 14px; line-height: 1; cursor: pointer;background: #fff; }
+.cn-chip-btn { min-height: 44px; padding: 0 16px; font-family: inherit; font-weight: 600; font-size: 14px; line-height: 1; cursor: pointer;background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
 .cn-chip-btn.is-active {background: var(--c-navy);color: var(--c-gold-light);border-color: var(--c-navy); }
 
 /* ----- consultant cards ----- */
@@ -117,7 +126,10 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 
 /* ----- modal ----- */
 .cn-modal-overlay { position: fixed; inset: 0;background: rgba(6, 48, 61, .6); display: flex; align-items: flex-end; justify-content: center; z-index: 2000; }
-.cn-modal { position: relative; width: 100%; max-height: 90vh; overflow-y: auto;background: #fff; border-radius: 18px 18px 0 0; padding: 22px 18px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; }
+.cn-modal { position: relative; width: 100%; max-height: 90vh; overflow-y: auto;background: rgba(255, 255, 255, 0.82); border-radius: 18px 18px 0 0; padding: 22px 18px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
 .cn-modal h4 { margin: 8px 0 0;color: var(--c-ink); }
 .cn-modal-close { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px;border: 0;background: transparent; font-size: 22px; cursor: pointer;color: var(--c-ink); }
 .cn-bio {color: var(--c-ink-soft); line-height: 1.7; font-size: 15px; white-space: pre-wrap; }
@@ -132,7 +144,10 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 .cn-stepper .is-current span {background: var(--c-gold);border-color: var(--c-gold);color: var(--c-navy); }
 .cn-stepper .is-done span {background: var(--c-navy);border-color: var(--c-navy);color: var(--c-gold-light); }
 .cn-book-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
-.cn-panel {background: #fff;border: 1px solid var(--c-line-soft); border-radius: 14px; padding: 18px 16px; min-width: 0; }
+.cn-panel {background: rgba(255, 255, 255, 0.82);border: 1px solid var(--c-line-soft); border-radius: 14px; padding: 18px 16px; min-width: 0;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
 .cn-panel h2 { margin: 0 0 10px; font-family: var(--font-display), serif; font-size: 26px;color: var(--c-ink); }
 .cn-consultants-1 { margin-top: 10px; }
 .cn-summary {background: var(--c-navy);color: #fff; border-radius: 14px; padding: 18px 16px; display: flex; flex-direction: column; gap: 10px; align-self: start; }
@@ -231,7 +246,10 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 
 /* why choose us */
 .cn-why { display: grid; grid-template-columns: 1fr; gap: 14px; }
-.cn-why-card { position: relative;background: #fff;border: 1px solid var(--c-line-soft); border-radius: 12px; padding: 16px 16px 16px 48px; }
+.cn-why-card { position: relative;background: rgba(255, 255, 255, 0.82);border: 1px solid var(--c-line-soft); border-radius: 12px; padding: 16px 16px 16px 48px;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
 .cn-why-card svg { position: absolute; left: 16px; top: 19px;color: var(--c-aqua-ink); font-size: 18px; }
 .cn-why-card h3 { margin: 0 0 4px; font-size: 17px;color: var(--c-ink); }
 .cn-why-card p { margin: 0; font-size: 14px; line-height: 1.6;color: var(--c-ink-soft); }

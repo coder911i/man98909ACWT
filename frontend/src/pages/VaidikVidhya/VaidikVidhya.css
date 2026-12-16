@@ -155,11 +155,13 @@
 
 .premium-card {
 
-   background: #fff;
+   background: rgba(255, 255, 255, 0.82);
     border-radius: 20px;
     overflow: hidden;
    box-shadow: 0 10px 35px rgba(0, 0, 0, .08);
     transition: .35s;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .premium-card:hover {
@@ -314,11 +316,13 @@
 
 .course-card {
 
-   background: #fff;
+   background: rgba(255, 255, 255, 0.82);
     border-radius: 18px;
     overflow: hidden;
    box-shadow: 0 12px 30px rgba(0, 0, 0, .08);
     transition: .35s;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .course-card:hover {
@@ -470,11 +474,13 @@ font-size: 13px;
 
 .service-card {
 
-   background: #fff;
+   background: rgba(255, 255, 255, 0.82);
     border-radius: 20px;
     overflow: hidden;
     transition: .35s;
    box-shadow: 0 12px 35px rgba(0, 0, 0, .08);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .service-card:hover {
@@ -619,7 +625,7 @@ font-size: 13px;
 .category-box {
     position: relative;
     overflow: hidden;
-   background: #fff;
+   background: rgba(255, 255, 255, 0.82);
     border-radius: 10px;
     padding: 65px 20px;
     text-align: center;
@@ -630,6 +636,8 @@ font-size: 13px;
    border: 1px solid rgba(8, 145, 178, 0.18);
    box-shadow: 0 10px 30px rgba(0, 0, 0, .06);
     transition: .4s;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 
@@ -832,7 +840,7 @@ font-size: 13px;
 
   border-radius: 9px;
 
- background: #fff;
+ background: rgba(255, 255, 255, 0.82);
 
  border: 1px solid var(--c-line);
 
@@ -842,6 +850,8 @@ font-size: 13px;
   transition:
     transform 0.35s ease,
     box-shadow 0.35s ease;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .ritual-card:hover {
