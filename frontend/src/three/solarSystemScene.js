@@ -121,6 +121,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH, onHover } = {}) =>
   const astrolabeRings = [];
   let astrolabe = null;
 
+
   // ---------------------------------------------------------------- the sun
   const sunTexture = track(makeSunTexture(THREE, { size: isLow ? 256 : 512, low: isLow }));
   const sunGeometry = new THREE.SphereGeometry(1.35, isLow ? 32 : 80, isLow ? 22 : 60);
@@ -625,6 +626,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH, onHover } = {}) =>
 
   const dispose = () => {
     stop();
+
 
     // Listeners are on window, so they outlive the canvas unless removed here.
     window.removeEventListener("pointermove", onPointerMove);
