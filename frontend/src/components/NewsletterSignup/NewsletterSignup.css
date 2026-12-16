@@ -1,0 +1,180 @@
+/* Newsletter signup (PRD H1.10). Same component on the homepage and in the footer. */
+
+.newsletter {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 40px) clamp(18px, 3vw, 32px);
+  text-align: center;
+  border-radius: 22px;
+
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(8, 145, 178, 0.08),
+    0 10px 34px rgba(7, 72, 92, 0.14);
+}
+
+/* In the footer the panel sits on deep aqua, so it inverts. */
+.newsletter--footer {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 10px 30px rgba(3, 24, 32, 0.30);
+}
+
+.newsletter-heading {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: var(--tracking-heading);
+  color: var(--c-blue-900);
+}
+
+.newsletter--footer .newsletter-heading {
+  color: #ffffff;
+}
+
+.newsletter-lede {
+  margin: 0 0 18px;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--c-muted);
+}
+
+.newsletter--footer .newsletter-lede {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.newsletter-form {
+  margin: 0;
+}
+
+/* The label is for screen readers: the placeholder already says what to type,
+   and a visible label above a single field adds noise. */
+.newsletter-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.newsletter-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+@media (max-width: 520px) {
+  /* Stacked on a phone: a pill input and a pill button side by side leaves the
+     input too narrow to read what was typed. */
+  .newsletter-row {
+    flex-direction: column;
+  }
+}
+
+.newsletter-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 18px;
+
+  border-radius: 999px;
+  border: 1px solid rgba(8, 145, 178, 0.22);
+  background: rgba(255, 255, 255, 0.82);
+
+  font-family: var(--font-sans);
+  font-size: 16px; /* 16px stops iOS zooming the page on focus. */
+  color: var(--c-blue-900);
+
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+.newsletter-input::placeholder {
+  color: var(--c-muted);
+}
+
+.newsletter-input:focus {
+  outline: none;
+  border-color: var(--c-blue-500);
+  box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.16);
+  background: #ffffff;
+}
+
+.newsletter--footer .newsletter-input {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.newsletter-submit {
+  flex: 0 0 auto;
+  min-height: 48px;
+  padding: 0 26px;
+
+  border-radius: 999px;
+  border: 1px solid rgba(255, 244, 200, 0.65);
+  background: var(--gradient-gold);
+  color: #20180A;
+
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  box-shadow: var(--shadow-gold);
+  transition: filter 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.newsletter-submit:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.newsletter-submit:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.newsletter-message {
+  margin: 12px 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.newsletter-message--success {
+  color: var(--c-success);
+}
+
+.newsletter--footer .newsletter-message--success {
+  color: var(--c-yellow-300);
+}
+
+.newsletter-message--error {
+  color: var(--c-danger);
+}
+
+.newsletter--footer .newsletter-message--error {
+  color: #ffb4a8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newsletter-submit { transition: none; }
+  .newsletter-submit:hover:not(:disabled) { transform: none; }
+}
+
+/* Homepage placement: breathing room above and below the panel. */
+.home-newsletter {
+  padding: clamp(32px, 5vw, 64px) var(--space-4);
+  max-width: 1280px;
+  margin: 0 auto;
+}

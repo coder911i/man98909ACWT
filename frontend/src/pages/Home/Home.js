@@ -1,3 +1,4 @@
+import NewsletterSignup from "../../components/NewsletterSignup/NewsletterSignup";
 import CategoryTiles from "../../components/CategoryTiles/CategoryTiles";
 import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { getImageSrc } from "../../utils/image";
@@ -202,6 +203,10 @@ const Home = () => {
       {/* PRD H1.3: the six category tiles, above the product rails. */}
       <CategoryTiles />
       <CategorySection />
+      {/* PRD H1.10: newsletter on the homepage as well as the footer. */}
+      <div className="home-newsletter">
+        <NewsletterSignup source="homepage" />
+      </div>
       <NewArrivals limit={8} />
       <FeaturedProducts limit={4} />
       <ConsultationSection limit={3} />
