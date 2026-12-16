@@ -134,7 +134,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
- background: linear-gradient(135deg, var(--c-gold), #ff6b35);
+ background: linear-gradient(135deg, var(--c-gold), var(--c-yellow-600));
  color: #ffffff;
   display: flex;
   align-items: center;
@@ -301,7 +301,7 @@
   font-size: 20px;
 }
 
-.revenue-icon {background: rgba(59, 130, 246, 0.1);color: #3b82f6; }
+.revenue-icon {background: rgba(59, 130, 246, 0.1);color: var(--c-blue-500); }
 .users-icon {background: rgba(16, 185, 129, 0.1);color: var(--c-success); }
 .astro-icon {background: rgba(139, 92, 246, 0.1);color: var(--c-blue-500); }
 .alert-icon {background: rgba(245, 158, 11, 0.1);color: var(--c-gold); }
@@ -639,7 +639,7 @@
 
 .edit-btn {
  background: rgba(59, 130, 246, 0.1);
- color: #60a5fa;
+ color: var(--c-blue-400);
  border: 1px solid rgba(59, 130, 246, 0.2);
   padding: 6px 12px;
   border-radius: 6px;
@@ -651,9 +651,9 @@
 }
 
 .edit-btn:hover {
- background-color: #3b82f6;
+ background-color: var(--c-blue-500);
  color: #ffffff;
- border-color: #3b82f6;
+ border-color: var(--c-blue-500);
 }
 
 .edit-btn:disabled {
@@ -663,7 +663,7 @@
 
 .edit-btn:disabled:hover {
  background: rgba(59, 130, 246, 0.1);
- color: #60a5fa;
+ color: var(--c-blue-400);
  border-color: rgba(59, 130, 246, 0.2);
 }
 
@@ -1244,7 +1244,7 @@
 }
 
 .cat-row-parent td {
- background: #fffdf6;
+ background: #FFFFFF;
 }
 
 .inv-actions {
@@ -1345,7 +1345,7 @@
   gap: 14px;
   flex-wrap: wrap;
   padding: 10px 16px;
- background: #fffdf6;
+ background: #FFFFFF;
  border: 1px solid var(--c-line);
   border-radius: 10px;
 }
@@ -1491,7 +1491,7 @@
 
 .node-action-btn.edit:hover {
  background: rgba(59, 130, 246, 0.15);
- color: #60a5fa;
+ color: var(--c-blue-400);
  border-color: rgba(59, 130, 246, 0.3);
 }
 
@@ -1564,7 +1564,7 @@
 }
 
 .action-btn.approve {
- background: linear-gradient(135deg, var(--c-gold), #ff6b35);
+ background: linear-gradient(135deg, var(--c-gold), var(--c-yellow-600));
  color: #ffffff;
 }
 
