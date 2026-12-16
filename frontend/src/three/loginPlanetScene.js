@@ -20,10 +20,16 @@ const MAX_PIXEL_RATIO = 2;
 
 const { navyDeep, navy, aqua, aquaLight, gold, goldLight, ivory } = PALETTE;
 
+// Land reads brown when every non-ocean pixel leans on the gold stop. Real
+// terrain has two greens and a dry band before it reaches snow, so the ramp here
+// has five stops inside the same palette: shelf -> forest -> plain -> arid -> peak.
 const COL = {
   oceanDeep: new THREE.Color(navyDeep),
+  oceanMid: new THREE.Color(navy),
   oceanShallow: new THREE.Color(aqua),
   shelf: new THREE.Color(aquaLight),
+  forest: new THREE.Color(aqua).lerp(new THREE.Color(navyDeep), 0.45),
+  plain: new THREE.Color(goldLight).lerp(new THREE.Color(aquaLight), 0.35),
   highland: new THREE.Color(gold),
   peak: new THREE.Color(ivory),
   cloud: new THREE.Color(ivory),
@@ -126,15 +132,25 @@ const makePlanetTextures = (width, height, { octaves, period }) => {
         // Ocean: shallow aqua in the inlets, deep navy in the trenches. Water
         // is glossy, so its roughness stays low.
         const depth = smoothstep(SEA_LEVEL, 0.16, n);
-        lerpColor(scratch, COL.oceanShallow, COL.oceanDeep, depth);
+        if (depth < 0.5) {
+          lerpColor(scratch, COL.oceanShallow, COL.oceanMid, depth / 0.5);
+        } else {
+          lerpColor(scratch, COL.oceanMid, COL.oceanDeep, (depth - 0.5) / 0.5);
+        }
         roughness = 40 + depth * 40;
       } else {
-        // Land: aqua shelf at the coast → gold highlands → ivory peaks.
+        // Land: coast shelf -> forest -> plain -> arid highland -> ivory peaks.
+        // Five stops instead of two is what stops the whole hemisphere reading as
+        // one brown mass.
         const t = smoothstep(SEA_LEVEL, 1, n);
-        if (t < 0.55) {
-          lerpColor(scratch, COL.shelf, COL.highland, t / 0.55);
+        if (t < 0.22) {
+          lerpColor(scratch, COL.shelf, COL.forest, t / 0.22);
+        } else if (t < 0.48) {
+          lerpColor(scratch, COL.forest, COL.plain, (t - 0.22) / 0.26);
+        } else if (t < 0.74) {
+          lerpColor(scratch, COL.plain, COL.highland, (t - 0.48) / 0.26);
         } else {
-          lerpColor(scratch, COL.highland, COL.peak, (t - 0.55) / 0.45);
+          lerpColor(scratch, COL.highland, COL.peak, (t - 0.74) / 0.26);
         }
         roughness = 150 + smoothstep(SEA_LEVEL, 1, n) * 105;
       }
@@ -223,7 +239,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-  camera.position.set(0, 0, 3.8);
+  camera.position.set(0, 0, 4.6);
 
   // One group carries the planet, its tilt and its slow drift. Individual
   // meshes only spin on their own axis, keeping per-frame matrix work minimal.
@@ -233,8 +249,10 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
   scene.add(planetGroup);
 
   // --- surface ------------------------------------------------------------
-  const texWidth = isLow ? 512 : 1024;
-  const texHeight = isLow ? 256 : 512;
+  // 2048x1024 at high quality: at 1024 the coastline turned to mush once the
+  // sphere filled the frame.
+  const texWidth = isLow ? 512 : 2048;
+  const texHeight = isLow ? 256 : 1024;
   const { colorMap, roughnessMap } = makePlanetTextures(texWidth, texHeight, {
     octaves: isLow ? 4 : 6,
     period: isLow ? 6 : 8,
@@ -259,7 +277,9 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
   let clouds = null;
 
   if (!isLow) {
-    cloudMap = makeCloudTexture(1024, 512, { octaves: 5, period: 9 });
+    // Sharper clouds: at 1024x512 and 5 octaves the cloud layer read as brown
+    // smudges over the continents instead of weather.
+    cloudMap = makeCloudTexture(2048, 1024, { octaves: 7, period: 11 });
     cloudGeometry = new THREE.SphereGeometry(1.012, 96, 64);
     cloudMaterial = new THREE.MeshStandardMaterial({
       map: cloudMap,
@@ -343,14 +363,16 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
   scene.add(stars);
 
   // --- light: a warm gold sun plus an aqua/navy fill for the night side ----
-  const sun = new THREE.DirectionalLight(goldLight, 2.6);
+  // Strong key, restrained fill. The fill was high enough that the terminator
+  // disappeared and the sphere looked like a flat disc with a texture on it.
+  const sun = new THREE.DirectionalLight(goldLight, 3.4);
   sun.position.set(-2.4, 1.6, 2.8);
   scene.add(sun);
 
-  const hemi = new THREE.HemisphereLight(aquaLight, navyDeep, 0.65);
+  const hemi = new THREE.HemisphereLight(aquaLight, navyDeep, 0.28);
   scene.add(hemi);
 
-  const ambient = new THREE.AmbientLight(navy, 0.35);
+  const ambient = new THREE.AmbientLight(navy, 0.14);
   scene.add(ambient);
 
   /* ---------------------------------------------------------------- loop -- */
@@ -402,15 +424,15 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
       // form sits over clean sky, not over the body itself.
       baseY = 0.62;
       planetGroup.position.x = 0;
-      camera.position.z = 4.3;
+      camera.position.z = 5.1;
     } else if (aspect < 1.7) {
       baseY = 0.28;
       planetGroup.position.x = -0.55;
-      camera.position.z = 3.9;
+      camera.position.z = 4.7;
     } else {
       baseY = 0.2;
       planetGroup.position.x = -1.15;
-      camera.position.z = 3.8;
+      camera.position.z = 4.6;
     }
 
     planetGroup.position.y = baseY;
