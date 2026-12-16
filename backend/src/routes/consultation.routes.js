@@ -30,6 +30,9 @@ router.post('/bookings', contactLimiter, optionalAuth, controller.createBooking)
 // literal "my" would be read as a booking id.
 router.get('/bookings/my', protect, controller.listMyBookings);
 router.get('/bookings/:id', controller.getBooking);
+// PRD H7.8: feedback once the session is completed. Signed-in only — a rating
+// needs someone to attribute it to.
+router.post('/bookings/:id/feedback', protect, controller.submitBookingFeedback);
 
 // Admin
 router.get('/admin/consultants', protect, restrictTo('ADMIN'), controller.adminListConsultants);

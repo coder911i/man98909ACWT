@@ -729,8 +729,16 @@ model ConsultationBooking {
   createdAt       DateTime                  @default(now()) @map("created_at")
   updatedAt       DateTime                  @updatedAt @map("updated_at")
 
+  // PRD H7.8 - feedback after the session. Kept on the booking rather than in a
+  // separate table: one session, one rating, and the booking is already the record
+  // of that session.
+  rating          Int?                      @db.TinyInt
+  feedback        String?                   @db.Text
+  feedbackAt      DateTime?                 @map("feedback_at")
+
   @@index([consultantId, slotStart])
   @@index([status, createdAt])
+  @@index([rating])
   @@map("consultation_bookings")
 }
 

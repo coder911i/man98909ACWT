@@ -190,6 +190,58 @@ const createBooking = async (req, res, next) => {
   }
 };
 
+/**
+ * POST /consultations/bookings/:id/feedback
+ *
+ * PRD H7.8. Feedback is only accepted for a session that actually happened, and
+ * only once: an owner who could quietly edit ratings would make the number
+ * meaningless.
+ */
+const submitBookingFeedback = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { rating, feedback } = req.body || {};
+
+    // Number, not parseInt: parseInt(2.5) is 2, which would silently accept a
+    // rating nobody gave. A star rating is a whole number or it is not a rating.
+    const parsed = Number(rating);
+    if (!Number.isInteger(parsed) || parsed < 1 || parsed > 5) {
+      return errorResponse(res, 'Rating must be a whole number between 1 and 5', 400);
+    }
+
+    const booking = await ConsultationBooking.findUnique({ where: { id } });
+    if (!booking) return errorResponse(res, 'Booking not found', 404);
+
+    // Only the customer who booked it may rate it.
+    if (booking.userId && req.user && booking.userId !== req.user.id) {
+      return errorResponse(res, 'You can only leave feedback on your own consultation', 403);
+    }
+
+    // A session that has not happened cannot have an opinion about it.
+    if (booking.status !== 'completed') {
+      return errorResponse(res, 'You can leave feedback once the consultation is completed', 400);
+    }
+
+    if (booking.feedbackAt) {
+      return errorResponse(res, 'You have already left feedback for this consultation', 409);
+    }
+
+    const updated = await ConsultationBooking.update({
+      where: { id },
+      data: {
+        rating: parsed,
+        feedback: String(feedback || '').trim().slice(0, 2000) || null,
+        feedbackAt: new Date()
+      },
+      select: { id: true, rating: true, feedback: true, feedbackAt: true }
+    });
+
+    return successResponse(res, 'Thank you for the feedback', updated, 201);
+  } catch (error) {
+    return handle(res, next, error);
+  }
+};
+
 const getBooking = async (req, res, next) => {
   try {
     const data = await consultationService.getBookingSummary(req.params.id);
@@ -711,6 +763,7 @@ const exportBookingsCsv = async (req, res, next) => {
 };
 
 module.exports = {
+  submitBookingFeedback,
   listServices,
   getService,
   getConsultantSlots,
