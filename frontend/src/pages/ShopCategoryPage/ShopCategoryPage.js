@@ -207,17 +207,13 @@ export default function ShopCategoryPage() {
     gemstones: ["Origin", "Bead Size", "Certification", "Price"],
     crystals: ["Origin", "Color", "Size", "Price"],
     "shankh-sea-shells": ["Origin", "Size", "Price"],
-    "vastu-products": [
-      "Purpose",
-      "Material",
-      "Direction",
-      "Placement",
-      "Room",
-      "Price",
-    ],
+    // Direction, Placement, Room and Metal are not columns on Product, so those
+    // groups could only ever say "No options available". They come back the day
+    // the catalogue stores them — not before.
+    "vastu-products": ["Purpose", "Material", "Price"],
     tulsi: ["Product Type", "Bead Size", "Color", "Price"],
     shaligram: ["Origin", "Certification", "Price"],
-    pooja: ["Product Type", "Material", "Metal", "Size", "Price"],
+    pooja: ["Product Type", "Material", "Size", "Price"],
     perfumes: ["Origin", "Certification", "Price"],
   };
 
@@ -238,10 +234,6 @@ export default function ShopCategoryPage() {
     "Product Type": ["productType", "type", "subcategory"],
     Purpose: ["purpose", "intention"],
     Material: ["material"],
-    Direction: ["direction"],
-    Placement: ["placement"],
-    Room: ["room"],
-    Metal: ["metal"],
   };
   const getFilterValue = (product, filterName) => {
     const keys = filterFieldMap[filterName] || [];
