@@ -5,6 +5,7 @@ import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import { submitContactForm } from "../../api/contactApi";
 import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
 import {
   FaEnvelope,
   FaMapMarkerAlt,
@@ -320,6 +321,22 @@ function Contact() {
                     >
                       support@astrologicalsolutions.in
                     </a>
+                  </span>
+                </div>
+              </div>
+
+              {/* PRD: contact page carries a support ticket entry point. */}
+              <div className="info-item">
+                <div className="icon">
+                  <FaEnvelope />
+                </div>
+
+                <div>
+                  <h3>Support</h3>
+                  <span>
+                    <Link className="number" to="/support">
+                      Raise a ticket and track our replies
+                    </Link>
                   </span>
                 </div>
               </div>
