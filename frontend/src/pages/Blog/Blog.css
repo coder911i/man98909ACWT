@@ -561,7 +561,7 @@ font-family: Georgia, "Times New Roman", serif;
 
 /* blog  */
 .nrBlogWrapper {
-  --nr-ivory: #faf7ee;
+  --nr-ivory: var(--c-blue-50);
   --nr-ivory-2: #f5f0e3;
   --nr-gold: #c99b2e;
   --nr-ink: #102d4c;

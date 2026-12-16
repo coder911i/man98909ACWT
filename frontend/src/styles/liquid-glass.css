@@ -1,51 +1,39 @@
 /* ============================================================================
-   Liquid glass
+   Liquid glass — the single surface material for the whole site
    ============================================================================
 
-   One translucent material for the whole site: buttons, cards, panels, inputs,
-   the header and the footer. The look is a frosted pane over the space gradient —
-   a soft blur, a hairline light border, an inner highlight along the top edge and
-   a diffuse shadow underneath.
+   Blue and white base, yellow as the only accent. Every panel, button, input,
+   card, modal, the header and the footer are one translucent pane over a blue
+   gradient.
 
-   Performance is the real constraint here. `backdrop-filter` forces the browser to
-   re-sample everything behind the element, so it is deliberately:
+   Two tints, because one does not fit both:
+     - on the blue page (hero, header, footer, dark sections) the tint is white at
+       low alpha, so the glass reads as frosted light over blue
+     - on white sections the same white tint disappears, so those use a blue-tinted
+       glass that keeps the edge visible
 
-     - capped at 18px. Beyond that the cost climbs and the difference stops being
-       visible.
-     - switched off on small screens, where the glass is over a solid background
-       anyway and the blur only costs battery.
-     - switched off entirely when the visitor asks for reduced transparency.
-     - never combined with an animation on the same element.
-
-   Anything that must stay fully opaque (modals over content, dropdowns with text
-   on busy backgrounds) opts into `.glass--solid`, which trades the blur for a
-   near-opaque tint and keeps the same border and highlight.
+   `backdrop-filter` is the expensive part, so it is capped, disabled on small
+   screens, disabled under reduced-transparency, and never animated.
    ========================================================================== */
 
-:root {
-  /* Surface tints. The alpha is what lets the background read through. */
-  --glass-bg: rgba(255, 255, 255, 0.07);
-  --glass-bg-strong: rgba(255, 255, 255, 0.12);
-  --glass-bg-solid: rgba(16, 22, 40, 0.88);
+/* ---------------------------------------------------------------- page ---- */
 
-  /* Hairline edges: a light top rim and a darker bottom, which is what sells
-     thickness. A single uniform border reads as a flat box. */
-  --glass-border: rgba(255, 255, 255, 0.18);
-  --glass-border-strong: rgba(255, 255, 255, 0.28);
-  --glass-rim-top: rgba(255, 255, 255, 0.42);
-  --glass-rim-bottom: rgba(255, 255, 255, 0.06);
+body {
+  background:
+    radial-gradient(1200px 700px at 15% -10%, rgba(46, 123, 214, 0.20), transparent 60%),
+    radial-gradient(900px 600px at 90% 0%, rgba(232, 185, 58, 0.10), transparent 55%),
+    linear-gradient(180deg, var(--c-blue-50) 0%, #FFFFFF 38%, var(--c-blue-50) 100%);
+  background-attachment: fixed;
+  color: var(--c-ink);
+}
 
-  --glass-blur: 18px;
-  --glass-saturate: 165%;
-
-  --glass-shadow: 0 8px 32px rgba(6, 10, 24, 0.38);
-  --glass-shadow-hover: 0 14px 44px rgba(6, 10, 24, 0.5);
-
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  --glass-highlight-strong: inset 0 1px 0 rgba(255, 255, 255, 0.45);
-
-  --glass-radius: 18px;
-  --glass-radius-pill: 999px;
+/* Dark sections opt into the inverse treatment. */
+.surface-dark,
+[class*="--dark"] {
+  background:
+    radial-gradient(900px 500px at 20% 0%, rgba(46, 123, 214, 0.30), transparent 60%),
+    linear-gradient(180deg, var(--c-blue-900) 0%, var(--c-blue-800) 100%);
+  color: var(--c-white);
 }
 
 /* ------------------------------------------------------------------ base ---- */
@@ -64,6 +52,15 @@
   box-shadow: var(--glass-highlight-strong), var(--glass-shadow);
 }
 
+/* On white sections the white tint is invisible; this keeps the edge. */
+.glass--light {
+  background: var(--glass-light-bg);
+  border: 1px solid var(--glass-light-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), var(--glass-light-shadow);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+
 /* Text sits on a busy background here, so the tint carries it instead of blur. */
 .glass--solid {
   background: var(--glass-bg-solid);
@@ -76,79 +73,92 @@
 /* --------------------------------------------------------------- buttons ---- */
 
 /*
- * The site has dozens of hand-written button classes (learn-btn, premium-cart-btn,
- * ac-save, afq-save, hero-banner-cta, ...). Rather than editing every one, the
- * material is applied to the element and each class keeps its own colour by
- * setting `--glass-tint`. Buttons that already declare a background keep it; the
- * glass only supplies the surface, border, blur and shadow.
+ * The site has dozens of hand-written button classes. Rather than editing every
+ * one, the material is applied to the element and each class keeps its own colour
+ * through `--glass-tint`.
  */
 button,
 .btn,
 [class*="-btn"],
 [class*="-button"] {
-  --glass-tint: var(--glass-bg);
+  --glass-tint: var(--glass-light-bg);
 
   background: var(--glass-tint);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-highlight), var(--glass-shadow);
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-light-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), var(--glass-light-shadow);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
   border-radius: var(--glass-radius-pill);
+  color: var(--c-blue-700);
+  font-weight: 600;
   transition:
-    background var(--dur-fast, 160ms) var(--ease-out, ease-out),
-    box-shadow var(--dur-fast, 160ms) var(--ease-out, ease-out),
-    transform var(--dur-fast, 160ms) var(--ease-out, ease-out);
+    background 160ms ease-out,
+    box-shadow 160ms ease-out,
+    transform 160ms ease-out,
+    border-color 160ms ease-out;
 }
 
 button:hover:not(:disabled),
 .btn:hover:not(:disabled),
 [class*="-btn"]:hover:not(:disabled),
 [class*="-button"]:hover:not(:disabled) {
-  --glass-tint: var(--glass-bg-strong);
-
-  background: var(--glass-tint);
-  box-shadow: var(--glass-highlight-strong), var(--glass-shadow-hover);
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(30, 90, 168, 0.34);
+  box-shadow: inset 0 1px 0 #fff, 0 12px 36px rgba(16, 42, 92, 0.16);
 }
 
 button:active:not(:disabled) {
   transform: translateY(1px);
 }
 
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 button:focus-visible,
 .btn:focus-visible,
 [class*="-btn"]:focus-visible,
 [class*="-button"]:focus-visible {
-  outline: 2px solid var(--c-gold, #c9a227);
+  outline: 2px solid var(--c-yellow-500);
   outline-offset: 3px;
 }
 
-/* A solid brand fill must not be washed out by the generic glass tint. */
+/* The primary action: solid blue, white label, yellow ring on hover. */
 [class*="cta--primary"],
-[class*="-primary"]:not([class*="--ghost"]) {
-  --glass-tint: linear-gradient(180deg, rgba(244, 220, 149, 0.95) 0%, rgba(216, 181, 82, 0.95) 55%, rgba(184, 145, 47, 0.95) 100%);
+[class*="-primary"]:not([class*="--ghost"]):not([class*="-primary-"]),
+.hero-banner-cta--primary {
+  --glass-tint: linear-gradient(180deg, var(--c-blue-500) 0%, var(--c-blue-600) 100%);
 
   background: var(--glass-tint);
-  border-color: rgba(255, 240, 190, 0.55);
-  color: #1a1206;
+  border-color: rgba(255, 255, 255, 0.30);
+  color: var(--c-white);
   box-shadow:
-    var(--glass-highlight-strong),
-    0 10px 34px rgba(201, 162, 39, 0.35);
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 10px 30px rgba(23, 64, 127, 0.35);
 }
 
-/* ----------------------------------------------------------------- cards ---- */
+[class*="cta--primary"]:hover,
+[class*="-primary"]:hover:not([class*="--ghost"]) {
+  border-color: var(--c-yellow-500);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 12px 36px rgba(23, 64, 127, 0.45),
+    0 0 0 3px rgba(232, 185, 58, 0.25);
+}
+
+/* ---------------------------------------------------------------- cards ---- */
 
 [class*="-card"],
 [class*="-panel"],
 [class*="-modal"],
 [class*="-drawer"],
 [class*="-sheet"] {
-  --glass-tint: var(--glass-bg);
-
-  background: var(--glass-tint);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-highlight), var(--glass-shadow);
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  background: var(--glass-light-bg);
+  border: 1px solid var(--glass-light-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), var(--glass-light-shadow);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
   border-radius: var(--glass-radius);
 }
 
@@ -156,32 +166,37 @@ button:focus-visible,
 [class*="-modal"],
 [class*="-drawer"],
 [class*="-sheet"] {
-  background: var(--glass-bg-solid);
+  background: rgba(255, 255, 255, 0.97);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
 
-/* ---------------------------------------------------------------- inputs ---- */
+/* --------------------------------------------------------------- inputs ---- */
 
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 textarea,
 select {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.80);
+  border: 1px solid rgba(30, 90, 168, 0.22);
+  border-radius: 12px;
+  color: var(--c-ink);
+  box-shadow: inset 0 1px 2px rgba(16, 42, 92, 0.06);
   backdrop-filter: blur(10px) saturate(140%);
   -webkit-backdrop-filter: blur(10px) saturate(140%);
-  transition: border-color var(--dur-fast, 160ms) var(--ease-out, ease-out),
-    background var(--dur-fast, 160ms) var(--ease-out, ease-out);
+  transition: border-color 160ms ease-out, background 160ms ease-out, box-shadow 160ms ease-out;
 }
 
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
 textarea:focus,
 select:focus {
-  background: var(--glass-bg-strong);
-  border-color: var(--glass-border-strong);
+  background: #FFFFFF;
+  border-color: var(--c-blue-500);
   outline: none;
-  box-shadow: var(--glass-highlight-strong), 0 0 0 3px rgba(201, 162, 39, 0.18);
+  box-shadow: 0 0 0 3px rgba(30, 90, 168, 0.16);
+}
+
+::placeholder {
+  color: var(--c-muted-light);
 }
 
 /* --------------------------------------------------- header, footer, nav ---- */
@@ -189,18 +204,35 @@ select:focus {
 .navbar,
 header nav,
 [class*="site-header"] {
-  background: rgba(10, 14, 30, 0.55);
-  border-bottom: 1px solid var(--glass-border);
-  box-shadow: var(--glass-highlight), 0 6px 26px rgba(6, 10, 24, 0.35);
+  background: rgba(6, 16, 41, 0.62);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 30px rgba(6, 16, 41, 0.35);
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
 }
 
+.navbar a,
+header nav a {
+  color: var(--c-white);
+}
+
+.navbar a:hover,
+header nav a:hover {
+  color: var(--c-yellow-400);
+}
+
 footer {
-  background: rgba(10, 14, 30, 0.45);
-  border-top: 1px solid var(--glass-border);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  background: linear-gradient(180deg, var(--c-blue-900) 0%, var(--c-blue-800) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--c-white-90);
+}
+
+footer a {
+  color: var(--c-white-90);
+}
+
+footer a:hover {
+  color: var(--c-yellow-400);
 }
 
 /* ------------------------------------------------------------------ chips --- */
@@ -209,19 +241,33 @@ footer {
 [class*="chip"],
 [class*="pill"],
 [class*="tag"] {
-  background: var(--glass-bg-strong);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-highlight);
+  background: rgba(30, 90, 168, 0.10);
+  border: 1px solid rgba(30, 90, 168, 0.22);
+  color: var(--c-blue-600);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
+/* ---------------------------------------------------------------- headings -- */
+
+h1, h2, h3 {
+  color: var(--c-ink);
+}
+
+/* Yellow is the accent for labels, eyebrows and small emphasis — never body
+   copy, where it would fail contrast on white. */
+[class*="eyebrow"],
+[class*="label-accent"],
+[class*="accent-text"] {
+  color: var(--c-yellow-700);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 /* ------------------------------------------------------- performance guards -- */
 
-/*
- * A phone painting a full-screen blur over a WebGL canvas drops frames, and the
- * glass is barely visible over a solid background anyway.
- */
 @media (max-width: 720px) {
   button,
   .btn,
@@ -236,11 +282,18 @@ footer {
   select {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background: var(--glass-bg-solid);
+  }
+
+  button,
+  .btn,
+  [class*="-btn"],
+  [class*="-button"],
+  [class*="-card"],
+  [class*="-panel"] {
+    background: rgba(255, 255, 255, 0.94);
   }
 }
 
-/* The visitor has asked the OS for less transparency: honour it, keep the shape. */
 @media (prefers-reduced-transparency: reduce) {
   button,
   .btn,
@@ -257,20 +310,25 @@ footer {
   select {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background: var(--glass-bg-solid);
+  }
+
+  button,
+  .btn,
+  [class*="-btn"],
+  [class*="-button"],
+  [class*="-card"],
+  [class*="-panel"] {
+    background: rgba(255, 255, 255, 0.96);
   }
 }
 
-/* Older browsers without backdrop-filter would render a nearly invisible box. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   button,
   .btn,
   [class*="-btn"],
   [class*="-button"],
   [class*="-card"],
-  [class*="-panel"],
-  .navbar,
-  footer {
-    background: var(--glass-bg-solid);
+  [class*="-panel"] {
+    background: rgba(255, 255, 255, 0.96);
   }
 }

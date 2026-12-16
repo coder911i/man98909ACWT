@@ -127,6 +127,10 @@ const SolarIntro = ({ storage = typeof window !== "undefined" ? window.sessionSt
     >
       <SolarIntroStage />
 
+      {/* Two thin vertical marks on the outer edges, as in the reference frame. */}
+      <span className="solar-intro-ornament solar-intro-ornament--left" aria-hidden="true" />
+      <span className="solar-intro-ornament solar-intro-ornament--right" aria-hidden="true" />
+
       <div className="solar-intro-copy">
         <p className="solar-intro-eyebrow">
           <span className="solar-intro-rule" aria-hidden="true" />

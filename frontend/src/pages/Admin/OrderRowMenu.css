@@ -15,13 +15,13 @@
 
 .order-menu-btn:hover:not(:disabled),
 .order-menu-btn[aria-expanded="true"] {
-  background: var(--c-ivory, #faf7ee);
+  background: var(--c-ivory, var(--c-blue-50));
   border-color: var(--c-line, #ddd5bf);
   color: var(--c-ink, #0e2238);
 }
 
 .order-menu-btn:focus-visible {
-  outline: 2px solid var(--c-gold, #c9a227);
+  outline: 2px solid var(--c-gold, var(--c-yellow-500));
   outline-offset: 1px;
 }
 
@@ -61,7 +61,7 @@
 
 .order-menu-item:hover,
 .order-menu-item:focus-visible {
-  background: var(--c-ivory, #faf7ee);
+  background: var(--c-ivory, var(--c-blue-50));
   outline: none;
 }
 

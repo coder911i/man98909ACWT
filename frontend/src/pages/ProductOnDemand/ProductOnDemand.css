@@ -5,7 +5,7 @@
 /* Hero Banner Section */
 .pod-hero {
   position: relative;
-  background: linear-gradient(135deg, #071A2F 0%, #0B2440 60%, #15385C 100%);
+  background: linear-gradient(135deg, var(--c-blue-900) 0%, var(--c-blue-800) 60%, #15385C 100%);
   color: #ffffff;
   padding: 60px 20px;
   overflow: hidden;
@@ -45,7 +45,7 @@
   gap: 8px;
   background: rgba(201, 162, 39, 0.15);
   border: 1px solid rgba(201, 162, 39, 0.4);
-  color: #E6CB6B;
+  color: var(--c-yellow-300);
   padding: 6px 16px;
   border-radius: 50px;
   font-size: 0.88rem;
@@ -56,7 +56,7 @@
 }
 
 .pod-badge-icon {
-  color: #E6CB6B;
+  color: var(--c-yellow-300);
   font-size: 1rem;
 }
 
@@ -69,8 +69,8 @@
 }
 
 .pod-hero-title span {
-  color: #C9A227;
-  background: linear-gradient(135deg, #E6CB6B 0%, #C9A227 100%);
+  color: var(--c-yellow-500);
+  background: linear-gradient(135deg, var(--c-yellow-300) 0%, var(--c-yellow-500) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -98,12 +98,12 @@
   padding: 8px 14px;
   border-radius: 8px;
   font-size: 0.88rem;
-  color: #F3EDDC;
+  color: var(--c-blue-100);
   font-weight: 500;
 }
 
 .pod-trust-tag svg {
-  color: #C9A227;
+  color: var(--c-yellow-500);
 }
 
 .pod-hero-cta {
@@ -116,8 +116,8 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: linear-gradient(135deg, #C9A227 0%, #A88A18 100%);
-  color: #071A2F;
+  background: linear-gradient(135deg, var(--c-yellow-500) 0%, var(--c-yellow-600) 100%);
+  color: var(--c-blue-900);
   padding: 14px 28px;
   border-radius: 8px;
   font-weight: 700;
@@ -132,8 +132,8 @@
 .pod-btn-primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(201, 162, 39, 0.5);
-  background: linear-gradient(135deg, #E6CB6B 0%, #C9A227 100%);
-  color: #071A2F;
+  background: linear-gradient(135deg, var(--c-yellow-300) 0%, var(--c-yellow-500) 100%);
+  color: var(--c-blue-900);
 }
 
 .pod-btn-secondary {
@@ -152,8 +152,8 @@
 }
 
 .pod-btn-secondary:hover {
-  border-color: #C9A227;
-  color: #C9A227;
+  border-color: var(--c-yellow-500);
+  color: var(--c-yellow-500);
   background: rgba(201, 162, 39, 0.1);
 }
 
@@ -172,8 +172,8 @@
   position: absolute;
   top: 26px;
   right: 26px;
-  background: #C9A227;
-  color: #071A2F;
+  background: var(--c-yellow-500);
+  color: var(--c-blue-900);
   font-size: 0.75rem;
   font-weight: 700;
   padding: 4px 12px;
@@ -199,7 +199,7 @@
 .pod-card-info h4 {
   margin: 0 0 4px 0;
   font-size: 1.1rem;
-  color: #E6CB6B;
+  color: var(--c-yellow-300);
 }
 
 .pod-card-info p {
@@ -210,7 +210,7 @@
 
 /* Breadcrumb Bar */
 .pod-breadcrumb-container {
-  background: #0B2440;
+  background: var(--c-blue-800);
   border-bottom: 1px solid #1A3A5E;
   padding: 12px 20px;
 }
@@ -232,11 +232,11 @@
 }
 
 .pod-breadcrumb a:hover {
-  color: #C9A227;
+  color: var(--c-yellow-500);
 }
 
 .pod-breadcrumb .current {
-  color: #C9A227;
+  color: var(--c-yellow-500);
   font-weight: 600;
 }
 
@@ -249,7 +249,7 @@
 
 .pod-subheading {
   display: inline-block;
-  color: #007F9E;
+  color: var(--c-blue-500);
   font-size: 0.88rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -259,7 +259,7 @@
 
 .pod-section-header h2 {
   font-size: 2.2rem;
-  color: #071A2F;
+  color: var(--c-blue-900);
   margin: 0 0 12px 0;
   position: relative;
 }
@@ -277,14 +277,14 @@
 
 .pod-section-desc {
   font-size: 1rem;
-  color: #5B6B7D;
+  color: #4E6789;
   margin-top: 10px;
 }
 
 /* Features Section */
 .pod-features-section {
   padding: 70px 20px;
-  background: #FAF7EE;
+  background: var(--c-blue-50);
 }
 
 .pod-features-grid {
@@ -297,7 +297,7 @@
 
 .pod-feature-card {
   background: #ffffff;
-  border: 1px solid #DDD5BF;
+  border: 1px solid var(--c-line);
   border-radius: 12px;
   padding: 30px 24px;
   transition: all 0.3s ease;
@@ -307,15 +307,15 @@
 .pod-feature-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 12px 24px rgba(7, 26, 47, 0.1);
-  border-color: #C9A227;
+  border-color: var(--c-yellow-500);
 }
 
 .pod-feature-icon-box {
   width: 56px;
   height: 56px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #071A2F 0%, #0B2440 100%);
-  color: #C9A227;
+  background: linear-gradient(135deg, var(--c-blue-900) 0%, var(--c-blue-800) 100%);
+  color: var(--c-yellow-500);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -325,14 +325,14 @@
 
 .pod-feature-card h3 {
   font-size: 1.15rem;
-  color: #071A2F;
+  color: var(--c-blue-900);
   margin: 0 0 10px 0;
   font-weight: 700;
 }
 
 .pod-feature-card p {
   font-size: 0.92rem;
-  color: #5B6B7D;
+  color: #4E6789;
   margin: 0;
   line-height: 1.5;
 }
@@ -340,7 +340,7 @@
 /* Offerings Section */
 .pod-offerings-section {
   padding: 70px 20px;
-  background: #F3EDDC;
+  background: var(--c-blue-100);
 }
 
 .pod-offerings-grid {
@@ -355,7 +355,7 @@
   background: #ffffff;
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid #DDD5BF;
+  border: 1px solid var(--c-line);
   transition: all 0.3s ease;
   display: flex;
   flex-direction: column;
@@ -365,11 +365,11 @@
 .pod-offering-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 16px 30px rgba(7, 26, 47, 0.12);
-  border-color: #C9A227;
+  border-color: var(--c-yellow-500);
 }
 
 .pod-offering-card.active-offering {
-  border: 2px solid #C9A227;
+  border: 2px solid var(--c-yellow-500);
   box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.15);
 }
 
@@ -396,15 +396,15 @@
   right: 14px;
   width: 44px;
   height: 44px;
-  background: #071A2F;
-  color: #C9A227;
+  background: var(--c-blue-900);
+  color: var(--c-yellow-500);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.3rem;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-  border: 2px solid #C9A227;
+  border: 2px solid var(--c-yellow-500);
 }
 
 .pod-offering-body {
@@ -416,14 +416,14 @@
 
 .pod-offering-body h3 {
   font-size: 1.25rem;
-  color: #071A2F;
+  color: var(--c-blue-900);
   margin: 0 0 10px 0;
   font-weight: 700;
 }
 
 .pod-offering-body p {
   font-size: 0.92rem;
-  color: #5B6B7D;
+  color: #4E6789;
   line-height: 1.55;
   margin: 0 0 16px 0;
   flex: 1;
@@ -437,9 +437,9 @@
 }
 
 .pod-tag {
-  background: #FAF7EE;
-  color: #00708C;
-  border: 1px solid #DDD5BF;
+  background: var(--c-blue-50);
+  color: var(--c-blue-600);
+  border: 1px solid var(--c-line);
   font-size: 0.78rem;
   font-weight: 600;
   padding: 4px 10px;
@@ -451,7 +451,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: #071A2F;
+  background: var(--c-blue-900);
   color: #ffffff;
   border: none;
   padding: 12px 18px;
@@ -464,8 +464,8 @@
 }
 
 .pod-customize-btn:hover {
-  background: #C9A227;
-  color: #071A2F;
+  background: var(--c-yellow-500);
+  color: var(--c-blue-900);
 }
 
 /* Request Form Section */
@@ -487,12 +487,12 @@
 
 .pod-form-header h2 {
   font-size: 2.2rem;
-  color: #071A2F;
+  color: var(--c-blue-900);
   margin: 6px 0 10px 0;
 }
 
 .pod-form-header p {
-  color: #5B6B7D;
+  color: #4E6789;
   font-size: 0.98rem;
 }
 
@@ -504,8 +504,8 @@
 }
 
 .pod-main-form {
-  background: #FAF7EE;
-  border: 1px solid #DDD5BF;
+  background: var(--c-blue-50);
+  border: 1px solid var(--c-line);
   border-radius: 16px;
   padding: 36px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
@@ -531,18 +531,18 @@
 .pod-form-group label {
   font-size: 0.88rem;
   font-weight: 600;
-  color: #071A2F;
+  color: var(--c-blue-900);
 }
 
 .pod-form-group input,
 .pod-form-group select,
 .pod-form-group textarea {
   padding: 12px 14px;
-  border: 1px solid #DDD5BF;
+  border: 1px solid var(--c-line);
   border-radius: 8px;
   background: #ffffff;
   font-size: 0.95rem;
-  color: #0E2238;
+  color: var(--c-blue-900);
   font-family: inherit;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -551,7 +551,7 @@
 .pod-form-group select:focus,
 .pod-form-group textarea:focus {
   outline: none;
-  border-color: #C9A227;
+  border-color: var(--c-yellow-500);
   box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.2);
 }
 
@@ -577,7 +577,7 @@
   justify-content: center;
   gap: 6px;
   background: #ffffff;
-  border: 2px dashed #DDD5BF;
+  border: 2px dashed var(--c-line);
   border-radius: 12px;
   padding: 24px;
   cursor: pointer;
@@ -586,18 +586,18 @@
 }
 
 .pod-file-dropzone:hover {
-  border-color: #C9A227;
-  background: #FAF7EE;
+  border-color: var(--c-yellow-500);
+  background: var(--c-blue-50);
 }
 
 .pod-drop-icon {
   font-size: 2.2rem;
-  color: #C9A227;
+  color: var(--c-yellow-500);
 }
 
 .pod-file-dropzone span {
   font-weight: 600;
-  color: #071A2F;
+  color: var(--c-blue-900);
   font-size: 0.95rem;
 }
 
@@ -611,7 +611,7 @@
   align-items: center;
   gap: 16px;
   background: #ffffff;
-  border: 1px solid #C9A227;
+  border: 1px solid var(--c-yellow-500);
   border-radius: 10px;
   padding: 12px 16px;
 }
@@ -621,7 +621,7 @@
   height: 70px;
   object-fit: cover;
   border-radius: 8px;
-  border: 1px solid #DDD5BF;
+  border: 1px solid var(--c-line);
 }
 
 .pod-image-preview-details {
@@ -632,14 +632,14 @@
 
 .pod-image-name {
   font-weight: 600;
-  color: #071A2F;
+  color: var(--c-blue-900);
   font-size: 0.9rem;
   word-break: break-all;
 }
 
 .pod-image-size {
   font-size: 0.8rem;
-  color: #5B6B7D;
+  color: #4E6789;
 }
 
 .pod-remove-img-btn {
@@ -670,7 +670,7 @@
 .pod-success-image span {
   display: block;
   font-size: 0.88rem;
-  color: #5B6B7D;
+  color: #4E6789;
   margin-bottom: 8px;
   font-weight: 600;
 }
@@ -680,7 +680,7 @@
   max-height: 180px;
   object-fit: cover;
   border-radius: 10px;
-  border: 2px solid #C9A227;
+  border: 2px solid var(--c-yellow-500);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
@@ -690,9 +690,9 @@
   justify-content: center;
   gap: 10px;
   width: 100%;
-  background: linear-gradient(135deg, #071A2F 0%, #0B2440 100%);
-  color: #C9A227;
-  border: 1px solid #C9A227;
+  background: linear-gradient(135deg, var(--c-blue-900) 0%, var(--c-blue-800) 100%);
+  color: var(--c-yellow-500);
+  border: 1px solid var(--c-yellow-500);
   padding: 15px;
   border-radius: 10px;
   font-size: 1.05rem;
@@ -704,18 +704,18 @@
 }
 
 .pod-submit-btn:hover {
-  background: linear-gradient(135deg, #C9A227 0%, #A88A18 100%);
-  color: #071A2F;
-  border-color: #C9A227;
+  background: linear-gradient(135deg, var(--c-yellow-500) 0%, var(--c-yellow-600) 100%);
+  color: var(--c-blue-900);
+  border-color: var(--c-yellow-500);
 }
 
 /* Form Sidebar Summary */
 .pod-summary-card {
-  background: #071A2F;
+  background: var(--c-blue-900);
   color: #ffffff;
   border-radius: 16px;
   padding: 24px;
-  border: 1px solid #C9A227;
+  border: 1px solid var(--c-yellow-500);
   box-shadow: 0 10px 25px rgba(7, 26, 47, 0.25);
   position: sticky;
   top: 100px;
@@ -723,7 +723,7 @@
 
 .pod-summary-card h3 {
   font-size: 1.15rem;
-  color: #E6CB6B;
+  color: var(--c-yellow-300);
   margin: 0 0 16px 0;
   border-bottom: 1px solid rgba(201, 162, 39, 0.3);
   padding-bottom: 10px;
@@ -780,14 +780,14 @@
 }
 
 .gold-icon {
-  color: #C9A227;
+  color: var(--c-yellow-500);
   margin-right: 4px;
 }
 
 /* Success Card */
 .pod-success-card {
-  background: #FAF7EE;
-  border: 2px solid #C9A227;
+  background: var(--c-blue-50);
+  border: 2px solid var(--c-yellow-500);
   border-radius: 16px;
   padding: 50px 30px;
   text-align: center;
@@ -804,13 +804,13 @@
 
 .pod-success-card h3 {
   font-size: 2rem;
-  color: #071A2F;
+  color: var(--c-blue-900);
   margin: 0 0 10px 0;
 }
 
 .pod-ref-number {
   font-size: 1.1rem;
-  color: #00708C;
+  color: var(--c-blue-600);
   background: rgba(0, 127, 158, 0.1);
   display: inline-block;
   padding: 6px 16px;
@@ -820,7 +820,7 @@
 
 .pod-success-text {
   font-size: 1rem;
-  color: #5B6B7D;
+  color: #4E6789;
   line-height: 1.6;
   margin-bottom: 30px;
 }
@@ -853,7 +853,7 @@
 /* Process Section */
 .pod-process-section {
   padding: 70px 20px;
-  background: #FAF7EE;
+  background: var(--c-blue-50);
 }
 
 .pod-process-grid {
@@ -869,7 +869,7 @@
   border-radius: 14px;
   padding: 30px 20px;
   text-align: center;
-  border: 1px solid #DDD5BF;
+  border: 1px solid var(--c-line);
   position: relative;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
 }
@@ -877,8 +877,8 @@
 .pod-step-num {
   width: 50px;
   height: 50px;
-  background: #071A2F;
-  color: #C9A227;
+  background: var(--c-blue-900);
+  color: var(--c-yellow-500);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -886,18 +886,18 @@
   font-weight: 800;
   font-size: 1.2rem;
   margin: 0 auto 16px auto;
-  border: 2px solid #C9A227;
+  border: 2px solid var(--c-yellow-500);
 }
 
 .pod-process-step h3 {
   font-size: 1.15rem;
-  color: #071A2F;
+  color: var(--c-blue-900);
   margin: 0 0 10px 0;
 }
 
 .pod-process-step p {
   font-size: 0.9rem;
-  color: #5B6B7D;
+  color: #4E6789;
   margin: 0;
   line-height: 1.5;
 }
@@ -917,15 +917,15 @@
 }
 
 .pod-review-card {
-  background: #FAF7EE;
-  border: 1px solid #DDD5BF;
+  background: var(--c-blue-50);
+  border: 1px solid var(--c-line);
   border-radius: 12px;
   padding: 24px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
 }
 
 .pod-review-stars {
-  color: #C9A227;
+  color: var(--c-yellow-500);
   font-size: 1rem;
   display: flex;
   gap: 4px;
@@ -934,7 +934,7 @@
 
 .pod-review-comment {
   font-size: 0.95rem;
-  color: #0E2238;
+  color: var(--c-blue-900);
   font-style: italic;
   line-height: 1.55;
   margin: 0 0 16px 0;
@@ -943,18 +943,18 @@
 .pod-review-author h4 {
   margin: 0;
   font-size: 1rem;
-  color: #071A2F;
+  color: var(--c-blue-900);
 }
 
 .pod-review-author span {
   font-size: 0.82rem;
-  color: #5B6B7D;
+  color: #4E6789;
 }
 
 /* FAQ Section */
 .pod-faq-section {
   padding: 70px 20px;
-  background: #F3EDDC;
+  background: var(--c-blue-100);
 }
 
 .pod-faq-container {
@@ -967,14 +967,14 @@
 
 .pod-faq-card {
   background: #ffffff;
-  border: 1px solid #DDD5BF;
+  border: 1px solid var(--c-line);
   border-radius: 10px;
   overflow: hidden;
   transition: border-color 0.2s ease;
 }
 
 .pod-faq-card.active {
-  border-color: #C9A227;
+  border-color: var(--c-yellow-500);
 }
 
 .pod-faq-btn {
@@ -987,20 +987,20 @@
   padding: 18px 24px;
   font-size: 1.05rem;
   font-weight: 600;
-  color: #071A2F;
+  color: var(--c-blue-900);
   cursor: pointer;
   text-align: left;
 }
 
 .pod-faq-answer {
   padding: 0 24px 20px 24px;
-  border-top: 1px solid #ECE6D6;
+  border-top: 1px solid var(--c-line-soft);
 }
 
 .pod-faq-answer p {
   margin: 14px 0 0 0;
   font-size: 0.95rem;
-  color: #5B6B7D;
+  color: #4E6789;
   line-height: 1.6;
 }
 

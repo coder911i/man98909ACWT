@@ -1,5 +1,15 @@
-/* Full-screen opening. It sits above the app but is always dismissible — the
-   storefront is already mounted underneath, so nothing is blocked from loading. */
+/* ============================================================================
+   The opening sequence
+   ============================================================================
+
+   Full-screen, above the app, always dismissible — the storefront is already
+   mounted underneath, so nothing is blocked from loading.
+
+   Composition follows the reference frame: a deep space field with the 3D system
+   behind, a centred copy column, a gold serif headline, one primary action and a
+   quiet skip link. Side ornaments and a chevron close the frame.
+   ========================================================================== */
+
 .solar-intro {
   position: fixed;
   inset: 0;
@@ -8,13 +18,11 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  /* Deep space with two soft nebulae: the colour the sky actually has, rather
-     than a flat navy rectangle. */
   background:
-    radial-gradient(ellipse 55% 45% at 18% 78%, rgba(58, 88, 150, 0.28) 0%, rgba(58, 88, 150, 0) 60%),
-    radial-gradient(ellipse 50% 40% at 82% 22%, rgba(120, 82, 160, 0.22) 0%, rgba(120, 82, 160, 0) 62%),
-    radial-gradient(circle at 50% 46%, rgba(201, 162, 39, 0.10) 0%, rgba(201, 162, 39, 0) 52%),
-    linear-gradient(168deg, #04070f 0%, #071227 42%, #050b18 100%);
+    radial-gradient(ellipse 60% 50% at 16% 82%, rgba(46, 90, 168, 0.30) 0%, rgba(46, 90, 168, 0) 62%),
+    radial-gradient(ellipse 55% 45% at 84% 18%, rgba(120, 84, 170, 0.24) 0%, rgba(120, 84, 170, 0) 62%),
+    radial-gradient(circle at 50% 48%, rgba(232, 185, 58, 0.12) 0%, rgba(232, 185, 58, 0) 54%),
+    linear-gradient(168deg, #03060F 0%, #061029 44%, #04091A 100%);
   opacity: 1;
   transition: opacity 700ms var(--ease-out);
 }
@@ -23,6 +31,8 @@
   opacity: 0;
   pointer-events: none;
 }
+
+/* ------------------------------------------------------------- 3D stage ---- */
 
 .solar-intro-stage {
   position: absolute;
@@ -40,166 +50,235 @@
    no GPU, copy still readable. */
 .solar-intro-stage--poster {
   background:
-    radial-gradient(circle at 50% 44%, rgba(255, 196, 64, 0.34) 0%, rgba(255, 196, 64, 0.10) 22%, rgba(255, 196, 64, 0) 46%),
-    radial-gradient(1.5px 1.5px at 14% 26%, rgba(243, 235, 221, 0.9) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 79% 31%, rgba(243, 235, 221, 0.8) 50%, transparent 51%),
-    radial-gradient(1px 1px at 33% 71%, rgba(243, 235, 221, 0.7) 50%, transparent 51%),
-    radial-gradient(1px 1px at 66% 84%, rgba(243, 235, 221, 0.75) 50%, transparent 51%),
-    radial-gradient(1px 1px at 88% 62%, rgba(243, 235, 221, 0.6) 50%, transparent 51%);
+    radial-gradient(circle at 50% 48%, rgba(255, 214, 120, 0.34) 0%, rgba(232, 150, 40, 0.16) 18%, rgba(232, 150, 40, 0) 42%),
+    radial-gradient(ellipse 50% 34% at 50% 52%, rgba(232, 185, 58, 0.16) 0%, rgba(232, 185, 58, 0) 70%);
 }
+
+/* --------------------------------------------------------------- copy ------ */
 
 .solar-intro-copy {
   position: relative;
-  z-index: 1;
-  max-width: 760px;
-  padding: var(--space-8) var(--space-6);
+  z-index: 2;
+  width: min(920px, 92vw);
+  padding: 0 var(--space-4);
   text-align: center;
-  color: var(--c-ivory);
+  animation: intro-rise 900ms var(--ease-out) both;
 }
 
-/* ---- eyebrow with its ornamental rules ---- */
+@keyframes intro-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Eyebrow: a rule, a star, the brand, a star, a rule — the frame around the name. */
 .solar-intro-eyebrow {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-3);
-  margin: 0 0 var(--space-4);
-  font-size: var(--text-xs);
-  letter-spacing: 0.34em;
-  text-transform: uppercase;
-  color: var(--c-gold-light);
+  margin: 0 0 clamp(14px, 2.4vw, 26px);
 }
 
 .solar-intro-rule {
   display: block;
-  width: clamp(28px, 8vw, 86px);
+  width: clamp(28px, 7vw, 84px);
   height: 1px;
-  background: linear-gradient(90deg, rgba(201, 162, 39, 0) 0%, var(--c-gold) 100%);
+  background: linear-gradient(90deg, rgba(232, 185, 58, 0) 0%, rgba(232, 185, 58, 0.85) 100%);
 }
 
-.solar-intro-eyebrow .solar-intro-rule:last-child {
-  background: linear-gradient(90deg, var(--c-gold) 0%, rgba(201, 162, 39, 0) 100%);
+.solar-intro-eyebrow .solar-intro-rule:last-of-type {
+  background: linear-gradient(90deg, rgba(232, 185, 58, 0.85) 0%, rgba(232, 185, 58, 0) 100%);
 }
 
 .solar-intro-star {
-  color: var(--c-gold);
-  font-size: 0.7rem;
+  color: var(--c-yellow-400);
+  font-size: clamp(10px, 1.4vw, 15px);
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(232, 185, 58, 0.75);
 }
 
-/* ---- headline: gold gradient serif ---- */
+.solar-intro-brand {
+  font-family: var(--font-sans);
+  font-size: clamp(10px, 1.5vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--c-yellow-400);
+  text-shadow: 0 0 18px rgba(232, 185, 58, 0.45);
+  white-space: nowrap;
+}
+
+/* The headline: the largest thing on the page, gold, serif, one line where it fits. */
 .solar-intro-title {
-  margin: 0 0 var(--space-4);
+  margin: 0 0 clamp(14px, 2.2vw, 24px);
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 7vw, 5rem);
-  font-weight: var(--weight-regular);
-  line-height: 1.05;
-  letter-spacing: 0.005em;
-  background: linear-gradient(180deg, #fff6dc 0%, #f0d693 38%, #c9a227 72%, #9a7a12 100%);
+  font-size: clamp(2.6rem, 8.4vw, 6.2rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+  background: linear-gradient(180deg, #FFF7DE 0%, #F7D98C 34%, #E8B93A 66%, #B98F16 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-text-fill-color: transparent;
-  /* A soft halo so the gold reads on the dark sky. */
-  filter: drop-shadow(0 2px 18px rgba(201, 162, 39, 0.35));
+  filter: drop-shadow(0 6px 30px rgba(232, 185, 58, 0.35));
 }
 
 .solar-intro-text {
-  margin: 0 auto var(--space-8);
-  max-width: 520px;
-  font-size: var(--text-base);
-  line-height: var(--leading-relaxed);
-  color: rgba(250, 247, 238, 0.82);
+  margin: 0 auto clamp(22px, 3.4vw, 34px);
+  max-width: 620px;
+  font-size: clamp(0.92rem, 1.55vw, 1.12rem);
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 1px 16px rgba(3, 6, 15, 0.85);
 }
+
+/* ------------------------------------------------------------- actions ----- */
 
 .solar-intro-actions {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 
-/* ---- the gold pill: double border and glow ---- */
 .solar-intro-enter {
-  min-height: 54px;
-  padding: 0 var(--space-10);
-  border: 1px solid rgba(255, 240, 190, 0.55);
-  border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, #f4dc95 0%, #d8b552 52%, #b8912f 100%);
-  color: #1a1206;
-  font-size: var(--text-lg);
-  font-weight: var(--weight-semibold);
+  min-height: clamp(48px, 6.4vw, 60px);
+  padding: 0 clamp(30px, 5.4vw, 58px);
+  border: 1px solid rgba(255, 244, 200, 0.62);
+  border-radius: var(--glass-radius-pill);
+  background: linear-gradient(180deg, #FBE7A4 0%, #E8B93A 46%, #B98F16 100%);
+  color: #1A1206;
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.7vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
   cursor: pointer;
   box-shadow:
-    0 0 0 4px rgba(201, 162, 39, 0.16),
-    0 10px 34px rgba(201, 162, 39, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+    0 0 0 5px rgba(232, 185, 58, 0.14),
+    0 14px 44px rgba(232, 185, 58, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
 }
 
 .solar-intro-enter:hover {
   transform: translateY(-2px);
   box-shadow:
-    0 0 0 4px rgba(201, 162, 39, 0.24),
-    0 14px 40px rgba(201, 162, 39, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    0 0 0 6px rgba(232, 185, 58, 0.20),
+    0 18px 56px rgba(232, 185, 58, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.solar-intro-enter:active {
+  transform: translateY(0);
+}
+
+.solar-intro-enter:focus-visible,
+.solar-intro-skip:focus-visible {
+  outline: 2px solid var(--c-yellow-300);
+  outline-offset: 4px;
 }
 
 .solar-intro-skip {
-  padding: var(--space-2) var(--space-4);
+  padding: 4px 2px;
   border: none;
   background: transparent;
-  color: rgba(250, 247, 238, 0.62);
-  font-size: var(--text-sm);
-  cursor: pointer;
+  box-shadow: none;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-sans);
+  font-size: clamp(0.82rem, 1.3vw, 0.94rem);
+  font-weight: 500;
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .solar-intro-skip:hover {
-  color: var(--c-ivory);
+  background: transparent;
+  color: var(--c-yellow-300);
+  box-shadow: none;
 }
 
-/* ---- scroll cue ---- */
+/* A quiet cue that there is more below. */
 .solar-intro-cue {
   display: block;
-  margin-top: var(--space-8);
-  font-size: 1.4rem;
+  margin-top: clamp(20px, 3.4vw, 34px);
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 20px;
   line-height: 1;
-  color: rgba(201, 162, 39, 0.7);
-  animation: solar-cue 2.4s var(--ease-in-out) infinite;
+  animation: intro-cue 2.4s ease-in-out infinite;
 }
 
-@keyframes solar-cue {
-  0%, 100% { transform: translateY(0); opacity: 0.55; }
-  50% { transform: translateY(6px); opacity: 1; }
+@keyframes intro-cue {
+  0%, 100% { transform: translateY(0); opacity: 0.42; }
+  50%      { transform: translateY(5px); opacity: 0.78; }
 }
 
-@media (max-width: 480px) {
-  .solar-intro-copy {
-    padding: var(--space-6) var(--space-4);
+/* -------------------------------------------------------- side ornaments --- */
+
+/*
+ * Two thin vertical marks on the outer edges, as in the reference. They are
+ * decorative only and hidden below 1100px, where there is no room for them.
+ */
+.solar-intro-ornament {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 1px;
+  height: clamp(90px, 16vh, 170px);
+  transform: translateY(-50%);
+  background: linear-gradient(180deg,
+    rgba(232, 185, 58, 0) 0%,
+    rgba(232, 185, 58, 0.55) 50%,
+    rgba(232, 185, 58, 0) 100%);
+  pointer-events: none;
+}
+
+.solar-intro-ornament::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(232, 185, 58, 0.8);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(3, 6, 15, 0.9);
+}
+
+.solar-intro-ornament--left { left: clamp(16px, 3vw, 46px); }
+.solar-intro-ornament--right { right: clamp(16px, 3vw, 46px); }
+
+@media (max-width: 1100px) {
+  .solar-intro-ornament { display: none; }
+}
+
+/* ------------------------------------------------------------- small screens */
+
+@media (max-width: 620px) {
+  .solar-intro-copy { padding: 0 var(--space-3); }
+
+  .solar-intro-brand {
+    letter-spacing: 0.2em;
+    white-space: normal;
   }
+
+  .solar-intro-rule { width: 22px; }
 
   .solar-intro-enter {
     width: 100%;
-    min-height: 50px;
-    font-size: var(--text-base);
-  }
-
-  .solar-intro-eyebrow {
-    letter-spacing: 0.22em;
-    gap: var(--space-2);
+    max-width: 320px;
   }
 }
 
+/* Respect a visitor who asked for less motion: no rise, no cue, no drift. */
 @media (prefers-reduced-motion: reduce) {
-  .solar-intro {
-    transition: none;
-  }
-
-  .solar-intro-canvas {
-    display: none;
-  }
-
+  .solar-intro-copy,
   .solar-intro-cue {
     animation: none;
   }

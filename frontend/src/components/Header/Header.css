@@ -224,10 +224,10 @@ body {
   background: #fff;
   border-radius: 50px;
 
-  border: 1px solid rgba(197, 155, 61, 0.25);
+  border: 1px solid rgba(232, 185, 58, 0.35);
 
   box-shadow:
-    0 6px 20px rgba(15, 30, 50, 0.08);
+    0 6px 20px rgba(16, 42, 92, 0.10);
 
   overflow: hidden;
 }
@@ -253,7 +253,7 @@ body {
     transparent 0%,
     transparent 35%,
     var(--c-gold) 45%,
-    #fff4b8 50%,
+    var(--c-yellow-300) 50%,
     var(--c-gold) 55%,
     transparent 65%,
     transparent 100%
@@ -303,7 +303,7 @@ body {
 
   flex-shrink: 0;
 
-  color: #7d8794;
+  color: var(--c-muted-light);
 
   transition: all 0.3s ease;
 
@@ -339,7 +339,7 @@ body {
 }
 
 .searchBox input::placeholder {
-  color: #9aa2ad;
+  color: var(--c-muted-light);
   font-weight: 400;
 }
 
@@ -350,8 +350,8 @@ body {
 
 .searchBox:hover {
   box-shadow:
-    0 10px 30px rgba(15, 30, 50, 0.13),
-    0 0 15px rgba(197, 155, 61, 0.10);
+    0 10px 30px rgba(16, 42, 92, 0.16),
+    0 0 15px rgba(232, 185, 58, 0.18);
 }
 
 .searchBox:hover svg {
@@ -366,8 +366,8 @@ body {
 
 .searchBox:focus-within {
   box-shadow:
-    0 0 0 3px rgba(197, 155, 61, 0.08),
-    0 10px 30px rgba(15, 30, 50, 0.14);
+    0 0 0 3px rgba(232, 185, 58, 0.16),
+    0 10px 30px rgba(16, 42, 92, 0.18);
 }
 
 .searchBox:focus-within svg {
@@ -1813,7 +1813,7 @@ color:#fff;
   align-items: center;
   justify-content: center;
   font-size: 23px;
-  color: #17344a;
+  color: var(--c-blue-800);
   cursor: pointer;
 }
 
@@ -1824,7 +1824,7 @@ color:#fff;
   min-width: 20px;
   height: 20px;
   padding: 0 5px;
-  background: #0086a4;
+  background: var(--c-blue-500);
   color: #fff;
   border-radius: 50px;
   display: flex;

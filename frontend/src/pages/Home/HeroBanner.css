@@ -54,7 +54,7 @@
   font-size: clamp(2.1rem, 5.4vw, 4rem);
   font-weight: var(--weight-regular);
   line-height: 1.06;
-  background: linear-gradient(180deg, #fff6dc 0%, #f0d693 38%, #c9a227 72%, #9a7a12 100%);
+  background: linear-gradient(180deg, #fff6dc 0%, #f0d693 38%, var(--c-yellow-500) 72%, #9a7a12 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
