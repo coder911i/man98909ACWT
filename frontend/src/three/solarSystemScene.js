@@ -48,7 +48,7 @@ const PLANETS = [
  * Everything is allocated once at setup; the frame loop only writes to existing
  * objects, so a 60fps hero does not hand the GC a stream of garbage.
  */
-export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
+export const createScene = (canvas, { quality = QUALITY.HIGH, onHover } = {}) => {
   const isLow = quality === QUALITY.LOW;
 
   const renderer = new THREE.WebGLRenderer({
@@ -215,6 +215,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
       emissive: planet.gem ? new THREE.Color(0x101820) : new THREE.Color(0x000000)
     });
     const mesh = new THREE.Mesh(geometry, material);
+    mesh.userData.vedicName = planet.name;
     mesh.rotation.z = planet.tilt || 0;
 
     const pivot = new THREE.Object3D();
@@ -470,7 +471,15 @@ export const createScene = (canvas, { quality = QUALITY.HIGH } = {}) => {
         if (hovered) hovered.userData.hoverTarget = 1;
         hovered = next;
         if (hovered) hovered.userData.hoverTarget = 1.16;
+
+        // Report the change outward so the overlay can draw a name tag. The scene
+        // does not touch the DOM itself - it has no idea a page is around it.
+        if (typeof onHover === "function") {
+          onHover(hovered ? hovered.userData.vedicName || hovered.name || null : null);
+        }
       }
+
+
 
       for (let i = 0; i < bodies.length; i += 1) {
         const mesh = bodies[i].mesh;

@@ -38,7 +38,13 @@ export const markIntroSeen = (storage) => {
  * document — a quiet, permanent GPU leak on every session.
  */
 const SolarIntroStage = () => {
-  const { containerRef, canvasRef, poster, ready } = useThreeScene(loadScene);
+  // The scene reports which body the cursor is over; the tag is drawn here rather
+  // than in WebGL so the type stays crisp at any resolution.
+  const [hoveredName, setHoveredName] = useState(null);
+
+  const { containerRef, canvasRef, poster, ready } = useThreeScene(loadScene, {
+    onHover: setHoveredName
+  });
 
   return (
     <div
@@ -47,6 +53,10 @@ const SolarIntroStage = () => {
       aria-hidden="true"
     >
       {ready && <canvas className="solar-intro-canvas" ref={canvasRef} />}
+
+      {hoveredName && (
+        <span className="solar-intro-hover-tag">{hoveredName}</span>
+      )}
     </div>
   );
 };

@@ -378,3 +378,49 @@
 @media (prefers-reduced-motion: reduce) {
   .solar-intro-nav { animation: none; }
 }
+
+/* ------------------------------------------------------------ hover tag ---- */
+
+/*
+ * Vedic name of the body under the cursor. Drawn in the DOM, not in WebGL: text
+ * stays crisp at any resolution and needs no font atlas.
+ */
+.solar-intro-hover-tag {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(52px, 9vh, 96px);
+  transform: translateX(-50%);
+  z-index: 4;
+
+  padding: 7px 18px;
+  border-radius: 999px;
+
+  font-family: var(--font-sans);
+  font-size: clamp(0.72rem, 1.1vw, 0.86rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-yellow-300);
+
+  background: rgba(12, 22, 44, 0.72);
+  border: 1px solid rgba(232, 185, 58, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 8px 26px rgba(3, 6, 15, 0.55),
+    0 0 22px rgba(232, 185, 58, 0.20);
+
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+
+  pointer-events: none;
+  animation: intro-tag-in 180ms ease-out both;
+}
+
+@keyframes intro-tag-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(6px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solar-intro-hover-tag { animation: none; }
+}
