@@ -61,6 +61,10 @@ router.use('/product-on-demand', productOnDemandRoutes);
 router.use('/admin/kpi', require('./kpi.routes'));
 router.use('/admin/backup', require('./backup.routes'));
 router.use('/whatsapp', require('./whatsapp.routes'));
+
+// PRD Phase E: the sitemap is generated from the database, not a hand-written file
+// that goes stale the moment a product is added.
+router.get('/sitemap.xml', require('../controllers/sitemap.controller').getSitemap);
 router.use('/consultations', consultationRoutes);
 router.use('/announcements', announcementRoutes);
 router.use('/settings', settingsRoutes);
