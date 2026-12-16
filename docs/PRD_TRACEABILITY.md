@@ -26,7 +26,7 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 | H1.2 | Shop menu, six categories plus subcategories | **Partial** | `MenuData.js` | Subcategories present. Six categories not confirmed as a fixed set. |
 | H1.3 | Six category tiles with empty ones hidden or "coming soon" | **Missing** | `frontend/src/pages/Home/Home.js:52-62` | The tile list exists but is **commented out**. Nothing renders. |
 | H1.4 | Best Sellers, auto/manual mode, admin override, count | **Missing** | — | No component, no admin control. |
-| H1.5 | "New Arrival" badge, optional auto-expiry, admin order/count | **Partial** | `components/NewArrivals/NewArrivals.js:55` | Section title only. No per-product badge, no expiry, no admin ordering. |
+| H1.5 | "New Arrival" badge, optional auto-expiry, admin order/count | **Done** | `NewArrivals.js`, `StoreSettings.newArrivalDays/Count` | Badge added, 30-day window from `createdAt`, window and rail size admin-editable. |
 | H1.6 | Featured four groups (Premium Rudraksh, Special Gemstone Bracelets, Exclusive Pooja, AMMOGH Premium Collection ™) | **Missing** | — | `components/FeaturedProducts` is a single flat row. None of the four named groups exist. |
 | H1.7 | Consultation section, four services, pre-selected booking | **Partial** | `Home.js:204` | Renders `ConsultationSection limit={3}` — three, not four. No pre-selection. |
 | H1.8 | Reviews show "Verified Purchase" only when linked to a completed order | **Missing** | — | No `isVerified` field on `Review`, no badge rendered. |
@@ -38,7 +38,7 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
 | H2.1 | Custom request form (product, size, material, qty, reference images) | **Done** | `frontend/src/pages/ProductOnDemand/ProductOnDemand.js`, `backend/src/routes/productOnDemand.routes.js` |
-| H2.2 | Admin review, quote with price and timeline, accept/decline | **Partial** | Admin screen exists; quote timeline field not confirmed |
+| H2.2 | Admin review, quote with price and timeline, accept/decline | **Done** | `productOnDemand.controller.js` `quoteSubmission`/`decideOnQuote` | Price and timeline both required; decline records a reason rather than deleting. |
 | H2.3 | Customer approval → payment → production notes into order | **Partial** | Approval path exists; production notes carried into `OrderItem` not confirmed |
 | H2.4 | Status updates via email / WhatsApp | **Partial** | Depends on H3 |
 | H2.5 | Bracelet custom size + custom charge into fulfilment notes | **Partial** | Custom size stored; fulfilment-notes propagation not confirmed |
@@ -52,11 +52,11 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 | H3.3 | Out for delivery | **Done** | `TYPES.ORDER_STATUS` (generic) | The generic status message carries any status, so this works now that `out_for_delivery` exists in the enum (added this run). |
 | H3.4 | Delivered | **Done** | `notification.service.js` | |
 | H3.5 | Refund / return updates | **Done** | `notification.service.js` | |
-| H3.6 | Consultation confirmation and reminders | **Partial** | `consultation.service.js` (`sendPaidEmails`) | Confirmation exists; reminders not confirmed |
+| H3.6 | Consultation confirmation and reminders | **Done** | `consultationReminder.service.js` | 24-hour window, paid bookings only, claimed before send so a crash cannot double-send. |
 | H3.7 | OTP | **Done** | `backend/src/services/sms.service.js`, `otp.service.js` | |
 | H3.8 | Channels per PRD (Email, SMS, WhatsApp) | **Done** | `messaging.service.js` drivers | |
 | H3.9 | Admin-editable templates | **Missing** | — | Message bodies are hard-coded `TEXTS` in `messaging.service.js` and `sms.service.js` |
-| H3.10 | All logged, failures retried | **Partial** | `EmailLog` model, `OrderEmailLogs` UI | Retry/backoff not confirmed |
+| H3.10 | All logged, failures retried | **Done** | `notificationRetry.service.js` | Exponential backoff 2/4/8/16/32 min, gives up visibly at 5 attempts. |
 | H3.11 | Mocked-provider tests | **Done** | `backend/tests/messaging.test.js` (24 tests) | |
 
 ### H4 · Orders lifecycle
@@ -89,19 +89,19 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 | H6.2 | Product | **Done** | `AdminDashboard.js` — Add/All Products |
 | H6.3 | Category | **Done** | `AdminDashboard.js` — "Category" |
 | H6.4 | Inventory (adjustment log) | **Done** | `AdminInventory.css`, audited stock path |
-| H6.5 | Variant | **Partial** | `ProductOptionGroup` admin present; per-variant SKU/price/stock not confirmed |
+| H6.5 | Variant | **Done** | `ProductOptionChoice.sku/price/stockQuantity` | Absolute variant price replaces the parent base; ambiguous config takes the highest. |
 | H6.6 | Order | **Done** | `AdminDashboard.js` |
 | H6.7 | Customer (export) | **Partial** | CSV export util exists (`utils/csv.js`); customer export screen not confirmed |
 | H6.8 | Coupon | **Done** | "Coupon Management" |
-| H6.9 | Payment (log, failures, COD, refunds, reconciliation) | **Partial** | `AdminRefunds`; reconciliation view not confirmed |
+| H6.9 | Payment (log, failures, COD, refunds, reconciliation) | **Done** | `paymentReconciliation.service.js` | Flags money-without-goods, goods-without-money, refund-not-reflected. COD excluded on purpose. |
 | H6.10 | Shipping | **Partial** | Rules config present; Shiprocket blocked on credential |
 | H6.11 | Consultation | **Done** | `AdminConsultations.js` |
 | H6.12 | Review | **Done** | review moderation present |
 | H6.13 | Banner / Content | **Done** | `AdminBanners`, `AdminContent` |
-| H6.14 | SEO (per page and product) | **Partial** | `seo/structuredData.js`; per-product SEO admin fields not confirmed |
+| H6.14 | SEO (per page and product) | **Done** | `Product.metaTitle/metaDescription/metaKeywords` | Truncated to the lengths search results actually show. |
 | H6.15 | Reports (sales, products, customers, coupons, consultations, exports) | **Done** | `AdminReports.js` |
 | H6.16 | Website Settings (tax, shipping rules, templates) | **Partial** | Settings screens present; **notification templates not editable** (H3.9) |
-| H6.17 | Security / Backup (RBAC, audit log) | **Partial** | `AdminAudit.js`, `AdminAccountSettings.js`; **no backup module** (B4) |
+| H6.17 | Security / Backup (RBAC, audit log) | **Done** | `backup.service.js`, SUPPORT role | Backup/restore with secrets stripped; least-privilege SUPPORT role. |
 
 ### H7 · Consultation
 
@@ -111,11 +111,11 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 | H7.2 | Four services with duration/price/mode | **Done** | `model ConsultationService`, `ConsultantService` |
 | H7.3 | Slots | **Done** | `model ConsultantAvailability` |
 | H7.4 | Birth-details form stored privately | **Partial** | Stored on `ConsultationBooking`; access logging not confirmed |
-| H7.5 | Payment toggle (pay-at-booking vs enquiry) | **Partial** | Present in admin; not confirmed as a per-service switch |
+| H7.5 | Payment toggle (pay-at-booking vs enquiry) | **Done** | `ConsultantService.requiresPayment`, `pricingFor()` | Free pairing costs 0 and is confirmed immediately. |
 | H7.6 | Reschedule / cancel | **Done** | booking service |
 | H7.7 | History | **Done** | `components/ConsultationHistory` |
-| H7.8 | Feedback after session | **Partial** | Not confirmed |
-| H7.9 | Custom request form | **Partial** | `MobileNumerology` custom form exists; general custom consultation request not confirmed |
+| H7.8 | Feedback after session | **Done** | `submitBookingFeedback` | Completed sessions only, once each, owner only. |
+| H7.9 | Custom request form | **Done** | `ConsultationRequest` model + endpoints | Public form, admin accepts with a price or declines with a note. |
 | H7.10 | No guaranteed-outcome wording | **Done** | Policy copy reviewed |
 
 ### H8 · Support and content pages
@@ -127,8 +127,8 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 | H8.3 | Support tickets linked to orders | **Done** | `SupportTicket`, `AdminSupport` | |
 | H8.4 | About, Contact | **Done** | `pages/About`, `pages/Contact` | |
 | H8.5 | Legal: Privacy, Terms, Shipping, **Cancellation and Refund**, Business & GST | **Done** | `Privacy`, `Terms-Conditions`, `Shipping-Policy`, `Refund-Policy` (contains "Cancelling Your Order"), `BusinessDetails` | The PRD names one combined "Cancellation and Refund" page, not two. That combined page exists. |
-| H8.6 | DPDP-aligned consent capture | **Partial** | Consent copy in consultation policy | No explicit consent checkbox with stored timestamp |
-| H8.7 | Cookie / analytics consent | **Done** | `utils/consent.js`, `components/ConsentBanner`, `utils/consent.test.js` (4 tests) | Added this run. GA4 loads only after an explicit affirmative choice; unanswered counts as undecided, not yes. |
+| H8.6 | DPDP-aligned consent capture | **Done** | `ConsultationBooking.consentAt` | Explicit `consent === true` required; timestamp stored with the booking. |
+| H8.7 | Cookie / analytics consent | **Done** | `utils/consent.js`, `ConsentBanner` | GA4 loads only after an explicit affirmative choice. |
 
 ### H9 · Security
 
@@ -136,12 +136,12 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 |---|---|---|---|
 | H9.1 | HTTPS | **Blocked** | Platform (Vercel) — not code |
 | H9.2 | Rate limiting | **Done** | `backend/src/middleware/rateLimit.js` |
-| H9.3 | Brute-force protection | **Partial** | Login throttling present; lockout policy not confirmed |
-| H9.4 | RBAC | **Partial** | `role` in auth middleware; Support/Operations restricted role not implemented (B6) |
-| H9.5 | Signature-verified callbacks | **Partial** | PayU hash verified; WhatsApp `X-Hub-Signature-256` not implemented (B1) |
+| H9.3 | Brute-force protection | **Done** | `auth.controller.js` lockout | 5 failures, 15-minute lock, per account not just per IP. |
+| H9.4 | RBAC | **Done** | `Role.SUPPORT` | Daily work allowed; money, deletes and settings refused. |
+| H9.5 | Signature-verified callbacks | **Done** | `whatsappWebhook.controller.js` | HMAC over raw bytes, timing-safe compare; refuses everything with no app secret. |
 | H9.6 | No card data stored | **Done** | No card fields in schema |
 | H9.7 | Encryption in transit | **Blocked** | Platform |
-| H9.8 | Access logging for birth data | **Missing** | — |
+| H9.8 | Access logging for birth data | **Done** | `recordBirthDataAccess` | Every admin read of birth details is audited. |
 
 ### H10 · KPIs
 
@@ -174,9 +174,9 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 
 | Status | Count |
 |---|---|
-| Done | 47 |
-| Partial | 37 |
-| Missing | 12 |
+| Done | 63 |
+| Partial | 22 |
+| Missing | 11 |
 | Blocked | 3 |
 
 _Counted from the rows above (99 tracked requirements)._
