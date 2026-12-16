@@ -223,6 +223,7 @@ const AdminDashboard = () => {
   const [prodMukhiCount, setProdMukhiCount] = useState("");
   const [prodOrigin, setProdOrigin] = useState("");
   const [prodIsCertified, setProdIsCertified] = useState(false);
+  const [prodIsFeatured, setProdIsFeatured] = useState(false);
   const [prodCertificationUrl, setProdCertificationUrl] = useState("");
   const [prodBeadSizeMm, setProdBeadSizeMm] = useState("");
   const [prodStockQuantity, setProdStockQuantity] = useState("");
@@ -1513,6 +1514,7 @@ const AdminDashboard = () => {
         mukhiCount: prodMukhiCount ? parseInt(prodMukhiCount, 10) : undefined,
         origin: prodOrigin.trim() ? prodOrigin.trim() : undefined,
         isCertified: prodIsCertified,
+        isFeatured: prodIsFeatured,
         certificationUrl: prodCertificationUrl.trim()
           ? prodCertificationUrl.trim()
           : undefined,
@@ -1612,6 +1614,7 @@ const AdminDashboard = () => {
       mukhiCount: prod.mukhiCount != null ? String(prod.mukhiCount) : "",
       origin: prod.origin || "",
       isCertified: !!prod.isCertified,
+      isFeatured: !!prod.isFeatured,
       certificationUrl: prod.certificationUrl || "",
       beadSizeMm: prod.beadSizeMm || "",
       stockQuantity:
@@ -1679,6 +1682,7 @@ const AdminDashboard = () => {
             : null,
         origin: editProductForm.origin.trim(),
         isCertified: editProductForm.isCertified,
+        isFeatured: editProductForm.isFeatured,
         certificationUrl: editProductForm.certificationUrl.trim(),
         beadSizeMm: editProductForm.beadSizeMm.trim(),
         stockQuantity:
@@ -4509,6 +4513,21 @@ const AdminDashboard = () => {
               )}
             </div>
 
+            {/* Only a featured product appears in the homepage Featured row. */}
+            <div className="form-row">
+              <div className="form-group checkbox-group">
+                <label className="checkbox-label" htmlFor="prod-featured">
+                  <input
+                    id="prod-featured"
+                    type="checkbox"
+                    checked={prodIsFeatured}
+                    onChange={(e) => setProdIsFeatured(e.target.checked)}
+                  />
+                  Show in the homepage Featured row
+                </label>
+              </div>
+            </div>
+
             {/* <div className="form-group full-width-group">
               <label htmlFor="prod-desc">Product Description</label>
               <textarea
@@ -5645,6 +5664,26 @@ const AdminDashboard = () => {
                     />
                   </div>
                 )}
+              </div>
+
+              {/* Only a featured product appears in the homepage Featured row. */}
+              <div className="form-row">
+                <div className="form-group checkbox-group">
+                  <label className="checkbox-label" htmlFor="edit-prod-featured">
+                    <input
+                      id="edit-prod-featured"
+                      type="checkbox"
+                      checked={!!editProductForm.isFeatured}
+                      onChange={(e) =>
+                        handleEditProductFieldChange(
+                          "isFeatured",
+                          e.target.checked,
+                        )
+                      }
+                    />
+                    Show in the homepage Featured row
+                  </label>
+                </div>
               </div>
 
               <ProductImagesManager
