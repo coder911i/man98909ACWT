@@ -4,6 +4,7 @@ import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { Autoplay, Navigation } from "swiper/modules";
 
 import "swiper/css";
+import "./ConchShellSection.css";
 import "swiper/css/navigation";
 
 import ProductCard from "../RudrakshaSection/ProductCard";
