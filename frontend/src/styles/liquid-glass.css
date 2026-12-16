@@ -151,6 +151,8 @@ button:focus-visible,
 
 [class*="-card"],
 [class*="-panel"],
+[class*="-box"],
+[class*="content-section"],
 [class*="-modal"],
 [class*="-drawer"],
 [class*="-sheet"] {
@@ -275,6 +277,8 @@ h1, h2, h3 {
   [class*="-button"],
   [class*="-card"],
   [class*="-panel"],
+  [class*="-box"],
+  [class*="content-section"],
   .navbar,
   footer,
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
@@ -289,7 +293,9 @@ h1, h2, h3 {
   [class*="-btn"],
   [class*="-button"],
   [class*="-card"],
-  [class*="-panel"] {
+  [class*="-panel"],
+  [class*="-box"],
+  [class*="content-section"] {
     background: rgba(255, 255, 255, 0.94);
   }
 }
@@ -301,6 +307,8 @@ h1, h2, h3 {
   [class*="-button"],
   [class*="-card"],
   [class*="-panel"],
+  [class*="-box"],
+  [class*="content-section"],
   [class*="-modal"],
   [class*="-drawer"],
   .navbar,
@@ -317,7 +325,9 @@ h1, h2, h3 {
   [class*="-btn"],
   [class*="-button"],
   [class*="-card"],
-  [class*="-panel"] {
+  [class*="-panel"],
+  [class*="-box"],
+  [class*="content-section"] {
     background: rgba(255, 255, 255, 0.96);
   }
 }
@@ -328,7 +338,9 @@ h1, h2, h3 {
   [class*="-btn"],
   [class*="-button"],
   [class*="-card"],
-  [class*="-panel"] {
+  [class*="-panel"],
+  [class*="-box"],
+  [class*="content-section"] {
     background: rgba(255, 255, 255, 0.96);
   }
 }
