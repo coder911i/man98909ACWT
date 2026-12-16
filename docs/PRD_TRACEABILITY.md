@@ -3,7 +3,7 @@
 **PRD source:** AstroLogical_Solutions_Complete_PRD v3.0 — 33 pages, 14 Dec 2026
 **Repository:** `coder911i/man98909ACWT` · branch `main`
 **Preview platform:** Vercel (frontend only — the Express backend needs a Node host)
-**Last updated at:** commit `211b8a4`
+**Last updated at:** commit `b0f4ad0`
 
 Every status below is backed by code and a test, or it says plainly what is missing.
 Nothing is marked Done because a component exists.
@@ -23,7 +23,7 @@ Nothing is marked Done because a component exists.
 | ID | Requirement | Status | Evidence |
 |---|---|---|---|
 | R01 | Hero Banner | **Done** | `HeroBanner` renders the first live banner from `GET /banners`, with the gold-serif built-in copy as fallback; static CSS so it costs no GPU |
-| — | Banner and content management (P1) | **Partial** | Hero banners are a real feature end to end: `Banner` model + additive migration, public endpoint filtered by active flag and date window, admin CRUD behind the admin role, a Banners tab. Why Choose Us / FAQ / WhatsApp settings are still code constants |
+| — | Banner and content management (P1) | **Partial** | Hero banners and site FAQs are real features end to end: models + additive migrations, public endpoints (banners filtered by active flag and date window; FAQs grouped by category), admin CRUD behind the admin role, Banners and Site FAQs tabs, and both the homepage hero and the FAQ page read published content with their built-in copy as fallback. Why Choose Us and WhatsApp settings are still code constants — the WhatsApp number itself is blocked (B-3) |
 | R02 | Navigation Menu | **Done** | `components/Header` |
 | R03 | Shop by Category | **Done** | `CategorySection` + 9 category sections |
 | R04 | Best Sellers | **Done** | "Our Product Collection" from `getTopRatedProducts` |
