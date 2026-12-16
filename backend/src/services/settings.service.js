@@ -18,7 +18,14 @@ const DEFAULTS = {
   deliveryMinDays: 4,
   deliveryMaxDays: 6,
   unserviceablePincodes: [],
-  addOnMaxPrice: 0
+  addOnMaxPrice: 0,
+  // PRD B5. Empty by default so the frontend keeps using its own fallback copy
+  // until an admin deliberately saves something.
+  whyChooseUsPoints: [],
+  whatsappNumber: null,
+  whatsappMessage: null,
+  whatsappSupportHours: null,
+  whatsappVisible: true
 };
 
 const PREPAID_TYPES = ['none', 'flat', 'percent'];
@@ -34,6 +41,31 @@ const parsePincodeList = (text) => [
       .filter((p) => /^[1-9]\d{5}$/.test(p))
   )
 ];
+
+/**
+ * "Why Choose Us" points are stored as JSON text: an ordered list of
+ * { title, text, icon, visible }. A malformed value must not break the whole
+ * settings read, so anything unparseable becomes an empty list and the frontend
+ * falls back to its own copy.
+ */
+const parsePoints = (raw) => {
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((p) => p && typeof p === 'object')
+      .map((p) => ({
+        title: String(p.title || '').slice(0, 120),
+        text: String(p.text || '').slice(0, 300),
+        icon: String(p.icon || '').slice(0, 20),
+        visible: p.visible !== false
+      }))
+      .filter((p) => p.title);
+  } catch {
+    return [];
+  }
+};
 
 const toSettings = (row) =>
   row
@@ -55,7 +87,12 @@ const toSettings = (row) =>
         deliveryMinDays: Number(row.deliveryMinDays ?? DEFAULTS.deliveryMinDays),
         deliveryMaxDays: Number(row.deliveryMaxDays ?? DEFAULTS.deliveryMaxDays),
         unserviceablePincodes: parsePincodeList(row.unserviceablePincodes),
-        addOnMaxPrice: Number(row.addOnMaxPrice || 0)
+        addOnMaxPrice: Number(row.addOnMaxPrice || 0),
+        whyChooseUsPoints: parsePoints(row.whyChooseUsPoints),
+        whatsappNumber: row.whatsappNumber || null,
+        whatsappMessage: row.whatsappMessage || null,
+        whatsappSupportHours: row.whatsappSupportHours || null,
+        whatsappVisible: row.whatsappVisible === undefined ? true : Boolean(row.whatsappVisible)
       }
     : { ...DEFAULTS };
 
@@ -224,6 +261,41 @@ const saveCheckoutSettings = async (input) => {
     data.unserviceablePincodes = list.length ? list.join(',') : null;
   }
   if (input.addOnMaxPrice !== undefined) data.addOnMaxPrice = money(input.addOnMaxPrice, 'Add-on price limit');
+
+  // PRD B5 — content that used to be code constants.
+  if (input.whyChooseUsPoints !== undefined) {
+    const points = Array.isArray(input.whyChooseUsPoints) ? input.whyChooseUsPoints : [];
+    if (points.length > 12) throw fail('At most 12 "Why Choose Us" points');
+
+    const clean = points
+      .filter((p) => p && typeof p === 'object')
+      .map((p) => ({
+        title: String(p.title || '').trim().slice(0, 120),
+        text: String(p.text || '').trim().slice(0, 300),
+        icon: String(p.icon || '').trim().slice(0, 20),
+        visible: p.visible !== false
+      }))
+      .filter((p) => p.title);
+
+    // Stored as JSON text; an empty list means "use the built-in copy".
+    data.whyChooseUsPoints = clean.length ? JSON.stringify(clean) : null;
+  }
+
+  if (input.whatsappNumber !== undefined) {
+    const raw = String(input.whatsappNumber || '').replace(/\D/g, '');
+    // Empty clears it; anything else must be a usable Indian mobile number.
+    if (raw && !/^91[6-9]\d{9}$/.test(raw) && !/^[6-9]\d{9}$/.test(raw)) {
+      throw fail('WhatsApp number must be a 10-digit Indian mobile number');
+    }
+    data.whatsappNumber = raw || null;
+  }
+  if (input.whatsappMessage !== undefined) {
+    data.whatsappMessage = String(input.whatsappMessage || '').trim().slice(0, 500) || null;
+  }
+  if (input.whatsappSupportHours !== undefined) {
+    data.whatsappSupportHours = String(input.whatsappSupportHours || '').trim().slice(0, 120) || null;
+  }
+  if (input.whatsappVisible !== undefined) data.whatsappVisible = flag(input.whatsappVisible);
 
   const row = await StoreSettings.upsert({ where: { id: 1 }, create: { id: 1, ...data }, update: data });
   return toSettings(row);

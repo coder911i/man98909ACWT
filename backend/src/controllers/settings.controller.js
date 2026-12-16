@@ -12,6 +12,28 @@ const getPublicCheckoutSettings = async (req, res, next) => {
   }
 };
 
+/**
+ * The WhatsApp contact details and "Why Choose Us" copy (Public).
+ *
+ * PRD B5: these used to be code constants, so changing the number or the wording
+ * needed a deploy. Only the fields a storefront needs are returned — never the
+ * unserviceable PIN list or the money rules.
+ */
+const getPublicSettings = async (req, res, next) => {
+  try {
+    const settings = await getCheckoutSettings();
+    return successResponse(res, 'Settings retrieved successfully', {
+      whatsappNumber: settings.whatsappNumber || null,
+      whatsappMessage: settings.whatsappMessage || null,
+      whatsappSupportHours: settings.whatsappSupportHours || null,
+      whatsappVisible: settings.whatsappVisible !== false,
+      whyChooseUsPoints: settings.whyChooseUsPoints || []
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
 /** The full settings for the admin screen, including the PIN codes we do not deliver to (Admin only). */
 const getAdminCheckoutSettings = async (req, res, next) => {
   try {
@@ -61,4 +83,4 @@ const checkPincode = async (req, res, next) => {
   }
 };
 
-module.exports = { getPublicCheckoutSettings, getAdminCheckoutSettings, updateCheckoutSettings, checkPincode };
+module.exports = { getPublicCheckoutSettings, getPublicSettings, getAdminCheckoutSettings, updateCheckoutSettings, checkPincode };

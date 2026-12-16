@@ -779,6 +779,18 @@ model StoreSettings {
   unserviceablePincodes String? @map("unserviceable_pincodes") @db.Text
   // Products priced at or below this are offered as add-ons at checkout (0 = no add-ons).
   addOnMaxPrice Decimal @default(0) @map("add_on_max_price") @db.Decimal(10, 2)
+
+  // PRD B5 - content that used to live in code constants. The PRD's rule is that
+  // routine updates never need a code change; the "Why Choose Us" copy and the
+  // WhatsApp number are exactly that kind of routine update.
+  //
+  // Stored as JSON text: the points are an ordered list of {title, text, icon,
+  // visible}, and a list of small objects does not deserve its own table.
+  whyChooseUsPoints String? @map("why_choose_us_points") @db.Text
+  whatsappNumber    String? @map("whatsapp_number") @db.VarChar(20)
+  whatsappMessage   String? @map("whatsapp_message") @db.VarChar(500)
+  whatsappSupportHours String? @map("whatsapp_support_hours") @db.VarChar(120)
+  whatsappVisible   Boolean @default(true) @map("whatsapp_visible")
   updatedAt         DateTime  @updatedAt @map("updated_at")
 
   @@map("store_settings")
