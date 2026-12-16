@@ -27,7 +27,11 @@ const getPublicSettings = async (req, res, next) => {
       whatsappMessage: settings.whatsappMessage || null,
       whatsappSupportHours: settings.whatsappSupportHours || null,
       whatsappVisible: settings.whatsappVisible !== false,
-      whyChooseUsPoints: settings.whyChooseUsPoints || []
+      whyChooseUsPoints: settings.whyChooseUsPoints || [],
+      // PRD H1.5 - the badge window and rail size, so the homepage does not have
+      // to hard-code numbers an admin can change.
+      newArrivalDays: settings.newArrivalDays,
+      newArrivalCount: settings.newArrivalCount
     });
   } catch (error) {
     return next(error);

@@ -810,6 +810,12 @@ model StoreSettings {
   // A missing key falls back to the shipped copy in messaging.service.js, so a
   // half-filled table still sends sensible messages.
   messageTemplates  String? @map("message_templates") @db.Text
+
+  // PRD H1.5 - the "New Arrival" badge window and how many the homepage rail
+  // shows. Both were fixed numbers in the frontend; a shop that receives stock
+  // monthly and one that receives it weekly need different windows.
+  newArrivalDays    Int     @default(30) @map("new_arrival_days")
+  newArrivalCount   Int     @default(8) @map("new_arrival_count")
   updatedAt         DateTime  @updatedAt @map("updated_at")
 
   @@map("store_settings")

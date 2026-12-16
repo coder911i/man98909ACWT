@@ -32,7 +32,12 @@ describe("NewArrivals", () => {
     expect(await screen.findByText("5 Mukhi Rudraksha")).toBeInTheDocument();
     expect(screen.getByText("₹1,200")).toBeInTheDocument();
     // No sort parameter is sent: the API's default is already newest-first.
-    expect(global.fetch.mock.calls[0][0]).toContain("/products?limit=8");
+    // The component now also reads its badge window from settings, so the
+    // products call is no longer necessarily the first one.
+    const productCall = global.fetch.mock.calls
+      .map((call) => String(call[0]))
+      .find((url) => url.includes("/products?limit="));
+    expect(productCall).toContain("/products?limit=8");
   });
 
   it("opens the product page when a card is clicked", async () => {

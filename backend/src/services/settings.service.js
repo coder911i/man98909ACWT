@@ -27,7 +27,10 @@ const DEFAULTS = {
   whatsappSupportHours: null,
   whatsappVisible: true,
   // PRD H3.9. Empty means "use the shipped copy in messaging.service.js".
-  messageTemplates: {}
+  messageTemplates: {},
+  // PRD H1.5
+  newArrivalDays: 30,
+  newArrivalCount: 8
 };
 
 const PREPAID_TYPES = ['none', 'flat', 'percent'];
@@ -115,7 +118,9 @@ const toSettings = (row) =>
         whatsappMessage: row.whatsappMessage || null,
         whatsappSupportHours: row.whatsappSupportHours || null,
         whatsappVisible: row.whatsappVisible === undefined ? true : Boolean(row.whatsappVisible),
-        messageTemplates: parseTemplates(row.messageTemplates)
+        messageTemplates: parseTemplates(row.messageTemplates),
+        newArrivalDays: Number(row.newArrivalDays ?? DEFAULTS.newArrivalDays),
+        newArrivalCount: Number(row.newArrivalCount ?? DEFAULTS.newArrivalCount)
       }
     : { ...DEFAULTS };
 
@@ -334,6 +339,22 @@ const saveCheckoutSettings = async (input) => {
       if (typeof value === 'string' && value.trim()) clean[key] = value.trim().slice(0, 1000);
     }
     data.messageTemplates = Object.keys(clean).length ? JSON.stringify(clean) : null;
+  }
+
+  // PRD H1.5 - the badge window and the rail size.
+  if (input.newArrivalDays !== undefined) {
+    const n = Number(input.newArrivalDays);
+    if (!Number.isInteger(n) || n < 1 || n > 365) {
+      throw fail('New-arrival window must be a whole number of days between 1 and 365');
+    }
+    data.newArrivalDays = n;
+  }
+  if (input.newArrivalCount !== undefined) {
+    const n = Number(input.newArrivalCount);
+    if (!Number.isInteger(n) || n < 1 || n > 24) {
+      throw fail('New-arrival count must be a whole number between 1 and 24');
+    }
+    data.newArrivalCount = n;
   }
 
   const row = await StoreSettings.upsert({ where: { id: 1 }, create: { id: 1, ...data }, update: data });
