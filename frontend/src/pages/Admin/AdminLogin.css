@@ -6,7 +6,7 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  font-family: "Outfit", "Inter", sans-serif;
+  font-family: "var(--font-sans)", "Inter", sans-serif;
  background: url("https://i.pinimg.com/736x/cf/6e/04/cf6e047be9eacad547d0152be36488a2.jpg");
   background-size: cover;
   background-position: center;
