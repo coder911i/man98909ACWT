@@ -1,5 +1,6 @@
 // import React from "react";
 // import PolicyPage from "../../components/PolicyPage/PolicyPage";
+import Footer from "../../components/Footer/Footer";
 // import policyData from "./mobileNumerologyPolicyData";
 
 // export default function MobileNumerologyPolicy() {
@@ -77,6 +78,8 @@ export default function MobileNumerologyPolicy() {
       </Helmet>
 
       <PolicyPage data={policyData} />
+
+      <Footer />
     </>
   );
 }

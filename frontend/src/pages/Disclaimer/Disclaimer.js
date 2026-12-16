@@ -1,5 +1,6 @@
 // import React from "react";
 // import PolicyPage from "../../components/PolicyPage/PolicyPage";
+import Footer from "../../components/Footer/Footer";
 // import disclaimerData from "./disclaimerData";
 
 // export default function Disclaimer() {
@@ -76,6 +77,8 @@ export default function Disclaimer() {
       </Helmet>
 
       <PolicyPage data={disclaimerData} />
+
+      <Footer />
     </>
   );
 }
