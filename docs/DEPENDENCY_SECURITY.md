@@ -56,7 +56,8 @@ a UI batch.
   and break the build.
 - No transitive package was force-overridden: that trades a documented CVE for an
   undocumented breakage.
-- The backend dependency tree was **not** audited in this pass.
+- The backend tree was audited separately (see below) and the one runtime
+  vulnerability was fixed safely.
 
 ## Interim risk position
 
@@ -64,3 +65,32 @@ For a public storefront the runtime exposure is effectively nil, because none of
 these packages ship in the browser bundle. The risk is to the build machine and to
 whoever runs the dev server on an untrusted network. That is manageable short term
 and unacceptable long term.
+
+
+---
+
+# Backend audit
+
+**21 moderate, 0 high, 0 critical** — a much better position than the frontend.
+
+Most were `jest` and its `@jest/*` packages: test-only, never loaded by the running
+server.
+
+One was a genuine runtime dependency: **`express` → `qs`**, a denial-of-service
+class issue in query-string parsing. That one is reachable by any request, so it
+mattered.
+
+`npm audit fix` (without `--force`) resolved it, because a semver-compatible `qs`
+was available. Result:
+
+| | Before | After |
+|---|---|---|
+| Total | 21 | **19** |
+| Critical / High | 0 / 0 | 0 / 0 |
+| `express` vulnerable | yes | **no** |
+| `qs` vulnerable | yes | **no** |
+
+Only `package-lock.json` changed (8 insertions, 24 deletions). No source file, no
+`package.json` dependency version.
+
+Verified after the change: backend **993 tests across 85 suites, all pass**.
