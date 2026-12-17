@@ -100,10 +100,11 @@ so code splitting already exists and must be preserved.
 `/Shipping-Returns`, `/refund`, `/refund-Policy`, `/returns`, `/consultation-policy`,
 `/mobile-numerology-policy`, `/support`
 
-> **Duplication to resolve in Batch 1:** several legal pages exist at two paths
-> (`/Privacy` and `/privacy-policy`; `/terms` and `/terms-and-conditions`;
-> `/admin/dashboard` and `/adminDashboard`). This is a **duplicate-content SEO risk**
-> and must be consolidated with 301 redirects, not silently left.
+> **Correction (Batch 1):** the duplicate paths noted here (`/Privacy`,
+> `/terms`, `/refund`, `/adminDashboard`) are already commented out in `App.js`.
+> Verification showed **42 active routes** and only canonical legal paths live
+> (`/privacy-policy`, `/terms-and-conditions`, `/refund-Policy`). No consolidation
+> was needed — this line was wrong when first written.
 
 ---
 

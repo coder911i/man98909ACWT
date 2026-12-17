@@ -403,3 +403,79 @@ h3 {
    background: rgba(255, 255, 255, 0.96);
   }
 }
+
+/* =========================================================
+   PAGE-LEVEL GLASS PRIMITIVES  (Batch 1 — Foundation)
+
+   The glass treatment existed but only at component level: the
+   header, a few cards. Of 40 sampled page stylesheets, none used
+   a glass class, so every page invented its own surface.
+
+   These primitives give a page something to reach for instead of
+   re-deciding what "a panel" looks like. They are deliberately
+   few and named by role, not by appearance.
+
+   Readability rule: glass sits on a light aqua background, so text
+   on it is always the deep blue ink token. Blur is never applied to
+   body copy — only to the surface behind it.
+   ========================================================= */
+
+/* The page canvas. One background for the whole site, so a page
+   does not have to compose its own gradient. */
+.page-shell {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 620px at 78% -8%, var(--c-blue-100) 0%, transparent 62%),
+    radial-gradient(900px 520px at 6% 4%, var(--c-blue-50) 0%, transparent 58%),
+    var(--c-white);
+  color: var(--c-blue-900);
+}
+
+/* A large section surface — the main building block of a page. */
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+/* A card inside a panel. Slightly more opaque so content stays legible
+   when two glass layers stack. */
+.glass-card {
+  background: var(--glass-bg-solid);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+/* A sticky action bar — cart totals, checkout pay, PDP buy. */
+.glass-toolbar {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-highlight-strong), var(--glass-shadow);
+  backdrop-filter: blur(calc(var(--glass-blur) * 1.4)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 1.4)) saturate(var(--glass-saturate));
+}
+
+/* A hairline separator that reads as a light edge rather than a border. */
+.glass-divider {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--glass-border-strong), transparent);
+}
+
+/* Fallback: a browser without backdrop-filter gets a near-opaque surface
+   instead of unreadable see-through text. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-panel,
+  .glass-card,
+  .glass-toolbar {
+    background: rgba(255, 255, 255, 0.97);
+  }
+}
