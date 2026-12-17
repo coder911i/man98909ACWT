@@ -31,7 +31,12 @@ describe('checkServiceability', () => {
       '/courier/serviceability/': reply({ data: { available_courier_companies: [{ estimated_delivery_days: '3' }, { estimated_delivery_days: 5 }, { estimated_delivery_days: null }] } })
     });
     const result = await shiprocket.checkServiceability('110001', { cod: true, weight: 0.8 });
-    expect(result).toEqual({ serviceable: true, minDays: 3, maxDays: 5 });
+    // PRD H6.10: the freight quote travels with the answer. Null here because this
+    // fixture's couriers carry no price — not because delivery is free.
+    expect(result).toEqual({
+      serviceable: true, minDays: 3, maxDays: 5,
+      freight: null, codCharge: null, courier: null
+    });
 
     const call = calls.find((c) => c.url.includes('/courier/serviceability/'));
     const query = new URL(call.url).searchParams;
@@ -49,7 +54,10 @@ describe('checkServiceability', () => {
 
   it('an empty list of couriers means the PIN is not served', async () => {
     route({ '/auth/login': login(), '/courier/serviceability/': reply({ data: { available_courier_companies: [] } }) });
-    expect(await shiprocket.checkServiceability('110001')).toEqual({ serviceable: false, minDays: null, maxDays: null });
+    expect(await shiprocket.checkServiceability('110001')).toEqual({
+      serviceable: false, minDays: null, maxDays: null,
+      freight: null, codCharge: null, courier: null
+    });
   });
 
   it('an answer it cannot read is unknown (null), never "not serviceable"', async () => {

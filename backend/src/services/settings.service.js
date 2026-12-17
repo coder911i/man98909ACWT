@@ -2,6 +2,7 @@ const { StoreSettings } = require('../models');
 
 const DEFAULTS = {
   shippingFee: 0,
+  shippingRateMode: 'flat',
   freeShippingAbove: null,
   codFee: 0,
   codEnabled: true,
@@ -34,6 +35,8 @@ const DEFAULTS = {
 };
 
 const PREPAID_TYPES = ['none', 'flat', 'percent'];
+/** PRD H6.10 - how the delivery charge is decided. */
+const SHIPPING_RATE_MODES = ['flat', 'live'];
 
 const round2 = (n) => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
 
@@ -96,6 +99,7 @@ const toSettings = (row) =>
   row
     ? {
         shippingFee: Number(row.shippingFee),
+        shippingRateMode: SHIPPING_RATE_MODES.includes(row.shippingRateMode) ? row.shippingRateMode : 'flat',
         freeShippingAbove: row.freeShippingAbove == null ? null : Number(row.freeShippingAbove),
         codFee: Number(row.codFee),
         codEnabled: Boolean(row.codEnabled),
@@ -147,11 +151,49 @@ const publicSettings = (settings) => {
  * Shipping is judged on the subtotal before any coupon, and COD adds its fee
  * on top of that - neither changes after the buyer picks a payment method.
  */
-const computeCharges = (settings, subtotal, paymentMethod) => {
+/**
+ * The delivery charge for an order.
+ *
+ * PRD H6.10. Two modes, chosen by the admin:
+ *   'flat' - the configured fee, whatever the destination.
+ *   'live' - Shiprocket's own quote for this pickup-to-delivery pair.
+ *
+ * Three rules keep this honest:
+ *   - the free-shipping threshold wins in both modes; it is the admin's promise.
+ *   - a live quote is only used when it is a real number. A served PIN with no
+ *     quote, an unreachable courier and an unconfigured integration all fall back
+ *     to the flat fee rather than charging zero.
+ *   - this function is pure. The caller fetches the quote and passes it in, so the
+ *     number charged is the number that was shown.
+ *
+ * `liveQuote` = { freight, codCharge } from delivery.checkDelivery, or null.
+ */
+const computeCharges = (settings, subtotal, paymentMethod, liveQuote = null) => {
   const free = settings.freeShippingAbove != null && subtotal >= settings.freeShippingAbove;
+
+  // Number(null) is 0 and Number(undefined) is NaN, so a plain isFinite check would
+  // read a MISSING quote as "free delivery". Absent has to be tested before it is
+  // coerced, or every failed vendor call would ship for nothing.
+  const asCharge = (value) => {
+    if (value === null || value === undefined || value === '') return null;
+    const n = Number(value);
+    return Number.isFinite(n) ? Math.max(0, n) : null;
+  };
+
+  const liveFreight =
+    settings.shippingRateMode === 'live' ? asCharge(liveQuote?.freight) : null;
+
+  const shippingFee = free ? 0 : (liveFreight !== null ? liveFreight : settings.shippingFee);
+
+  // The courier's COD surcharge replaces the shop's only when a live quote supplied
+  // one; otherwise the configured fee stands.
+  const liveCod =
+    settings.shippingRateMode === 'live' ? asCharge(liveQuote?.codCharge) : null;
+
   return {
-    shippingFee: free ? 0 : settings.shippingFee,
-    codFee: paymentMethod === 'cod' ? settings.codFee : 0
+    shippingFee,
+    codFee: paymentMethod === 'cod' ? (liveCod !== null ? liveCod : settings.codFee) : 0,
+    shippingSource: free ? 'free-threshold' : (liveFreight !== null ? 'shiprocket' : 'flat')
   };
 };
 
@@ -231,6 +273,14 @@ const saveCheckoutSettings = async (input) => {
         ? null
         : money(input.freeShippingAbove, 'Free-shipping threshold');
   }
+  if (input.shippingRateMode !== undefined) {
+    const mode = String(input.shippingRateMode || '').toLowerCase();
+    if (!SHIPPING_RATE_MODES.includes(mode)) {
+      throw fail(`Shipping rate mode must be one of: ${SHIPPING_RATE_MODES.join(', ')}`);
+    }
+    data.shippingRateMode = mode;
+  }
+
   if (input.codEnabled !== undefined) data.codEnabled = flag(input.codEnabled);
   if (input.codAdvanceEnabled !== undefined) data.codAdvanceEnabled = flag(input.codAdvanceEnabled);
   if (input.codAdvanceAbove !== undefined) data.codAdvanceAbove = money(input.codAdvanceAbove, 'Advance threshold');
@@ -362,6 +412,7 @@ const saveCheckoutSettings = async (input) => {
 };
 
 module.exports = {
+  SHIPPING_RATE_MODES,
   getCheckoutSettings,
   publicSettings,
   computeCharges,

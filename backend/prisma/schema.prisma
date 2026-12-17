@@ -874,6 +874,18 @@ model PhoneOtp {
 model StoreSettings {
   id                Int       @id @default(1)
   shippingFee       Decimal   @default(0) @map("shipping_fee") @db.Decimal(10, 2)
+
+  // PRD H6.10 - how the delivery charge is decided.
+  //
+  //   'flat' - the admin's shippingFee above, whatever the destination.
+  //   'live' - Shiprocket's own quote for this pickup-to-delivery pair, falling
+  //            back to the flat fee when the courier is unreachable, unconfigured,
+  //            or serves the PIN without quoting a price.
+  //
+  // The mode is a setting, not a hard-coded rule: which of these a shop wants is a
+  // business decision, and defaulting to 'flat' means an existing install behaves
+  // exactly as it does today.
+  shippingRateMode  String    @default("flat") @map("shipping_rate_mode") @db.VarChar(10)
   // Orders with a subtotal at or above this ship free (null = no free-shipping rule).
   freeShippingAbove Decimal?  @map("free_shipping_above") @db.Decimal(10, 2)
   codFee            Decimal   @default(0) @map("cod_fee") @db.Decimal(10, 2)

@@ -109,8 +109,14 @@ describe('COD advance (partial COD)', () => {
 
 describe('delivery charges (unchanged rule)', () => {
   it('free above the threshold, judged before discounts', () => {
-    expect(computeCharges(base, 999, 'payu')).toEqual({ shippingFee: 99, codFee: 0 });
-    expect(computeCharges(base, 1000, 'cod')).toEqual({ shippingFee: 0, codFee: 30 });
+    // shippingSource says WHERE the number came from (PRD H6.10); the number itself
+    // is unchanged.
+    expect(computeCharges(base, 999, 'payu')).toEqual({
+      shippingFee: 99, codFee: 0, shippingSource: 'flat'
+    });
+    expect(computeCharges(base, 1000, 'cod')).toEqual({
+      shippingFee: 0, codFee: 30, shippingSource: 'free-threshold'
+    });
   });
 });
 

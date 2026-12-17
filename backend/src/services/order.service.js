@@ -167,7 +167,14 @@ const createOrder = async (userId, orderData) => {
       appliedCoupon = resolved.coupon;
     }
 
-    const { shippingFee, codFee } = computeCharges(settings, subtotal, paymentMethod);
+    // PRD H6.10 - the live freight quote was already fetched for this address above
+    // (checkDelivery), so the number charged is the number the courier quoted.
+    const { shippingFee, codFee, shippingSource } = computeCharges(
+      settings,
+      subtotal,
+      paymentMethod,
+      delivery
+    );
 
     // Cash discount for paying online, worked out on the goods after any coupon.
     const prepaidDiscount = computePrepaidDiscount(settings, subtotal - discountAmount, paymentMethod);

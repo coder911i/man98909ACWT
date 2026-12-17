@@ -187,13 +187,41 @@ const checkServiceability = async (deliveryPostcode, { cod = false, weight } = {
   // Shiprocket answers 200 with no couriers when the PIN is not served.
   const couriers = data?.data?.available_courier_companies;
   if (!Array.isArray(couriers)) {
-    return data?.status === 404 || data?.status_code === 404 ? { serviceable: false, minDays: null, maxDays: null } : null;
+    return data?.status === 404 || data?.status_code === 404
+      ? { serviceable: false, minDays: null, maxDays: null, freight: null, codCharge: null, courier: null }
+      : null;
   }
+
   const days = couriers.map((c) => Number(c.estimated_delivery_days)).filter((n) => Number.isFinite(n) && n > 0);
+
+  // PRD H6.10 - the freight quote.
+  //
+  // Shiprocket returns one row per courier, each with its own charge. We take the
+  // cheapest that can actually deliver, because quoting the dearest would silently
+  // overcharge every customer. The courier name travels with the figure so the
+  // admin can see whose rate was used.
+  const priced = couriers
+    .map((c) => ({
+      courier: c.courier_name || null,
+      freight: Number(c.freight_charge ?? c.rate),
+      codCharge: Number(c.cod_charges ?? 0),
+      days: Number(c.estimated_delivery_days)
+    }))
+    .filter((c) => Number.isFinite(c.freight) && c.freight >= 0);
+
+  const cheapest = priced.length
+    ? priced.reduce((best, c) => (c.freight < best.freight ? c : best))
+    : null;
+
   return {
     serviceable: couriers.length > 0,
     minDays: days.length ? Math.min(...days) : null,
-    maxDays: days.length ? Math.max(...days) : null
+    maxDays: days.length ? Math.max(...days) : null,
+    // Null when the PIN is served but no courier quoted a price: that is a
+    // different fact from "free", and the caller falls back to the flat fee.
+    freight: cheapest ? Math.round(cheapest.freight * 100) / 100 : null,
+    codCharge: cheapest ? Math.round(cheapest.codCharge * 100) / 100 : null,
+    courier: cheapest ? cheapest.courier : null
   };
 };
 
