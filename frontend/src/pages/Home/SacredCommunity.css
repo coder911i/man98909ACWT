@@ -16,7 +16,7 @@
     text-align: center;
   letter-spacing: 3px;
   font-weight: 600;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
 }
 
 .community-heading h2 {
@@ -130,7 +130,7 @@
 .community-overlay span {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   font-size: var(--fs-meta);
   font-weight: 600;
   transform: translateY(15px);
@@ -426,7 +426,7 @@
 
   .instaIcon {
     font-size: 36px;
-    margin-bottom: 12px;
+    margin-bottom: var(--space-3);
   }
 
   .community-overlay h4 {
@@ -476,7 +476,7 @@
   .community-heading span {
     font-size: var(--fs-legal);
     letter-spacing: 2px;
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2);
   }
 
   .community-heading h2 {
@@ -511,7 +511,7 @@
   .community-track {
     display: flex;
     width: max-content;
-    gap: 8px;
+    gap: var(--space-2);
     animation-duration: 22s;
   }
 
@@ -534,7 +534,7 @@
   /* Overlay */
 
   .community-overlay {
-    padding: 12px;
+    padding: var(--space-3);
   }
 
   .instaIcon {

@@ -92,7 +92,7 @@
 
 .astroFooterCol h4 {
     font-size: var(--fs-meta);
-    margin-top: 20px;
+    margin-top: var(--space-5);
     font-family: var(--font-sans);
     font-weight: 500;
 }
@@ -104,7 +104,7 @@
 }
 
 .astroFooterCol ul li {
-    margin-bottom: 16px;
+    margin-bottom: var(--space-4);
     cursor: pointer;
     font-family: var(--font-sans);
     font-size: var(--fs-label);
@@ -141,7 +141,7 @@
 
 .astroSocialIcons {
     display: flex;
-    gap: 12px;
+    gap: var(--space-3);
     margin-bottom: 30px;
 }
 
@@ -164,7 +164,7 @@
 }
 
 .astroNewsletterTitle {
-    margin-bottom: 20px;
+    margin-bottom: var(--space-5);
     font-size: 26px;
     font-family: var(--font-sans);
     font-weight: 500;
@@ -201,7 +201,7 @@
 
 .astroCopyright {
     text-align: center;
-    margin-top: 20px;
+    margin-top: var(--space-5);
     font-weight: 400;
     font-size: var(--fs-label);
     font-family: var(--font-sans);
@@ -953,8 +953,8 @@
 @media (max-width: 360px) {
 
     .astroFooter {
-        padding-left: 12px;
-        padding-right: 12px;
+        padding-left: var(--space-3);
+        padding-right: var(--space-3);
     }
 
     .astroFooterTopContainer {

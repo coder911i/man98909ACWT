@@ -21,7 +21,7 @@
 
 .confirmation-icon {
   font-size: 56px;
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 
 .confirmation-icon.success {
@@ -52,14 +52,14 @@
   justify-content: space-around;
  background: var(--c-ivory);
   border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 20px;
+  padding: var(--space-4);
+  margin-bottom: var(--space-5);
 }
 
 .confirmation-order-details div {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .confirmation-order-details span {
@@ -78,14 +78,14 @@
 .confirmation-order-id {
   font-size: var(--fs-meta);
  color: var(--c-muted);
-  margin-bottom: 20px;
+  margin-bottom: var(--space-5);
 }
 
 .confirmation-actions {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 24px;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
 }
 
 .confirmation-btn {

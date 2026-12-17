@@ -60,7 +60,7 @@ body {
 .offerbar-btn button {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   border: none;
   outline: none;
   font-family: var(--font-sans);
@@ -175,10 +175,10 @@ body {
     display: flex;
    background: linear-gradient(135deg, var(--c-navy) 0%, var(--c-navy-2) 45%, var(--c-aqua) 70%);
     align-items: center;
-    padding: 8px;
+    padding: var(--space-2);
     border-radius: 24px 24px 24px 24px;
     margin-left: 38%;
-    gap: 12px;
+    gap: var(--space-3);
 }
 .topLeft button {
  border: 2px solid rgba(232, 185, 58, 0.55);
@@ -186,7 +186,7 @@ body {
  backdrop-filter: blur(10px) saturate(140%);
  -webkit-backdrop-filter: blur(10px) saturate(140%);
  color: var(--c-ink);
-  border-radius: 30px;    margin-left: 8px;
+  border-radius: 30px;    margin-left: var(--space-2);
     font-family: var(--font-sans);
   padding: 5px 20px;
   cursor: pointer;
@@ -588,7 +588,7 @@ color: var(--c-aqua-ink);
 
 margin-bottom:15px;
 
-padding-bottom:8px;
+padding-bottom: var(--space-2);
 border-bottom: 2px solid var(--c-line-soft);
 
 }
@@ -838,7 +838,7 @@ transition:.3s;
 .mobile-category p:hover{
 color: var(--c-aqua-ink);
 
-padding-left:8px;
+padding-left: var(--space-2);
 
 }
 
@@ -892,7 +892,7 @@ align-items:center;
 
 height:52px;
 
-padding-left:20px;
+padding-left: var(--space-5);
 
 }
 
@@ -1059,7 +1059,7 @@ object-fit:cover;
 
 border-radius:12px;
 
-margin-bottom:20px;
+margin-bottom: var(--space-5);
 
 }
 
@@ -1072,7 +1072,7 @@ margin-bottom:10px;
 
 .mega-offer p{
 
-margin-bottom:20px;
+margin-bottom: var(--space-5);
 color: var(--c-ink-soft);
 
 }
@@ -1174,7 +1174,7 @@ border-radius:8px;
 
 .no-result{
 
-padding:20px;
+padding: var(--space-5);
 
 text-align:center;
 
@@ -1228,7 +1228,7 @@ display:grid;
 
 grid-template-columns:repeat(6,1fr);
 
-gap:20px;
+gap: var(--space-5);
 
 padding:30px;
 
@@ -1288,7 +1288,7 @@ border-right: 1px solid var(--c-line-soft);
 
 .dropdownMiddle h3{
 
-margin-bottom:20px;
+margin-bottom: var(--space-5);
     font-size: var(--fs-label);
 color: var(--c-aqua-ink);
 
@@ -1296,12 +1296,12 @@ color: var(--c-aqua-ink);
 
 .middleItem{
 
-padding:12px;
+padding: var(--space-3);
     font-size: var(--fs-label);
 
 border-radius:8px;
 
-margin-bottom:8px;
+margin-bottom: var(--space-2);
 
 cursor:pointer;
 
@@ -1328,7 +1328,7 @@ padding:25px;
 
 .dropdownRight h3{
 
-margin-bottom:20px;
+margin-bottom: var(--space-5);
 color: var(--c-aqua-ink);
 
 }
@@ -1394,7 +1394,7 @@ color:#fff;
 .logoArea {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
 }
 .logoArea img {
     width: 83px;
@@ -1463,7 +1463,7 @@ color:#fff;
 .languageBox {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .globeIcon {
@@ -1494,7 +1494,7 @@ color:#fff;
 .offerbar-btn button {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   background: #fff;
   color: var(--c-navy);
   border: none;
@@ -1563,7 +1563,7 @@ color:#fff;
 .languageBox {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   flex-shrink: 0;
   z-index: 5;
 }
@@ -1627,7 +1627,7 @@ color:#fff;
     flex-direction: row;
     align-items: center;
 
-    gap: 12px;
+    gap: var(--space-3);
   }
 
   .languageBox {
@@ -1666,7 +1666,7 @@ color:#fff;
 
   .offerbar-wrapper {
     padding: 0 8px;
-    gap: 8px;
+    gap: var(--space-2);
   }
 
   .languageBox {

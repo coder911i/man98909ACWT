@@ -19,7 +19,7 @@
 .cn-error {color: var(--c-danger); font-size: var(--fs-label); margin: 12px 0 0; }
 
 /* ----- buttons ----- */
-.cn-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; border-radius: 999px;border: 2px solid transparent; font-family: inherit; font-weight: 700; font-size: var(--fs-body-sm); line-height: 1; text-decoration: none; cursor: pointer; transition: transform .2s, background .2s; box-sizing: border-box; }
+.cn-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 46px; padding: 0 22px; border-radius: 999px;border: 2px solid transparent; font-family: inherit; font-weight: 700; font-size: var(--fs-body-sm); line-height: 1; text-decoration: none; cursor: pointer; transition: transform .2s, background .2s; box-sizing: border-box; }
 .cn-btn:disabled { opacity: .5; cursor: not-allowed; }
 .cn-btn-gold {background: var(--c-gold);color: var(--c-navy); }
 .cn-btn-gold:not(:disabled):hover { transform: translateY(-2px);background: var(--c-gold-light); }
@@ -34,9 +34,9 @@
 .cn-hero p { max-width: 640px; margin: 0 auto 18px;    color: white;
     font-family: var(--font-sans); font-size: var(--fs-body); line-height: 1.7; }
 .cn-hero-left { text-align: left; }
-.cn-hero-split { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
+.cn-hero-split { display: grid; grid-template-columns: 1fr; gap: var(--space-6); align-items: center; }
 .cn-hero-img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px;border: 2px solid var(--c-gold); display: block; }
-@media (min-width: 820px) { .cn-hero-split { grid-template-columns: 1.3fr 1fr; gap: 40px; } }
+@media (min-width: 820px) { .cn-hero-split { grid-template-columns: 1.3fr 1fr; gap: var(--space-10); } }
 .cn-hero-left p { margin-left: 0; }
 .cn-hero-compact { padding: 26px 0; text-align: left; }
 .cn-hero-compact h1 { font-size: 26px; margin: 6px 0 0; }
@@ -46,22 +46,22 @@
 .cn-crumbs a {color: var(--c-gold-light); text-decoration: none; }
 
 /* ----- tabs ----- */
-.cn-tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-.cn-tab { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px;border: 2px solid var(--c-line);background: #fff;color: var(--c-navy); font-family: inherit; font-weight: 700; font-size: var(--fs-body-sm); line-height: 1; cursor: pointer; }
+.cn-tabs { display: flex; gap: var(--space-2); justify-content: center; flex-wrap: wrap; }
+.cn-tab { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 46px; padding: 0 20px; border-radius: 999px;border: 2px solid var(--c-line);background: #fff;color: var(--c-navy); font-family: inherit; font-weight: 700; font-size: var(--fs-body-sm); line-height: 1; cursor: pointer; }
 .cn-tab.is-active {  font-family: var(--font-sans); background: var(--c-navy);border-color: var(--c-navy);color: var(--c-gold-light); }
 .cn-tab-symbol {color: var(--c-gold); font-size: var(--fs-h4); }
 .cn-tab-blurb { font-family: var(--font-sans);  text-align: center;color: var(--c-ink-soft); margin: 14px 0 22px; }
 
 /* ----- service cards ----- */
 .cn-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-.cn-card {background: rgba(255, 255, 255, 0.82);border: 1px solid var(--c-line-soft); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px;box-shadow: 0 6px 18px rgba(6, 48, 61, .06);
+.cn-card {background: rgba(255, 255, 255, 0.82);border: 1px solid var(--c-line-soft); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: var(--space-2);box-shadow: 0 6px 18px rgba(6, 48, 61, .06);
   backdrop-filter: blur(14px) saturate(150%);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 .cn-card-img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; display: block; }
 .cn-card h3 { font-family: var(--font-sans);  margin: 0; font-size: var(--fs-body-lg);color: var(--c-ink); }
 .cn-card p { font-family: var(--font-sans); margin: 0;color: var(--c-ink-soft); font-size: var(--fs-label); line-height: 1.6; flex: 1; }
-.cn-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+.cn-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: var(--space-2); flex-wrap: wrap; }
 .cn-price {color: var(--c-gold-ink); font-weight: 800; font-size: var(--fs-h4); }
 .cn-price small { font-family: var(--font-sans);  font-weight: 600; font-size: var(--fs-legal);color: var(--c-muted); }
 .cn-link { font-family: var(--font-sans); display: inline-flex; align-items: center; gap: 6px; min-height: 44px;color: var(--c-aqua-ink); font-weight: 700; text-decoration: none; }
@@ -73,7 +73,7 @@
 .cn-funnel p, .cn-steps p { font-family: var(--font-sans); margin: 0; font-size: var(--fs-label); line-height: 1.6;color: var(--c-ink-soft); }
 .cn-funnel-num { flex: none; width: 34px; height: 34px; border-radius: 50%;background: var(--c-gold);color: var(--c-navy); display: grid; place-items: center; font-weight: 800; }
 .cn-assure {     font-family: var(--font-sans);
-display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; text-align: center; margin: 20px 0 0;color: var(--c-aqua-ink); font-weight: 600; font-size: var(--fs-label); }
+display: flex; gap: var(--space-2); justify-content: center; align-items: center; flex-wrap: wrap; text-align: center; margin: 20px 0 0;color: var(--c-aqua-ink); font-weight: 600; font-size: var(--fs-label); }
 
 /* ----- service detail ----- */
 .cn-prose { max-width: 760px; }
@@ -97,7 +97,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 .cn-closing p { max-width: 620px; margin: 0 auto 20px;color: var(--c-line); line-height: 1.7; }
 
 /* ----- chips ----- */
-.cn-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.cn-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 10px 0; }
 .cn-chips-center { justify-content: center; margin-top: 18px; }
 .cn-chip { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px;background: var(--c-ivory-2);border: 1px solid var(--c-line);color: var(--c-ink); font-size: var(--fs-meta); }
 .cn-chip-btn { min-height: 44px; padding: 0 16px; font-family: inherit; font-weight: 600; font-size: var(--fs-label); line-height: 1; cursor: pointer;background: rgba(255, 255, 255, 0.82);
@@ -108,16 +108,16 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 
 /* ----- consultant cards ----- */
 .cn-consultants { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 18px; }
-.cn-consultant {background: #fff;border: 2px solid var(--c-line-soft); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.cn-consultant {background: #fff;border: 2px solid var(--c-line-soft); border-radius: 14px; padding: var(--space-4); display: flex; flex-direction: column; gap: 10px; }
 .cn-consultant.is-selected {border-color: var(--c-gold); }
 .cn-consultant-head { display: flex; gap: 14px; align-items: center; }
 .cn-consultant h3 { margin: 0; font-size: var(--fs-h4);color: var(--c-ink); }
 .cn-meta { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px;color: var(--c-ink-soft); font-size: var(--fs-meta); }
 .cn-meta li { display: inline-flex; align-items: center; gap: 6px; }
 .cn-meta svg {color: var(--c-gold-ink); }
-.cn-consultant-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+.cn-consultant-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
 .cn-fee { font-size: 22px; font-weight: 800;color: var(--c-gold-ink); }
-.cn-btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.cn-btn-row { display: flex; gap: var(--space-2); flex-wrap: wrap; }
 .cn-photo { border-radius: 50%; object-fit: cover; flex: none;border: 2px solid var(--c-gold);background: var(--c-ivory-2); }
 .cn-photo-sm { width: 40px; height: 40px; }
 .cn-photo-md { width: 64px; height: 64px; }
@@ -136,7 +136,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 .cn-langs { margin: 0; }
 
 /* ----- booking funnel ----- */
-.cn-stepper { list-style: none; display: flex; justify-content: space-between; gap: 4px; margin: 0 0 22px; padding: 0; }
+.cn-stepper { list-style: none; display: flex; justify-content: space-between; gap: var(--space-1); margin: 0 0 22px; padding: 0; }
 .cn-stepper li { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;color: var(--c-muted); text-align: center; }
 .cn-stepper span { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;background: #fff;border: 2px solid var(--c-line); font-weight: 800; font-size: var(--fs-label); }
 .cn-stepper em { font-style: normal; font-size: var(--fs-legal); line-height: 1.2; }
@@ -160,13 +160,13 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 .cn-summary-total strong { font-size: 24px;color: var(--c-gold-light); }
 .cn-summary .cn-muted {color: var(--c-line); }
 
-.cn-dates { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 10px; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+.cn-dates { display: flex; gap: var(--space-2); overflow-x: auto; padding: 6px 2px 10px; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
 .cn-date { flex: none; width: 64px; min-height: 76px; border-radius: 12px;border: 2px solid var(--c-line);background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; scroll-snap-align: start;color: var(--c-ink); }
 .cn-date strong { font-size: 20px; }
 .cn-date small { font-size: var(--fs-legal);color: var(--c-muted); }
 .cn-date.is-active {background: var(--c-navy);border-color: var(--c-navy);color: var(--c-gold-light); }
 .cn-date.is-active small {color: var(--c-line); }
-.cn-times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.cn-times { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); margin-top: var(--space-2); }
 .cn-time { min-height: 46px; border-radius: 10px;border: 2px solid var(--c-line);background: #fff; font-family: inherit; font-weight: 600; font-size: var(--fs-label); line-height: 1;color: var(--c-ink); cursor: pointer; }
 .cn-time:disabled {background: var(--c-ivory-2);color: var(--c-muted-light); text-decoration: line-through; cursor: not-allowed; }
 .cn-time.is-active {background: var(--c-gold);border-color: var(--c-gold);color: var(--c-navy); }
@@ -207,7 +207,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
   .cn-actions { flex-direction: row; justify-content: space-between; }
   .cn-actions .cn-btn { width: auto; }
   .cn-actions-center { justify-content: center; }
-  .cn-review div { flex-direction: row; justify-content: space-between; gap: 16px; }
+  .cn-review div { flex-direction: row; justify-content: space-between; gap: var(--space-4); }
   .cn-review dd { text-align: right; }
   .cn-modal-overlay { align-items: center; }
   .cn-modal { max-width: 560px; border-radius: 18px; }
@@ -228,7 +228,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
   .cn-funnel { grid-template-columns: repeat(3, 1fr); }
   .cn-book-grid { grid-template-columns: minmax(0, 1fr) 320px; }
   .cn-summary { position: sticky; top: 16px; }
-  .cn-panel { padding: 24px; }
+  .cn-panel { padding: var(--space-6); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -261,12 +261,12 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 .cn-cta-copy h2 { margin: 0; font-family: var(--font-display), serif; font-size: 30px; line-height: 1.2;color: var(--c-gold-light); }
 .cn-cta-copy p { margin: 0;color: var(--c-line); line-height: 1.7; }
 .cn-cta-copy small {color: var(--c-line); }
-.cn-cta-form {background: var(--c-ivory); border-radius: 14px; padding: 20px 16px; display: flex; flex-direction: column; gap: 12px; }
+.cn-cta-form {background: var(--c-ivory); border-radius: 14px; padding: 20px 16px; display: flex; flex-direction: column; gap: var(--space-3); }
 .cn-cta-form h3 { margin: 0; font-family: var(--font-display), serif; font-size: 24px;color: var(--c-ink); }
 .cn-cta-done { margin: 0; padding: 14px; border-radius: 10px;background: #e8f5e9;color: #1b5e20; font-weight: 600; }
 
 /* testimonials */
-.cn-testimonials { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 8px; }
+.cn-testimonials { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: var(--space-2); }
 .cn-testimonial {background: #fff;border: 1px solid var(--c-line-soft); border-radius: 14px; padding: 20px 16px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .cn-testimonial h3 { margin: 6px 0 0; font-size: var(--fs-h4);color: var(--c-ink); }
 .cn-testimonial-photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover;border: 3px solid var(--c-gold);background: var(--c-ivory-2); display: grid; place-items: center; font-weight: 800; font-size: 28px;color: var(--c-gold-ink); }
@@ -279,7 +279,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
   .cn-why, .cn-testimonials { grid-template-columns: repeat(3, 1fr); }
   .cn-cta { grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: center; }
   .cn-cta-copy { text-align: left; align-items: flex-start; }
-  .cn-cta-form { padding: 24px; }
+  .cn-cta-form { padding: var(--space-6); }
 }
 /* ----- Mobile Numerology Promo ----- */
 
@@ -294,7 +294,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 32px;
+  gap: var(--space-8);
   font-family: "var(--font-sans)", sans-serif;
 }
 
@@ -307,7 +307,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
   display: inline-block;
  color: var(--c-gold-ink);
   font-weight: 700;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
 }
 
 .cn-promo h2 {
@@ -328,7 +328,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 .cn-promo-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   flex-wrap: wrap;
   margin-top: 22px;
 }
@@ -347,7 +347,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -379,7 +379,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 
 @media (max-width: 992px) {
   .cn-promo-inner {
-    gap: 24px;
+    gap: var(--space-6);
   }
 
   .cn-promo-image {
@@ -406,7 +406,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
   .cn-promo-inner {
     flex-direction: column;
     align-items: stretch;
-    gap: 24px;
+    gap: var(--space-6);
   }
 
   .cn-promo-content {
@@ -420,7 +420,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
   .cn-promo-actions {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    gap: var(--space-3);
   }
 
   .cn-promo-btn {
@@ -524,7 +524,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
   }
   .cn-tabs {
     display: flex;
-    gap: 8px;
+    gap: var(--space-2);
     justify-content: flex-start;
     flex-wrap: wrap;
 }
@@ -532,7 +532,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
             font-family: system-ui;
         display: inline-flex;
         align-items: center;
-        gap: 4px;
+        gap: var(--space-1);
         min-height: 29px;
         padding: 4px 10px;
         border-radius: 999px;
@@ -567,8 +567,8 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
   .cn-container {
     width: 100%;
     max-width: 100%;
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-left: var(--space-5);
+    padding-right: var(--space-5);
   }
 
   .cn-section,
@@ -623,8 +623,8 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
   }
 
   .cn-hero-inner {
-    padding-left: 24px;
-    padding-right: 24px;
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
   }
 
   .cn-hero h1 {
@@ -651,7 +651,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 
   .cn-h2 {
     font-size: 30px;
-    margin-bottom: 24px;
+    margin-bottom: var(--space-6);
   }
 
   .cn-grid,
@@ -695,7 +695,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 
   .cn-cta {
     grid-template-columns: 1fr 1.1fr;
-    gap: 24px;
+    gap: var(--space-6);
   }
 
   .cn-cta-copy {
@@ -704,7 +704,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
   }
 
   .cn-cta-form {
-    padding: 20px;
+    padding: var(--space-5);
   }
 
   .consultation-banner {
@@ -844,8 +844,8 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
   .cn-container {
     width: 100%;
     max-width: 100%;
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
   }
 
   .cn-section {
@@ -870,7 +870,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 
   .cn-hero-split {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: var(--space-5);
   }
 
   .cn-hero-left {
@@ -915,7 +915,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
   .cn-h2 {
     font-size: 25px;
     line-height: 1.3;
-    margin-bottom: 20px;
+    margin-bottom: var(--space-5);
     text-align: center;
   }
 
@@ -935,7 +935,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 
   .cn-tabs {
     justify-content: flex-start;
-    gap: 8px;
+    gap: var(--space-2);
     flex-wrap: wrap;
   }
 
@@ -1055,7 +1055,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
   }
 
   .cn-callout {
-    padding: 12px;
+    padding: var(--space-3);
     font-size: var(--fs-meta);
     line-height: 1.6;
   }
@@ -1122,7 +1122,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
   .cn-summary {
     width: 100%;
     position: static;
-    padding: 16px;
+    padding: var(--space-4);
   }
 
   .cn-summary h3 {
@@ -1160,7 +1160,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 
   .cn-dates {
     gap: 7px;
-    padding-bottom: 12px;
+    padding-bottom: var(--space-3);
   }
 
   .cn-date {
@@ -1174,7 +1174,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 
   .cn-times {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: var(--space-2);
   }
 
   .cn-time {
@@ -1185,13 +1185,13 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
   /* Forms */
 
   .cn-form {
-    gap: 12px;
+    gap: var(--space-3);
   }
 
   .cn-row,
   .cn-row-3 {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: var(--space-3);
   }
 
   .cn-field {
@@ -1253,7 +1253,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
   .cn-promo-inner {
     flex-direction: column;
     align-items: stretch;
-    gap: 20px;
+    gap: var(--space-5);
   }
 
   .cn-promo-content {
@@ -1301,7 +1301,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 
   .cn-cta {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: var(--space-5);
   }
 
   .cn-cta-copy {

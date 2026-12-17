@@ -191,13 +191,13 @@
 .address-form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: var(--space-5);
 }
 
 .address-field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .address-field.full-width {
@@ -265,7 +265,7 @@
 .address-form-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
+  gap: var(--space-3);
   margin-top: 25px;
   padding-top: 22px;
  border-top: 1px solid var(--c-line-soft);
@@ -321,7 +321,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 20px;
+  margin-bottom: var(--space-5);
 }
 
 .saved-address-heading h2 {
@@ -342,7 +342,7 @@
 .addresses-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: var(--space-5);
 }
 
 .address-card {
@@ -488,7 +488,7 @@
 .empty-address > svg {
   font-size: 40px;
  color: var(--c-gold);
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
 }
 
 .empty-address h3 {
@@ -532,7 +532,7 @@
   }
 
   .address-form-card {
-    padding: 20px;
+    padding: var(--space-5);
   }
 
   .address-form-grid {
@@ -827,15 +827,15 @@
 
   justify-content: space-between;
 
-  padding-bottom: 12px;
+  padding-bottom: var(--space-3);
 
  border-bottom: 1px solid var(--c-line);
 
-  margin-bottom: 24px;
+  margin-bottom: var(--space-6);
 }
 
 .section-heading h2 {
-    margin-bottom: 20px;
+    margin-bottom: var(--space-5);
     /* margin: 0; */
    color: var(--c-navy-2);
     font-family: var(--font-display);
@@ -885,7 +885,7 @@ font-family: var(--font-sans);    font-size: var(--fs-label);
 
   flex-direction: column;
 
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 
@@ -1037,7 +1037,7 @@ font-family: var(--font-sans);    font-size: var(--fs-label);
 /* Contact heading */
 
 .contact-heading {
-  padding-bottom: 12px;
+  padding-bottom: var(--space-3);
 
  border-bottom: 1px solid var(--c-line);
 }
@@ -1064,9 +1064,9 @@ font-family: var(--font-sans);    font-size: var(--fs-label);
 
   column-gap: 45px;
 
-  row-gap: 20px;
+  row-gap: var(--space-5);
 
-  margin-top: 20px;
+  margin-top: var(--space-5);
 }
 
 
@@ -1079,7 +1079,7 @@ font-family: var(--font-sans);    font-size: var(--fs-label);
 
   flex-direction: column;
 
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 
@@ -1277,7 +1277,7 @@ font-family: var(--font-sans);    font-size: var(--fs-label);
   justify-content: space-between;
   align-items: center;
 
-  padding-bottom: 20px;
+  padding-bottom: var(--space-5);
 
  border-bottom: 1px solid var(--c-line);
 
@@ -1444,7 +1444,7 @@ font-family: var(--font-sans);    font-size: var(--fs-label);
 .default-address-check{
     color: var(--c-ink-soft);
     font-size: var(--fs-legal);
-    margin-top: 12px;
+    margin-top: var(--space-3);
     letter-spacing: 0.5px;
 }
 .address-field input,
@@ -1496,7 +1496,7 @@ font-family: var(--font-sans);    font-size: var(--fs-label);
 
   align-items: center;
 
-  gap: 8px;
+  gap: var(--space-2);
 
  color: var(--c-ink-soft);
 
@@ -1570,11 +1570,11 @@ font-family: var(--font-sans);    font-size: var(--fs-label);
 
   align-items: center;
 
-  padding-bottom: 12px;
+  padding-bottom: var(--space-3);
 
  border-bottom: 1px solid var(--c-line);
 
-  margin-bottom: 20px;
+  margin-bottom: var(--space-5);
 }
 
 .saved-address-heading h3 {
@@ -1638,7 +1638,7 @@ font-family: var(--font-sans);    font-size: var(--fs-label);
 /* LOADING */
 
 .address-loading {
-  padding: 40px;
+  padding: var(--space-10);
 
   text-align: center;
 
@@ -1653,7 +1653,7 @@ font-family: var(--font-sans);    font-size: var(--fs-label);
 .address-error {
   padding: 12px 15px;
 
-  margin-bottom: 20px;
+  margin-bottom: var(--space-5);
 
   border-radius: 4px;
 
@@ -1674,11 +1674,11 @@ font-family: var(--font-sans);    font-size: var(--fs-label);
 
   grid-template-columns: repeat(2, 1fr);
 
-  gap: 20px;
+  gap: var(--space-5);
 }
 
 .address-card {
-  padding: 20px;
+  padding: var(--space-5);
 
  border: 1px solid var(--c-line);
 
@@ -1698,7 +1698,7 @@ font-family: var(--font-sans);    font-size: var(--fs-label);
 
   align-items: center;
 
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .address-icon {
@@ -1724,7 +1724,7 @@ font-family: var(--font-sans);    font-size: var(--fs-label);
 
   align-items: center;
 
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .address-card-name h4 {
@@ -1774,7 +1774,7 @@ font-family: var(--font-sans);    font-size: var(--fs-label);
 .address-card-actions {
   display: flex;
 
-  gap: 8px;
+  gap: var(--space-2);
 
   padding-top: 14px;
 
@@ -1841,7 +1841,7 @@ font-family: var(--font-sans);    font-size: var(--fs-label);
 
  color: var(--c-gold);
 
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
 }
 
 .empty-account-section h3 {
@@ -1972,8 +1972,8 @@ margin-bottom: 10px;
 /* BUTTON CONTAINER */
 .edit-address-buttons {
   display: flex;
-  gap: 12px;
-  margin-top: 20px;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
   align-items: center;
 }
 
@@ -2089,7 +2089,7 @@ margin-bottom: 10px;
 .saved-address-body p:first-child {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: var(--space-2);
 
  color: var(--c-aqua-ink);
   font-weight: 500;
@@ -2097,7 +2097,7 @@ margin-bottom: 10px;
 
 .saved-address-body p:first-child svg {
   flex-shrink: 0;
-  margin-top: 4px;
+  margin-top: var(--space-1);
  color: var(--c-gold);
   font-size: var(--fs-label);
 }
@@ -2108,7 +2108,7 @@ margin-bottom: 10px;
 
 .saved-address-body .address-phone {
   padding-left: 22px;
-  margin-top: 12px;
+  margin-top: var(--space-3);
 
  color: var(--c-navy-2);
   font-size: var(--fs-meta);
@@ -2126,7 +2126,7 @@ margin-bottom: 10px;
   gap: 10px;
 
   padding-top: 15px;
-  margin-top: 8px;
+  margin-top: var(--space-2);
 
  border-top: 1px solid var(--c-ivory-2);
 }
@@ -2328,7 +2328,7 @@ margin-bottom: 10px;
 .address-error {
   width: 100%;
   padding: 13px 16px;
-  margin-bottom: 20px;
+  margin-bottom: var(--space-5);
  border: 1px solid #f1c5c5;
  background: var(--c-danger-tint);
  color: #c62828;
@@ -2358,7 +2358,7 @@ margin-bottom: 10px;
 .empty-state svg {
   font-size: 36px;
  color: var(--c-gold);
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
 }
 
 .empty-state h3 {
@@ -2493,9 +2493,9 @@ margin-bottom: 10px;
 .order-card-body {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: var(--space-5);
 
-  padding: 20px;
+  padding: var(--space-5);
  background: #ffffff;
   backdrop-filter: blur(14px) saturate(150%);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
@@ -2618,7 +2618,7 @@ margin-bottom: 10px;
 
   .order-card-header {
     align-items: flex-start;
-    gap: 12px;
+    gap: var(--space-3);
     flex-direction: column;
   }
 

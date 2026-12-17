@@ -62,8 +62,8 @@
 .wishlist-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 20px;
-  margin-top: 24px;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
 }
 
 .wishlist-card {
@@ -110,7 +110,7 @@
 }
 
 .wishlist-empty {
-  margin-top: 32px;
+  margin-top: var(--space-8);
  color: var(--c-muted);
 }
 

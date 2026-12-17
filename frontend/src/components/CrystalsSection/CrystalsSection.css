@@ -23,7 +23,7 @@ padding:40px 20px;
     font-weight: 400;
     /* font-family: var(--font-display), serif; */
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: var(--space-5);
 }
 
 /* Tabs */
@@ -31,7 +31,7 @@ padding:40px 20px;
 .crystals-section .tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .crystals-section .tabs button {
@@ -179,7 +179,7 @@ height:280px;
 .crystals-section .tabs{
 overflow-x:auto;
 flex-wrap:nowrap;
-padding-bottom:8px;
+padding-bottom: var(--space-2);
 }
 
 .crystals-section .tabs::-webkit-scrollbar{

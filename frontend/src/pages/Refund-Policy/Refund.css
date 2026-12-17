@@ -35,7 +35,7 @@ body {
 }
 .policy-card li {
   padding-left: 2px;
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
   font-size: var(--fs-body-sm);
   line-height: 1.8;  font-family: var(--font-sans);
 }
@@ -59,7 +59,7 @@ body {
   }
 
   .policy-card {
-    padding: 16px;
+    padding: var(--space-4);
   }
 
   .policy-card h2 {
@@ -203,7 +203,7 @@ body {
   .policy-card h2 {
     font-size: var(--fs-h4);
     line-height: 1.4;
-    margin-bottom: 12px;
+    margin-bottom: var(--space-3);
   }
 
   .policy-card h2:not(:first-child) {

@@ -60,7 +60,7 @@
 }
 
 .cart-items {
-  padding: 20px;
+  padding: var(--space-5);
   flex: 1;
   overflow-y: auto;
 }
@@ -68,8 +68,8 @@
 .cart-item {
   display: flex;
   gap: 14px;
-  padding-bottom: 20px;
-  margin-bottom: 20px;
+  padding-bottom: var(--space-5);
+  margin-bottom: var(--space-5);
  border-bottom: 1px solid var(--c-line-soft);
 }
 
@@ -108,7 +108,7 @@
   display: flex;
   align-items: center;
   gap: 15px;
-  margin-top: 12px;
+  margin-top: var(--space-3);
  border: 1px solid var(--c-line);
   width: fit-content;
   padding: 5px 10px;
@@ -153,7 +153,7 @@
 .empty-cart button {
   width: 100%;
   padding: 14px;
-  margin-top: 12px;
+  margin-top: var(--space-3);
   cursor: pointer;
   border-radius: 30px;
   font-weight: 600;
@@ -215,7 +215,7 @@
 
 /* Scrollable Products Area */
 .cart-items {
-  padding: 20px;
+  padding: var(--space-5);
   flex: 1;
   min-height: 0;
   overflow-y: auto;
@@ -257,8 +257,8 @@
   position: relative;
   width: 100%;
   min-height: 45px;
-  padding: 12px;
-  margin-top: 12px;
+  padding: var(--space-3);
+  margin-top: var(--space-3);
   cursor: pointer;
   border-radius: 30px;
   font-weight: 600;

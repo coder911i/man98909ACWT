@@ -16,7 +16,7 @@
 }
 .pfaq-title small {
   display: block;
-  margin-top: 4px;
+  margin-top: var(--space-1);
   font-family: var(--font-sans);
   font-size: var(--fs-label);
   font-weight: 400;
@@ -27,7 +27,7 @@
  background: rgba(255, 255, 255, 0.82);
  border: 1px solid var(--c-line-soft);
   border-radius: 8px;
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
   overflow: hidden;
   transition: border-color 0.2s, box-shadow 0.2s;
   backdrop-filter: blur(14px) saturate(150%);
@@ -49,7 +49,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-4);
   padding: 16px 18px;
  border: 0;
  background: transparent;

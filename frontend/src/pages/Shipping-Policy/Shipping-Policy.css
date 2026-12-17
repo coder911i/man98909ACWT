@@ -147,9 +147,9 @@
 .section-heading {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   width: 100%;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
 }
 
 .section-heading h3 {
@@ -189,7 +189,7 @@
 
 .timeline-table-wrapper {
   width: 100%;
-  margin-top: 12px;
+  margin-top: var(--space-3);
 
   overflow-x: auto;
 
@@ -270,7 +270,7 @@
 
   .page-title {
     font-size: 30px;
-    margin-bottom: 20px;
+    margin-bottom: var(--space-5);
   }
 
   .hero-card {
@@ -329,7 +329,7 @@
   }
 
   .hero-stars {
-    gap: 12px;
+    gap: var(--space-3);
     margin-bottom: 9px;
     font-size: var(--fs-legal);
   }
@@ -342,7 +342,7 @@
 
   .shipping-points {
     gap: 5px;
-    margin-top: 12px;
+    margin-top: var(--space-3);
   }
 
   .shipping-points span {
@@ -354,12 +354,12 @@
 
   .shipping-details {
     width: calc(100% - 24px);
-    padding-top: 20px;
-    padding-bottom: 40px;
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-10);
   }
 
   .content-section {
-    margin-bottom: 20px;
+    margin-bottom: var(--space-5);
   }
 
   .section-heading {
@@ -465,11 +465,11 @@
 }
 
 .india-section .section-heading {
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
 }
 
 .india-intro {
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 
 
@@ -480,7 +480,7 @@
 .shipping-info-cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: var(--space-3);
   width: 100%;
   margin-top: 30px;
 }
@@ -551,7 +551,7 @@
 @media (max-width: 991px) {
   .shipping-info-cards {
     grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    gap: var(--space-5);
   }
 
   .shipping-info-card {
@@ -577,7 +577,7 @@
 @media (max-width: 576px) {
   .shipping-info-cards {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: var(--space-4);
   }
 
   .shipping-info-card {
@@ -588,7 +588,7 @@
 
   .shipping-info-card h4 {
     font-size: var(--fs-body-lg);
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2);
   }
 
   .shipping-info-card p {
@@ -640,7 +640,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   padding: 12px 24px;
  border: none;
   border-radius: 25px;
@@ -750,14 +750,14 @@
 
   .seller-grievance-box h3 {
     font-size: var(--fs-meta);
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2);
   }
 
   .seller-grievance-box p {
     width: 100%;
     font-size: var(--fs-meta);
     line-height: 1.7;
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2);
   }
 }
 
@@ -777,7 +777,7 @@
     width: 100%;
     font-size: var(--fs-meta);
     line-height: 1.7;
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2);
   }
 }
 
@@ -828,7 +828,7 @@
 .delivery-buttons {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: var(--space-3);
   margin-top: 33px;
 }
 
@@ -1061,7 +1061,7 @@
   }
 
   .hero-stars {
-    gap: 12px;
+    gap: var(--space-3);
     font-size: var(--fs-legal);
     margin-bottom: 10px;
   }
@@ -1136,7 +1136,7 @@
   .timeline-table-wrapper {
     width: 100%;
     max-width: 100%;
-    margin-top: 12px;
+    margin-top: var(--space-3);
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
@@ -1149,7 +1149,7 @@
 
   .timeline-table th,
   .timeline-table td {
-    padding: 8px;
+    padding: var(--space-2);
     font-size: var(--fs-legal);
     line-height: 1.5;
     overflow-wrap: break-word;
@@ -1165,7 +1165,7 @@
   .shipping-info-cards {
     width: 100%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: var(--space-3);
     margin-top: 22px;
   }
 
@@ -1180,7 +1180,7 @@
   .shipping-info-card h4 {
     font-size: var(--fs-body-sm);
     line-height: 1.4;
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2);
     overflow-wrap: anywhere;
   }
 
@@ -1378,7 +1378,7 @@
 
   .shipping-info-cards {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: var(--space-3);
     margin-top: 18px;
   }
 

@@ -17,7 +17,7 @@
 }
 
 .category-products {
-  padding: 20px;
+  padding: var(--space-5);
 
 }
 
@@ -31,7 +31,7 @@
 
 .subcategory-tabs {
   display: flex;
-  gap: 12px;
+  gap: var(--space-3);
   overflow-x: auto;
   padding: 20px 30px;
   margin: 20px auto;

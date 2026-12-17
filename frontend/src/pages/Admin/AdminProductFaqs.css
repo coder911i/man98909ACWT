@@ -16,8 +16,8 @@
 .pfaqA-row {
   display: grid;
   gap: 10px;
-  padding: 12px;
-  margin-bottom: 12px;
+  padding: var(--space-3);
+  margin-bottom: var(--space-3);
  border: 1px solid #e5dfc9;
   border-radius: 10px;
 }
@@ -78,7 +78,7 @@
   cursor: not-allowed;
 }
 .pfaqA-error {
-  margin-top: 12px;
+  margin-top: var(--space-3);
   padding: 10px 12px;
   border-radius: 8px;
  background: rgba(163, 21, 21, 0.08);
@@ -90,7 +90,7 @@
   display: flex;
   justify-content: flex-end;
   gap: 10px;
-  margin-top: 16px;
+  margin-top: var(--space-4);
 }
 .pfaqA-cancel,
 .pfaqA-save {

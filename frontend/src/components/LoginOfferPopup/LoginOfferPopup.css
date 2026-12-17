@@ -104,5 +104,5 @@
 
 @media (min-width: 640px) {
   .lo-overlay { align-items: center; }
-  .lo-modal { border-radius: 20px; padding-bottom: 24px; }
+  .lo-modal { border-radius: 20px; padding-bottom: var(--space-6); }
 }

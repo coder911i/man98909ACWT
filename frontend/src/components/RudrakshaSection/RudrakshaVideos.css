@@ -57,7 +57,7 @@
 }
 
 .video-card h4 {
-  padding: 12px;
+  padding: var(--space-3);
   text-align: center;
   font-size: var(--fs-body);
   font-family: var(--font-sans);
@@ -131,7 +131,7 @@
 .guide-item span {
  color: var(--c-gold-ink);
   font-size: 30px;
-  margin-top: 4px;
+  margin-top: var(--space-1);
 }
 
 .guide-item p {
@@ -159,7 +159,7 @@
   }
 
   .text-card {
-    padding: 40px;
+    padding: var(--space-10);
   }
 
   .text-card h2 {
@@ -200,7 +200,7 @@
 
   .text-card h2 {
         font-size: 24px;
-    margin-bottom: 20px;
+    margin-bottom: var(--space-5);
   }
 
   .guide-list {
@@ -231,7 +231,7 @@
   .video-subtitle {
     font-size: var(--fs-body-sm);
     line-height: 1.7;
-    margin-bottom: 20px;
+    margin-bottom: var(--space-5);
   }
 
   /* Hide desktop grid */
@@ -246,7 +246,7 @@
     display: block;
     width: 100%;
     overflow: hidden;
-    padding-bottom: 40px;
+    padding-bottom: var(--space-10);
   }
 
   .video-mobile-slider .swiper {

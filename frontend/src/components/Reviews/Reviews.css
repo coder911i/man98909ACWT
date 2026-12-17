@@ -86,7 +86,7 @@
 .rating-row {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-2);
 }
 
 .stars {
@@ -270,7 +270,7 @@
     justify-content: center;
     align-items: center;
     gap: 5px;
-    margin-top: 16px;
+    margin-top: var(--space-4);
 }
 
 .review-dot {
@@ -338,14 +338,14 @@
 
     .reviews-summary {
         min-height: auto;
-        padding: 16px;
+        padding: var(--space-4);
         flex-direction: column;
         align-items: flex-start;
         gap: 15px;
     }
 
     .google-review-info {
-        gap: 12px;
+        gap: var(--space-3);
     }
 
     .google-review-content h3 {
@@ -368,7 +368,7 @@
 
     .review-card {
         min-height: 230px;
-        padding: 20px;
+        padding: var(--space-5);
     }
 
     .review-arrow {
@@ -431,8 +431,8 @@
 .review-verified {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  margin-left: 8px;
+  gap: var(--space-1);
+  margin-left: var(--space-2);
   padding: 2px 9px;
   border-radius: 999px;
 

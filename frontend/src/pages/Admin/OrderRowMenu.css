@@ -37,7 +37,7 @@
   min-width: 170px;
   display: flex;
   flex-direction: column;
-  padding: 4px;
+  padding: var(--space-1);
  background: #ffffff;
  border: 1px solid var(--c-line, #ddd5bf);
   border-radius: 8px;

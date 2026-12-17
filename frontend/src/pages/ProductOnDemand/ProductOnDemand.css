@@ -31,7 +31,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 40px;
+  gap: var(--space-10);
 }
 
 .pod-hero-content {
@@ -42,7 +42,7 @@
 .pod-badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
  background: rgba(232, 185, 58, 0.15);
  border: 1px solid rgba(232, 185, 58, 0.4);
  color: var(--c-yellow-300);
@@ -51,7 +51,7 @@
   font-size: 0.88rem;
   font-weight: 600;
   letter-spacing: 0.5px;
-  margin-bottom: 20px;
+  margin-bottom: var(--space-5);
   backdrop-filter: blur(4px);
 }
 
@@ -85,14 +85,14 @@
 .pod-hero-trust-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 32px;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
 }
 
 .pod-trust-tag {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
  background: rgba(255, 255, 255, 0.07);
  border: 1px solid rgba(255, 255, 255, 0.15);
   padding: 8px 14px;
@@ -108,7 +108,7 @@
 
 .pod-hero-cta {
   display: flex;
-  gap: 16px;
+  gap: var(--space-4);
   flex-wrap: wrap;
 }
 
@@ -162,7 +162,7 @@
  background: rgba(11, 36, 64, 0.75);
  border: 1px solid rgba(232, 185, 58, 0.3);
   border-radius: 16px;
-  padding: 16px;
+  padding: var(--space-4);
   position: relative;
  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
   backdrop-filter: blur(10px);
@@ -292,7 +292,7 @@
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
+  gap: var(--space-6);
 }
 
 .pod-feature-card {
@@ -436,8 +436,8 @@
 .pod-offering-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
 }
 
 .pod-tag {
@@ -454,7 +454,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
  background: var(--c-blue-900);
  color: #ffffff;
  border: none;
@@ -518,7 +518,7 @@
 .pod-form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: var(--space-5);
 }
 
 .pod-form-group {
@@ -529,7 +529,7 @@
 
 .pod-form-group.full-width {
   grid-column: 1 / -1;
-  margin-top: 4px;
+  margin-top: var(--space-1);
 }
 
 .pod-form-group label {
@@ -565,7 +565,7 @@
  border: 1px solid #e74c3c;
   padding: 12px 18px;
   border-radius: 8px;
-  margin-bottom: 20px;
+  margin-bottom: var(--space-5);
   font-weight: 500;
   text-align: center;
 }
@@ -583,7 +583,7 @@
  background: #ffffff;
  border: 2px dashed var(--c-line);
   border-radius: 12px;
-  padding: 24px;
+  padding: var(--space-6);
   cursor: pointer;
   transition: all 0.3s ease;
   text-align: center;
@@ -613,7 +613,7 @@
 .pod-image-preview-card {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-4);
  background: #ffffff;
  border: 1px solid var(--c-yellow-500);
   border-radius: 10px;
@@ -675,7 +675,7 @@
   display: block;
   font-size: 0.88rem;
  color: var(--c-muted);
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
   font-weight: 600;
 }
 
@@ -702,7 +702,7 @@
   font-size: 1.05rem;
   font-weight: 700;
   cursor: pointer;
-  margin-top: 16px;
+  margin-top: var(--space-4);
   transition: all 0.3s ease;
  box-shadow: 0 4px 15px rgba(6, 48, 61, 0.2);
 }
@@ -718,7 +718,7 @@
  background: var(--c-blue-900);
  color: #ffffff;
   border-radius: 16px;
-  padding: 24px;
+  padding: var(--space-6);
  border: 1px solid var(--c-yellow-500);
  box-shadow: 0 10px 25px rgba(6, 48, 61, 0.25);
   position: sticky;
@@ -737,7 +737,7 @@
   height: 160px;
   border-radius: 10px;
   overflow: hidden;
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 
 .pod-summary-image img {
@@ -772,7 +772,7 @@
 .pod-guarantee-box {
  background: rgba(255, 255, 255, 0.05);
  border: 1px dashed rgba(232, 185, 58, 0.4);
-  padding: 12px;
+  padding: var(--space-3);
   border-radius: 8px;
 }
 
@@ -785,7 +785,7 @@
 
 .gold-icon {
  color: var(--c-yellow-500);
-  margin-right: 4px;
+  margin-right: var(--space-1);
 }
 
 /* Success Card */
@@ -803,7 +803,7 @@
 .pod-success-icon {
   font-size: 4rem;
  color: #27ae60;
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 
 .pod-success-card h3 {
@@ -819,7 +819,7 @@
   display: inline-block;
   padding: 6px 16px;
   border-radius: 20px;
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 
 .pod-success-text {
@@ -832,14 +832,14 @@
 .pod-success-actions {
   display: flex;
   justify-content: center;
-  gap: 16px;
+  gap: var(--space-4);
   flex-wrap: wrap;
 }
 
 .pod-btn-whatsapp {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
  background: #25D366;
  color: #ffffff;
   padding: 14px 24px;
@@ -865,7 +865,7 @@
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 24px;
+  gap: var(--space-6);
 }
 
 .pod-process-step {
@@ -917,14 +917,14 @@
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 24px;
+  gap: var(--space-6);
 }
 
 .pod-review-card {
  background: var(--c-blue-50);
  border: 1px solid var(--c-line);
   border-radius: 12px;
-  padding: 24px;
+  padding: var(--space-6);
  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
 }
 
@@ -932,8 +932,8 @@
  color: var(--c-yellow-500);
   font-size: 1rem;
   display: flex;
-  gap: 4px;
-  margin-bottom: 12px;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
 }
 
 .pod-review-comment {
@@ -1013,10 +1013,10 @@
 /* Support Buttons */
 .pod-support-buttons {
   display: flex;
-  gap: 16px;
+  gap: var(--space-4);
   justify-content: center;
   flex-wrap: wrap;
-  margin-top: 20px;
+  margin-top: var(--space-5);
 }
 
 .whatsapp-btn {

@@ -114,12 +114,12 @@
 .rc-form {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 16px;
+  gap: var(--space-4);
  background: #fff;
  border: 1px solid var(--c-ivory-2);
   border-radius: 14px;
-  padding: 20px;
-  margin-top: 16px;
+  padding: var(--space-5);
+  margin-top: var(--space-4);
 }
 .rc-form label {
   display: flex;
@@ -173,7 +173,7 @@
   cursor: wait;
 }
 .rc-error {
-  margin-top: 12px;
+  margin-top: var(--space-3);
   padding: 12px 14px;
   border-radius: 8px;
  background: rgba(163, 21, 21, 0.08);
@@ -282,7 +282,7 @@
  color: rgba(255, 255, 255, 0.88);
 }
 .rc-pick-cta {
-  margin-top: 8px;
+  margin-top: var(--space-2);
   font-weight: 700;
   font-size: var(--fs-label);
  color: var(--c-aqua-ink);
@@ -372,7 +372,7 @@
 }
 
 .rc-table {
-  margin-top: 12px;
+  margin-top: var(--space-3);
  border: 1px solid var(--c-ivory-2);
   border-radius: 10px;
   overflow: hidden;
@@ -381,7 +381,7 @@
 .rc-row {
   display: grid;
   grid-template-columns: 70px 1.1fr 1.1fr 2.4fr;
-  gap: 12px;
+  gap: var(--space-3);
   align-items: center;
   padding: 11px 14px;
  border-top: 1px solid var(--c-ivory-2);
@@ -419,7 +419,7 @@
   font-weight: 600;
 }
 .rc-note {
-  margin-top: 12px;
+  margin-top: var(--space-3);
   padding: 12px 14px;
   border-radius: 8px;
  border-left: 4px solid var(--c-aqua);
@@ -465,9 +465,9 @@
 
 /* --------------------------------------------------------------- history */
 .rc-history {
-  margin-top: 16px;
+  margin-top: var(--space-4);
   display: grid;
-  gap: 8px;
+  gap: var(--space-2);
 }
 .rc-history-row {
   display: grid;

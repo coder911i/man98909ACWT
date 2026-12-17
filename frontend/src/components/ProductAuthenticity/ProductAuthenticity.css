@@ -34,7 +34,7 @@
 .pa-rows {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .pa-row {
@@ -93,8 +93,8 @@
 
 @media (max-width: 640px) {
   .pa-panel {
-    padding: 16px;
-    gap: 16px;
+    padding: var(--space-4);
+    gap: var(--space-4);
   }
 
   .pa-row {

@@ -58,7 +58,7 @@
 }
 
 .astroFaq-answer {
-  padding-bottom: 20px;
+  padding-bottom: var(--space-5);
  color: var(--c-muted);
   font-family: var(--font-sans);
   line-height: 1.8;
@@ -84,7 +84,7 @@
   }
 
     .astroFaq-category-btn {
-        padding: 8px;
+        padding: var(--space-2);
         font-size: var(--fs-legal);
         font-family: var(--font-sans);
         font-weight: 600;
@@ -124,7 +124,7 @@
     font-family: var(--font-display);
     font-weight: 400;
  color: var(--c-ink);
-  margin-bottom: 20px;
+  margin-bottom: var(--space-5);
 
 }
 
@@ -138,7 +138,7 @@
 .support-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   padding: 13px 38px;
   margin-left: 14px;
 text-decoration: none;
@@ -243,7 +243,7 @@ text-decoration: none;
  color: var(--c-gold);
   font-size: 40px;
   font-weight: 600;
-  margin-bottom: 20px;
+  margin-bottom: var(--space-5);
   font-family: var(--font-display), serif;
 }
 
