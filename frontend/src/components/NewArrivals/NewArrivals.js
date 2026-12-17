@@ -5,6 +5,7 @@ import BASE_URL from "../../config";
 import { getImageSrc } from "../../utils/image";
 import ProductImage from "../../components/ProductImage/ProductImage";
 import "./NewArrivals.css";
+import Loader from "../../components/Loader/Loader";
 
 /**
  * New arrivals (PRD R05).
@@ -98,7 +99,7 @@ const NewArrivals = ({ limit }) => {
       </div>
 
       {loading ? (
-        <p className="new-arrivals-muted">Loading new arrivals...</p>
+        <Loader label="Loading new arrivals..." />
       ) : (
         <div className="new-arrivals-grid">
           {products.map((item) => {

@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { FaStar, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import BASE_URL from "../../config";
 import "./Reviews.css";
+import Loader from "../../components/Loader/Loader";
 
 /**
  * Customer reviews.
@@ -113,7 +114,7 @@ const Reviews = () => {
         </div>
 
         {loading ? (
-          <p className="reviews-empty">Loading reviews...</p>
+          <Loader label="Loading reviews..." />
         ) : failed ? (
           <p className="reviews-empty">Reviews are unavailable right now.</p>
         ) : reviews.length === 0 ? (

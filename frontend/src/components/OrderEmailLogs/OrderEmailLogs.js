@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import BASE_URL from "../../config";
 import "./OrderEmailLogs.css";
+import Loader from "../../components/Loader/Loader";
 
 const formatWhen = (value) => {
   const date = new Date(value);
@@ -55,7 +56,7 @@ const OrderEmailLogs = ({ orderId, token }) => {
       {open && (
         <div className="oel-body">
           {loading ? (
-            <p className="oel-muted">Loading...</p>
+            <Loader label="Loading..." />
           ) : error ? (
             <p className="oel-error" role="alert">{error}</p>
           ) : logs.length === 0 ? (

@@ -6,6 +6,7 @@ import { imageSrc as uploadedFileSrc } from "../../utils/productImages";
 import { ALLOWED_VIDEO_TYPES, formatFileSize, validateVideoFile } from "../../utils/productVideo";
 import "./ProductImagesManager.css";
 import "./ProductVideo.css";
+import Loader from "../../components/Loader/Loader";
 
 /**
  * The one video of an existing product, inside the Edit Product dialog: watch it, add one,
@@ -154,7 +155,7 @@ export default function ProductVideoManager({ productId, productName, token, onB
       </div>
     );
   } else if (video === undefined) {
-    content = <p className="pim-empty">Loading video...</p>;
+    content = <Loader label="Loading video..." />;
   } else if (video === null) {
     content = !uploading && <p className="pim-empty">No video yet. You can add one - it is optional.</p>;
   } else {

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { getAllTickets, replyToTicket, setTicketStatus } from "../../api/supportApi";
 import "./AdminSupport.css";
+import Loader from "../../components/Loader/Loader";
 
 const FILTERS = [
   { id: "", label: "All" },
@@ -92,7 +93,7 @@ const AdminSupport = ({ token }) => {
       {error && <p className="as-error" role="alert">{error}</p>}
 
       {loading ? (
-        <p className="as-muted">Loading tickets...</p>
+        <Loader label="Loading tickets..." />
       ) : tickets.length === 0 ? (
         <p className="as-muted">No tickets in this view.</p>
       ) : (

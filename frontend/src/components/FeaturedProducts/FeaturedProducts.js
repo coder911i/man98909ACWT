@@ -4,6 +4,7 @@ import BASE_URL from "../../config";
 import { getImageSrc } from "../../utils/image";
 import ProductImage from "../../components/ProductImage/ProductImage";
 import "./FeaturedProducts.css";
+import Loader from "../../components/Loader/Loader";
 
 /**
  * Curated homepage row (PRD R06).
@@ -54,7 +55,7 @@ const FeaturedProducts = ({ limit = 4 }) => {
       </div>
 
       {loading ? (
-        <p className="featured-muted">Loading featured products...</p>
+        <Loader label="Loading featured products..." />
       ) : (
         <div className="featured-grid">
           {products.map((item) => {

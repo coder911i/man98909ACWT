@@ -74,6 +74,10 @@ describe("AdminReports", () => {
     const row = screen.getByText("Products").closest("li");
     fireEvent.click(row.querySelector("button"));
 
-    expect(await screen.findByRole("status")).toHaveTextContent(/products report downloaded/i);
+    // Assert the confirmation text rather than "the first role=status on the page".
+    // AdminKpi now renders a branded Loader while its own data is in flight, and a
+    // Loader is also a live region - so "any status" is ambiguous. The user-visible
+    // behaviour being tested is that the download confirmation appears.
+    expect(await screen.findByText(/products report downloaded/i)).toBeInTheDocument();
   });
 });

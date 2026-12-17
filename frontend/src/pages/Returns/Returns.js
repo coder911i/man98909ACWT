@@ -4,6 +4,7 @@ import { createReturn, getMyReturns } from "../../api/returnsApi";
 import Footer from "../../components/Footer/Footer";
 import "./Returns.css";
 import Seo from "../../seo/Seo";
+import Loader from "../../components/Loader/Loader";
 
 // Timelines published on /refund-Policy (docs/WEBSITE_POLICY_AUDIT.md). They are
 // shown to the customer, never invented here.
@@ -163,7 +164,7 @@ const Returns = () => {
         <h2 id="returns-list-title" className="returns-card-title">Your requests</h2>
 
         {loading ? (
-          <p className="returns-muted">Loading your requests...</p>
+          <Loader label="Loading your requests..." />
         ) : loadError ? (
           <div>
             <p className="returns-error" role="alert">{loadError}</p>

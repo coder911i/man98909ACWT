@@ -5,6 +5,7 @@ import { MIN_PASSWORD_LENGTH, loginChanges, validateLoginChange } from "../../ut
 import "./AdminConsultations.css"; // shared ac-* admin form styles
 import "./ProductImagesManager.css"; // pim-notice message styles
 import "./AdminAccountSettings.css";
+import Loader from "../../components/Loader/Loader";
 
 export const SIGN_OUT_DELAY_MS = 4000;
 
@@ -141,7 +142,7 @@ export default function AdminAccountSettings({ token, onSignedOut }) {
     );
   }
 
-  if (account.status === "loading") return <p>Loading your account...</p>;
+  if (account.status === "loading") return <Loader label="Loading your account..." />;
 
   if (account.status === "error") {
     return (

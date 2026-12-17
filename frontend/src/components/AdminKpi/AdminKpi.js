@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "./AdminKpi.css";
 import BASE_URL from "../../config";
+import Loader from "../../components/Loader/Loader";
 
 /**
  * Business KPIs for the admin (PRD H10).
@@ -69,7 +70,7 @@ const AdminKpi = ({ token }) => {
         </label>
       </div>
 
-      {loading && <p className="kpi-status">Loading…</p>}
+      {loading && <Loader label="Loading…" />}
       {!loading && error && <p className="kpi-status kpi-status--error" role="alert">{error}</p>}
 
       {!loading && data && (

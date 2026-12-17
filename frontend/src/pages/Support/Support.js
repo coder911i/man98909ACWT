@@ -5,6 +5,7 @@ import { WHATSAPP_NUMBER } from "../../constants/socialLinks";
 import Footer from "../../components/Footer/Footer";
 import "./Support.css";
 import Seo from "../../seo/Seo";
+import Loader from "../../components/Loader/Loader";
 
 // The PRD asks for a WhatsApp link alongside the ticket form. The number comes
 // from the same constant the footer uses — one source, never a second copy.
@@ -177,7 +178,7 @@ const Support = () => {
           <h2 id="support-list-title" className="support-card-title">Your tickets</h2>
 
           {loading ? (
-            <p className="support-muted">Loading your tickets...</p>
+            <Loader label="Loading your tickets..." />
           ) : loadError ? (
             <p className="support-error" role="alert">{loadError}</p>
           ) : tickets.length === 0 ? (

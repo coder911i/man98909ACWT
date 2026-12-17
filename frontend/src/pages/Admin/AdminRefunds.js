@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { getRefundQueue, markRefunded } from "../../api/refundsApi";
 import "./AdminRefunds.css";
+import Loader from "../../components/Loader/Loader";
 
 const money = (value) =>
   `₹${Number(value || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -65,7 +66,7 @@ const AdminRefunds = ({ token }) => {
       {error && <p className="rf-error" role="alert">{error}</p>}
 
       {loading ? (
-        <p className="rf-muted">Loading the refund queue...</p>
+        <Loader label="Loading the refund queue..." />
       ) : orders.length === 0 ? (
         <p className="rf-muted">Nothing is waiting for a refund.</p>
       ) : (

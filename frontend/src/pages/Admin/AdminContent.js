@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import BASE_URL from "../../config";
 import "./AdminContent.css";
+import Loader from "../../components/Loader/Loader";
 
 const SECTIONS = [
   { id: "why-choose-us", label: "Why Choose Us" },
@@ -167,7 +168,7 @@ const AdminContent = ({ token }) => {
       </form>
 
       {loading ? (
-        <p className="act-muted">Loading...</p>
+        <Loader label="Loading..." />
       ) : points.length === 0 ? (
         <p className="act-muted">
           Nothing saved yet. The homepage shows its built-in copy until a point is added.

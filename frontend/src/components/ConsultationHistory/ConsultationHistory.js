@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { getMyBookings } from "../../api/consultationApi";
 import "./ConsultationHistory.css";
+import Loader from "../../components/Loader/Loader";
 
 const formatSlot = (value) => {
   const date = new Date(value);
@@ -82,7 +83,7 @@ const ConsultationHistory = ({ token }) => {
       <h2 id="ch-title" className="ch-title">Consultations</h2>
 
       {loading ? (
-        <p className="ch-muted">Loading your consultations...</p>
+        <Loader label="Loading your consultations..." />
       ) : error ? (
         <div>
           <p className="ch-error" role="alert">{error}</p>

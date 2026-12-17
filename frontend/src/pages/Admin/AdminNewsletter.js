@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { adminGetSubscribers, adminUnsubscribe } from "../../api/newsletterApi";
 import "./AdminNewsletter.css";
+import Loader from "../../components/Loader/Loader";
 
 const formatDate = (value) => {
   const date = new Date(value);
@@ -66,7 +67,7 @@ const AdminNewsletter = ({ token }) => {
       {error && <p className="an-error" role="alert">{error}</p>}
 
       {loading ? (
-        <p className="an-muted">Loading subscribers...</p>
+        <Loader label="Loading subscribers..." />
       ) : subscribers.length === 0 ? (
         <p className="an-muted">No one has subscribed yet.</p>
       ) : (

@@ -82,6 +82,7 @@ import BlogImagePicker from "./BlogImagePicker";
 import { buildBlogFormData } from "../../utils/blogImage";
 import "./AdminDashboard.css";
 import Seo from "../../seo/Seo";
+import Loader from "../../components/Loader/Loader";
 
 const initialAstrologers = [
   {
@@ -5357,7 +5358,7 @@ const AdminDashboard = () => {
             </div>
 
             {loadingProductOptions ? (
-              <p>Loading option groups...</p>
+              <Loader label="Loading option groups..." />
             ) : (
               <div className="options-group-list">
                 {productOptionGroups.length === 0 && (

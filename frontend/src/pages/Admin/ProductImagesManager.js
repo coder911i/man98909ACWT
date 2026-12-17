@@ -17,6 +17,7 @@ import {
 } from "../../utils/productImages";
 import { describeError, ensureOk } from "../../utils/apiResult";
 import "./ProductImagesManager.css";
+import Loader from "../../components/Loader/Loader";
 
 function ImageCard({
   image,
@@ -336,7 +337,7 @@ export default function ProductImagesManager({ productId, productName, token, on
           </button>
         </div>
       ) : images === null ? (
-        <p className="pim-empty">Loading images...</p>
+        <Loader label="Loading images..." />
       ) : images.length === 0 ? (
         <p className="pim-empty">
           No images yet. Add at least one - a product without a picture looks unfinished in the shop.

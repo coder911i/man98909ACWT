@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { deleteAddress, getAddresses, updateAddress } from "../../api/addressApi";
 import "./AddressBook.css";
+import Loader from "../../components/Loader/Loader";
 
 const EMPTY = {
   fullName: "",
@@ -93,7 +94,7 @@ const AddressBook = ({ token }) => {
     else setError(result.message || "Could not remove the address.");
   };
 
-  if (loading) return <p className="ab-muted">Loading your addresses...</p>;
+  if (loading) return <Loader label="Loading your addresses..." />;
 
   return (
     <section className="address-book" aria-labelledby="ab-title">

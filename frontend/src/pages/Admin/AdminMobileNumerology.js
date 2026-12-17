@@ -11,6 +11,7 @@ import {
 } from "../../api/mobileNumerologyApi";
 import "./AdminConsultations.css"; // shared ac-* admin form/card styles
 import "./AdminMobileNumerology.css";
+import Loader from "../../components/Loader/Loader";
 
 const TYPES = [
   ["LUCKY_MATRIX", "Lucky totals (BN/DN)"],
@@ -216,7 +217,7 @@ function Rules({ token }) {
           <p className="mnA-hint">Changes reach customers within about 5 minutes.</p>
 
           {loading ? (
-            <p>Loading...</p>
+            <Loader label="Loading..." />
           ) : list.length === 0 ? (
             <p>No rules of this type.</p>
           ) : (
@@ -293,7 +294,7 @@ function Leads({ token }) {
       <p className="mnA-hint">{data.total} analyses. Each row is a signed-in customer who checked a number.</p>
       {error && <div className="feedback-alert error">{error}</div>}
       {loading ? (
-        <p>Loading...</p>
+        <Loader label="Loading..." />
       ) : (
         <div className="mnA-table">
           {data.items.map((r) => (
@@ -401,7 +402,7 @@ function Requests({ token }) {
       <p className="mnA-hint">{data.total} requests from the Mobile Number Customization form. The reference (MN-XXXXXX) is what the customer quotes when paying.</p>
       {error && <div className="feedback-alert error">{error}</div>}
       {loading ? (
-        <p>Loading...</p>
+        <Loader label="Loading..." />
       ) : (
         <div className="mnA-table">
           {data.items.map((r) => (

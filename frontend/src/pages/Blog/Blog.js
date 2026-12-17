@@ -11,6 +11,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { FaCalculator, FaArrowRight, FaGem } from "react-icons/fa";
 import { imageSrc } from "../../utils/productImages";
+import Loader from "../../components/Loader/Loader";
 const API_BASE_URL = "https://astrologicalsolutions.astrologicalsolutions.in";
 const features = [
   {
@@ -428,7 +429,7 @@ function Blog() {
 
         {initializing || loading ? (
           <div className="blog-message">
-            <p>Loading blogs...</p>
+            <Loader label="Loading blogs..." />
           </div>
         ) : error ? (
           <div className="blog-message" role="alert">

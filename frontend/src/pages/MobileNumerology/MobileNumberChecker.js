@@ -10,6 +10,7 @@ import {
 } from "../../api/mobileNumerologyApi";
 import { checkDob, DOB_ERROR, formatDob, maskDob } from "../../utils/dob";
 import "./MobileNumerology.css";
+import Loader from "../../components/Loader/Loader";
 
 const VERDICTS = {
   RECOMMENDED: { label: "Recommended", cls: "good", note: "This number looks favourable for you." },
@@ -471,7 +472,7 @@ export default function MobileNumberChecker() {
 
       {tab === "history" && (
         <div className="mn-history">
-          {reports === null && <p className="mn-loading">Loading...</p>}
+          {reports === null && <Loader label="Loading..." />}
           {reports && reports.length === 0 && <p className="mn-hint">You have not analysed any numbers yet.</p>}
           {reports &&
             reports.map((r) => {

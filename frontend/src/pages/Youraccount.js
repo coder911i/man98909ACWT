@@ -1200,7 +1200,7 @@ useEffect(() => {
                 {expandedOrderId === order.id && (
                   <div className="order-tracking-timeline">
                     {loadingTracking && !trackingByOrder[order.id] ? (
-                      <p>Loading tracking...</p>
+                      <Loader label="Loading tracking..." />
                     ) : trackingByOrder[order.id]?.timeline?.length ? (
                       trackingByOrder[order.id].timeline.map((event) => (
                         <div className="tracking-event" key={event.id}>

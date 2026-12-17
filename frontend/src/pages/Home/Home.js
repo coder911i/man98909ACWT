@@ -44,6 +44,7 @@ import CategoryGate from "../../components/CategoryGate/CategoryGate";
 import { Helmet } from "react-helmet-async";
 import BASE_URL from "../../config";
 import { getTopRatedProducts } from "../../api/productApi";
+import Loader from "../../components/Loader/Loader";
 // import video1 from "../../assets/images/product-video1.mp4";
 // import video2 from "../../assets/images/product-video2.mp4";
 // import video3 from "../../assets/images/product-video3.mp4";
@@ -267,7 +268,7 @@ const Home = () => {
         </div>
 
         {loadingPerfumes ? (
-          <p>Loading products...</p>
+          <Loader label="Loading products..." />
         ) : perfumeError ? (
           <p>{perfumeError}</p>
         ) : perfumeProducts.length === 0 ? (

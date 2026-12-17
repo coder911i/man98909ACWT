@@ -20,6 +20,7 @@ import {
   validateServiceForm,
 } from "./serviceContentForm";
 import "./AdminConsultations.css";
+import Loader from "../../components/Loader/Loader";
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const STATUSES = ["pending_payment", "paid", "completed", "cancelled"];
@@ -397,7 +398,7 @@ function Consultants({ token, flash }) {
         <button className="ac-btn ac-btn-primary" onClick={() => open(null)}>+ Add consultant</button>
       </div>
       {loading ? (
-        <p>Loading...</p>
+        <Loader label="Loading..." />
       ) : list.length === 0 ? (
         <p>No consultants yet. Add one so customers can book.</p>
       ) : (
@@ -737,7 +738,7 @@ function Services({ token, flash }) {
         <button className="ac-btn ac-btn-primary" onClick={() => startEdit(null)}>+ Add service</button>
       </div>
       {loading ? (
-        <p>Loading...</p>
+        <Loader label="Loading..." />
       ) : (
         <div className="table-container">
           <table className="dashboard-table main-table">

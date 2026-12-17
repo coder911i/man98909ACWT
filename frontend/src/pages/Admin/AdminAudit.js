@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { getAuditLog } from "../../api/auditApi";
 import "./AdminAudit.css";
+import Loader from "../../components/Loader/Loader";
 
 // The actions the application actually writes today. Anything new must be added
 // here too, otherwise the filter silently hides it.
@@ -100,7 +101,7 @@ const AdminAudit = ({ token }) => {
       {error && <p className="aa-error" role="alert">{error}</p>}
 
       {loading ? (
-        <p className="aa-muted">Loading the audit trail...</p>
+        <Loader label="Loading the audit trail..." />
       ) : rows.length === 0 ? (
         <p className="aa-muted">No entries match this filter.</p>
       ) : (

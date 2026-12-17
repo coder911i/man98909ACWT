@@ -231,7 +231,7 @@
 //         <Header />
 //         <main className="blog-details-container">
 //           <div className="blog-details-message">
-//             <p>Loading article...</p>
+//             <Loader label="Loading article..." />
 //           </div>
 //         </main>
 //         <Footer />
@@ -454,6 +454,7 @@ import {
 } from "react-icons/fi";
 
 import "./Blog.css";
+import Loader from "../../components/Loader/Loader";
 
 const API_BASE_URL =
   "https://astrologicalsolutions.astrologicalsolutions.in";
@@ -941,7 +942,7 @@ const { slug } = useParams();
 
         <main className="blog-details-container">
           <div className="blog-details-message">
-            <p>Loading article...</p>
+            <Loader label="Loading article..." />
           </div>
         </main>
 

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { getProductFaqs, saveProductFaqs } from "../../api/productFaqApi";
 import "./AdminProductFaqs.css";
+import Loader from "../../components/Loader/Loader";
 
 // Keep in step with the limits in the backend (productFaq.controller.js).
 export const MAX_FAQS = 50;
@@ -104,7 +105,7 @@ export default function AdminProductFaqs({ product, onClose, showFeedback }) {
         </div>
 
         {loading ? (
-          <p>Loading FAQs...</p>
+          <Loader label="Loading FAQs..." />
         ) : (
           <form onSubmit={save}>
             <p className="pfaqA-hint">

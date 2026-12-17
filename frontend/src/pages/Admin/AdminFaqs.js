@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import BASE_URL from "../../config";
 import "./AdminFaqs.css";
+import Loader from "../../components/Loader/Loader";
 
 const EMPTY = { category: "", question: "", answer: "", sortOrder: 0, isActive: true };
 
@@ -166,7 +167,7 @@ const AdminFaqs = ({ token }) => {
       </form>
 
       {loading ? (
-        <p className="afq-muted">Loading FAQs...</p>
+        <Loader label="Loading FAQs..." />
       ) : entries.length === 0 ? (
         <p className="afq-muted">
           No FAQs saved yet. The FAQ page shows its built-in questions until one is added.

@@ -6,6 +6,7 @@ import {
 } from "../../api/announcementApi";
 import "./AdminConsultations.css"; // shared ac-* admin form/card styles
 import "./AdminAnnouncements.css";
+import Loader from "../../components/Loader/Loader";
 
 const empty = () => ({ id: null, text: "", linkUrl: "", isActive: true, sortOrder: 0, startsAt: "", endsAt: "" });
 
@@ -150,7 +151,7 @@ export default function AdminAnnouncements({ token }) {
           </div>
 
           {loading ? (
-            <p>Loading...</p>
+            <Loader label="Loading..." />
           ) : list.length === 0 ? (
             <p>No announcements yet. Add one and it will scroll across the top of every page.</p>
           ) : (

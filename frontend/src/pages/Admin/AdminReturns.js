@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { getAllReturns, decideReturn } from "../../api/returnsApi";
 import "./AdminReturns.css";
+import Loader from "../../components/Loader/Loader";
 
 const FILTERS = [
   { id: "", label: "All" },
@@ -86,7 +87,7 @@ const AdminReturns = ({ token }) => {
       {error && <p className="ar-error" role="alert">{error}</p>}
 
       {loading ? (
-        <p className="ar-muted">Loading return requests...</p>
+        <Loader label="Loading return requests..." />
       ) : requests.length === 0 ? (
         <p className="ar-muted">No return requests in this view.</p>
       ) : (

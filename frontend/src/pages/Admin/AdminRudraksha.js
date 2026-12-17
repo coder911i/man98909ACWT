@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { adminGetRudrakshaReports } from "../../api/rudrakshaApi";
 import { formatDob } from "../../utils/dob";
+import Loader from "../../components/Loader/Loader";
 import "./AdminConsultations.css"; // shared ac-* admin form/card styles
 import "./AdminMobileNumerology.css"; // shared mnA-* list styles
 
@@ -47,7 +48,7 @@ export default function AdminRudraksha({ token }) {
       <p className="mnA-hint">{data.total} calculations. Each row is a signed-in customer who used the Rudraksha calculator.</p>
       {error && <div className="feedback-alert error">{error}</div>}
       {loading ? (
-        <p>Loading...</p>
+        <Loader label="Loading..." />
       ) : (
         <div className="mnA-table">
           {data.items.map((r) => (

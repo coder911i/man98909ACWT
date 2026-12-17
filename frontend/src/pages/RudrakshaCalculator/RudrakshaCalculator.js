@@ -12,6 +12,7 @@ import {
 } from "../../api/rudrakshaApi";
 import { checkDob, DOB_ERROR, formatDob, maskDob } from "../../utils/dob";
 import "./RudrakshaCalculator.css";
+import Loader from "../../components/Loader/Loader";
 
 const SEO = {
   title: "Rudraksha Calculator | Find Your Rudraksha by Date of Birth – Vaidik Vidhya™",
@@ -400,7 +401,7 @@ export default function RudrakshaCalculator() {
 
         {tab === "history" && (
           <div className="rc-history">
-            {reports === null && <p className="rc-loading">Loading...</p>}
+            {reports === null && <Loader label="Loading..." />}
             {reports && reports.length === 0 && <p className="rc-hint">You have not used the calculator yet.</p>}
             {reports &&
               reports.map((r) => (

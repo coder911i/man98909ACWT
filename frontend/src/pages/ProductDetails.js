@@ -1390,7 +1390,7 @@ export default function ProductDetails() {
             </div>
 
             {loadingReviews ? (
-              <p>Loading reviews...</p>
+              <Loader label="Loading reviews..." />
             ) : reviews.length === 0 ? (
               <p>No reviews yet. Be the first to share your experience!</p>
             ) : (

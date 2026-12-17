@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import BASE_URL from "../../config";
 import "./AdminBanners.css";
+import Loader from "../../components/Loader/Loader";
 
 const EMPTY = { title: "", subtitle: "", ctaLabel: "", ctaHref: "", imageUrl: "", isActive: true, sortOrder: 0 };
 
@@ -159,7 +160,7 @@ const AdminBanners = ({ token }) => {
       </form>
 
       {loading ? (
-        <p className="abn-muted">Loading banners...</p>
+        <Loader label="Loading banners..." />
       ) : banners.length === 0 ? (
         <p className="abn-muted">No banners yet. The homepage shows its built-in hero until one is added.</p>
       ) : (

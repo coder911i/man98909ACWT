@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { getInventory, updateInventory } from "../../api/inventoryApi";
 import "./AdminInventory.css";
+import Loader from "../../components/Loader/Loader";
 
 const FILTERS = [
   { id: "all", label: "All products" },
@@ -131,7 +132,7 @@ const AdminInventory = ({ token }) => {
       {error && <p className="inv-error" role="alert">{error}</p>}
 
       {loading ? (
-        <p className="inv-empty">Loading inventory...</p>
+        <Loader label="Loading inventory..." />
       ) : items.length === 0 ? (
         <p className="inv-empty">No products match this filter.</p>
       ) : (

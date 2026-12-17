@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import BASE_URL from "../../config";
 import ProductImage from "../../components/ProductImage/ProductImage";
 import "./ConsultationSection.css";
+import Loader from "../../components/Loader/Loader";
 
 const money = (value) =>
   value === null || value === undefined
@@ -63,7 +64,7 @@ const ConsultationSection = ({ limit = 4 }) => {
       </div>
 
       {loading ? (
-        <p className="consultation-muted">Loading consultations...</p>
+        <Loader label="Loading consultations..." />
       ) : (
         <div className="consultation-grid">
           {services.map((service) => (

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { adminGetCheckoutSettings, adminSaveCheckoutSettings } from "../../api/settingsApi";
+import Loader from "../../components/Loader/Loader";
 import "./AdminConsultations.css"; // shared ac-* admin form styles
 
 const text = (v) => (v == null ? "" : String(v));
@@ -83,7 +84,7 @@ export default function AdminCheckoutSettings({ token }) {
     }
   };
 
-  if (!form) return notice ? <div className={`feedback-alert ${notice.type}`}>{notice.text}</div> : <p>Loading...</p>;
+  if (!form) return notice ? <div className={`feedback-alert ${notice.type}`}>{notice.text}</div> : <Loader label="Loading..." />;
 
   const num = (name, label, extra = {}) => (
     <label>
