@@ -9,6 +9,8 @@ import { getImageSrc } from "../../utils/image";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../../components/Header/Header";
+import CosmicNavbar from "../../components/CosmicNavbar/CosmicNavbar";
+import SolarSystemHero from "../../components/SolarSystemHero/SolarSystemHero";
 import ScrollReveal from "../../components/ScrollReveal/ScrollReveal";
 import Featured3D from "../../components/Featured3D/Featured3D";
 import NewArrivals from "../../components/NewArrivals/NewArrivals";
@@ -19,6 +21,14 @@ import Footer from "../../components/Footer/Footer";
 import Slider from "../../pages/Home/Slider";
 import BlogData from "../../pages/Home/BlogData";
 import { FiHeadphones } from "react-icons/fi";
+import DailyHoroscope from "../../components/DailyHoroscope/DailyHoroscope";
+import KundliGenerator from "../../components/KundliGenerator/KundliGenerator";
+import AstrologyServices from "../../components/AstrologyServices/AstrologyServices";
+import NinePlanets from "../../components/NinePlanets/NinePlanets";
+import ZodiacConstellations from "../../components/ZodiacConstellations/ZodiacConstellations";
+import PanchangMuhurat from "../../components/PanchangMuhurat/PanchangMuhurat";
+import AstrologyExperts from "../../components/AstrologyExperts/AstrologyExperts";
+import Testimonials from "../../components/Testimonials/Testimonials";
 import { Link } from "react-router-dom";
 
 import "./Home.css";
@@ -199,21 +209,34 @@ const Home = () => {
           })}
         </script>
       </Helmet>
-      <Header />
+      <CosmicNavbar />
 
-      {/* Cosmic hero: nine grahas around Surya, with the graha carousel.
-          CinematicHero (the rudraksha-bead hero) is still imported and still in the
-          tree, but only one hero can lead the page. This one follows the most recent
-          brief; swapping back is a one-line change. */}
-      <CosmicHero />
-      {/* The hero's "Discover Your Grahas" anchor lands here. */}
-      <NavagrahaSection />
+      {/* Solar system 3D hero: a fully interactive Navagraha system with
+          clickable grahas, scroll zoom, fullscreen and info panels. */}
+      <SolarSystemHero />
 
       {/* PRD H1.3: the six category tiles, above the product rails. */}
       <ScrollReveal variant="fade-3d">
         <CategoryTiles />
         <CategorySection />
       </ScrollReveal>
+
+      {/* Vedic astrology experience sections. */}
+      <ScrollReveal variant="fade">
+        <DailyHoroscope />
+        <KundliGenerator />
+        <AstrologyServices />
+      </ScrollReveal>
+      <ScrollReveal variant="fade">
+        <NinePlanets />
+        <ZodiacConstellations />
+        <PanchangMuhurat />
+      </ScrollReveal>
+      <ScrollReveal variant="fade">
+        <AstrologyExperts />
+        <Testimonials />
+      </ScrollReveal>
+
       {/* PRD H1.10: newsletter on the homepage as well as the footer. */}
       <div className="home-newsletter">
         <NewsletterSignup source="homepage" />

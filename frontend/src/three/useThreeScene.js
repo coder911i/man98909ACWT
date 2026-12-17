@@ -15,13 +15,14 @@ import { detectQuality, QUALITY } from "./capabilities";
  * `{ start, stop, resize, dispose }`.
  *
  * @param {() => Promise<{createScene: Function}>} loadScene
- * @param {{ key?: string, [option: string]: any }} sceneOptions passed to createScene
- * @returns {{ containerRef, canvasRef, quality, poster, ready }}
+ * @param {{ key?: string, onSceneReady?: Function, [option: string]: any }} sceneOptions passed to createScene
+ * @returns {{ containerRef, canvasRef, quality, poster, ready, sceneApi }}
  */
 export const useThreeScene = (loadScene, sceneOptions = {}) => {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
   const [quality, setQuality] = useState(null);
+  const sceneApiRef = useRef(null);
 
   // Scene options are read at creation time. `optionsKey` is the value that
   // should rebuild the scene (for the product viewer: which image is shown).
@@ -58,8 +59,13 @@ export const useThreeScene = (loadScene, sceneOptions = {}) => {
       .then(({ createScene }) => {
         if (cancelled || !canvasRef.current) return;
         scene = createScene(canvasRef.current, { quality, ...optionsRef.current });
+        sceneApiRef.current = scene;
         applyViewport();
         syncPlayback();
+        // Notify the caller that the scene API is ready (for click wiring, etc.).
+        if (typeof sceneOptions.onSceneReady === "function") {
+          sceneOptions.onSceneReady(scene);
+        }
       })
       .catch(() => {
         // A failed chunk load must not leave a blank box: drop to the poster.
@@ -90,6 +96,7 @@ export const useThreeScene = (loadScene, sceneOptions = {}) => {
       if (observer) observer.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", onResize);
+      sceneApiRef.current = null;
       if (scene) scene.dispose();
     };
     // loadScene is a module-level loader, stable for the life of the component.
@@ -102,6 +109,7 @@ export const useThreeScene = (loadScene, sceneOptions = {}) => {
     quality,
     poster: quality === QUALITY.OFF,
     ready: Boolean(quality) && quality !== QUALITY.OFF,
+    sceneApi: sceneApiRef.current,
   };
 };
 

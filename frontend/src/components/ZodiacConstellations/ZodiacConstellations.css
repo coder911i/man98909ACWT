@@ -1,0 +1,222 @@
+/* ============================================================
+   Zodiac Constellations — Animated zodiac wheel
+   ============================================================ */
+
+.zodiac-constellations {
+  position: relative;
+  padding: 5rem 1rem 6rem;
+  background: linear-gradient(180deg, #02040a 0%, #071a2f 40%, #0a101c 100%);
+  color: #f3ebdd;
+  overflow: hidden;
+}
+
+.section-header {
+  max-width: 700px;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.header-badge {
+  display: inline-block;
+  font-family: var(--fs-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e8b93a;
+  margin-bottom: 1rem;
+}
+
+.section-header h2 {
+  font-family: var(--fs-display);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
+}
+
+.section-header p {
+  font-family: var(--fs-body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #c7d3dc;
+  margin: 0;
+}
+
+/* Layout. */
+.constellation-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+/* Canvas wheel. */
+.constellation-canvas {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.zodiac-wheel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wheel-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.wheel-label {
+  font-family: var(--fs-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.wheel-symbol {
+  font-size: 4rem;
+  color: #e8b93a;
+  margin-top: 0.5rem;
+  filter: drop-shadow(0 0 20px rgba(232, 185, 58, 0.5));
+}
+
+/* Constellation list. */
+.constellation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.constellation-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.constellation-item:hover {
+  border-color: rgba(232, 185, 58, 0.4);
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateX(4px);
+}
+
+.constellation-item.active {
+  border-color: #e8b93a;
+  background: linear-gradient(135deg, rgba(232, 185, 58, 0.15), rgba(232, 185, 58, 0.05));
+  box-shadow: 0 0 30px rgba(232, 185, 58, 0.15);
+}
+
+.constellation-symbol {
+  font-size: 1.75rem;
+  flex-shrink: 0;
+}
+
+.constellation-info h3 {
+  font-family: var(--fs-display);
+  font-size: 1rem;
+  color: #ffffff;
+  margin: 0;
+}
+
+.constellation-dates {
+  font-size: 0.75rem;
+  color: #9fb3c0;
+}
+
+.constellation-stars {
+  color: #e8b93a;
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+/* Meaning panel. */
+.constellation-meaning {
+  max-width: 700px;
+  margin: 3rem auto 0;
+  padding: 2.5rem 2rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 3px solid #e8b93a;
+  border-radius: 1.5rem;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.5);
+}
+
+.meaning-chip {
+  display: inline-block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #e8b93a;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.constellation-meaning h3 {
+  font-family: var(--fs-display);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  color: #ffffff;
+  margin: 0 0 0.75rem;
+}
+
+.constellation-meaning p {
+  font-family: var(--fs-body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #c7d3dc;
+  margin: 0 0 1rem;
+}
+
+.meaning-dates {
+  font-size: 0.85rem;
+  color: #9fb3c0;
+  font-family: var(--fs-mono);
+}
+
+/* Responsive. */
+@media (max-width: 900px) {
+  .constellation-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .constellation-canvas {
+    height: 350px;
+  }
+}
+
+@media (max-width: 640px) {
+  .zodiac-constellations {
+    padding: 3rem 1rem 4rem;
+  }
+
+  .wheel-label {
+    font-size: 1.75rem;
+  }
+
+  .wheel-symbol {
+    font-size: 3rem;
+  }
+}
