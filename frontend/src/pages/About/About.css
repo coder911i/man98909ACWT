@@ -1117,7 +1117,7 @@
     align-items: left;
     gap: var(--space-3);
     width: 94%;
-    font-size: 9px;
+    font-size: var(--fs-legal);
     margin-left: 13px;
    background: linear-gradient(90deg, var(--c-ivory), var(--c-ivory-2));
   }
@@ -3567,7 +3567,7 @@ width: 38px;
   }
 
   .spiritual-calculators__eyebrow {
-    font-size: 9px;
+    font-size: var(--fs-legal);
     letter-spacing: 1.5px;
   }
 
@@ -3631,7 +3631,7 @@ width: 38px;
   }
 
   .spiritual-calculator-card__tag {
-    font-size: 9px;
+    font-size: var(--fs-legal);
     letter-spacing: 1.5px;
   }
 
@@ -3663,7 +3663,7 @@ width: 38px;
   .spiritual-calculators__footer {
     padding: 0 12px;
     margin-top: 25px;
-    font-size: 9px;
+    font-size: var(--fs-legal);
     letter-spacing: 1px;
   }
 }
@@ -5057,7 +5057,7 @@ width: 38px;
 
   .spiritual-calculators__footer {
     padding: 0 12px;
-    font-size: 9px;
+    font-size: var(--fs-legal);
     letter-spacing: 1px;
   }
 }

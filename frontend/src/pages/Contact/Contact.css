@@ -109,7 +109,7 @@
 }
 
 .contact-subtitle {
-    font-size: 9px;
+    font-size: var(--fs-legal);
     letter-spacing: 3px;
     display: block;
     text-align: left;
@@ -439,7 +439,7 @@
 }
 
 .offer-small-title {
-    font-size: 9px;
+    font-size: var(--fs-legal);
     letter-spacing: 3px;
    color: var(--c-gold);
     display: block;

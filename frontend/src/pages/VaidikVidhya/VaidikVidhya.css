@@ -785,7 +785,7 @@ font-size: var(--fs-meta);
   gap: 7px;
   margin-top: 14px;
  color: var(--c-gold);
-  font-size: 8px;
+  font-size: var(--fs-legal);
 }
 
 
@@ -1076,7 +1076,7 @@ cursor: pointer;
 
 .ritual-slider-wrapper .slick-dots li button:before {
  color: var(--c-gold-ink);
-  font-size: 8px;
+  font-size: var(--fs-legal);
 }
 
 .ritual-slider-wrapper .slick-dots li.slick-active button:before {
@@ -1103,7 +1103,7 @@ cursor: pointer;
    border: 1px solid var(--c-gold);
    color: var(--c-gold);
     border-radius: 40px;
-    font-size: 8px;
+    font-size: var(--fs-legal);
     margin-bottom: 25px;
     letter-spacing: 1px;
 }

@@ -100,7 +100,7 @@
   }
 
   .feature-content p {
-    font-size: 9px;
+    font-size: var(--fs-legal);
     line-height: 1.4;
   }
 
@@ -2172,7 +2172,7 @@
   }
 
   .journal-list-meta {
-    font-size: 9px;
+    font-size: var(--fs-legal);
     gap: 4px 6px;
   }
 
@@ -2190,7 +2190,7 @@
     top: 14px;
     left: 12px;
     padding: 7px 10px;
-    font-size: 9px;
+    font-size: var(--fs-legal);
   }
 
   .journal-featured-content {
@@ -2946,7 +2946,7 @@
 }
 
 .small-heading {
-  font-size: 9px;
+  font-size: var(--fs-legal);
   letter-spacing: 3px;
  color: var(--c-gold);
   font-weight: 600;
@@ -4009,7 +4009,7 @@
 }
 
 .premium-360 small {
-  font-size: 9px;
+  font-size: var(--fs-legal);
   font-weight: 700;
  color: var(--c-ink-soft);
 }
@@ -4423,7 +4423,7 @@
 
 .premium-price-summary small {
   display: block;
-  font-size: 8px;
+  font-size: var(--fs-legal);
  color: var(--c-muted);
 }
 

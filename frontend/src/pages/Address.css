@@ -1154,7 +1154,7 @@ font-family: var(--font-sans);    font-size: var(--fs-label);
 
  color: var(--c-muted);
 
-  font-size: 9px;
+  font-size: var(--fs-legal);
 
   font-weight: 500;
 
@@ -1748,7 +1748,7 @@ font-family: var(--font-sans);    font-size: var(--fs-label);
 
  color: var(--c-gold-ink);
 
-  font-size: 9px;
+  font-size: var(--fs-legal);
 }
 
 .address-details {
@@ -2258,7 +2258,7 @@ margin-bottom: 10px;
   }
 
   .default-badge {
-    font-size: 9px;
+    font-size: var(--fs-legal);
     padding: 5px 8px;
   }
 
