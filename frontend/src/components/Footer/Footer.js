@@ -25,6 +25,30 @@ import "swiper/css";
 
 const Footer = () => {
   const { isCategoryHidden } = useHiddenCategories();
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [newsletterStatus, setNewsletterStatus] = useState(null); // null | 'success' | 'error'
+
+  const handleNewsletterSubscribe = (e) => {
+    e.preventDefault();
+    const email = newsletterEmail.trim();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setNewsletterStatus("error");
+      return;
+    }
+    try {
+      const existing = JSON.parse(localStorage.getItem("astro_newsletter") || "[]");
+      if (!existing.includes(email)) {
+        existing.push(email);
+        localStorage.setItem("astro_newsletter", JSON.stringify(existing));
+      }
+      setNewsletterStatus("success");
+      setTimeout(() => setNewsletterStatus(null), 4000);
+    } catch {
+      setNewsletterStatus("error");
+      setTimeout(() => setNewsletterStatus(null), 4000);
+    }
+  };
+
   const data = [
     {
       icon: <FaLock />,
@@ -279,23 +303,40 @@ const Footer = () => {
               <h4 className="astroNewsletterTitle">Join Our Newsletter Now</h4>
 
               <div className="astroNewsletter">
-                <label
-                  htmlFor="footer-newsletter-email"
-                  className="footer-sr-only"
-                >
-                  Enter your email 
-                </label>
+                {newsletterStatus === "success" ? (
+                  <div className="newsletter-confirm">
+                    <p>Thank you for subscribing!</p>
+                  </div>
+                ) : (
+                  <>
+                    <label
+                      htmlFor="footer-newsletter-email"
+                      className="footer-sr-only"
+                    >
+                      Enter your email
+                    </label>
 
-                <input
-                  id="footer-newsletter-email"
-                  type="email"
-                  placeholder="Your email address..."
-                  aria-label="Your email address for newsletter"
-                />
+                    <input
+                      id="footer-newsletter-email"
+                      type="email"
+                      placeholder="Your email address..."
+                      aria-label="Your email address for newsletter"
+                      value={newsletterEmail}
+                      onChange={(e) => setNewsletterEmail(e.target.value)}
+                    />
 
-                <button type="button" aria-label="Subscribe to newsletter">
-                  SUBSCRIBE
-                </button>
+                    <button
+                      type="button"
+                      aria-label="Subscribe to newsletter"
+                      onClick={handleNewsletterSubscribe}
+                    >
+                      SUBSCRIBE
+                    </button>
+                    {newsletterStatus === "error" && (
+                      <p className="newsletter-error">Please enter a valid email.</p>
+                    )}
+                  </>
+                )}
               </div>
             </div>
           </div>

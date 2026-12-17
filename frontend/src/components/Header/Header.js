@@ -12,8 +12,7 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "../../context/AuthContext";
 import { FaGlobe } from "react-icons/fa";
 import { LANGUAGES, setPageLanguage } from "../../utils/pageTranslate";
-import { FiShoppingCart } from "react-icons/fi";
-import { useCart } from "../../context/CartContext";
+import { FaShoppingCart } from "react-icons/fa";import { useCart } from "../../context/CartContext";
 import CartDrawer from "../Cart/CartDrawer";
 import { FaBars, FaUser, FaChevronDown } from "react-icons/fa";
 
@@ -49,11 +48,6 @@ const Header = () => {
     } else {
       navigate("/login", { state: { redirectTo: "/account" } });
     }
-  };
-
-  // Cart
-  const handleCartClick = () => {
-    navigate("/cart");
   };
 
   return (
@@ -126,7 +120,7 @@ const Header = () => {
               aria-label={`Open shopping cart, ${cartCount} items`}
               title="Shopping Cart"
             >
-              <FiShoppingCart aria-hidden="true" />
+              <FaShoppingCart aria-hidden="true" />
 
               {cartCount > 0 && (
                 <span className="header-cart-count" aria-hidden="true">

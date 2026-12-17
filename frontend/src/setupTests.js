@@ -3,3 +3,7 @@
 // expect(element).toHaveTextContent(/react/i)
 // learn more: https://github.com/testing-library/jest-dom
 import '@testing-library/jest-dom';
+
+// Ensure the API config resolves to the production host during tests,
+// matching the URL expectations asserted across existing test suites.
+process.env.REACT_APP_API_URL = 'https://astrologicalsolutions.astrologicalsolutions.in/api/v1';

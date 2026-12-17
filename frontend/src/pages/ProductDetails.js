@@ -594,7 +594,7 @@ export default function ProductDetails() {
   const productReviews =
     reviewSummary.totalReviews || product.reviewSummary?.totalReviews || 0;
 
-  const productSold = product.sold || "215";
+  const productSold = product.sold;
 
   const apiImages = Array.isArray(product.images) ? product.images : [];
 
