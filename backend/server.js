@@ -48,6 +48,32 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
+// Security headers — applied to every response.
+app.use((req, res, next) => {
+  // Prevent MIME-type sniffing.
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  // Prevent clickjacking — only same-origin framing allowed.
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  // Baseline CSP: allow same-origin, plus Google Fonts and our image domains.
+  res.setHeader(
+    'Content-Security-Policy',
+    "default-src 'self'; " +
+    "script-src 'self' 'unsafe-inline' https://www.google.com https://www.gstatic.com; " +
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
+    "font-src 'self' https://fonts.gstatic.com https://fonts.googleapis.com; " +
+    "img-src 'self' data: https:; " +
+    "connect-src 'self' https://astrologicalsolutions.astrologicalsolutions.in wss:; " +
+    "frame-ancestors 'self';"
+  );
+  // Referrer policy.
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  // HSTS in production only (avoid breaking local dev with self-signed certs).
+  if (config.NODE_ENV === 'production') {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
+  next();
+});
+
 // dotfiles must be set explicitly: by default Express still serves files that sit inside a
 // dot-folder, and uploads/.tmp holds videos that are still arriving or not yet checked.
 const uploadsStaticOptions = { dotfiles: 'ignore' };

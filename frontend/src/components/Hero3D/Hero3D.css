@@ -1,0 +1,104 @@
+/* =========================================================
+   HERO 3D — Cinematic celestial hero
+   ========================================================= */
+
+.hero3d {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero3d-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  height: 70vh;
+}
+
+.hero3d-canvas-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(7, 26, 47, 0.9) 0%,
+    rgba(7, 26, 47, 0.5) 40%,
+    rgba(7, 26, 47, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.hero3d-content {
+  position: relative;
+  z-index: 10;
+  padding-top: 20vh;
+  padding-bottom: 4rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero3d-title {
+  font-family: var(--fs-display);
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #c9a227;
+  margin: 0 0 1.5rem 0;
+  letter-spacing: -0.02em;
+}
+
+.hero3d-title .text-gold {
+  color: #fff;
+}
+
+.hero3d-subtitle {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+  margin: 0 0 2rem 0;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero3d-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Fallback for prefers-reduced-motion */
+.hero3d-fallback {
+  background: radial-gradient(circle at center, #0b2440 0%, #071a2f 100%);
+  color: #fff;
+}
+
+.hero3d-fallback .hero3d-title {
+  color: #c9a227;
+}
+
+.hero3d-fallback .hero3d-title .text-gold {
+  color: #fff;
+}
+
+.hero3d-fallback .hero3d-subtitle {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero3d-title {
+    font-size: 2.25rem;
+  }
+  .hero3d-subtitle {
+    font-size: 1rem;
+  }
+  .hero3d-content {
+    padding-top: 15vh;
+    padding-bottom: 2.5rem;
+  }
+}

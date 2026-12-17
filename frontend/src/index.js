@@ -30,6 +30,7 @@ import ReactDOM from 'react-dom/client';
 import { HelmetProvider } from 'react-helmet-async';
 
 import './index.css';
+import './design-system.css';
 import App from './App';
 import './i18n';
 import { initPageTranslate } from './utils/pageTranslate';
