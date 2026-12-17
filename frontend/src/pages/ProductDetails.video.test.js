@@ -9,6 +9,7 @@ import * as reviewApi from "../api/reviewApi";
 import * as videoApi from "../api/productVideoApi";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
+import API from "../config";
 
 jest.mock("../components/Header/Header", () => () => null);
 jest.mock("../components/Footer/Footer", () => () => null);
@@ -31,7 +32,7 @@ jest.mock("react-router-dom", () => {
   return jest.requireActual("react-router-dom");
 });
 
-const HOST = "https://astrologicalsolutions.astrologicalsolutions.in";
+const HOST = API.replace(/\/api\/v1\/?$/, "");
 const product = {
   id: "p1",
   name: "Blue Sapphire",

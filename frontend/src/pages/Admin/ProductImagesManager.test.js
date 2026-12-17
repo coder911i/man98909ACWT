@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ProductImagesManager from "./ProductImagesManager";
 import * as api from "../../api/productImageApi";
+import API from "../../config";
 
 jest.mock("../../api/productImageApi");
 
@@ -84,7 +85,7 @@ describe("showing the images", () => {
     expect(shownIds()).toEqual(["a", "b", "c"]);
     expect(screen.getAllByRole("img")[0]).toHaveAttribute(
       "src",
-      "https://astrologicalsolutions.astrologicalsolutions.in/uploads/products/p1/a_thumb.webp",
+      `${API.replace(/\/api\/v1\/?$/, "")}/uploads/products/p1/a_thumb.webp`,
     );
     expect(screen.getByText("Main")).toBeInTheDocument();
     expect(screen.getAllByText("Main")).toHaveLength(1);

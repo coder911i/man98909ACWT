@@ -3,8 +3,9 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import BlogImagePicker from "./BlogImagePicker";
 import { buildBlogFormData } from "../../utils/blogImage";
+import API from "../../config";
 
-const HOST = "https://astrologicalsolutions.astrologicalsolutions.in";
+const HOST = API.replace(/\/api\/v1\/?$/, "");
 
 beforeEach(() => {
   // jsdom has no object URLs

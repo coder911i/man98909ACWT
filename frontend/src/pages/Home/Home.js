@@ -7,8 +7,11 @@ import { getImageSrc } from "../../utils/image";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../../components/Header/Header";
+<<<<<<< HEAD
 import CinematicHero from "../../components/CinematicHero/CinematicHero";
 import ScrollReveal from "../../components/ScrollReveal/ScrollReveal";
+=======
+>>>>>>> origin/main
 import Featured3D from "../../components/Featured3D/Featured3D";
 import NewArrivals from "../../components/NewArrivals/NewArrivals";
 import ConsultationSection from "../../components/ConsultationSection/ConsultationSection";
@@ -206,6 +209,10 @@ const Home = () => {
         <CategoryTiles />
         <CategorySection />
       </ScrollReveal>
+      {/* PRD H1.10: newsletter on the homepage as well as the footer. */}
+      <div className="home-newsletter">
+        <NewsletterSignup source="homepage" />
+      </div>
       <ScrollReveal variant="fade-3d">
         <NewArrivals limit={8} />
         <BestSellers limit={8} />
