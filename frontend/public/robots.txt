@@ -1,49 +1,45 @@
-
 User-agent: *
 Allow: /
 
-# Admin / Private
-Disallow: /admin-login
-Disallow: /admin-dashboard
-Disallow: /admin/
-Disallow: /dashboard/
+# ---------------------------------------------------------------------------
+# Private surfaces. Every path below was checked against the real router in
+# App.js - the previous version listed routes that do not exist (/admin-login,
+# /order-success, /payment, /thank-you, /register) while missing real ones
+# (/admin/dashboard, /confirm-order, /consultation/book). A robots file that
+# disallows nothing real and everything imaginary is worse than none, because it
+# reads as though the job was done.
+# ---------------------------------------------------------------------------
+
+# Admin
+Disallow: /admin
+Disallow: /adminLogin
+Disallow: /adminDashboard
+
+# Account and transactions
+Disallow: /account
+Disallow: /login
+Disallow: /wishlist
+Disallow: /checkout
+Disallow: /order-confirmation
+Disallow: /confirm-order/
+Disallow: /consultation/book/
+Disallow: /consultation/confirmation
+Disallow: /course/
+
+# Internal search
+Disallow: /search
 
 # API
 Disallow: /api/
 
-# Ecommerce transaction pages
-Disallow: /cart
-Disallow: /checkout
-Disallow: /account
-Disallow: /login
-Disallow: /register
-Disallow: /wishlist
-Disallow: /orders
-Disallow: /order-success
-Disallow: /payment
-Disallow: /thank-you
-
-# Internal search
-Disallow: /search
-Disallow: /*?search=
-Disallow: /*?q=
-
-# Sorting / filtering / pagination parameters
+# Filter and sort parameters create near-duplicate URLs of the same listing.
+# Pagination is deliberately NOT blocked: /shop/rudraksha?page=2 is a distinct
+# page with distinct products, and blocking it hides real inventory from search.
 Disallow: /*?sort=
 Disallow: /*?filter=
-Disallow: /*?category=
-Disallow: /*?subcategory=
-Disallow: /*?price=
 Disallow: /*?min_price=
 Disallow: /*?max_price=
-Disallow: /*?page=
-
-# Development / testing
-Disallow: /test/
-Disallow: /testing/
-Disallow: /staging/
-Disallow: /temp/
-Disallow: /tmp/
+Disallow: /*?q=
 
 # Sitemap
 Sitemap: https://astrologicalsolutions.in/sitemap.xml
