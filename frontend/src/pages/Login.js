@@ -11,7 +11,7 @@ import Seo from "../seo/Seo";
 
 const BENEFITS = [
   ["Track your orders", "See every order and its delivery status in one place."],
-  ["Book consultations", "Reserve astrology, numerology and Vastu sessions with our consultants."],
+  ["Shop products", "Browse authentic Rudraksha, gemstones and spiritual products."],
   ["Use our free tools", "Check a mobile number or find the Rudraksha suited to you."],
 ];
 

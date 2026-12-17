@@ -47,7 +47,7 @@ const Seo = ({
   canonical,
   jsonLd
 }) => {
-  const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} — Rudraksha, Gemstones & Vedic Consultations`;
+  const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} — Rudraksha, Gemstones & Spiritual Products`;
   const canonicalUrl = canonical || absoluteUrl(path || "/");
   const desc = description ? truncate(description) : null;
   const imageUrl = image ? absoluteUrl(image) : null;

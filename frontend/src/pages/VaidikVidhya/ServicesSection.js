@@ -83,8 +83,8 @@ const RitualEssentials = () => {
 
                     <div className="ritual-price">{item.price}</div>
 
-                    <Link to="/consultation" className="ritual-book-btn">
-                      Book Consultation
+                    <Link to="/shop/rudraksha" className="ritual-book-btn">
+                      Shop Now
                     </Link>
                   </div>
 

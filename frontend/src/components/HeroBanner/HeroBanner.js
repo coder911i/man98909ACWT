@@ -10,13 +10,13 @@ import { getBanners } from "../../api/bannerApi";
  * band at the top of the homepage.
  */
 const DEFAULT_BANNER = {
-  title: "Rudraksha, gemstones and consultations in one place",
+  title: "Rudraksha, gemstones and spiritual products in one place",
   subtitle:
-    "Explore Mukhi-wise Rudraksha, natural gemstones and Vedic consultations, each with the details that matter — origin, bead size and certification.",
+    "Explore Mukhi-wise Rudraksha, natural gemstones and certified spiritual products, each with the details that matter — origin, bead size and certification.",
   ctaLabel: "Explore Products",
   ctaHref: "/shop/rudraksha",
-  secondaryLabel: "Book a Consultation",
-  secondaryHref: "/vaidik-vidhya",
+  secondaryLabel: "Shop All",
+  secondaryHref: "/shop/rudraksha",
 };
 
 const HeroBanner = () => {

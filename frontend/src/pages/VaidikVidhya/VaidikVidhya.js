@@ -54,7 +54,7 @@ const VaidikVidhya = () => {
                 to="/consultation"
                 className="vaidikHero-secondaryBtn"
               >
-                Book Consultation
+                Learn More
               </Link>
             </div>
           </div>

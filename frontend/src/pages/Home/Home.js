@@ -14,7 +14,6 @@ import SolarSystemHero from "../../components/SolarSystemHero/SolarSystemHero";
 import ScrollReveal from "../../components/ScrollReveal/ScrollReveal";
 import Featured3D from "../../components/Featured3D/Featured3D";
 import NewArrivals from "../../components/NewArrivals/NewArrivals";
-import ConsultationSection from "../../components/ConsultationSection/ConsultationSection";
 import WhyChooseUs from "../../components/WhyChooseUs/WhyChooseUs";
 import FeaturedProducts from "../../components/FeaturedProducts/FeaturedProducts";
 import Footer from "../../components/Footer/Footer";
@@ -23,11 +22,9 @@ import BlogData from "../../pages/Home/BlogData";
 import { FiHeadphones } from "react-icons/fi";
 import DailyHoroscope from "../../components/DailyHoroscope/DailyHoroscope";
 import KundliGenerator from "../../components/KundliGenerator/KundliGenerator";
-import AstrologyServices from "../../components/AstrologyServices/AstrologyServices";
 import NinePlanets from "../../components/NinePlanets/NinePlanets";
 import ZodiacConstellations from "../../components/ZodiacConstellations/ZodiacConstellations";
 import PanchangMuhurat from "../../components/PanchangMuhurat/PanchangMuhurat";
-import AstrologyExperts from "../../components/AstrologyExperts/AstrologyExperts";
 import Testimonials from "../../components/Testimonials/Testimonials";
 import { Link } from "react-router-dom";
 
@@ -225,7 +222,6 @@ const Home = () => {
       <ScrollReveal variant="fade">
         <DailyHoroscope />
         <KundliGenerator />
-        <AstrologyServices />
       </ScrollReveal>
       <ScrollReveal variant="fade">
         <NinePlanets />
@@ -233,7 +229,6 @@ const Home = () => {
         <PanchangMuhurat />
       </ScrollReveal>
       <ScrollReveal variant="fade">
-        <AstrologyExperts />
         <Testimonials />
       </ScrollReveal>
 
@@ -248,7 +243,6 @@ const Home = () => {
       </ScrollReveal>
       <ScrollReveal variant="fade">
         <FeaturedGroups />
-        <ConsultationSection limit={4} />
         <WhyChooseUs />
       </ScrollReveal>
       <CategoryGate slugs={["rudraksha"]}>
@@ -390,7 +384,7 @@ const Home = () => {
       <SacredCommunity />
       <section className="support-section">
         <div className="support-content">
-          <h2>Need Support? Get Consultation Now!</h2>
+          <h2>Need Support?</h2>
 
           <p>Need to chat with us? We are happy to assist you.</p>
 

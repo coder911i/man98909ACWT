@@ -16,6 +16,7 @@ import RefundPolicy from "./pages/Refund-Policy/refund-Policy";
 import ShippingPolicy from "./pages/Shipping-Policy/Shipping-Policy";
 import LoginOfferPopup from "./components/LoginOfferPopup/LoginOfferPopup";
 import Disclaimer from "./pages/Disclaimer/Disclaimer";
+import ConsultationHome from "./pages/Consultation/ConsultationHome";
 import ConsultationPolicy from "./pages/ConsultationPolicy/ConsultationPolicy";
 import Faq from "./pages/Faq/Faq";
 import BusinessDetails from "./pages/BusinessDetails/BusinessDetails";
@@ -26,10 +27,6 @@ import ProductDetails from "./pages/ProductDetails";
 import ProductOnDemand from "./pages/ProductOnDemand/ProductOnDemand";
 import CategoryProducts from "./pages/CategoryProducts/CategoryProducts";
 import VaidikVidhya from "./pages/VaidikVidhya/VaidikVidhya";
-import ConsultationHome from "./pages/Consultation/ConsultationHome";
-import ConsultationService from "./pages/Consultation/ConsultationService";
-import ConsultationBooking from "./pages/Consultation/ConsultationBooking";
-import ConsultationConfirmation from "./pages/Consultation/ConsultationConfirmation";
 import ShopCategoryPage from "./pages/ShopCategoryPage/ShopCategoryPage";
 import RecordedCourse from "./pages/VaidikVidhya/RecordedCourse";
 import Youraccount from "./pages/Youraccount";
@@ -155,22 +152,6 @@ function App() {
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/vaidik-vidhya" element={<VaidikVidhya />} />
           <Route path="/consultation" element={<ConsultationHome />} />
-          <Route
-            path="/consultation/confirmation"
-            element={<ConsultationConfirmation />}
-          />
-          <Route
-            path="/consultation/book/:slug"
-            element={<ConsultationBooking />}
-          />
-          <Route
-            path="/consultation/:category"
-            element={<ConsultationHome />}
-          />
-          <Route
-            path="/consultation/:category/:slug"
-            element={<ConsultationService />}
-          />
           <Route path="/course/:slug/recorded" element={<RecordedCourse />} />
           <Route path="/adminDashboard" element={<AdminDashboard />} />
           <Route path="/adminLogin" element={<AdminLogin />} />

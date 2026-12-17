@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 
 import Header from "../components/Header/Header";
-import ConsultationHistory from "../components/ConsultationHistory/ConsultationHistory";
 import AddressBook from "../components/AddressBook/AddressBook";
 import Footer from "../components/Footer/Footer";
 import { addressLine } from "../components/AddressFields/AddressFields";
@@ -1044,8 +1043,6 @@ useEffect(() => {
         )}
 
         <AddressBook token={accessToken} />
-
-        <ConsultationHistory token={accessToken} />
 
         {/* The returns workflow is reachable from the orders it applies to. */}
         <p className="account-returns-link">

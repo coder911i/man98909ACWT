@@ -59,7 +59,7 @@ const ServiceDetail = () => {
               to="/contact"
               className="service-btn"
             >
-              Book Consultation
+              Contact Us
             </Link>
 
           </div>

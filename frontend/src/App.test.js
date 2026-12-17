@@ -46,7 +46,7 @@ describe("application shell", () => {
     render(<App />);
 
     // The homepage now opens with the 3D solar intro. Its h1 is the hero heading;
-    // the previous copy ("Rudraksha, gemstones and consultations in one place") was
+    // the previous copy ("Rudraksha, gemstones and spiritual products in one place") was
     // replaced when the intro landed.
     expect(
       await screen.findByRole("heading", { name: /align with the universe/i })

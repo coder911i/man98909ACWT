@@ -20,9 +20,9 @@ describe("HeroBanner", () => {
     renderHero();
 
     expect(
-      await screen.findByText("Rudraksha, gemstones and consultations in one place")
+      await screen.findByText("Rudraksha, gemstones and spiritual products in one place")
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /book a consultation/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /shop all/i })).toBeInTheDocument();
   });
 
   it("shows the built-in hero when the request fails, not a blank band", async () => {
@@ -31,7 +31,7 @@ describe("HeroBanner", () => {
     renderHero();
 
     expect(
-      await screen.findByText(/rudraksha, gemstones and consultations/i)
+      await screen.findByText(/rudraksha, gemstones and spiritual products/i)
     ).toBeInTheDocument();
   });
 
@@ -68,7 +68,7 @@ describe("HeroBanner", () => {
     renderHero();
     await screen.findByText("Diwali offer");
 
-    expect(screen.queryByRole("link", { name: /book a consultation/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /shop all/i })).not.toBeInTheDocument();
   });
 
   it("renders a banner with no subtitle without leaving an empty paragraph", async () => {

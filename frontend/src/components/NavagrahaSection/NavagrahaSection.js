@@ -50,7 +50,7 @@ const NavagrahaSection = () => (
           Want to know where these grahas sat at your birth?
         </p>
         <Link to="/consultation" className="navagraha__cta">
-          Book a Vedic Consultation
+          Learn More
         </Link>
       </div>
     </div>

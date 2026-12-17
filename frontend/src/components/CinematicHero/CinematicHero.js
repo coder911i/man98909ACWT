@@ -147,12 +147,12 @@ const CinematicHero = () => {
         <h1 className="hero-title hero-line">
           <span>Rudraksha, gemstones</span>
           <br />
-          <span>and Vedic consultations</span>
+          <span>and spiritual products</span>
         </h1>
 
         <p className="hero-text hero-line">
-          Explore Mukhi-wise Rudraksha, natural gemstones and Vedic
-          consultations — each with origin, bead size and certification.
+          Explore Mukhi-wise Rudraksha, natural gemstones and certified
+          spiritual products — each with origin, bead size and certification.
         </p>
 
         <div className="hero-actions">
@@ -161,8 +161,8 @@ const CinematicHero = () => {
             <span className="cta-arrow">→</span>
           </Link>
 
-          <Link to="/vaidik-vidhya" className="hero-cta hero-cta--ghost magnetic-btn">
-            <span className="cta-label">Book a Consultation</span>
+          <Link to="/shop/rudraksha" className="hero-cta hero-cta--ghost magnetic-btn">
+            <span className="cta-label">Shop All</span>
             <span className="cta-arrow">→</span>
           </Link>
         </div>

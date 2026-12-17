@@ -227,7 +227,7 @@ export default function MobileNumerologyLanding() {
             </blockquote>
             <div className="mnp-center">
               <button type="button" className="mnr-btn mnr-btn-gold" onClick={() => scrollTo("customize")}>
-                Book Consultation
+                Learn More
               </button>
               <a
                 className="mnr-btn mnr-btn-line"

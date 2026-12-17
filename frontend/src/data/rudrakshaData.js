@@ -1097,69 +1097,6 @@ const rudrakshaData = {
       consultation: "Mandatory consultation.",
     },
   ],
-
-  "Rudraksha Consultation": [
-    {
-      id: 21,
-
-      mainCategory: "rudrakshas",
-      category: "Rudraksha Consultation",
-      subCategory: "rudraksha-consultation",
-
-      brand: "Shiv Kripa Rudraksha Kendra",
-
-      title: "Astrology Rudraksha Consultation",
-
-      image:
-        "https://i.pinimg.com/736x/78/00/81/780081ca13fd795b5adfcd7084a31766.jpg",
-
-      image2:
-        "https://i.pinimg.com/736x/78/00/81/780081ca13fd795b5adfcd7084a31766.jpg",
-
-      image3:
-        "https://i.pinimg.com/736x/78/00/81/780081ca13fd795b5adfcd7084a31766.jpg",
-
-      price: "₹999",
-
-      oldPrice: "₹1,499",
-
-      discount: 33,
-
-      rating: 5,
-
-      reviews: 190,
-
-      sold: "450 consultations completed",
-
-      tags: ["Astrology", "Online", "Expert"],
-
-      offerCode: "CONSULT",
-
-      braceletCode: "FREEBRACELET",
-
-      quantity: 1,
-
-      description:
-        "Consult our experienced astrologers to find the right Rudraksha for you.",
-
-      benefits: [
-        "Expert Guidance",
-        "Personal Recommendation",
-        "Birth Chart Analysis",
-        "Online Support",
-      ],
-
-      origin: "India",
-
-      mukhi: "Consultation",
-
-      certification: "Certified Astrologer",
-
-      howToWear: "Recommendation provided after consultation.",
-
-      consultation: "Online & Offline Available.",
-    },
-  ],
 };
 
 export default rudrakshaData;

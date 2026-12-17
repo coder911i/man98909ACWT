@@ -199,7 +199,7 @@ function Result({ result, onAddTime }) {
 
       <p className="rc-disclaimer">{result.disclaimer}</p>
       <p className="rc-consult">
-        Want a reading that looks at your whole Kundli? <Link to="/consultation">Talk to an astrologer</Link>
+        Want a reading that looks at your whole Kundli? <Link to="/consultation">Learn more</Link>
       </p>
     </div>
   );

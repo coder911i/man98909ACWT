@@ -268,16 +268,10 @@ const menuData = [
               "https://i.pinimg.com/736x/22/e2/c2/22e2c2a642a742d57fdd81e56492b2a5.jpg",
           },
           {
-            title: "Customize Your Product",
-            slug: "customize-your-product",
+            title: "Rudraksha Bracelets",
+            slug: "rudraksh-bracelets",
             image:
-              "https://i.pinimg.com/1200x/2b/20/ed/2b20ed4021922a6d3248f384a85859b7.jpg",
-          },
-          {
-            title: "Gemstone Consultation",
-            slug: "gemstone-consultation",
-            image:
-              "https://i.pinimg.com/1200x/6f/86/cc/6f86cc8fdeb45f84e83f34fc7bd398e2.jpg",
+              "https://i.pinimg.com/1200x/22/b7/be/22b7be60dcc678438d401dc140624fbd.jpg",
           },
         ],
       },
@@ -326,13 +320,6 @@ const menuData = [
               "https://i.pinimg.com/1200x/c9/01/27/c90127da78459d6182d494ab4823c775.jpg",
           },
 
-          // 6. Crystal Consultation
-          {
-            title: "Crystal Consultation",
-            slug: "crystal-consultation",
-            image:
-              "https://i.pinimg.com/736x/6d/35/1b/6d351b221c8aeaf9adb7dcf605395c9b.jpg",
-          },
         ],
       },
       // 7 Vastu Products
@@ -607,22 +594,16 @@ const menuData = [
               "https://i.pinimg.com/736x/20/de/36/20de362cc393fe3c0210ff9b0f69b68c.jpg",
           },
           {
-            title: "Education & Concentration",
-            slug: "education",
+            title: "Rings & Pendants",
+            slug: "rings-pendants",
             image:
-              "https://i.pinimg.com/736x/82/32/92/82329263e593c7bb2c0ab5b5fff8a71c.jpg",
+              "https://i.pinimg.com/736x/22/e2/c2/22e2c2a642a742d57fdd81e56492b2a5.jpg",
           },
           {
-            title: "Wealth & Prosperity",
-            slug: "wealth",
+            title: "Customize Your Product",
+            slug: "customize-your-product",
             image:
-              "https://i.pinimg.com/1200x/0c/fa/3b/0cfa3b73452173d269dad48b6263c284.jpg",
-          },
-          {
-            title: "Evil Eye & Protection",
-            slug: "protection",
-            image:
-              "https://i.pinimg.com/1200x/5d/a5/e0/5da5e0801001f0aa72ff1ce40d3ce95a.jpg",
+              "https://i.pinimg.com/1200x/2b/20/ed/2b20ed4021922a6d3248f384a85859b7.jpg",
           },
         ],
       },
@@ -823,36 +804,33 @@ const menuData = [
       },
     ],
   },
-  // PRD H1.1 lists Astrology, Numerology and Vastu as separate nav entries, not
-  // one "Consultations" bucket. They all resolve to the same consultation route
-  // with a different category.
   {
-    title: "Astrology",
-    link: "/consultation/astrology",
+    title: "Categories",
+    link: "/shop/rudrakshas",
   },
   {
-    title: "Numerology",
-    link: "/consultation/numerology",
+    title: "Best Sellers",
+    link: "/",
   },
   {
-    title: "Vastu",
-    link: "/consultation/vastu",
+    title: "Consultation",
+    link: "/consultation",
   },
   {
-    title: "Blog",
-    link: "/Blog",
+    title: "About Us",
+    link: "/About",
   },
   {
     title: "Contact Us",
     link: "/contact",
   },
-   
 ];
 
 /**
- * PRD H1.1 fixes the nav order: Home, Shop, Astrology, Numerology, Vastu, About
- * Us, Contact Us. The array above is grouped by authoring convenience, so the
- * order is applied once here rather than relying on where a block happens to sit.
+ * PRD H1.1 fixes the nav order: Home, Shop, Categories, Best Sellers, About
+ * Us, Consultation, Contact Us. The array above is grouped by authoring
+ * convenience, so the order is applied once here rather than relying on where
+ * a block happens to sit.
  *
  * My Account and Cart are header icons, not nav items, so they are not in this
  * list — see Header.js.
@@ -863,10 +841,10 @@ const menuData = [
 const PRD_NAV_ORDER = [
   "Home",
   "Shop",
-  "Astrology",
-  "Numerology",
-  "Vastu",
+  "Categories",
+  "Best Sellers",
   "About Us",
+  "Consultation",
   "Contact Us"
 ];
 
