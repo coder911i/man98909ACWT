@@ -714,7 +714,7 @@ export default function Checkout() {
                                   </span>
                                 )}
                                 <span className="checkout-cod-confirm-note">
-                                  After you order, we send a confirmation link by WhatsApp / email. Tap Confirm so we can dispatch it.
+                                  Your order is confirmed by email. Tap Confirm so we can dispatch it.
                                 </span>
                               </>
                             )}

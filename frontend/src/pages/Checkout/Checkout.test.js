@@ -312,7 +312,7 @@ describe("Cash on Delivery needs an account", () => {
     userEvent.click(screen.getByRole("radio", { name: /Cash on Delivery/ }));
     expect(amount("COD Fee")).toBe("₹30");
     expect(amount("Total Payable")).toBe("₹2,473.99");
-    expect(screen.getByText(/we send a confirmation link by WhatsApp \/ email/)).toBeInTheDocument();
+    expect(screen.getByText(/Your order is confirmed by email\./)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /CONFIRM ORDER \(COD\) ₹2,473.99/ })).toBeInTheDocument();
   });
 });
