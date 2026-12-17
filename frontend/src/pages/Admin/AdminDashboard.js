@@ -81,6 +81,7 @@ import AdminAccountSettings from "./AdminAccountSettings";
 import BlogImagePicker from "./BlogImagePicker";
 import { buildBlogFormData } from "../../utils/blogImage";
 import "./AdminDashboard.css";
+import Seo from "../../seo/Seo";
 
 const initialAstrologers = [
   {
@@ -4948,6 +4949,8 @@ const AdminDashboard = () => {
 
   return (
     <div className="admin-dashboard-container">
+      {/* Batch 10: the admin console is private. It must never be indexed. */}
+      <Seo title="Admin Dashboard" noIndex path="/admin/dashboard" />
       {/* Sidebar Navigation */}
       <aside className="dashboard-sidebar">
         <div className="sidebar-logo">

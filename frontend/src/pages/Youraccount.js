@@ -27,6 +27,7 @@ import {
 
 import API from "../config";
 import "./Address.css";
+import Seo from "../seo/Seo";
 
 const Youraccount = () => {
   const navigate = useNavigate();
@@ -838,6 +839,9 @@ useEffect(() => {
 
   return (
     <>
+      {/* Batch 10: a signed-in account page is personal. Indexing it would put a
+          customer's order history in search results. */}
+      <Seo title="My Account" noIndex path="/account" />
       <Header />
 
       <div className="account-page">

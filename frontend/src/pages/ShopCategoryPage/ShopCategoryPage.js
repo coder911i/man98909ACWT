@@ -5,6 +5,7 @@ import API from "../../config";
 import { getCategories } from "../../api/getCategories";
 import { getProducts } from "../../api/getProducts";
 import { useParams, Link } from "react-router-dom";
+import Seo from "../../seo/Seo";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import Loader from "../../components/Loader/Loader";
@@ -458,8 +459,22 @@ subcategories.sort((a, b) => {
   return dateA - dateB;
 });
 
+  // Batch 10: a category page is a primary landing surface. Title and description
+  // come from the real category row; when it has not loaded yet we fall back to the
+  // URL slug rather than inventing marketing copy.
+  const seoName = currentCategory?.name || currentCategory?.title || mainCategory;
+  const seoDescription =
+    currentCategory?.description ||
+    `Buy authentic ${String(seoName || "").toLowerCase()} online at Astro Logical Solutions. Certified products, secure payment and delivery across India.`;
+
   return (
     <>
+      <Seo
+        title={seoName}
+        description={seoDescription}
+        path={`/shop/${mainCategory}`}
+        type="website"
+      />
       <Header />
       <section className="shop-banner">
         <ProductImage

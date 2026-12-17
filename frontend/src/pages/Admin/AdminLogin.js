@@ -2,6 +2,7 @@
 // import { useNavigate } from "react-router-dom";
 // import API from "../../config";
 // import "./AdminLogin.css";
+import Seo from "../../seo/Seo";
 // const AdminLogin = () => {
 //   const [email, setEmail] = useState("");
 //   const [password, setPassword] = useState("");
@@ -498,6 +499,9 @@ const AdminLogin = () => {
 
   return (
     <div className="admin-login-container">
+      {/* Batch 10: the admin sign-in must never be indexed. A staff login page in
+          search results invites credential-stuffing and looks broken to customers. */}
+      <Seo title="Admin Sign In" noIndex path="/admin/login" />
 
       {/* BACKGROUND */}
       <div className="celestial-bg"></div>
