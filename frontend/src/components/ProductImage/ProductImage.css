@@ -33,7 +33,7 @@
   position: relative;
   z-index: 1;
  color: var(--c-yellow-600);
-  font-size: 18px;
+  font-size: var(--fs-h4);
   line-height: 1;
   opacity: 0.85;
 }

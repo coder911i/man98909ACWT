@@ -43,7 +43,7 @@
  color: var(--c-gold);
   border-radius: 30px;
   margin-bottom: 20px;
-  font-size: 13px;
+  font-size: var(--fs-meta);
 }
 
 .course-left h1 {
@@ -55,7 +55,7 @@
 
 .course-left p {
  color: var(--c-line);
-  font-size: 17px;
+  font-size: var(--fs-body-lg);
   line-height: 1.9;
 }
 
@@ -77,12 +77,12 @@
 .course-info h5 {
  color: var(--c-gold);
   margin-bottom: 8px;
-  font-size: 14px;
+  font-size: var(--fs-label);
 }
 
 .course-info span {
  color: #fff;
-  font-size: 16px;
+  font-size: var(--fs-body);
 }
 
 /* ================= COMMON ================= */
@@ -121,7 +121,7 @@
   text-align: center;
  color: var(--c-ink-soft);
   line-height: 2;
-  font-size: 17px;
+  font-size: var(--fs-body-lg);
 }
 
 /* ================= FEATURES ================= */
@@ -142,7 +142,7 @@
   padding: 28px;
   border-radius: 15px;
   text-align: center;
-  font-size: 18px;
+  font-size: var(--fs-h4);
   font-weight: 600;
  color: var(--c-navy);
  box-shadow: 0 10px 25px rgba(0,0,0,.08);
@@ -210,7 +210,7 @@
     text-align:center;
    box-shadow:0 12px 30px rgba(0,0,0,.08);
     transition:.35s;
-    font-size:18px;
+    font-size: var(--fs-h4);
     font-weight:600;
    color: var(--c-navy);
    border-top: 4px solid var(--c-gold);
@@ -259,7 +259,7 @@
    color:var(--c-navy);
     text-decoration:none;
     border-radius:50px;
-    font-size:17px;
+    font-size: var(--fs-body-lg);
     font-weight:700;
     transition:.35s;
 }
@@ -279,7 +279,7 @@
    color:#fff;
     text-decoration:none;
     border-radius:50px;
-    font-size:17px;
+    font-size: var(--fs-body-lg);
     font-weight:700;
     transition:.35s;
 }
@@ -372,7 +372,7 @@ font-size:32px;
 
 .course-left p{
 
-font-size:15px;
+font-size: var(--fs-body-sm);
 
 }
 
@@ -454,7 +454,7 @@ padding:7px 14px;
 
 .course-left p{
 
-font-size:14px;
+font-size: var(--fs-label);
 
 }
 
@@ -463,7 +463,7 @@ font-size:14px;
 
 padding:22px;
 
-font-size:16px;
+font-size: var(--fs-body);
 
 }
 
@@ -472,7 +472,7 @@ font-size:16px;
 
 width:100%;
 padding:14px;
-font-size:16px;
+font-size: var(--fs-body);
 
 }
 
@@ -502,7 +502,7 @@ font-size:20px;
 
 .module-card li{
 
-font-size:14px;
+font-size: var(--fs-label);
 
 }
 
@@ -561,7 +561,7 @@ font-size:28px;
    color: var(--c-gold);
     border-radius:30px;
     margin-bottom:20px;
-    font-size:13px;
+    font-size: var(--fs-meta);
 }
 
 .record-left h1{
@@ -574,7 +574,7 @@ font-size:28px;
    color: var(--c-line);
     line-height:1.9;
     margin-bottom:30px;
-    font-size:17px;
+    font-size: var(--fs-body-lg);
 }
 
 .record-price h2{
@@ -662,7 +662,7 @@ font-size:28px;
     margin-bottom:18px;
     border-radius:12px;
    box-shadow:0 8px 20px rgba(0,0,0,.06);
-    font-size:17px;
+    font-size: var(--fs-body-lg);
 }
 
 /* Pricing */
@@ -775,7 +775,7 @@ font-size:28px;
 }
 
 .record-left p{
-    font-size:15px;
+    font-size: var(--fs-body-sm);
 }
 
 .price-box{
@@ -817,7 +817,7 @@ font-size:28px;
 }
 
 .include-list li{
-    font-size:15px;
+    font-size: var(--fs-body-sm);
     padding:15px;
 }
 
@@ -884,7 +884,7 @@ font-size:28px;
    color: var(--c-gold);
     border-radius:30px;
     margin-bottom:20px;
-    font-size:13px;
+    font-size: var(--fs-meta);
 }
 
 .live-left h1{
@@ -897,7 +897,7 @@ font-size:28px;
    color: var(--c-line);
     line-height:1.9;
     margin-bottom:30px;
-    font-size:17px;
+    font-size: var(--fs-body-lg);
 }
 
 .live-price h2{
@@ -1025,7 +1025,7 @@ font-size:28px;
 .schedule-box li{
     padding:16px 0;
    border-bottom: 1px solid var(--c-line-soft);
-    font-size:17px;
+    font-size: var(--fs-body-lg);
 }
 
 .schedule-box li:last-child{
@@ -1148,7 +1148,7 @@ font-size:28px;
 }
 
 .live-left p{
-    font-size:15px;
+    font-size: var(--fs-body-sm);
 }
 
 .schedule-box{
@@ -1194,7 +1194,7 @@ font-size:28px;
 }
 
 .schedule-box li{
-    font-size:15px;
+    font-size: var(--fs-body-sm);
 }
 
 .price-box h4{
@@ -1253,7 +1253,7 @@ font-size:28px;
    color: var(--c-gold);
     border-radius:30px;
     margin-bottom:20px;
-    font-size:13px;
+    font-size: var(--fs-meta);
 }
 
 .service-left h1{
@@ -1264,7 +1264,7 @@ font-size:28px;
 
 .service-left p{
    color: var(--c-line);
-    font-size:17px;
+    font-size: var(--fs-body-lg);
     line-height:1.9;
 }
 
@@ -1306,7 +1306,7 @@ font-size:28px;
 
 .section-title span{
    color: var(--c-gold-ink);  font-family: var(--font-sans);
-    font-size: 13px;
+    font-size: var(--fs-meta);
     font-weight:800;
     letter-spacing:1px;
     text-transform:uppercase;
@@ -1547,7 +1547,7 @@ font-size:28px;
 }
 
 .service-left p{
-    font-size:15px;
+    font-size: var(--fs-body-sm);
 }
 
 .section-title h2{

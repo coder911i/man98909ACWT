@@ -52,7 +52,7 @@
   opacity: 0.93;
 }
 .mnp-cta {
-  font-size: 18px;
+  font-size: var(--fs-h4);
   padding: 16px 30px;
 }
 .mnp-support {
@@ -124,7 +124,7 @@
   display: inline-block;
  background: var(--c-navy);
  color: var(--c-gold-light);
-  font-size: 12px;
+  font-size: var(--fs-legal);
   font-weight: 700;
   padding: 3px 10px;
   border-radius: 99px;
@@ -153,7 +153,7 @@
 .mnp-quote cite {
   display: block;
   margin-top: 10px;
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-style: normal;
  color: var(--c-muted);
 }
@@ -215,7 +215,7 @@
  background: var(--c-gold);
  color: var(--c-navy);
   font-weight: 700;
-  font-size: 12px;
+  font-size: var(--fs-legal);
   padding: 4px 12px;
   border-radius: 99px;
   margin-bottom: 8px;
@@ -230,7 +230,7 @@
 }
 .mnp-amount s {
   opacity: 0.55;
-  font-size: 18px;
+  font-size: var(--fs-h4);
 }
 .mnp-amount strong {
   font-size: 40px;
@@ -271,14 +271,14 @@
  background: #fff;
  color: var(--c-aqua-ink);
   text-decoration: none;
-  font-size: 14px;
+  font-size: var(--fs-label);
 }
 .mnp-links a:hover {
  border-color: var(--c-aqua);
 }
 .mnp-disclaimer {
   margin-top: 22px;
-  font-size: 13px;
+  font-size: var(--fs-meta);
  color: var(--c-muted) !important;
 }
 
@@ -305,7 +305,7 @@
 }
 .mnp-small {
   padding: 6px 14px;
-  font-size: 14px;
+  font-size: var(--fs-label);
 }
 .mnr-btn:disabled {
   opacity: 0.6;
@@ -331,7 +331,7 @@
 .mnr-hint {
   margin: 0 0 10px;
  color: var(--c-muted) !important;
-  font-size: 14px;
+  font-size: var(--fs-label);
 }
 .mnr-grid {
   display: grid;
@@ -344,7 +344,7 @@
   gap: 6px;
 }
 .mnr-field > label {
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-weight: 600;
 }
 .mnr-field input[type="text"],
@@ -372,7 +372,7 @@
 .mnr-field small,
 .mnr-consents small {
  color: var(--c-danger);
-  font-size: 13px;
+  font-size: var(--fs-meta);
 }
 .mnr-inline {
   display: flex !important;
@@ -436,11 +436,11 @@
  background: rgba(163, 21, 21, 0.08);
  color: var(--c-danger);
  border: 1px solid #f3b8b2;
-  font-size: 14px;
+  font-size: var(--fs-label);
 }
 .mnr-submit {
   width: 100%;
-  font-size: 17px;
+  font-size: var(--fs-body-lg);
   letter-spacing: 0.04em;
 }
 .mnr-done {

@@ -94,7 +94,7 @@
   background: rgba(255, 255, 255, 0.82);
 
   font-family: var(--font-sans);
-  font-size: 16px; /* 16px stops iOS zooming the page on focus. */
+  font-size: var(--fs-body); /* 16px stops iOS zooming the page on focus. */
   color: var(--c-blue-900);
 
   transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);

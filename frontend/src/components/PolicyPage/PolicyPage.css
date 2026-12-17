@@ -4,7 +4,7 @@
 .policy-num {color: var(--c-gold-ink); }
 
 .policy-page .content-section > p {
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   line-height: 1.85;
   font-family: var(--font-sans);
  color: var(--c-ink-soft);
@@ -15,7 +15,7 @@
   margin: 4px 0 14px;
   padding-left: 22px;
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   line-height: 1.85;
  color: var(--c-ink-soft);
 }
@@ -30,5 +30,5 @@
 
 @media (max-width: 768px) {
   .policy-page .content-section > p,
-  .policy-list { font-size: 14px; }
+  .policy-list { font-size: var(--fs-label); }
 }

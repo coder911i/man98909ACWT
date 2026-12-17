@@ -55,7 +55,7 @@
 .lo-eyebrow {
   margin: 4px 0 0;
  color: var(--c-gold-ink);
-  font-size: 12px;
+  font-size: var(--fs-legal);
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -74,14 +74,14 @@
 .lo-text {
   margin: 0;
  color: var(--c-ink-soft);
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   line-height: 1.6;
 }
 
 .lo-note {
   margin: 0;
  color: var(--c-muted);
-  font-size: 13px;
+  font-size: var(--fs-meta);
 }
 
 .lo-btn {
@@ -89,14 +89,14 @@
   border-radius: 999px;
  border: 2px solid transparent;
   font-family: inherit;
-  font-size: 16px;
+  font-size: var(--fs-body);
   font-weight: 700;
   cursor: pointer;
 }
 
 .lo-btn-gold { margin-top: 6px;background: var(--c-gold);color: var(--c-navy); }
 .lo-btn-gold:hover {background: var(--c-gold-light); }
-.lo-btn-ghost {background: transparent;color: var(--c-muted); font-weight: 600; font-size: 14px; }
+.lo-btn-ghost {background: transparent;color: var(--c-muted); font-weight: 600; font-size: var(--fs-label); }
 
 @keyframes lo-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lo-rise { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }

@@ -54,7 +54,7 @@
 }
 
 .banner-content p {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     font-weight: 400;
     text-align: center;
     margin-top: -18px;
@@ -65,7 +65,7 @@
 .breadcrumb a,
 .breadcrumb span {
    color: #fff;
-    font-size: 16px
+    font-size: var(--fs-body)
 }
 
 .breadcrumb {
@@ -129,7 +129,7 @@
 
 .contact-left p {
     margin-top: -2px;
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
    color: var(--c-ink);
     font-family: var(--font-sans);
     line-height: 1.8;
@@ -171,17 +171,17 @@
     justify-content: center;
     align-items: center;
     flex-shrink: 0;
-    font-size: 18px
+    font-size: var(--fs-h4)
 }
 
 .info-item h3 {
-    font-size: 16px;
+    font-size: var(--fs-body);
     margin-bottom: 6px
 }
 
 .info-item span {
     display: block;
-    font-size: 14px;
+    font-size: var(--fs-label);
     line-height: 1.6;
     overflow-wrap: anywhere
 }
@@ -245,7 +245,7 @@
     padding: 11px;
    border: 1px solid var(--c-line);
    outline: 0;
-    font-size: 16px;
+    font-size: var(--fs-body);
     border-radius: 27px;
     margin-bottom: 20px
 }
@@ -259,7 +259,7 @@
    color: #fff;
    border: none;
     padding: 13px 20px;
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     font-family: var(--font-sans);
     border-radius: 24px;
     cursor: pointer;
@@ -279,7 +279,7 @@
 .contact-form-success {
     padding: 12px 16px;
     border-radius: 12px;
-    font-size: 14px;
+    font-size: var(--fs-label);
     margin-bottom: 20px
 }
 
@@ -346,7 +346,7 @@
     }
 
     .banner-content p {
-        font-size: 16px;
+        font-size: var(--fs-body);
         line-height: 1.6;
         max-width: 600px;
         margin: 0 auto
@@ -371,7 +371,7 @@
     }
 
     .contact-left p {
-        font-size: 16px;
+        font-size: var(--fs-body);
         line-height: 28px
     }
 
@@ -484,7 +484,7 @@
 
 .offer-cardg h2 {
    color: var(--c-navy-2);
-    font-size: 18px;
+    font-size: var(--fs-h4);
     font-family: var(--font-display), serif;
     margin-bottom: 19px;
     font-weight: 800
@@ -498,7 +498,7 @@
 .offer-cardg p {
    color: var(--c-ink-soft);
     line-height: 1.8;
-    font-size: 13px;
+    font-size: var(--fs-meta);
     margin-bottom: 24px
 }
 
@@ -552,13 +552,13 @@
     }
 
     .contact-subtitle {
-        font-size: 13px;
+        font-size: var(--fs-meta);
         font-weight: 600
     }
 
     .contact-left p {
         font-family: var(--font-sans);
-        font-size: 14px
+        font-size: var(--fs-label)
     }
 
     .info-item {
@@ -568,12 +568,12 @@
     .icon {
         width: 30px;
         height: 30px;
-        font-size: 16px
+        font-size: var(--fs-body)
     }
 
     .info-item h3,
     .info-item span {
-        font-size: 13px
+        font-size: var(--fs-meta)
     }
 
     .contact-right {
@@ -593,17 +593,17 @@
     .form-grid input {
         margin-bottom: 8px;
         padding: 9px;
-        font-size: 12px
+        font-size: var(--fs-legal)
     }
 
     .contact-right button {
         width: 62%;
         padding: 10px;
-        font-size: 15px
+        font-size: var(--fs-body-sm)
     }
 
     .social-section span {
-        font-size: 18px
+        font-size: var(--fs-h4)
     }
 
     .social-icons {
@@ -613,7 +613,7 @@
     }
 
     .social-icons a {
-        font-size: 15px;
+        font-size: var(--fs-body-sm);
         width: 35px;
         height: 35px;
        border: 1px solid var(--c-gold);
@@ -675,7 +675,7 @@
 
     .offer-small-title {
         margin-top: -3%;
-        font-size: 13px;
+        font-size: var(--fs-meta);
         font-weight: 600
     }
 
@@ -698,14 +698,14 @@
        color: var(--c-ink-soft);
         line-height: 1.8;
         font-family: var(--font-sans);
-        font-size: 15px;
+        font-size: var(--fs-body-sm);
         margin-bottom: 24px
     }
 }
 
 .cardBody h4,
 .viewAll {
-    font-size: 14px;
+    font-size: var(--fs-label);
    color: var(--c-navy-2)
 }
 
@@ -797,7 +797,7 @@
 
 .cardBody h5 {
    color: var(--c-ink);
-    font-size: 13px;
+    font-size: var(--fs-meta);
     margin-bottom: 10px
 }
 
@@ -806,13 +806,13 @@
     align-items: center;
     gap: 3px;
    color: var(--c-gold);
-    font-size: 12px
+    font-size: var(--fs-legal)
 }
 
 .rating span {
    color: var(--c-muted);
     margin-left: 5px;
-    font-size: 12px
+    font-size: var(--fs-legal)
 }
 
 @media (max-width:1200px) {
@@ -855,7 +855,7 @@
         align-items: center;
         gap: 8px;
         margin-bottom: -34px;
-        font-size: 13px;
+        font-size: var(--fs-meta);
        color: var(--c-navy-2);
         text-decoration: none;
         font-weight: 600;
@@ -903,7 +903,7 @@
     }
 
     .banner-content p {
-        font-size: 15px
+        font-size: var(--fs-body-sm)
     }
 
     .contact-map iframe {
@@ -1066,7 +1066,7 @@
     }
 
     .banner-content p {
-        font-size: 16px;
+        font-size: var(--fs-body);
         max-width: 650px;
         margin: 0 auto
     }
@@ -1092,7 +1092,7 @@
     }
 
     .contact-left p {
-        font-size: 15px;
+        font-size: var(--fs-body-sm);
         line-height: 1.8
     }
 
@@ -1145,7 +1145,7 @@
     .contact-right textarea,
     .form-grid input {
         width: 100%;
-        font-size: 14px
+        font-size: var(--fs-label)
     }
 
     .contact-page {
@@ -1186,13 +1186,13 @@
     }
 
     .offer-cardg h3 {
-        font-size: 18px
+        font-size: var(--fs-h4)
     }
 
     .offer-cardg p {
         width: 100%;
         margin-left: 0;
-        font-size: 13px
+        font-size: var(--fs-meta)
     }
 
     .bestSelling {
@@ -1228,7 +1228,7 @@
 
     .viewAll {
         margin: 0;
-        font-size: 13px
+        font-size: var(--fs-meta)
     }
 
     .productGrid {
@@ -1282,7 +1282,7 @@
     }
 
     .banner-content p {
-        font-size: 14px;
+        font-size: var(--fs-label);
         margin: 0 auto;
         line-height: 1.6
     }
@@ -1295,7 +1295,7 @@
     .breadcrumb a,
     .breadcrumb span,
     .cardBody h4 {
-        font-size: 13px
+        font-size: var(--fs-meta)
     }
 
     .contact-section {
@@ -1319,7 +1319,7 @@
     }
 
     .contact-left p {
-        font-size: 14px;
+        font-size: var(--fs-label);
         line-height: 1.8;
         margin-bottom: 22px
     }
@@ -1340,17 +1340,17 @@
     .icon {
         width: 35px;
         height: 35px;
-        font-size: 15px
+        font-size: var(--fs-body-sm)
     }
 
     .info-item h3 {
-        font-size: 14px
+        font-size: var(--fs-label)
     }
 
     .cardBody h5,
     .info-item span,
     .viewAll {
-        font-size: 12px
+        font-size: var(--fs-legal)
     }
 
     .social-section {
@@ -1396,7 +1396,7 @@
     .form-grid input {
         width: 100%;
         padding: 11px;
-        font-size: 13px;
+        font-size: var(--fs-meta);
         margin-bottom: 12px
     }
 
@@ -1459,14 +1459,14 @@
     }
 
     .offer-cardg h3 {
-        font-size: 17px;
+        font-size: var(--fs-body-lg);
         margin-bottom: 12px
     }
 
     .offer-cardg p {
         width: 100%;
         margin: 0;
-        font-size: 13px;
+        font-size: var(--fs-meta);
         line-height: 1.7
     }
 
@@ -1547,7 +1547,7 @@
     }
 
     .banner-content p {
-        font-size: 12px;
+        font-size: var(--fs-legal);
         line-height: 1.5;
         margin: 0 auto
     }
@@ -1593,7 +1593,7 @@
     }
 
     .contact-left p {
-        font-size: 13px;
+        font-size: var(--fs-meta);
         line-height: 1.7;
         margin: 0 0 20px
     }
@@ -1618,17 +1618,17 @@
     .icon {
         width: 34px;
         height: 34px;
-        font-size: 15px;
+        font-size: var(--fs-body-sm);
         flex-shrink: 0
     }
 
     .info-item h3 {
-        font-size: 13px;
+        font-size: var(--fs-meta);
         margin-bottom: 5px
     }
 
     .info-item span {
-        font-size: 12px;
+        font-size: var(--fs-legal);
         line-height: 1.6;
         overflow-wrap: anywhere
     }
@@ -1644,7 +1644,7 @@
 
     .social-section span {
         margin: 0;
-        font-size: 18px
+        font-size: var(--fs-h4)
     }
 
     .social-icons {
@@ -1657,7 +1657,7 @@
     .social-icons a {
         width: 36px;
         height: 36px;
-        font-size: 14px;
+        font-size: var(--fs-label);
         margin: 0
     }
 
@@ -1684,7 +1684,7 @@
     .form-grid input {
         width: 100%;
         padding: 11px 13px;
-        font-size: 13px;
+        font-size: var(--fs-meta);
         margin-bottom: 12px;
         border-radius: 18px
     }
@@ -1696,12 +1696,12 @@
     .contact-right button {
         width: 100%;
         padding: 12px;
-        font-size: 14px
+        font-size: var(--fs-label)
     }
 
     .contact-form-error,
     .contact-form-success {
-        font-size: 12px;
+        font-size: var(--fs-legal);
         padding: 10px
     }
 
@@ -1781,14 +1781,14 @@
     }
 
     .offer-cardg h3 {
-        font-size: 18px;
+        font-size: var(--fs-h4);
         margin-bottom: 12px
     }
 
     .offer-cardg p {
         width: 100%;
         margin: 0;
-        font-size: 13px;
+        font-size: var(--fs-meta);
         line-height: 1.7
     }
 
@@ -1870,7 +1870,7 @@
     }
 
     .cardBody h4 {
-        font-size: 12px;
+        font-size: var(--fs-legal);
         line-height: 1.5;
         margin-bottom: 6px
     }
@@ -1910,7 +1910,7 @@
     }
 
     .titleArea h2 {
-        font-size: 18px
+        font-size: var(--fs-h4)
     }
 
     .titleArea span {
@@ -1934,7 +1934,7 @@
 
 .sr-only {
     margin-bottom: 7px;
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     font-family: var(--font-sans);
     position: relative;
     overflow: hidden;

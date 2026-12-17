@@ -50,7 +50,7 @@
   font-family: var(--font-sans);
 
   padding: 7px 0;
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: 0.2px;
@@ -72,7 +72,7 @@
 .ab-sep {
   padding: 0 28px;
  color: var(--c-navy-2);
-  font-size: 12px;
+  font-size: var(--fs-legal);
 }
 
 
@@ -99,7 +99,7 @@
   }
 
   .ab-item {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     padding: 8px 0;
   }
 

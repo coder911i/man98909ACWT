@@ -53,7 +53,7 @@
  border: 1px solid var(--c-line);
   border-radius: 30px;
  color: var(--c-ink);
-  font-size: 14px;
+  font-size: var(--fs-label);
   transition: 0.3s;
 }
 

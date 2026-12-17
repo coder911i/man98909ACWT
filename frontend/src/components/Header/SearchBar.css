@@ -37,7 +37,7 @@
   align-items: center;
   cursor: pointer;
  color: var(--c-muted-light);
-  font-size: 12px;
+  font-size: var(--fs-legal);
 }
 
 .site-search-clear:hover {
@@ -110,7 +110,7 @@
 }
 
 .site-search-item-name {
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-weight: 600;
  color: var(--c-navy-2);
   white-space: nowrap;
@@ -119,7 +119,7 @@
 }
 
 .site-search-item-category {
-  font-size: 12px;
+  font-size: var(--fs-legal);
  color: var(--c-muted);
 }
 
@@ -132,7 +132,7 @@
 }
 
 .site-search-item-price {
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 700;
  color: var(--c-aqua-ink);
   font-variant-numeric: tabular-nums;
@@ -145,7 +145,7 @@
 
 .site-search-status {
   padding: 16px 14px;
-  font-size: 13px;
+  font-size: var(--fs-meta);
  color: var(--c-ink-soft);
 }
 
@@ -158,7 +158,7 @@
  background: var(--c-ivory);
  color: var(--c-aqua-ink);
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 700;
   text-align: left;
   cursor: pointer;

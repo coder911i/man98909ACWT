@@ -25,7 +25,7 @@
   text-align: center;
  color: var(--c-muted);
   margin-bottom: 30px;
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   font-family: "var(--font-sans)", sans-serif;
 }
 
@@ -59,7 +59,7 @@
 .video-card h4 {
   padding: 12px;
   text-align: center;
-  font-size: 16px;
+  font-size: var(--fs-body);
   font-family: var(--font-sans);
  color: var(--c-aqua-ink);
   margin: 0;
@@ -138,7 +138,7 @@
   margin: 0;
  color: var(--c-ink-soft);
   line-height: 1.7;
-  font-size: 16px;
+  font-size: var(--fs-body);
   font-weight: 500;
   font-family: var(--font-sans);
 }
@@ -229,7 +229,7 @@
   }
 
   .video-subtitle {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     line-height: 1.7;
     margin-bottom: 20px;
   }
@@ -268,7 +268,7 @@
   }
 
   .video-mobile-slider .video-card h4 {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     padding: 12px 8px;
   }
 

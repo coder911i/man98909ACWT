@@ -146,7 +146,7 @@
   text-align: center;
  color: #cbd5df;
 
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
 
   line-height: 1.6;
   margin-bottom: 20px;
@@ -170,7 +170,7 @@
 
  color: #ff9292;
 
-  font-size: 14px;
+  font-size: var(--fs-label);
 
   line-height: 1.5;
 
@@ -197,7 +197,7 @@
 
  color: var(--c-gold);
 
-  font-size: 13px;
+  font-size: var(--fs-meta);
 
   font-weight: 500;
 
@@ -226,7 +226,7 @@
 
  color: var(--c-ivory);
 
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
 
  outline: none;
 
@@ -291,7 +291,7 @@
 
  color: var(--c-navy);
 
-  font-size: 16px;
+  font-size: var(--fs-body);
 
   font-weight: 700;
 
@@ -448,7 +448,7 @@
   }
 
   .login-logo p {
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .login-form input {

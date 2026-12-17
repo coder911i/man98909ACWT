@@ -20,7 +20,7 @@
 
 .address-small-title {
   margin: 0 0 8px;
-  font-size: 12px;
+  font-size: var(--fs-legal);
   font-weight: 700;
   letter-spacing: 2px;
  color: var(--c-gold);
@@ -36,7 +36,7 @@
 .address-subtitle {
   margin: 8px 0 0;
  color: var(--c-muted);
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
 }
 
 /* =========================
@@ -53,7 +53,7 @@
   align-items: center;
   justify-content: center;
   gap: 9px;
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-weight: 600;
   cursor: pointer;
   transition: 0.3s ease;
@@ -76,7 +76,7 @@
  border: 1px solid #e5aaaa;
  color: #b42323;
   border-radius: 7px;
-  font-size: 14px;
+  font-size: var(--fs-label);
 }
 
 .address-success {
@@ -87,7 +87,7 @@
  border: 1px solid #a3d9b1;
  color: #1a7a3c;
   border-radius: 7px;
-  font-size: 14px;
+  font-size: var(--fs-label);
 }
 
 .order-items-list {
@@ -101,7 +101,7 @@
   display: flex;
   justify-content: space-between;
   padding: 4px 0;
-  font-size: 13px;
+  font-size: var(--fs-meta);
  color: var(--c-ink-soft);
 }
 
@@ -117,7 +117,7 @@
   display: flex;
   justify-content: space-between;
   padding: 6px 0;
-  font-size: 13px;
+  font-size: var(--fs-meta);
  border-bottom: 1px solid var(--c-line-soft);
 }
 
@@ -161,7 +161,7 @@
 .address-form-header p {
   margin: 7px 0 0;
  color: var(--c-muted);
-  font-size: 14px;
+  font-size: var(--fs-label);
 }
 
 .close-address-form {
@@ -175,7 +175,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-size: 18px;
+  font-size: var(--fs-h4);
   transition: 0.3s ease;
 }
 
@@ -205,7 +205,7 @@
 }
 
 .address-field label {
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 600;
  color: var(--c-navy-2);
 }
@@ -220,7 +220,7 @@
  background: rgba(255, 255, 255, 0.78);
  color: var(--c-navy-2);
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--fs-label);
  outline: none;
   transition: 0.3s ease;
 }
@@ -248,7 +248,7 @@
   align-items: center;
   gap: 10px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--fs-label);
  color: var(--c-ink-soft);
 }
 
@@ -276,7 +276,7 @@
   min-width: 130px;
   padding: 12px 20px;
   border-radius: 6px;
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-weight: 600;
   cursor: pointer;
   transition: 0.3s ease;
@@ -332,7 +332,7 @@
 
 .saved-address-heading span {
  color: var(--c-muted);
-  font-size: 13px;
+  font-size: var(--fs-meta);
 }
 
 /* =========================
@@ -396,7 +396,7 @@
 
 .address-card-name h3 {
   margin: 0;
-  font-size: 17px;
+  font-size: var(--fs-body-lg);
  color: var(--c-navy-2);
 }
 
@@ -421,7 +421,7 @@
 .address-details p {
   margin: 5px 0;
  color: var(--c-muted);
-  font-size: 14px;
+  font-size: var(--fs-label);
   line-height: 1.6;
 }
 
@@ -448,7 +448,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 600;
   cursor: pointer;
 }
@@ -500,7 +500,7 @@
 .empty-address p {
   margin: 0 0 20px;
  color: var(--c-muted);
-  font-size: 14px;
+  font-size: var(--fs-label);
 }
 
 /* =========================
@@ -669,7 +669,7 @@
 
  color: #fff;
 
-  font-size: 13px;
+  font-size: var(--fs-meta);
 }
 
 
@@ -708,7 +708,7 @@
 }
 
 .account-reward-box h2 span {
-  font-size: 17px;
+  font-size: var(--fs-body-lg);
 }
 
 .account-reward-box button {
@@ -759,13 +759,13 @@
    background: transparent;
    color: var(--c-ink-soft);
     font-family: var(--font-display);
-    font-size: 16px;
+    font-size: var(--fs-body);
     cursor: pointer;
     transition: 0.2s ease;
 }
 
 .account-tab svg {
-  font-size: 12px;
+  font-size: var(--fs-legal);
 }
 
 .account-tab:hover {
@@ -846,7 +846,7 @@
 .section-heading p{
     /* margin: 0; */
    color: var(--c-navy-2);
-font-family: var(--font-sans);    font-size: 14px;
+font-family: var(--font-sans);    font-size: var(--fs-label);
 
     font-weight: 400;
     text-align: left;
@@ -899,7 +899,7 @@ font-family: var(--font-sans);    font-size: 14px;
     display: block;
     margin: 0;
    color: var(--c-ink-soft);
-    font-size: 12px;
+    font-size: var(--fs-legal);
     font-weight: 700;
     letter-spacing: 0.7px;
     text-transform: uppercase;
@@ -929,7 +929,7 @@ font-family: var(--font-sans);    font-size: 14px;
 
   font-family: var(--font-sans);
 
-  font-size: 13px;
+  font-size: var(--fs-meta);
 
  outline: none;
 
@@ -1123,7 +1123,7 @@ font-family: var(--font-sans);    font-size: 14px;
 
   font-family: var(--font-sans);
 
-  font-size: 13px;
+  font-size: var(--fs-meta);
 
  outline: none;
 
@@ -1168,7 +1168,7 @@ font-family: var(--font-sans);    font-size: 14px;
 
   font-family: var(--font-display);
 
-  font-size: 13px;
+  font-size: var(--fs-meta);
 }
 
 
@@ -1229,7 +1229,7 @@ font-family: var(--font-sans);    font-size: 14px;
   .account-tab {
     padding: 14px;
 
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   /* Form becomes single column */
@@ -1313,7 +1313,7 @@ font-family: var(--font-sans);    font-size: 14px;
 
  color: var(--c-muted);
 
-  font-size: 12px;
+  font-size: var(--fs-legal);
 }
 
 .add-address-btn {
@@ -1463,7 +1463,7 @@ font-family: var(--font-sans);    font-size: 14px;
 
  color: var(--c-navy-2);
 
-  font-size: 13px;
+  font-size: var(--fs-meta);
 
  outline: none;
 }
@@ -1500,7 +1500,7 @@ font-family: var(--font-sans);    font-size: 14px;
 
  color: var(--c-ink-soft);
 
-  font-size: 12px;
+  font-size: var(--fs-legal);
 
   cursor: pointer;
 }
@@ -1623,13 +1623,13 @@ font-family: var(--font-sans);    font-size: 14px;
 
   font-family: var(--font-display);
 
-  font-size: 18px;
+  font-size: var(--fs-h4);
 }
 
 .empty-address p {
  color: var(--c-muted);
 
-  font-size: 12px;
+  font-size: var(--fs-legal);
 
   margin: 7px 0 18px;
 }
@@ -1644,7 +1644,7 @@ font-family: var(--font-sans);    font-size: 14px;
 
  color: var(--c-muted);
 
-  font-size: 13px;
+  font-size: var(--fs-meta);
 }
 
 
@@ -1663,7 +1663,7 @@ font-family: var(--font-sans);    font-size: 14px;
 
  color: var(--c-danger);
 
-  font-size: 12px;
+  font-size: var(--fs-legal);
 }
 
 
@@ -1734,7 +1734,7 @@ font-family: var(--font-sans);    font-size: 14px;
 
   font-family: var(--font-display);
 
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
 
   font-weight: 500;
 }
@@ -1760,7 +1760,7 @@ font-family: var(--font-sans);    font-size: 14px;
 
  color: var(--c-ink-soft);
 
-  font-size: 12px;
+  font-size: var(--fs-legal);
 
   line-height: 1.5;
 }
@@ -1857,7 +1857,7 @@ font-family: var(--font-sans);    font-size: 14px;
 .empty-account-section p {
  color: var(--c-muted);
 
-  font-size: 12px;
+  font-size: var(--fs-legal);
 }
 
 .empty-account-section button {
@@ -1926,7 +1926,7 @@ font-family: var(--font-sans);    font-size: 14px;
 }
 
 .edit-default-address{
-  font-size: 14px;
+  font-size: var(--fs-label);
     font-family: var(--font-sans);
     margin-top: 10px;
 margin-bottom: 10px;
@@ -1938,7 +1938,7 @@ margin-bottom: 10px;
  border: 1px solid var(--c-gold);
   padding: 11px 24px;
   border-radius: 5px;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -1957,7 +1957,7 @@ margin-bottom: 10px;
  border: 1px solid var(--c-navy-2);
   padding: 11px 24px;
   border-radius: 5px;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -2033,7 +2033,7 @@ margin-bottom: 10px;
 }
 
 .address-user strong {
-  font-size: 16px;  font-family: var(--font-display);
+  font-size: var(--fs-body);  font-family: var(--font-display);
 
   font-weight: 600;
  color: var(--c-navy-2);
@@ -2079,7 +2079,7 @@ margin-bottom: 10px;
 .saved-address-body p {
   margin: 0 0 9px;
 
-  font-size: 14px;  font-family: var(--font-sans);
+  font-size: var(--fs-label);  font-family: var(--font-sans);
 
   line-height: 1.6;
 
@@ -2099,7 +2099,7 @@ margin-bottom: 10px;
   flex-shrink: 0;
   margin-top: 4px;
  color: var(--c-gold);
-  font-size: 14px;
+  font-size: var(--fs-label);
 }
 
 .saved-address-body p:nth-child(2) {
@@ -2111,7 +2111,7 @@ margin-bottom: 10px;
   margin-top: 12px;
 
  color: var(--c-navy-2);
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 500;
 }
 
@@ -2174,7 +2174,7 @@ margin-bottom: 10px;
 }
 
 .address-edit-btn svg {
-  font-size: 12px;
+  font-size: var(--fs-legal);
 }
 
 
@@ -2195,7 +2195,7 @@ margin-bottom: 10px;
 }
 
 .address-delete-btn svg {
-  font-size: 12px;
+  font-size: var(--fs-legal);
 }
 
 
@@ -2218,7 +2218,7 @@ margin-bottom: 10px;
 
 .no-address-message p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-label);
 }
 
 
@@ -2254,7 +2254,7 @@ margin-bottom: 10px;
   }
 
   .address-user strong {
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .default-badge {
@@ -2263,7 +2263,7 @@ margin-bottom: 10px;
   }
 
   .saved-address-body p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
   .saved-address-actions {
@@ -2316,7 +2316,7 @@ margin-bottom: 10px;
 
 .account-section-card .section-heading p {
   margin: 6px 0 0;
-  font-size: 14px;
+  font-size: var(--fs-label);
  color: var(--c-ink-soft);
 }
 
@@ -2333,7 +2333,7 @@ margin-bottom: 10px;
  background: var(--c-danger-tint);
  color: #c62828;
   border-radius: 6px;
-  font-size: 14px;
+  font-size: var(--fs-label);
   box-sizing: border-box;
 }
 
@@ -2372,7 +2372,7 @@ margin-bottom: 10px;
 .empty-state p {
   margin: 0 0 18px;
  color: var(--c-ink-soft);
-  font-size: 14px;
+  font-size: var(--fs-label);
 }
 
 
@@ -2386,7 +2386,7 @@ margin-bottom: 10px;
  color: var(--c-navy);
   padding: 10px 22px;
   border-radius: 5px;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.25s ease;
@@ -2456,7 +2456,7 @@ margin-bottom: 10px;
 }
 
 .order-card-header strong {
-  font-size: 14px;
+  font-size: var(--fs-label);
  color: var(--c-navy-2);
   font-weight: 600;
 }
@@ -2515,7 +2515,7 @@ margin-bottom: 10px;
 }
 
 .order-card-body strong {
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
  color: var(--c-navy-2);
   font-weight: 600;
 }
@@ -2552,7 +2552,7 @@ margin-bottom: 10px;
 
   border-radius: 5px;
 
-  font-size: 12px;
+  font-size: var(--fs-legal);
   font-weight: 600;
 
   cursor: pointer;
@@ -2613,7 +2613,7 @@ margin-bottom: 10px;
   }
 
   .account-section-card .section-heading p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
   .order-card-header {

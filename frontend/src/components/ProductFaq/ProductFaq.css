@@ -18,7 +18,7 @@
   display: block;
   margin-top: 4px;
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-weight: 400;
  color: var(--c-muted);
 }
@@ -54,7 +54,7 @@
  border: 0;
  background: transparent;
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: var(--fs-body);
   font-weight: 600;
   line-height: 1.5;
   text-align: left;
@@ -95,7 +95,7 @@
         font-size: 20px;
   }
   .pfaq-btn {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     padding: 14px;
   }
 }

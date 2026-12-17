@@ -30,7 +30,7 @@
 
 .community-heading p {
  color: var(--c-muted);
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   line-height: 1.8;
   margin-left: 20%;
   margin-top: 10px;
@@ -115,7 +115,7 @@
 
 .community-overlay h4 {
   margin: 0 0 10px;
-  font-weight: 600; font-size: 15px;
+  font-weight: 600; font-size: var(--fs-body-sm);
   line-height: 1.8;
   font-family: var(--font-sans);
   text-align: center;
@@ -131,7 +131,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 600;
   transform: translateY(15px);
   transition: transform 0.4s ease 0.1s;
@@ -142,7 +142,7 @@
 }
 
 .community-overlay span svg {
-  font-size: 13px;
+  font-size: var(--fs-meta);
 }
 
 
@@ -221,7 +221,7 @@
 
   .community-heading p {
         margin-right: 9%;
-        font-size: 14px;
+        font-size: var(--fs-label);
         line-height: 1.7;
         margin-left: 7%;
   }
@@ -245,7 +245,7 @@
   }
 
   .community-overlay h4 {
-    font-size: 18px;
+    font-size: var(--fs-h4);
   }
 
   .community-track {
@@ -394,7 +394,7 @@
     width: 90%;
     max-width: 650px;
     margin: 10px auto 0;
-    font-size: 14px;
+    font-size: var(--fs-label);
     line-height: 1.7;
     text-align: center;
   }
@@ -430,13 +430,13 @@
   }
 
   .community-overlay h4 {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     line-height: 1.6;
     padding: 0 8px;
   }
 
   .community-overlay span {
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   .community-image-instagram {
@@ -491,7 +491,7 @@
     max-width: 100%;
     margin: 10px auto 0;
     padding: 0 8px;
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
     text-align: center;
   }
@@ -543,13 +543,13 @@
   }
 
   .community-overlay h4 {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     line-height: 1.6;
     padding: 0 8px;
   }
 
   .community-overlay span {
-    font-size: 12px;
+    font-size: var(--fs-legal);
     gap: 6px;
   }
 
@@ -588,7 +588,7 @@
   }
 
   .community-heading p {
-    font-size: 12px;
+    font-size: var(--fs-legal);
     line-height: 1.7;
   }
 
@@ -607,7 +607,7 @@
   }
 
   .community-overlay h4 {
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .community-image-instagram {

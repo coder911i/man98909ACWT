@@ -29,7 +29,7 @@
  outline: none;
  background: transparent;
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--fs-label);
 }
 
 .category-search input::-webkit-search-cancel-button,
@@ -45,7 +45,7 @@
  border: none;
  background: none;
  color: var(--c-muted-light);
-  font-size: 12px;
+  font-size: var(--fs-legal);
   cursor: pointer;
 }
 

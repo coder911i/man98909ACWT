@@ -55,7 +55,7 @@
  border: none;
   border-radius: 6px;
  background: none;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   text-align: left;
  color: var(--c-ink, #0e2238);
   cursor: pointer;

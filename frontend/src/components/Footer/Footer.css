@@ -57,7 +57,7 @@
 .astroFooterCol h3 {
     position: relative;
     display: inline-block;
-    font-size: 18px;
+    font-size: var(--fs-h4);
     font-family: var(--font-display), serif;
     font-weight: 700;
     margin-bottom: 25px;
@@ -84,14 +84,14 @@
 
 
 .astroFooterCol p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.9;
     font-family: var(--font-sans);
     margin-bottom: 15px;
 }
 
 .astroFooterCol h4 {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     margin-top: 20px;
     font-family: var(--font-sans);
     font-weight: 500;
@@ -107,7 +107,7 @@
     margin-bottom: 16px;
     cursor: pointer;
     font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: var(--fs-label);
     transition: .3s;
 }
 
@@ -118,7 +118,7 @@
 
 .astroContactBox h5 {
     margin: 18px 0 8px;
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     font-weight: 600;
     font-family: var(--font-sans);
 }
@@ -135,7 +135,7 @@
 
 .astroContactIcon {
    color: #fff;
-    font-size: 16px;
+    font-size: var(--fs-body);
     min-width: 16px;
 }
 
@@ -180,7 +180,7 @@
     height: 50px;
    border: 1px solid var(--c-gold);
     padding: 0 15px;
-    font-size: 14px;
+    font-size: var(--fs-label);
     font-family: var(--font-sans);
 }
 
@@ -203,7 +203,7 @@
     text-align: center;
     margin-top: 20px;
     font-weight: 400;
-    font-size: 14px;
+    font-size: var(--fs-label);
     font-family: var(--font-sans);
 }
 
@@ -290,7 +290,7 @@
     transform: translateY(-8px);
 }
 .astroFooterCard h3 {
-    font-size: 13px;
+    font-size: var(--fs-meta);
    color: var(--c-gold-light);
     margin-bottom: 10px;
     line-height: 1.4;
@@ -303,7 +303,7 @@
 
 .astroFooterCard p {
     color: var(--c-line);
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
       color: #ffffff;
     font-family: var(--font-sans);
@@ -327,7 +327,7 @@
         margin-bottom: 19px;
    color: #ffffff;
     margin-left: 1px;
-    font-size: 14px;
+    font-size: var(--fs-label);
     font-family: var(--font-sans);
     font-weight: 400;
     line-height: 1;
@@ -411,7 +411,7 @@
 
     .astroAccordionTitle h3{
         margin:0;
-        font-size:16px;
+        font-size: var(--fs-body);
     }
 
     .astroAccordionTitle h3::after{
@@ -486,10 +486,10 @@
     }
 
     .astroFooterCard h3{
-        font-size:15px;
+        font-size: var(--fs-body-sm);
     }
       .astroFooterCard p{
-        font-size:14px;
+        font-size: var(--fs-label);
     }
 
 }
@@ -575,7 +575,7 @@
   text-decoration: none;
 
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   font-weight: 600;
 
  box-shadow: 0 5px 20px rgba(180, 130, 20, 0.3);
@@ -621,15 +621,15 @@
     padding: 0 18px;
 
     gap: 7px;
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
   .atelier-btn .chat-icon {
-    font-size: 17px;
+    font-size: var(--fs-body-lg);
   }
 
   .atelier-btn .atelier-arrow {
-    font-size: 17px;
+    font-size: var(--fs-body-lg);
   }
 
   .atelier-btn img {
@@ -735,12 +735,12 @@
     }
 
     .astroFooterCol p {
-        font-size: 13px;
+        font-size: var(--fs-meta);
         line-height: 1.8;
     }
 
     .astroFooterCol h3 {
-        font-size: 17px;
+        font-size: var(--fs-body-lg);
         margin-bottom: 15px;
     }
 
@@ -749,7 +749,7 @@
     }
 
     .astroFooterCol ul li a {
-        font-size: 13px;
+        font-size: var(--fs-meta);
         line-height: 1.5;
         margin-bottom: 10px;
     }
@@ -765,7 +765,7 @@
 
     .astroAccordionTitle h3 {
         margin: 0;
-        font-size: 17px;
+        font-size: var(--fs-body-lg);
     }
 
     .astroAccordionTitle h3::after {
@@ -813,7 +813,7 @@
     }
 
     .astroCopyright {
-        font-size: 12px;
+        font-size: var(--fs-legal);
         line-height: 1.7;
         padding: 0 10px;
     }
@@ -845,12 +845,12 @@
     }
 
     .astroFooterCard h3 {
-        font-size: 12px;
+        font-size: var(--fs-legal);
         line-height: 1.5;
     }
 
     .astroFooterCard p {
-        font-size: 12px;
+        font-size: var(--fs-legal);
         line-height: 1.6;
     }
 
@@ -877,17 +877,17 @@
         min-height: 46px;
         padding: 0 15px;
         gap: 7px;
-        font-size: 12px;
+        font-size: var(--fs-legal);
         max-width: calc(100vw - 24px);
         box-sizing: border-box;
     }
 
     .atelier-btn .chat-icon {
-        font-size: 17px;
+        font-size: var(--fs-body-lg);
     }
 
     .atelier-btn .atelier-arrow {
-        font-size: 17px;
+        font-size: var(--fs-body-lg);
     }
 
     .atelier-btn img {
@@ -911,7 +911,7 @@
     }
 
     .astroFooterCol p {
-        font-size: 12px;
+        font-size: var(--fs-legal);
     }
 
     .astroFooterTop {

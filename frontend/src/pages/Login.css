@@ -128,7 +128,7 @@
 }
 
 .auth-benefits span {
-  font-size: 13px;
+  font-size: var(--fs-meta);
   line-height: 1.55;
   color: rgba(243, 235, 221, 0.78);
 }
@@ -173,7 +173,7 @@
   align-items: center;
   min-height: 40px;
   margin-bottom: 8px;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 600;
   color: var(--c-aqua-ink);
   text-decoration: none;
@@ -195,7 +195,7 @@
 
 .customer-login-logo p {
   margin: 6px 0 20px;
-  font-size: 14px;
+  font-size: var(--fs-label);
   line-height: 1.55;
   color: var(--c-muted);
 }
@@ -218,7 +218,7 @@
   border-radius: 11px;
   background: transparent;
   font: inherit;
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-weight: 600;
   color: var(--c-ink-soft);
   cursor: pointer;
@@ -243,7 +243,7 @@
   background: rgba(176, 24, 24, 0.09);
   border: 1px solid rgba(176, 24, 24, 0.28);
   color: #8a1c13;
-  font-size: 14px;
+  font-size: var(--fs-label);
   line-height: 1.5;
 }
 
@@ -255,7 +255,7 @@
 .customer-login-form label {
   display: block;
   margin-bottom: 6px;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 600;
   color: var(--c-ink);
 }
@@ -270,7 +270,7 @@
   background: rgba(255, 255, 255, 0.72);
   color: var(--c-ink);
   font: inherit;
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
@@ -311,7 +311,7 @@
   border-radius: 10px;
   background: transparent;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 600;
   color: var(--c-aqua-ink);
   cursor: pointer;
@@ -330,7 +330,7 @@
   background: linear-gradient(135deg, var(--c-gold) 0%, var(--c-gold-light) 100%);
   color: var(--c-navy);
   font: inherit;
-  font-size: 16px;
+  font-size: var(--fs-body);
   font-weight: 700;
   letter-spacing: 0.01em;
   cursor: pointer;
@@ -376,7 +376,7 @@
 .customer-login-toggle {
   margin: 14px 0 0;
   text-align: center;
-  font-size: 14px;
+  font-size: var(--fs-label);
   color: var(--c-ink-soft);
 }
 
@@ -403,7 +403,7 @@
   margin: 0;
   text-align: center;
   color: var(--c-ink-soft);
-  font-size: 14px;
+  font-size: var(--fs-label);
   line-height: 1.6;
 }
 
@@ -417,7 +417,7 @@
 .otp-dev {
   margin: 0;
   text-align: center;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   color: var(--c-muted);
 }
 
@@ -435,7 +435,7 @@
   min-height: 44px;
   color: var(--c-aqua-ink);
   font-weight: 600;
-  font-size: 14px;
+  font-size: var(--fs-label);
   cursor: pointer;
 }
 
@@ -489,7 +489,7 @@
 
   .auth-brand-lead {
     max-width: 40ch;
-    font-size: 16px;
+    font-size: var(--fs-body);
   }
 
   .auth-panel {

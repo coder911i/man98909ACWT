@@ -41,7 +41,7 @@
 .confirmation-message {
   margin: 0 0 20px;
  color: var(--c-muted);
-  font-size: 14px;
+  font-size: var(--fs-label);
   line-height: 1.6;
 }
 
@@ -70,13 +70,13 @@
 }
 
 .confirmation-order-details strong {
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
  color: var(--c-navy-2);
   text-transform: capitalize;
 }
 
 .confirmation-order-id {
-  font-size: 13px;
+  font-size: var(--fs-meta);
  color: var(--c-muted);
   margin-bottom: 20px;
 }
@@ -93,7 +93,7 @@
   padding: 13px;
   border-radius: 6px;
   font-weight: 600;
-  font-size: 14px;
+  font-size: var(--fs-label);
   text-decoration: none;
   transition: 0.3s ease;
 }

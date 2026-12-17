@@ -51,7 +51,7 @@
   border-radius: 999px;
  background: #fff;
  color: #0b2440;
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-weight: 700;
   white-space: nowrap;
  box-shadow: 0 4px 14px rgba(6, 48, 61, 0.2);
@@ -103,5 +103,5 @@
   .wa-float { right: 14px; }
   .wa-icon { width: 54px; height: 54px; font-size: 30px; }
   /* no hover on touch: keep the label hidden after its intro */
-  .wa-label { font-size: 13px; padding: 7px 12px; }
+  .wa-label { font-size: var(--fs-meta); padding: 7px 12px; }
 }

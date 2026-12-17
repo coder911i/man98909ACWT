@@ -2,7 +2,7 @@
    this only adds what the generic component needs. */
 .product-options .po-error {
   margin: 8px 0 0;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 600;
  color: #b42318;
 }

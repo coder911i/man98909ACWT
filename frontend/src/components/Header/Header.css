@@ -42,7 +42,7 @@ body {
   flex: 1;
   text-align: center;
  color: #fff;
-    font-size: 14px;
+    font-size: var(--fs-label);
   font-family: var(--font-sans);
   font-weight: 500;
 }
@@ -70,7 +70,7 @@ body {
   border-radius: 30px;
   padding: 6px 13px;
   border: 1px solid gold-ink;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 600;
   transition: .3s;
 }
@@ -92,12 +92,12 @@ body {
 
   .offerbar-text {
     text-align: left;
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .offerbar-btn button {
     padding: 8px 15px;
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
 }
@@ -114,7 +114,7 @@ body {
   }
 
   .offerbar-text {
-    font-size: 12px;
+    font-size: var(--fs-legal);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -125,12 +125,12 @@ body {
   .offerbar-btn button {
     padding: 7px 12px;
     font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: var(--fs-legal);
     gap: 5px;
   }
 
   .offerbar-btn button svg {
-    font-size: 12px;
+    font-size: var(--fs-legal);
     font-family: var(--font-sans);
   }
 
@@ -190,7 +190,7 @@ body {
     font-family: var(--font-sans);
   padding: 5px 20px;
   cursor: pointer;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 500;
 
   transition: .35s;
@@ -320,7 +320,7 @@ body {
 
   font-family: "var(--font-sans)", sans-serif;
 
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 500;
 
  color: var(--c-navy);
@@ -436,7 +436,7 @@ body {
   justify-content: center;
   align-items: center;
 
-  font-size: 12px;
+  font-size: var(--fs-legal);
 }
 
 /*=========================
@@ -489,7 +489,7 @@ body {
     padding: 0 32px;
         font-family: var(--font-sans);
     cursor: pointer;
-    font-size: 16px;
+    font-size: var(--fs-body);
     color: ink;
     font-weight: 600;
     transition: .3s;
@@ -522,7 +522,7 @@ body {
 
 .downIcon {
 
-  font-size: 12px;    margin-left: 7px;
+  font-size: var(--fs-legal);    margin-left: 7px;
 
 }
 
@@ -583,7 +583,7 @@ transform:translateX(-50%) translateY(0);
 
 .megaColumn h4{
 
-font-size:18px;
+font-size: var(--fs-h4);
 color: var(--c-aqua-ink);
 
 margin-bottom:15px;
@@ -609,7 +609,7 @@ padding:8px 0;
 
 height:auto;
 
-font-size:15px;
+font-size: var(--fs-body-sm);
 
 font-weight:400;
 color: var(--c-ink-soft);
@@ -757,7 +757,7 @@ align-items:center;
 
 padding:16px 20px;
 
-font-size:16px;
+font-size: var(--fs-body);
 
 font-weight:500;
 border-bottom: 1px solid var(--c-line-soft);
@@ -815,7 +815,7 @@ border-bottom: 1px solid var(--c-ivory);
 
 .mobile-category h4{
 
-font-size:15px;
+font-size: var(--fs-body-sm);
 color: var(--c-aqua-ink);
 
 margin-bottom:10px;
@@ -824,7 +824,7 @@ margin-bottom:10px;
 
 .mobile-category p{
 
-font-size:14px;
+font-size: var(--fs-label);
 color: var(--c-ink-soft);
 
 padding:6px 0;
@@ -860,7 +860,7 @@ display:none;
   /* 16px padding each side plus a 16px font gives a 48px+ row: comfortable
      under a thumb. */
   padding: 16px 20px;
-  font-size: 16px;
+  font-size: var(--fs-body);
   font-weight: 500;
   border-bottom: 1px solid rgba(8, 145, 178, 0.14);
   cursor: pointer;
@@ -953,7 +953,7 @@ border-right: 1px solid var(--c-line-soft);
 
 padding:18px 22px;
 
-font-size:16px;
+font-size: var(--fs-body);
 
 cursor:pointer;
 
@@ -1114,7 +1114,7 @@ padding:0 15px;
 .search-box input{
 flex:1;border:none;outline:none;
 padding-left:10px;
-font-size:15px;
+font-size: var(--fs-body-sm);
 }
 
 .search-dropdown{
@@ -1217,7 +1217,7 @@ padding:15px;
 
 text-align:center;
 
-font-size:17px;
+font-size: var(--fs-body-lg);
 
 }
 
@@ -1262,7 +1262,7 @@ border-right: 1px solid var(--c-line-soft);
 .leftItem {
     padding: 14px 20px;
     cursor: pointer;
-    font-size: 14px;
+    font-size: var(--fs-label);
     font-weight: 500;
     transition: .3s;
    border-bottom: 1px solid var(--c-line-soft);
@@ -1289,7 +1289,7 @@ border-right: 1px solid var(--c-line-soft);
 .dropdownMiddle h3{
 
 margin-bottom:20px;
-    font-size: 14px;
+    font-size: var(--fs-label);
 color: var(--c-aqua-ink);
 
 }
@@ -1297,7 +1297,7 @@ color: var(--c-aqua-ink);
 .middleItem{
 
 padding:12px;
-    font-size: 14px;
+    font-size: var(--fs-label);
 
 border-radius:8px;
 
@@ -1383,7 +1383,7 @@ color:#fff;
     padding:8px 0;
    color: var(--c-ink-soft);
     text-decoration:none;
-    font-size:14px;
+    font-size: var(--fs-label);
 }
 
 .mobile-sub-link:hover{
@@ -1468,7 +1468,7 @@ color:#fff;
 
 .globeIcon {
   color: var(--c-gold);
-  font-size: 16px;
+  font-size: var(--fs-body);
 }
 
 .languageBox select {
@@ -1486,7 +1486,7 @@ color:#fff;
 }
 
 .offerbar-text {
-  font-size: 14px;    font-family: var(--font-sans);
+  font-size: var(--fs-label);    font-family: var(--font-sans);
   font-weight: 500;
   letter-spacing: .5px;
 }
@@ -1570,7 +1570,7 @@ color:#fff;
 
 .globeIcon {
  color: var(--c-gold);
-  font-size: 16px;
+  font-size: var(--fs-body);
   flex-shrink: 0;
 }
 
@@ -1583,7 +1583,7 @@ color:#fff;
   cursor: pointer;
  outline: none;
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: var(--fs-meta);
 }
 
 .languageBox select option {
@@ -1635,7 +1635,7 @@ color:#fff;
   }
 
   .globeIcon {
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .languageBox select {
@@ -1649,7 +1649,7 @@ color:#fff;
   }
 
   .ab-item {
-    font-size: 12px;
+    font-size: var(--fs-legal);
     padding: 8px 0;
   }
 
@@ -1770,7 +1770,7 @@ color:#fff;
 } */
 
 .headerIconBtn .icon {
-  font-size: 17px;
+  font-size: var(--fs-body-lg);
 }
 
 

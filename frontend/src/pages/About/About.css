@@ -100,14 +100,14 @@
     gap: 12px;
    background-color: antiquewhite;
     width: 100%;
-    font-size: 12px;
+    font-size: var(--fs-legal);
     margin-left: 0px;
 }
 .breadcrumb a {
  color: black;
   text-decoration: none;
   transition: 0.3s;
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-family: var(--font-sans);
 
 }
@@ -118,7 +118,7 @@
 
 .breadcrumb span {
  color: black;
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-family: var(--font-sans);
 
 }
@@ -173,7 +173,7 @@
 }
 
 .feature-text h4 {
-  font-size: 14px;
+  font-size: var(--fs-label);
   margin-bottom: 6px;
  color: var(--c-navy);
   font-family: var(--font-sans);
@@ -182,7 +182,7 @@
 }
 
 .feature-text p {
-  font-size: 14px;
+  font-size: var(--fs-label);
  color: var(--c-muted);
   line-height: 1.6;
   margin: 0;
@@ -211,18 +211,18 @@
   .feature-icon {
     width: 35px;
     height: 35px;
-    font-size: 17px;
+    font-size: var(--fs-body-lg);
   }
 
   .feature-text h4 {
     text-align: left;
-    font-size: 14px;
+    font-size: var(--fs-label);
     margin-top: 9px;
 
   }
 
   .feature-text p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
 }
@@ -253,7 +253,7 @@
   align-items: center;
   gap: 8px;
  color: #fff;
-  font-size: 17px;
+  font-size: var(--fs-body-lg);
   font-weight: 600;
   font-family: var(--font-sans);
 
@@ -283,12 +283,12 @@
 
 @media (max-width: 768px) {
   .marquee-content span {
-    font-size: 18px;
+    font-size: var(--fs-h4);
     margin-right: 40px;
   }
 
   .marquee-content span svg {
-    font-size: 16px;
+    font-size: var(--fs-body);
   }
 }
 
@@ -298,13 +298,13 @@
   }
 
   .marquee-content span {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     margin-right: 30px;
     gap: 6px;
   }
 
   .marquee-content span svg {
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 }
 
@@ -393,7 +393,7 @@
 }
 
 .rs-why-card h3 {
-  font-size: 18px;
+  font-size: var(--fs-h4);
  color: var(--c-navy-2);
   font-family: var(--font-sans);
   margin-bottom: 14px;
@@ -403,7 +403,7 @@
 .rs-why-card p {
  color: var(--c-muted);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   line-height: 1.9;
 }
 
@@ -483,7 +483,7 @@
   margin: auto;
  color: var(--c-navy);
   line-height: 1.8;
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-family: var(--font-sans);
 }
 
@@ -502,7 +502,7 @@
   font-family: var(--font-sans);
 
   border-radius: 30px;
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
 }
 
 .banner {
@@ -575,7 +575,7 @@
 
 .card h3 {
   margin-bottom: 12px;
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   font-family: var(--font-sans);
 
  color: var(--c-ink);
@@ -584,7 +584,7 @@
 .card p {
  color: var(--c-muted);
   line-height: 1.7;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-family: var(--font-sans);
 
 }
@@ -635,7 +635,7 @@
     }
 
   .heading p {
-    font-size: 14px;
+    font-size: var(--fs-label);
     line-height: 1.8;
    color: var(--c-muted);
     max-width: 98%;
@@ -664,7 +664,7 @@
     border-radius: 50px;
    background: var(--c-gold);
    border: 1px solid var(--c-line-soft);
-    font-size: 14px;
+    font-size: var(--fs-label);
     font-weight: 600;
     scroll-snap-align: center;
   }
@@ -703,7 +703,7 @@
 }
 
   .card h3 {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
 
     line-height: 1.5;
     margin-bottom: 15px;
@@ -711,7 +711,7 @@
   }
 
   .card p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.9;
    color: var(--c-muted);
   }
@@ -750,7 +750,7 @@
 }
 
 .our-approach p {
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   line-height: 1.5;
  color: var(--c-ink);
   font-family: var(--font-sans);
@@ -761,7 +761,7 @@
 .our-approach p strong {
   display: block;
   font-family: var(--font-sans);
-  font-size: 17px;
+  font-size: var(--fs-body-lg);
  color: var(--c-navy);
   margin-bottom: 12px;
   font-weight: 700;
@@ -797,12 +797,12 @@
   }
 
   .our-approach p {
-    font-size: 14px;
+    font-size: var(--fs-label);
     line-height: 1.8;
   }
 
   .our-approach p strong {
-    font-size: 16px;
+    font-size: var(--fs-body);
 
   }
 
@@ -874,7 +874,7 @@
 /* Right */
 
 .why-right p {
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   line-height: 1.5;
  color: var(--c-ink);
   font-family: var(--font-sans);
@@ -898,7 +898,7 @@
 .founderText p {
    color: var(--c-ink-soft);
     line-height: 1.9;
-    font-size: 14px;
+    font-size: var(--fs-label);
     text-align: justify;
     font-family: var(--font-sans);
     margin-bottom: 15px;
@@ -969,7 +969,7 @@
   }
 
   .why-right p {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     line-height: 1.8;
     margin-top: -32px;
     text-align: left;
@@ -996,7 +996,7 @@
  color: var(--c-gold);
   padding: 8px 18px;
   border-radius: 30px;
-  font-size: 12px;
+  font-size: var(--fs-legal);
   font-weight: 600;
   letter-spacing: 1px;
   margin-bottom: 18px;
@@ -1015,7 +1015,7 @@
   margin: auto;
  color: var(--c-ink-soft);
   line-height: 1.8;
-  font-size: 14px;
+  font-size: var(--fs-label);
   margin-bottom: 40px;
 }
 
@@ -1048,7 +1048,7 @@
   }
 
   .certificate-description {
-    font-size: 16px;
+    font-size: var(--fs-body);
   }
 }
 
@@ -1065,7 +1065,7 @@
   }
 
   .certificate-description {
-    font-size: 14px;
+    font-size: var(--fs-label);
     line-height: 1.7;
   }
 
@@ -1200,7 +1200,7 @@
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
-  font-size: 17px;
+  font-size: var(--fs-body-lg);
   font-weight: 600;
  color: var(--c-ink);
   transition: .3s;
@@ -1213,12 +1213,12 @@
 .about-faq-question span {
   text-align: left;
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
 }
 
 .about-faq-question svg {
  color: var(--c-gold-ink);
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   transition: .35s;
 }
 
@@ -1243,7 +1243,7 @@
   margin: 0;
  color: var(--c-muted);
   line-height: 1.8;
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-family: var(--font-sans);
 }
 
@@ -1310,7 +1310,7 @@
  color: var(--c-muted);
   line-height: 1.8;
   margin-bottom: 28px;
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-family: var(--font-sans);
 
 }
@@ -1322,7 +1322,7 @@
   border-radius: 50px;
  background: linear-gradient(90deg, var(--c-gold), var(--c-gold-dark));
  color: var(--c-navy);
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-weight: 600;
   cursor: pointer;
   margin-bottom: 35px;
@@ -1399,7 +1399,7 @@
 .about-contact-item small {
   display: block;
  color: black;
-     font-size: 14px;
+     font-size: var(--fs-label);
     font-family: var(--font-sans);
   margin-top: 2px;
 }
@@ -1539,7 +1539,7 @@
    color: var(--c-muted);
     line-height: 1.8;
     margin-bottom: 14px;
-    font-size: 14px;
+    font-size: var(--fs-label);
     font-family: var(--font-sans);
   }
 
@@ -1579,14 +1579,14 @@
 
   .about-faq-question {
 
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     padding: 16px;
 
   }
 
   .about-faq-answer p {
 
-    font-size: 14px;
+    font-size: var(--fs-label);
     padding: 0 16px 18px;
 
   }
@@ -1607,7 +1607,7 @@
 
   .about-consultation-text p {
     text-align: justify;
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     width: 121%;
   }
 
@@ -1651,7 +1651,7 @@
 
   .about-faq-question {
 
-    font-size: 14px;
+    font-size: var(--fs-label);
     padding: 14px;
 
   }
@@ -1671,13 +1671,13 @@
 
   .about-consultation-text p {
 
-    font-size: 14px;
+    font-size: var(--fs-label);
     text-align: left;
   }
 
   .about-consult-btn {
 
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     padding: 14px;
 
   }
@@ -1691,13 +1691,13 @@ width: 38px;
   .about-contact-item span {
         display: none;
 
-    font-size: 14px;
+    font-size: var(--fs-label);
 
   }
 
   .about-contact-item small {
 
-        font-size: 12px;
+        font-size: var(--fs-legal);
 
   }
 
@@ -1720,13 +1720,13 @@ width: 38px;
   .about-faq-question {
 
     padding: 12px;
-    font-size: 13px;
+    font-size: var(--fs-meta);
 
   }
 
   .about-faq-answer p {
 
-    font-size: 13px;
+    font-size: var(--fs-meta);
 
   }
 
@@ -1744,14 +1744,14 @@ width: 38px;
 
   .about-consultation-text p {
 
-    font-size: 13px;
+    font-size: var(--fs-meta);
 
   }
 
   .about-consult-btn {
 
     padding: 12px;
-    font-size: 14px;
+    font-size: var(--fs-label);
 
   }
 
@@ -1783,7 +1783,7 @@ width: 38px;
     font-weight: 700;
     margin-bottom: 9px;
    color: var(--c-ink);
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
 }
 
 
@@ -1850,7 +1850,7 @@ width: 38px;
   margin: 0 0 22px;
  color: var(--c-ink-soft);
   font-family: "var(--font-sans)", sans-serif;
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   font-weight: 400;
   line-height: 1.9;
 }
@@ -1924,7 +1924,7 @@ width: 38px;
   margin: 12px 0 0;
   padding: 0 4px;
   font-family: "var(--font-sans)", sans-serif;
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   font-weight: 600;
   line-height: 1.5;
   text-align: center;
@@ -1953,7 +1953,7 @@ width: 38px;
   }
 
   .pwStoryCard h4 {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
   }
 }
 
@@ -2032,7 +2032,7 @@ width: 38px;
   padding: 0 4px;
  color: var(--c-ink);
   font-family: "var(--font-sans)", sans-serif;
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   font-weight: 600;
   line-height: 1.5;
   text-align: center;
@@ -2072,7 +2072,7 @@ width: 38px;
 
 .pwStoryRight .swiper-button-next::after,
 .pwStoryRight .swiper-button-prev::after {
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   font-weight: 700;
 }
 
@@ -2128,7 +2128,7 @@ width: 38px;
   margin-top: 10px;
   padding: 8px 18px;
  color: var(--c-gold);
-  font-size: 12px;
+  font-size: var(--fs-legal);
   font-weight: 600;
   text-decoration: none;
   transition: transform 0.3s ease;
@@ -2152,7 +2152,7 @@ width: 38px;
     var(--c-gold-dark)
   );
  color: var(--c-navy);
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -2231,7 +2231,7 @@ width: 38px;
   display: block;
   margin-top: 8px;
  color: var(--c-muted);
-  font-size: 13px;
+  font-size: var(--fs-meta);
   line-height: 1.5;
 }
 
@@ -2270,7 +2270,7 @@ width: 38px;
   }
 
   .pwStoryLeft p {
-    font-size: 14px;
+    font-size: var(--fs-label);
     line-height: 1.85;
   }
 
@@ -2325,7 +2325,7 @@ width: 38px;
   }
 
   .pwStoryLeft p {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     line-height: 1.85;
   }
 
@@ -2366,7 +2366,7 @@ width: 38px;
   }
 
   .pwStoryLeft p {
-    font-size: 14px;
+    font-size: var(--fs-label);
     line-height: 1.8;
   }
 
@@ -2381,7 +2381,7 @@ width: 38px;
   .pwStoryCard h4 {
     min-height: 40px;
     margin-top: 12px;
-    font-size: 16px;
+    font-size: var(--fs-body);
   }
 
   .pwStoryRight .swiper-button-next,
@@ -2392,12 +2392,12 @@ width: 38px;
 
   .pwStoryRight .swiper-button-next::after,
   .pwStoryRight .swiper-button-prev::after {
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
   .pwStoryBtn {
     padding: 13px 24px;
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .pwStatsWrapper {
@@ -2455,7 +2455,7 @@ width: 38px;
   }
 
   .pwStoryLeft p {
-    font-size: 14px;
+    font-size: var(--fs-label);
     line-height: 1.8;
   }
 
@@ -2471,7 +2471,7 @@ width: 38px;
 
   .pwStoryCard h4 {
     margin-top: 12px;
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     line-height: 1.5;
   }
 
@@ -2491,7 +2491,7 @@ width: 38px;
 
   .pwStoryRight .swiper-button-next::after,
   .pwStoryRight .swiper-button-prev::after {
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   .pwStoryBtn {
@@ -2519,7 +2519,7 @@ width: 38px;
   }
 
   .pwStatText span {
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 }
 
@@ -2610,7 +2610,7 @@ width: 38px;
 
 .philosophy-card h3 {
   margin: 0;
-  font-size: 18px;
+  font-size: var(--fs-h4);
   font-weight: 600;
   font-family: system-ui;
   text-align: center;
@@ -2619,7 +2619,7 @@ width: 38px;
 .philosophy-card p {
  color: var(--c-line);
   line-height: 1.8;
-  font-size: 13px;
+  font-size: var(--fs-meta);
 }
 
 @media (max-width: 768px) {
@@ -2723,7 +2723,7 @@ width: 38px;
 
 .whyList li {
   margin-bottom: 18px;
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-family: var(--font-sans);
   line-height: 1.7;
 }
@@ -2747,7 +2747,7 @@ width: 38px;
 .founderText p {
  color: var(--c-ink-soft);
   line-height: 1.9;
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-family: var(--font-sans);
 
   margin-bottom: 15px;
@@ -2755,7 +2755,7 @@ width: 38px;
 
 .founderText h4 {
   margin-top: 20px;
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   font-family: var(--font-sans);
 
  color: var(--c-ink);
@@ -2769,7 +2769,7 @@ width: 38px;
 
 .address {
   margin-top: 20px;
-  font-size: 13px;
+  font-size: var(--fs-meta);
  color: var(--c-muted);
 }
 
@@ -2824,14 +2824,14 @@ width: 38px;
    color: var(--c-ink-soft);
     text-align: left;
     line-height: 1.9;
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     font-family: var(--font-sans);
     margin-bottom: 15px;
   }
 
   .founderText h4 {
     margin-top: 20px;
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     text-align: left;
     font-family: var(--font-sans);
    color: var(--c-ink);
@@ -2872,7 +2872,7 @@ width: 38px;
   display: inline-block;
   margin-bottom: 12px;
 
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 700;
   letter-spacing: 2px;
  color: var(--c-gold);
@@ -2911,7 +2911,7 @@ width: 38px;
 } */
 
 .about-difference-header p {
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   line-height: 1.5;
  color: var(--c-ink);
   font-family: var(--font-sans);
@@ -2956,7 +2956,7 @@ width: 38px;
 
   padding-left: 18px;
 
-  font-size: 18px;
+  font-size: var(--fs-h4);
   line-height: 1.4;
   font-weight: 700;
 
@@ -2981,7 +2981,7 @@ width: 38px;
 .difference-content-block p {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   line-height: 1.8;
 
  color: var(--c-ink-soft);
@@ -3016,7 +3016,7 @@ width: 38px;
 
   border-radius: 8px;
 
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-weight: 600;
 
  color: var(--c-ink-soft);
@@ -3027,7 +3027,7 @@ width: 38px;
 .product-list-item span {
  color: var(--c-gold-ink);
 
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
 }
 
 .product-list-item:hover {
@@ -3075,7 +3075,7 @@ width: 38px;
   }
 
   .about-difference-header p {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     text-align: center;
     line-height: 1.7;
   }
@@ -3097,7 +3097,7 @@ width: 38px;
   }
 
   .difference-content-block p {
-    font-size: 14px;
+    font-size: var(--fs-label);
     line-height: 1.7;
   }
 
@@ -3122,12 +3122,12 @@ width: 38px;
   }
 
   .mission-box p {
-    font-size: 14px;
+    font-size: var(--fs-label);
     line-height: 1.7;
   }
 
   .mission-brand strong {
-    font-size: 17px;
+    font-size: var(--fs-body-lg);
   }
 
 }
@@ -3146,7 +3146,7 @@ width: 38px;
   }
 
   .difference-content-block h3 {
-    font-size: 18px;
+    font-size: var(--fs-h4);
   }
 
   .product-list-item {
@@ -3269,7 +3269,7 @@ width: 38px;
   margin: 0 auto;
  color: var(--sc-muted);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: var(--fs-label);
   line-height: 1.9;
 }
 
@@ -3382,7 +3382,7 @@ width: 38px;
 .spiritual-calculator-card__number {
  color: var(--sc-gold);
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   letter-spacing: 2px;
 }
 
@@ -3412,7 +3412,7 @@ width: 38px;
   margin: 0 0 26px;
  color: var(--sc-muted);
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: var(--fs-meta);
   line-height: 1.9;
 }
 
@@ -3435,7 +3435,7 @@ width: 38px;
  background: var(--sc-gold);
  color: #172237;
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: var(--fs-legal);
   font-weight: 800;
   line-height: 1.5;
   text-align: center;
@@ -3459,7 +3459,7 @@ width: 38px;
 
 .spiritual-calculator-card__button svg {
   flex-shrink: 0;
-  font-size: 12px;
+  font-size: var(--fs-legal);
   transition: transform 0.3s ease;
 }
 
@@ -3576,7 +3576,7 @@ width: 38px;
   }
 
   .spiritual-calculators__heading p {
-    font-size: 14px;
+    font-size: var(--fs-label);
     line-height: 1.8;
   }
 
@@ -3627,7 +3627,7 @@ width: 38px;
   }
 
   .spiritual-calculator-card__number {
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .spiritual-calculator-card__tag {
@@ -3640,7 +3640,7 @@ width: 38px;
   }
 
   .spiritual-calculator-card p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.8;
     margin-bottom: 21px;
   }
@@ -3649,7 +3649,7 @@ width: 38px;
     width: 100%;
     min-height: 45px;
     padding: 11px 12px;
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   .spiritual-calculator-card__watermark {
@@ -4010,11 +4010,11 @@ width: 38px;
   }
 
   .feature-text h4 {
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .feature-text p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
   .rs-why-title {
@@ -4027,11 +4027,11 @@ width: 38px;
   }
 
   .rs-why-card h3 {
-    font-size: 16px;
+    font-size: var(--fs-body);
   }
 
   .rs-why-card p {
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .heading h2,
@@ -4043,7 +4043,7 @@ width: 38px;
   .heading p,
   .our-approach p,
   .about-difference-header p {
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .top-tags {
@@ -4052,7 +4052,7 @@ width: 38px;
 
   .top-tags span {
     padding: 10px 15px;
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
   .cards {
@@ -4086,7 +4086,7 @@ width: 38px;
 
   .why-right p {
     margin-top: 0;
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .certificate-title {
@@ -4094,7 +4094,7 @@ width: 38px;
   }
 
   .certificate-description {
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .about-image {
@@ -4166,11 +4166,11 @@ width: 38px;
   }
 
   .philosophy-card h3 {
-    font-size: 16px;
+    font-size: var(--fs-body);
   }
 
   .philosophy-card p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
   .founderContent {
@@ -4244,7 +4244,7 @@ width: 38px;
 
   .breadcrumb a,
   .breadcrumb span {
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   /* Feature boxes */
@@ -4266,7 +4266,7 @@ width: 38px;
     flex: 0 0 35px;
     width: 35px;
     height: 35px;
-    font-size: 17px;
+    font-size: var(--fs-body-lg);
   }
 
   .feature-text {
@@ -4275,11 +4275,11 @@ width: 38px;
 
   .feature-text h4 {
     margin-top: 0;
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .feature-text p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
   }
 
@@ -4289,13 +4289,13 @@ width: 38px;
   }
 
   .marquee-content span {
-    font-size: 14px;
+    font-size: var(--fs-label);
     margin-right: 25px;
     gap: 6px;
   }
 
   .marquee-content span svg {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
   }
 
   /* Showcase image */
@@ -4361,12 +4361,12 @@ width: 38px;
   }
 
   .rs-why-card h3 {
-    font-size: 16px;
+    font-size: var(--fs-body);
     margin-bottom: 8px;
   }
 
   .rs-why-card p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
   }
 
@@ -4387,7 +4387,7 @@ width: 38px;
 
   .heading p {
     width: 100%;
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
   }
 
@@ -4408,7 +4408,7 @@ width: 38px;
     flex: 0 0 auto;
     white-space: nowrap;
     padding: 10px 14px;
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   .banner {
@@ -4436,11 +4436,11 @@ width: 38px;
   }
 
   .banner .card h3 {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
   }
 
   .banner .card p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
   }
 
@@ -4461,14 +4461,14 @@ width: 38px;
   }
 
   .our-approach p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.8;
     text-align: left;
     margin-bottom: 20px;
   }
 
   .our-approach p strong {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
   }
 
   .our-approach p:last-child {
@@ -4520,7 +4520,7 @@ width: 38px;
 
   .why-right p {
     margin: 0 0 18px;
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.8;
     text-align: left;
   }
@@ -4535,7 +4535,7 @@ width: 38px;
   }
 
   .certificate-description {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
     margin-bottom: 22px;
   }
@@ -4578,11 +4578,11 @@ width: 38px;
   .about-faq-question {
     padding: 13px;
     gap: 10px;
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .about-faq-question span {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.5;
   }
 
@@ -4592,7 +4592,7 @@ width: 38px;
 
   .about-faq-answer p {
     padding: 0 13px 15px;
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
   }
 
@@ -4634,7 +4634,7 @@ width: 38px;
   .about-consultation-text p {
     width: 100%;
     margin-bottom: 15px;
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
     text-align: center;
   }
@@ -4643,7 +4643,7 @@ width: 38px;
     width: 100%;
     margin-bottom: 15px;
     padding: 12px;
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
   .about-consultation-image {
@@ -4684,11 +4684,11 @@ width: 38px;
   .about-contact-item span {
     display: block;
     margin: 0 0 3px;
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
   .about-contact-item small {
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   /* Story */
@@ -4714,7 +4714,7 @@ width: 38px;
   }
 
   .pwStoryLeft p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.8;
   }
 
@@ -4742,7 +4742,7 @@ width: 38px;
   .pwStoryCard h4 {
     min-height: 0;
     margin-top: 10px;
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .pwStoryRight .swiper-button-next,
@@ -4753,7 +4753,7 @@ width: 38px;
 
   .pwStoryRight .swiper-button-next::after,
   .pwStoryRight .swiper-button-prev::after {
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   /* Stats */
@@ -4853,11 +4853,11 @@ width: 38px;
   }
 
   .philosophy-card h3 {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
   }
 
   .philosophy-card p {
-    font-size: 12px;
+    font-size: var(--fs-legal);
     line-height: 1.7;
   }
 
@@ -4884,7 +4884,7 @@ width: 38px;
   }
 
   .whyList li {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
   }
 
@@ -4905,13 +4905,13 @@ width: 38px;
   }
 
   .founderText p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.8;
     text-align: left;
   }
 
   .founderText h4 {
-    font-size: 14px;
+    font-size: var(--fs-label);
     text-align: center;
   }
 
@@ -4928,7 +4928,7 @@ width: 38px;
   }
 
   .address {
-    font-size: 12px;
+    font-size: var(--fs-legal);
     text-align: center;
   }
 
@@ -4958,7 +4958,7 @@ width: 38px;
   }
 
   .about-difference-header p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.8;
     text-align: left;
   }
@@ -4969,11 +4969,11 @@ width: 38px;
   }
 
   .difference-content-block h3 {
-    font-size: 16px;
+    font-size: var(--fs-body);
   }
 
   .difference-content-block p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.8;
   }
 
@@ -4984,7 +4984,7 @@ width: 38px;
 
   .product-list-item {
     padding: 11px;
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
   /* Spiritual calculators */
@@ -5007,7 +5007,7 @@ width: 38px;
   }
 
   .spiritual-calculators__heading p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.8;
   }
 
@@ -5047,7 +5047,7 @@ width: 38px;
   }
 
   .spiritual-calculator-card p {
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   .spiritual-calculator-card__button {
@@ -5079,7 +5079,7 @@ width: 38px;
   }
 
   .about-consultation-text p {
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   .about-faq-question {
@@ -5087,7 +5087,7 @@ width: 38px;
   }
 
   .about-faq-question span {
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   .pwStoryImg {

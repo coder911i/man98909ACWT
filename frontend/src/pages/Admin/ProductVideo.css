@@ -32,7 +32,7 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 8px;
-  font-size: 12px;
+  font-size: var(--fs-legal);
  color: var(--c-ink-soft);
 }
 
@@ -61,7 +61,7 @@
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 14px;
-  font-size: 13px;
+  font-size: var(--fs-meta);
  color: var(--c-ink-soft);
 }
 

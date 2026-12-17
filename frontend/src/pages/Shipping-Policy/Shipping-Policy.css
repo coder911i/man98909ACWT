@@ -85,7 +85,7 @@
   margin: 0 0 11px;
 
  color: var(--c-gold);
-  font-size: 14px;
+  font-size: var(--fs-label);
 }
 
 .hero-stars span {
@@ -101,7 +101,7 @@
   margin: 0 auto;
   font-family: var(--font-sans);
  color: var(--c-aqua-ink);
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   line-height: 1.65;
 }
 
@@ -124,7 +124,7 @@
   font-family: var(--font-sans);
  background: var(--c-ivory);
  color: var(--c-aqua-ink);
-  font-size: 14px;
+  font-size: var(--fs-label);
   white-space: nowrap;
 }
 
@@ -171,7 +171,7 @@
 .content-section>p {
   margin: 0;
  color: var(--c-ink-soft);
-  font-size: 16px;
+  font-size: var(--fs-body);
   font-family: var(--font-sans);
   line-height: 1.8;
 
@@ -217,7 +217,7 @@
  border-bottom: 1px solid var(--c-line);
 
  color: var(--c-ink-soft);
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-family: var(--font-sans);
   line-height: 1.55;
 }
@@ -226,7 +226,7 @@
  background: var(--c-ivory);
 
  color: #9a6372;
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-family: var(--font-sans);
   font-weight: 400;
 }
@@ -283,7 +283,7 @@
 
   .hero-description {
     width: 100%;
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   .shipping-details {
@@ -292,7 +292,7 @@
   }
 
   .content-section>p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
   .timeline-table {
@@ -335,7 +335,7 @@
   }
 
   .hero-description {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     text-align: center;
     line-height: 1.65;
   }
@@ -368,7 +368,7 @@
   }
 
   .section-heading h3 {
-    font-size: 17px;
+    font-size: var(--fs-body-lg);
     width: 100%;
     max-width: 100%;
     white-space: normal !important;
@@ -390,7 +390,7 @@
   }
 
   .content-section>p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
   }
 
@@ -412,7 +412,7 @@
 
   .timeline-table th {
     font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 }
 
@@ -513,7 +513,7 @@
 .shipping-info-card h4 {
   margin: 1px 0 10px;
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   line-height: 1.3;
   font-weight: 700;
  color: #3d2524;
@@ -523,7 +523,7 @@
   margin: 0;
  color: var(--c-ink-soft);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   line-height: 1.75;
 }
 
@@ -559,11 +559,11 @@
   }
 
   .shipping-info-card h4 {
-    font-size: 18px;
+    font-size: var(--fs-h4);
   }
 
   .shipping-info-card p {
-    font-size: 14px;
+    font-size: var(--fs-label);
     line-height: 1.6;
   }
 
@@ -587,12 +587,12 @@
   }
 
   .shipping-info-card h4 {
-    font-size: 17px;
+    font-size: var(--fs-body-lg);
     margin-bottom: 8px;
   }
 
   .shipping-info-card p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.6;
     margin-bottom: 0;
   }
@@ -633,7 +633,7 @@
   margin: 0 0 20px;
  color: var(--c-ink-soft);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: var(--fs-label);
 }
 
 .support-btn {
@@ -647,13 +647,13 @@
  background: var(--c-gold);
  color: var(--c-navy);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: var(--fs-label);
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .support-btn svg {
-  font-size: 18px;
+  font-size: var(--fs-h4);
 }
 
 .support-btn:hover {
@@ -684,7 +684,7 @@
 .seller-grievance-box h3 {
   margin: 0 0 9px;
   font-family: var(--font-display);
-  font-size: 16px;
+  font-size: var(--fs-body);
   line-height: 1.3;
   font-weight: 700;
  color: var(--c-gold);
@@ -694,7 +694,7 @@
   margin: 0 0 10px;
  color: var(--c-ink-soft);
   font-family: var(--font-sans), var(--font-sans);
-  font-size: 14px;
+  font-size: var(--fs-label);
   line-height: 1.8;
 }
 
@@ -727,12 +727,12 @@
   }
 
   .seller-grievance-box h3 {
-    font-size: 16px;
+    font-size: var(--fs-body);
   }
 
 
   .seller-grievance-box p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     width: 100%;
     line-height: 1.6;
   }
@@ -749,13 +749,13 @@
   }
 
   .seller-grievance-box h3 {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     margin-bottom: 8px;
   }
 
   .seller-grievance-box p {
     width: 100%;
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
     margin-bottom: 8px;
   }
@@ -770,12 +770,12 @@
   }
 
   .seller-grievance-box h3 {
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   .seller-grievance-box p {
     width: 100%;
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
     margin-bottom: 8px;
   }
@@ -820,7 +820,7 @@
 .delivery-content p {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   line-height: 1.8;
   font-weight: 400;
 }
@@ -845,7 +845,7 @@
   border-radius: 28px;
   text-decoration: none;
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-weight: 700;
 
   transition: all 0.2s ease;
@@ -871,7 +871,7 @@
   }
 
   .delivery-content p {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
   }
 
   .desktop-break {
@@ -946,7 +946,7 @@
   .hero-description {
     width: 100%;
     max-width: 650px;
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .shipping-details {
@@ -961,7 +961,7 @@
   }
 
   .content-section > p {
-    font-size: 14px;
+    font-size: var(--fs-label);
     line-height: 1.8;
   }
 
@@ -984,11 +984,11 @@
   }
 
   .shipping-info-card h4 {
-    font-size: 16px;
+    font-size: var(--fs-body);
   }
 
   .shipping-info-card p {
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .seller-grievance-box {
@@ -1062,14 +1062,14 @@
 
   .hero-stars {
     gap: 12px;
-    font-size: 12px;
+    font-size: var(--fs-legal);
     margin-bottom: 10px;
   }
 
   .hero-description {
     width: 100%;
     max-width: 100%;
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
     text-align: center;
   }
@@ -1114,7 +1114,7 @@
   .section-heading h3 {
     flex: 0 1 auto;
     max-width: 100%;
-    font-size: 18px;
+    font-size: var(--fs-h4);
     line-height: 1.4;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -1125,7 +1125,7 @@
   }
 
   .content-section > p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.75;
     overflow-wrap: anywhere;
   }
@@ -1150,13 +1150,13 @@
   .timeline-table th,
   .timeline-table td {
     padding: 8px;
-    font-size: 12px;
+    font-size: var(--fs-legal);
     line-height: 1.5;
     overflow-wrap: break-word;
   }
 
   .timeline-table th {
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
 
@@ -1178,14 +1178,14 @@
   }
 
   .shipping-info-card h4 {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     line-height: 1.4;
     margin-bottom: 8px;
     overflow-wrap: anywhere;
   }
 
   .shipping-info-card p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.65;
     overflow-wrap: anywhere;
   }
@@ -1228,13 +1228,13 @@
   }
 
   .support-content p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
   }
 
   .support-btn {
     padding: 11px 21px;
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
 
@@ -1249,13 +1249,13 @@
   }
 
   .seller-grievance-box h3 {
-    font-size: 16px;
+    font-size: var(--fs-body);
     line-height: 1.4;
   }
 
   .seller-grievance-box p {
     width: 100%;
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
     overflow-wrap: anywhere;
   }
@@ -1285,7 +1285,7 @@
   }
 
   .delivery-content p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
   }
 
@@ -1307,7 +1307,7 @@
     min-width: 0;
     height: 46px;
     padding: 0 15px;
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
 }
@@ -1335,7 +1335,7 @@
   }
 
   .hero-description {
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   .shipping-points {
@@ -1358,11 +1358,11 @@
   }
 
   .section-heading h3 {
-    font-size: 16px;
+    font-size: var(--fs-body);
   }
 
   .content-section > p {
-    font-size: 12px;
+    font-size: var(--fs-legal);
     line-height: 1.75;
   }
 
@@ -1388,11 +1388,11 @@
   }
 
   .shipping-info-card h4 {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
   }
 
   .shipping-info-card p {
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   .support-section {
@@ -1409,11 +1409,11 @@
   }
 
   .seller-grievance-box h3 {
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .seller-grievance-box p {
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   .delivery-section {
@@ -1427,7 +1427,7 @@
   }
 
   .delivery-content p {
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   .delivery-btn {
@@ -1464,7 +1464,7 @@
   }
 
   .section-heading h3 {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
   }
 
   .content-section > p {
@@ -1472,7 +1472,7 @@
   }
 
   .shipping-info-card h4 {
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .shipping-info-card p {

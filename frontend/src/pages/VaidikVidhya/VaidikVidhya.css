@@ -45,7 +45,7 @@
    border: 1px solid var(--c-gold);
    color: var(--c-gold);
     border-radius: 40px;
-    font-size: 13px;
+    font-size: var(--fs-meta);
     margin-bottom: 25px;
     letter-spacing: 1px;
 }
@@ -66,7 +66,7 @@
     width: 700px;
     max-width: 100%;
    color: var(--c-line);
-    font-size: 18px;
+    font-size: var(--fs-h4);
     line-height: 1.9;
     margin-bottom: 40px;
 }
@@ -134,7 +134,7 @@
 
    color: var(--c-gold-ink);
     text-transform: uppercase;
-    font-size: 14px;
+    font-size: var(--fs-label);
     letter-spacing: 2px;
 }
 
@@ -185,7 +185,7 @@
 
     .vv-hero p {
 
-        font-size: 17px;
+        font-size: var(--fs-body-lg);
     }
 
     .section-title h2 {
@@ -228,7 +228,7 @@
 
     .vv-hero p {
 
-        font-size: 15px;
+        font-size: var(--fs-body-sm);
     }
 
     .vv-btns {
@@ -273,7 +273,7 @@
 
     .vv-hero p {
 
-        font-size: 14px;
+        font-size: var(--fs-label);
         line-height: 1.8;
     }
 
@@ -359,12 +359,12 @@
 
    color: var(--c-navy);
     margin-bottom: 15px;
-    font-size: 18px;  font-family: var(--font-sans);
+    font-size: var(--fs-h4);  font-family: var(--font-sans);
 
 }
 
 .course-content p {
-font-size: 13px;
+font-size: var(--fs-meta);
    color: var(--c-muted);
     line-height: 1.8;
     margin-bottom: 20px;font-family: var(--font-sans);
@@ -381,11 +381,11 @@ font-size: 13px;
 
     margin-bottom: 10px;
    color: var(--c-ink-soft);font-family: var(--font-sans);
-    font-size: 13px;
+    font-size: var(--fs-meta);
 }
 
 .course-btn {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     display: inline-block;
     padding: 12px 28px;
    background: var(--c-gold);
@@ -514,13 +514,13 @@ font-size: 13px;
 
 .service-content h3 {
 
-    font-size: 16px;
+    font-size: var(--fs-body);
    color: var(--c-navy);
     margin-bottom: 15px;
 }
 
 .service-content p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
 
    color: var(--c-muted);
     line-height: 1.8;
@@ -676,7 +676,7 @@ font-size: 13px;
 }
 
 .category-arrow {
-    font-size: 14px;
+    font-size: var(--fs-label);
     font-family: var(--font-sans);
 }
 
@@ -773,7 +773,7 @@ font-size: 13px;
     max-width: 550px;
     margin: 9px auto 0;
     font-family: var(--font-sans);
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     line-height: 1.6;
    color: var(--c-ink-soft);
 }
@@ -792,7 +792,7 @@ font-size: 13px;
 .ritual-heading span {
    color: var(--c-gold);
     font-family: var(--font-sans);
-    font-weight: 800;    font-size: 13px;
+    font-weight: 800;    font-size: var(--fs-meta);
     letter-spacing: 1px;
     text-transform: uppercase;
 }
@@ -954,7 +954,7 @@ font-size: 13px;
 
   margin: 5px auto 0;
 
-  font-size: 12px;
+  font-size: var(--fs-legal);
   line-height: 1.45;
 
  color: var(--c-ink-soft);
@@ -964,7 +964,7 @@ font-size: 13px;
 
   margin: 5px auto 0;
 
-  font-size: 12px;
+  font-size: var(--fs-legal);
   line-height: 1.45;
 
  color: var(--c-gold);
@@ -1014,7 +1014,7 @@ cursor: pointer;
 
  color: rgba(183, 149, 91, 0.45);
 
-  font-size: 16px;
+  font-size: var(--fs-body);
 }
 
 /* ================================
@@ -1056,7 +1056,7 @@ cursor: pointer;
 .ritual-slider-wrapper .slick-next:before {
  color: var(--c-ink);
 
-  font-size: 18px;
+  font-size: var(--fs-h4);
 
   opacity: 1;
 }
@@ -1120,7 +1120,7 @@ cursor: pointer;
     width: 100%;
     max-width: 100%;
    color: var(--c-line);
-    font-size: 14px;
+    font-size: var(--fs-label);
     line-height: 1.9;
     margin-bottom: 40px;
 }

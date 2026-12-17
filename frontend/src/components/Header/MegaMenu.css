@@ -53,7 +53,7 @@
 }
 
 .mega-category-card span{
-    font-size:16px;
+    font-size: var(--fs-body);
   font-family: var(--font-sans);
     font-weight:500;
     line-height:1.4;

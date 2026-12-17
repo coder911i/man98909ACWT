@@ -36,7 +36,7 @@ body {
 .policy-card li {
   padding-left: 2px;
   margin-bottom: 12px;
-  font-size:15px;
+  font-size: var(--fs-body-sm);
   line-height: 1.8;  font-family: var(--font-sans);
 }
 .policy-card li::marker {
@@ -47,7 +47,7 @@ body {
 }
 
 .bottom-text {
-  font-size: 14px;
+  font-size: var(--fs-label);
   line-height: 1.7;
   margin: 14px 0 0;
 }
@@ -63,12 +63,12 @@ body {
   }
 
   .policy-card h2 {
-    font-size: 18px;
+    font-size: var(--fs-h4);
   }
 
   .policy-card li,
   .bottom-text {
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
   .whatsapp {
@@ -107,12 +107,12 @@ body {
   }
 
   .policy-card li {
-    font-size: 14px;
+    font-size: var(--fs-label);
     line-height: 1.8;
   }
 
   .bottom-text {
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
 }
@@ -154,7 +154,7 @@ body {
   }
 
   .policy-card li {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.75;
     padding-left: 1px;
     margin-bottom: 11px;
@@ -171,7 +171,7 @@ body {
   }
 
   .bottom-text {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
     margin-top: 13px;
     overflow-wrap: anywhere;
@@ -201,7 +201,7 @@ body {
   }
 
   .policy-card h2 {
-    font-size: 18px;
+    font-size: var(--fs-h4);
     line-height: 1.4;
     margin-bottom: 12px;
   }
@@ -211,7 +211,7 @@ body {
   }
 
   .policy-card li {
-    font-size: 12px;
+    font-size: var(--fs-legal);
     line-height: 1.75;
     margin-bottom: 10px;
   }
@@ -221,7 +221,7 @@ body {
   }
 
   .bottom-text {
-    font-size: 12px;
+    font-size: var(--fs-legal);
     line-height: 1.7;
   }
 
@@ -240,7 +240,7 @@ body {
   }
 
   .policy-card h2 {
-    font-size: 17px;
+    font-size: var(--fs-body-lg);
   }
 
   .policy-card li,

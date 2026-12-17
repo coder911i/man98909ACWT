@@ -34,7 +34,7 @@
 .reviews-heading p {
     margin: 7px 0 0;
    color: var(--c-muted);  font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: var(--fs-label);
     line-height: 1.5;
 }
 
@@ -97,13 +97,13 @@
 
 .stars svg {
    color: var(--c-gold);
-    font-size: 12px;
+    font-size: var(--fs-legal);
 }
 
 .rating-row span {
    color: var(--c-ink-soft);
     font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: var(--fs-legal);
 }
 
 .write-review-btn {
@@ -170,14 +170,14 @@
 
 .card-stars svg {
    color: var(--c-gold);
-    font-size: 12px;
+    font-size: var(--fs-legal);
 }
 
 .review-text {
     margin: 0;
    color: var(--c-ink-soft);
     font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: var(--fs-label);
     line-height: 1.55;
     flex: 1;
 }
@@ -219,7 +219,7 @@
     margin: 0 0 4px;
    color: var(--c-gold);
     font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: var(--fs-legal);
     font-weight: 500;
 }
 
@@ -349,7 +349,7 @@
     }
 
     .google-review-content h3 {
-        font-size: 16px;
+        font-size: var(--fs-body);
     }
 
     .rating-row {
@@ -393,7 +393,7 @@
     }
 
     .google-review-content h3 {
-        font-size: 15px;
+        font-size: var(--fs-body-sm);
     }
 
     .rating-row span {
