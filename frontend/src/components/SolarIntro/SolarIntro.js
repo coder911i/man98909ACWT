@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useThreeScene } from "../../three/useThreeScene";
+import { SURYA, GRAHAS } from "../../three/grahaData";
 import "./SolarIntro.css";
 
 // The Navagraha scene: Surya at the centre with the eight grahas orbiting it.
@@ -12,6 +13,22 @@ const STORAGE_KEY = "astro.intro.seen";
 // Long enough to enjoy, short enough that nobody feels trapped.
 const AUTO_DISMISS_MS = 14000;
 const FADE_MS = 700;
+
+/** Per-graha inspector details, matching the Stitch cosmic entry design. */
+const GRAHA_INFO = {
+  Surya:   { title: "Surya · The Sun",       stone: "Ruby (Manikya) & 1 Mukhi Rudraksha",          orbit: "Center · Soul & Vitality" },
+  Chandra: { title: "Chandra · The Moon",    stone: "Natural Pearl (Moti) & 2 Mukhi Rudraksha",    orbit: "Orbit 01 · Mind & Serenity" },
+  Mangal:  { title: "Mangal · Mars",         stone: "Red Coral (Moonga) & 3 Mukhi Rudraksha",      orbit: "Orbit 02 · Courage & Action" },
+  Budh:    { title: "Budh · Mercury",        stone: "Zambian Emerald (Panna) & 4 Mukhi Rudraksha", orbit: "Orbit 03 · Intellect & Speech" },
+  Guru:    { title: "Guru · Jupiter",        stone: "Ceylon Yellow Sapphire (Pukhraj) & 5 Mukhi",  orbit: "Orbit 04 · Wisdom & Fortune" },
+  Shukra:  { title: "Shukra · Venus",        stone: "Natural Diamond (Heera) & 6 Mukhi Rudraksha", orbit: "Orbit 05 · Harmony & Grace" },
+  Shani:   { title: "Shani · Saturn",        stone: "Royal Blue Sapphire (Neelam) & 7 Mukhi",      orbit: "Orbit 06 · Discipline & Karma" },
+  Rahu:    { title: "Rahu · North Node",     stone: "Ceylon Hessonite (Gomed) & 8 Mukhi Rudraksha",orbit: "Shadow Node · Illusion & Drive" },
+  Ketu:    { title: "Ketu · South Node",     stone: "Vedic Cat's Eye (Lehsunia) & 9 Mukhi",        orbit: "Shadow Node · Liberation & Insight" },
+};
+
+/** The graha pills shown along the bottom of the intro. */
+const GRAHA_PILLS = [SURYA, ...GRAHAS].map((g) => g.name);
 
 /** True when this browser session has not seen the intro yet. */
 export const shouldShowIntro = (storage) => {
@@ -77,6 +94,7 @@ const SolarIntroStage = () => {
 const SolarIntro = ({ storage = typeof window !== "undefined" ? window.sessionStorage : null }) => {
   const [visible, setVisible] = useState(() => shouldShowIntro(storage));
   const [closing, setClosing] = useState(false);
+  const [selectedGraha, setSelectedGraha] = useState("Surya");
   const enterRef = useRef(null);
   const skipRef = useRef(null);
 
@@ -177,6 +195,32 @@ const SolarIntro = ({ storage = typeof window !== "undefined" ? window.sessionSt
         <p className="solar-intro-text">
           Discover the cosmic connection behind your journey.
         </p>
+
+        {/* Active graha inspector pill */}
+        <div className="solar-intro-inspector">
+          <span className="solar-intro-inspector-name">{GRAHA_INFO[selectedGraha].title}</span>
+          <span className="solar-intro-inspector-divider" aria-hidden="true">|</span>
+          <span className="solar-intro-inspector-stone">{GRAHA_INFO[selectedGraha].stone}</span>
+          <span className="solar-intro-inspector-divider hidden-sm solar-intro-inspector-divider--sm" aria-hidden="true">|</span>
+          <span className="solar-intro-inspector-orbit hidden-sm">{GRAHA_INFO[selectedGraha].orbit}</span>
+        </div>
+
+        {/* 9 Navagraha quick-focus pills */}
+        <div className="solar-intro-graha-pills" role="group" aria-label="Select a Navagraha planet">
+          {GRAHA_PILLS.map((name) => {
+            const active = name === selectedGraha;
+            return (
+              <button
+                key={name}
+                type="button"
+                className={`solar-intro-graha-btn${active ? " solar-intro-graha-btn--active" : ""}`}
+                onClick={() => setSelectedGraha(name)}
+              >
+                {name}
+              </button>
+            );
+          })}
+        </div>
 
         <div className="solar-intro-actions">
           <button type="button" className="solar-intro-enter" onClick={close} ref={enterRef}>

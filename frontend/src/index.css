@@ -1,31 +1,33 @@
 @import "./styles/liquid-glass.css";
 @import "./styles/states.css";
 
+/* Google Fonts — Playfair Display for display/headlines, Raleway for body/title/label,
+   Source Code Pro for mono. Matches the Stitch design system exactly. */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Raleway:wght@400;600&family=Source+Code+Pro:wght@500&display=swap");
+
 /* =========================================================
    BRAND PALETTE  (single source of truth — every stylesheet
    uses these variables instead of hard-coded colours)
 
-   Direction: Navy background -> Dark Aqua glow -> Gold logo /
-   headings -> Ivory content sections.
+   Direction: White + Aqua Blue Apple-inspired design system,
+   aligned with the Stitch design reference tokens.
    ========================================================= */
 :root {
   /* ================================================================
-     Palette: blue and white, with yellow as the only accent.
-     Everything else is derived from these three.
+     Palette: white + aqua blue, with solar gold as the accent.
      ================================================================ */
 
-  /* Aqua blue — the base. Deep for text, mid for actions, light for tint.
-     White + aqua blue Apple-inspired palette. */
+  /* Aqua blue — the base. Deep for text, mid for actions, light for tint. */
   --c-blue-900: #172126;
-  --c-blue-800: #00555D;
-  --c-blue-700: #00747F;
-  --c-blue-600: #00808C;
-  --c-blue-500: #00B8C9;   /* primary action */
+  --c-blue-800: #008F9E;
+  --c-blue-700: #00C9D8;
+  --c-blue-600: #00C9D8;
+  --c-blue-500: #00C9D8;   /* primary action */
   --c-blue-400: #00C9D8;
   --c-blue-300: #00C9D8;
   --c-blue-200: #EAFBFC;
   --c-blue-100: #EAFBFC;
-  --c-blue-50:  #F8FBFC;
+  --c-blue-50:  #F7FAFB;
 
   /* Yellow — the accent. Never body text on white: it fails contrast. */
   --c-yellow-700: #8A6A05;  /* yellow TEXT on white (5.1:1) */
@@ -40,13 +42,27 @@
   --c-white-90: rgba(255, 255, 255, 0.90);
   --c-white-70: rgba(255, 255, 255, 0.70);
 
+  /* ---- Stitch design reference tokens -------------------------------
+     These match the exported Stitch screens exactly. */
+  --c-space-black: #03030A;
+  --c-midnight-navy: #080D20;
+  --c-solar-gold: #FFD66B;
+  --c-antique-gold: #D8B45B;
+  --c-cosmic-violet: #7654C8;
+  --c-nebula-blue: #3D8BFF;
+  --c-aqua: #00C9D8;
+  --c-deep-aqua: #008F9E;
+  --c-pale-aqua: #EAFBFC;
+  --c-dark-text: #172126;
+  --c-secondary-text: #68777D;
+
   /* ---- Legacy aliases ---------------------------------------------
      The components were written against these names. They now resolve
      to the new palette, so a hundred files do not need editing. */
   --c-navy: #172126;
   --c-navy-2: #008F9E;
-  --c-aqua: #00B8C9;
-  --c-aqua-ink: #00B8C9;
+  --c-aqua: #00C9D8;
+  --c-aqua-ink: #00C9D8;
   --c-aqua-light: #00C9D8;
   --c-aqua-glow: rgba(0, 201, 216, 0.35);
   --c-gold: var(--c-yellow-500);
@@ -106,15 +122,14 @@
 
 /* ---- Typography --------------------------------------------------
      A single scale; headings clamp so they stay readable at 360px
-     without a separate mobile override. */
-  /* SF Pro first: -apple-system and BlinkMacSystemFont resolve to it on Apple
-     devices. Inter is the web fallback - the closest free match. */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
-    'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
-  /* Headlines use the same family at a tighter tracking and heavier weight,
-     the way SF Pro Display is used on Apple's own pages. */
-  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter',
-    'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+     without a separate mobile override.
+
+     Playfair Display for display/headlines (premium serif), Raleway
+     for body/title/label (clean sans-serif). Matches the Stitch
+     design system exactly. */
+  --font-display: "Playfair Display", serif;
+  --font-sans: "Raleway", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
 
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -127,7 +142,7 @@
   --text-3xl: clamp(1.875rem, 3vw, 2.5rem);
   --text-4xl: clamp(2.25rem, 4.2vw, 3.4rem);
 
-  /* Headlines sit tighter than body. This is the single biggest reason SF Pro
+  /* Headlines sit tighter than body. This is the single biggest reason premium
      headlines read as "designed" rather than "default". */
   --tracking-display: -0.022em;
   --tracking-heading: -0.014em;
@@ -156,13 +171,12 @@
   --space-16: 64px;
 
   /* ---- Radius, borders, shadows ----------------------------------- */
-  /* Values match what the existing components already used, so adopting the
-     tokens changes no corner on screen. */
+  /* Values updated to match the Stitch design system: 6/10/12/24/9999px. */
   --radius-sm: 6px;
-  --radius-md: 8px;
+  --radius-md: 10px;
   --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-pill: 999px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
 
   --border-width: 1px;
   --border-subtle: var(--border-width) solid var(--c-line-soft);
@@ -243,25 +257,31 @@
      jumping at breakpoints.
      ================================================================ */
 
-  /* Display and headings — fluid, clamped between phone and desktop. */
-  --fs-display: clamp(2.5rem, 5.5vw, 4rem);      /* 40 -> 64px */
-  --fs-h1: clamp(1.875rem, 3.6vw, 3rem);         /* 30 -> 48px */
-  --fs-h2: clamp(1.5rem, 2.6vw, 2.25rem);        /* 24 -> 36px */
-  --fs-h3: clamp(1.25rem, 1.9vw, 1.625rem);      /* 20 -> 26px */
-  --fs-h4: 1.125rem;                             /* 18px */
+  /* Display and headings — fluid, clamped between phone and desktop.
+     Matches Stitch design tokens: Playfair Display at 56/40/32/24px. */
+  --fs-display: clamp(3.5rem, 8.4vw, 5.5rem);      /* 56px desktop */
+  --fs-h1: clamp(2rem, 3.6vw, 3rem);               /* 48px -> 32px */
+  --fs-h2: clamp(1.5rem, 2.6vw, 2.25rem);          /* 36px -> 24px */
+  --fs-h3: clamp(1.25rem, 1.9vw, 1.625rem);        /* 26px -> 20px */
+  --fs-h4: 1.25rem;                                /* 20px */
 
-  /* Body and UI. 16px is the floor for body copy. */
-  --fs-body-lg: 1.0625rem;                       /* 17px */
-  --fs-body: 1rem;                               /* 16px */
-  --fs-body-sm: 0.9375rem;                       /* 15px */
-  --fs-label: 0.875rem;                          /* 14px */
-  --fs-meta: 0.8125rem;                          /* 13px */
+  /* Body and UI. 16px is the floor for body copy.
+     Matches Stitch: body-lg 16px, body-md 14px, label-lg 14px, label-sm 12px. */
+  --fs-body-lg: 1rem;                              /* 16px */
+  --fs-body: 0.9375rem;                            /* 15px */
+  --fs-body-sm: 0.875rem;                          /* 14px */
+  --fs-label: 0.875rem;                            /* 14px */
+  --fs-label-lg: 0.875rem;                         /* 14px */
+  --fs-label-sm: 0.75rem;                          /* 12px */
+  --fs-title-lg: 1.25rem;                          /* 20px */
+  --fs-title-md: 1rem;                             /* 16px */
+  --fs-meta: 0.8125rem;                            /* 13px */
 
   /* Fine print only — never for content a customer must read. */
-  --fs-legal: 0.75rem;                           /* 12px */
+  --fs-legal: 0.75rem;                             /* 12px */
 
   /* Line heights, paired to the scale above. */
-  --lh-tight: 1.12;
+  --lh-tight: 1.02;
   --lh-heading: 1.25;
   --lh-snug: 1.4;
   --lh-body: 1.65;
@@ -282,6 +302,17 @@
 
   /* Measure — the readable line length for body copy. */
   --measure: 68ch;
+
+  /* ---- Stitch spacing tokens --------------------------------------
+     gutter-xs 4px · gutter-sm 8px · gutter-md 16px · gutter-lg 24px ·
+     gutter-xl 32px · section 64px · page-margin 24px */
+  --gutter-xs: var(--space-1);
+  --gutter-sm: var(--space-2);
+  --gutter-md: var(--space-4);
+  --gutter-lg: var(--space-6);
+  --gutter-xl: var(--space-8);
+  --section-padding: var(--space-16);
+  --page-margin: var(--space-4);
 
   /* ================================================================
      CONTAINER WIDTHS  (Batch 36)
@@ -339,13 +370,10 @@ body {
   /* background: var(--c-ivory); */
   /* color: var(--c-ink); */
   /* PRD Phase D: one pairing, declared once.
-     SF Pro is the design target (the user's own instruction), and it is present
-     by name on Apple platforms — -apple-system alone resolves to the UI font, not
-     necessarily to SF Pro Text/Display. The rest is a real fallback stack so a
-     Windows or Android visitor never lands on a serif default.
-     'Noto Sans Devanagari' is the Devanagari leg the PRD asks for: without it,
-     Hindi text renders in whatever the OS picks and the line height jumps. */
-  font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont,
+     Playfair Display for headlines, Raleway for body — matching the
+     Stitch design system exactly, with Noto Sans Devanagari for Hindi
+     legibility and system fallbacks for Windows/Android visitors. */
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont,
     'Segoe UI Variable', 'Segoe UI', Roboto, 'Noto Sans Devanagari',
     'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;

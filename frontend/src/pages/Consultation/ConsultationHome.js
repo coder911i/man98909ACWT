@@ -6,9 +6,9 @@ import { Helmet } from "react-helmet-async";
 import "./Consultation.css";
 
 export default function ConsultationHome() {
-  const seoTitle = "Consultation | Astro Logical Solutions";
+  const seoTitle = "Consultation Information | Astro Logical Solutions";
   const seoDescription =
-    "Learn about Vedic astrology, numerology and Vastu consultations. Information only — no booking required.";
+    "Vedic guidance overview: Jyotishya, Vastu Shashtra and direct support. Learn how sacred instruments match your chart — information only, no booking required.";
 
   return (
     <>
@@ -28,91 +28,63 @@ export default function ConsultationHome() {
       </Helmet>
       <Header />
       <section className="consult-hero">
-        <div className="consult-hero-content">
-          <span className="consult-eyebrow">Guidance & Wisdom</span>
-          <h1>Consultation</h1>
-          <p>
-            Explore Vedic astrology, numerology and Vastu guidance rooted in
-            traditional wisdom. This page shares information about each
-            tradition so you can decide what resonates with you.
+        <div className="consult-container">
+          <span className="consult-eyebrow">Vedic Guidance Overview</span>
+          <h1 className="consult-h1">How We Match Sacred Instruments to Your Chart</h1>
+          <p className="consult-hero-text">
+            Astro Logical Solutions is a curated storefront for authentic Vedic
+            artifacts. This guide explains how our Jyotishya, Numerology and
+            Vastu principles inform product selection.
           </p>
-          <Link to="/contact" className="consult-cta">
-            Speak with Us
-          </Link>
         </div>
       </section>
 
       <section className="consult-section">
         <div className="consult-container">
-          <h2 className="consult-h2">Three Paths of Guidance</h2>
           <div className="consult-grid">
             <article className="consult-card">
-              <span className="consult-card-symbol">♈</span>
-              <h3>Vedic Astrology</h3>
-              <p>
-                Birth chart analysis, planetary positions, doshas and
-                life-path insights based on traditional Jyotish principles.
+              <span className="consult-card-icon" aria-hidden="true">auto_awesome</span>
+              <h2 className="consult-card-title">Jyotishya &amp; Lahiri Ayanamsa</h2>
+              <p className="consult-card-text">
+                Planetary gemstone and Rudraksha recommendations follow classical
+                Parashari principles using the Chitra Paksha (Lahiri) sidereal
+                ephemeris.
               </p>
             </article>
             <article className="consult-card">
-              <span className="consult-card-symbol">🔢</span>
-              <h3>Numerology</h3>
-              <p>
-                Life path, destiny and name number analysis based on your
-                birth date and name, with practical name and number guidance.
+              <span className="consult-card-icon" aria-hidden="true">architecture</span>
+              <h2 className="consult-card-title">Vastu Shashtra Alignment</h2>
+              <p className="consult-card-text">
+                Copper pyramids, Meru Shri Yantras, and crystal trees are crafted
+                to harmonize directional zones in modern homes and studios.
               </p>
             </article>
             <article className="consult-card">
-              <span className="consult-card-symbol">🏠</span>
-              <h3>Vastu Shastra</h3>
-              <p>
-                Directional energy analysis for homes and offices to balance
-                the five elements and create harmonious living spaces.
+              <span className="consult-card-icon" aria-hidden="true">mail</span>
+              <h2 className="consult-card-title">Direct Support Desk</h2>
+              <p className="consult-card-text">
+                For product authenticity questions or Rudraksha mukhi guidance,
+                write to support@astrologicalsolutions.in.
               </p>
             </article>
           </div>
         </div>
       </section>
 
-      <section className="consult-section consult-section-alt">
+      <section className="consult-section consult-cta-section">
         <div className="consult-container">
-          <h2 className="consult-h2">What to Expect</h2>
-          <div className="consult-steps">
-            <div className="consult-step">
-              <span className="consult-step-num">1</span>
-              <div>
-                <h4>Choose a tradition</h4>
-                <p>Astrology, numerology or Vastu — select the path that matches your question.</p>
-              </div>
+          <div className="consult-cta-band">
+            <div className="consult-cta-text">
+              <h2 className="consult-cta-heading">Explore Lab-Certified Products</h2>
+              <p className="consult-cta-description">
+                Browse Rudraksha, Navagraha Ratnas, and Vastu pieces ready for
+                dispatch.
+              </p>
             </div>
-            <div className="consult-step">
-              <span className="consult-step-num">2</span>
-              <div>
-                <h4>Share your details</h4>
-                <p>Birth date, time and place, or your name and concerns, as relevant.</p>
-              </div>
-            </div>
-            <div className="consult-step">
-              <span className="consult-step-num">3</span>
-              <div>
-                <h4>Receive guidance</h4>
-                <p>Traditional insights and practical recommendations tailored to you.</p>
-              </div>
-            </div>
+            <Link to="/shop" className="consult-cta-btn">
+              Browse Catalog
+            </Link>
           </div>
-        </div>
-      </section>
-
-      <section className="consult-section">
-        <div className="consult-container consult-center">
-          <h2 className="consult-h2">Have Questions?</h2>
-          <p>
-            We are here to help. Reach out through our contact page for any
-            questions about our products, services or traditions.
-          </p>
-          <Link to="/contact" className="consult-cta consult-cta--secondary">
-            Contact Us
-          </Link>
         </div>
       </section>
       <Footer />

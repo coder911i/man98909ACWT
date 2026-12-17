@@ -1,191 +1,179 @@
-/* Consultation info page — white + aqua blue Apple-inspired design. */
+/* Consultation info page — white + aqua blue, matching the Stitch design system. */
 
 .consult-hero {
   background: var(--c-white);
-  color: var(--c-ink);
+  color: var(--c-dark-text);
   padding: 64px 16px 48px;
   text-align: center;
-}
-
-.consult-hero-content {
-  max-width: 720px;
-  margin: 0 auto;
+  border-bottom: var(--border-subtle);
 }
 
 .consult-eyebrow {
   display: inline-block;
-  font-size: var(--fs-label);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label-sm);
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
   color: var(--c-aqua);
-  margin-bottom: 16px;
+  margin-bottom: var(--space-3);
 }
 
-.consult-hero h1 {
-  font-size: var(--fs-h1);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin: 0 0 16px;
-  color: var(--c-ink);
-}
-
-.consult-hero p {
-  font-size: var(--fs-body-lg);
-  line-height: 1.6;
-  color: var(--c-muted);
-  margin: 0 0 24px;
-}
-
-.consult-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--control);
-  padding: 0 28px;
-  border-radius: var(--radius-pill);
-  background: var(--c-aqua);
-  color: var(--c-white);
+.consult-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 3.6vw, 2.5rem);
   font-weight: 600;
-  font-size: var(--fs-body-sm);
-  text-decoration: none;
-  transition: background 0.2s, transform 0.2s;
+  letter-spacing: -0.2px;
+  line-height: 1.25;
+  color: var(--c-dark-text);
+  margin: 0 0 var(--space-4);
 }
 
-.consult-cta:hover {
-  background: var(--c-blue-800);
-  transform: translateY(-1px);
-}
-
-.consult-cta--secondary {
-  background: transparent;
-  color: var(--c-aqua);
-  border: 1px solid var(--c-aqua);
-  margin-left: 12px;
-}
-
-.consult-cta--secondary:hover {
-  background: var(--c-blue-50);
-  color: var(--c-blue-800);
+.consult-hero-text {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-lg);
+  line-height: 1.625;
+  color: var(--c-secondary-text);
+  margin: 0 0 var(--space-6);
+  max-width: 48rem;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .consult-section {
-  padding: 56px 0;
+  padding: var(--section-padding) 0;
   background: var(--c-white);
-}
-
-.consult-section-alt {
-  background: var(--c-blue-50);
 }
 
 .consult-container {
   width: 100%;
-  max-width: 1024px;
+  max-width: var(--container-wide);
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 var(--gutter-md);
   box-sizing: border-box;
-}
-
-.consult-center {
-  text-align: center;
-}
-
-.consult-h2 {
-  font-size: var(--fs-h2);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-align: center;
-  color: var(--c-ink);
-  margin: 0 0 8px;
-}
-
-.consult-section p {
-  text-align: center;
-  color: var(--c-muted);
-  font-size: var(--fs-body-sm);
-  margin: 0 0 32px;
 }
 
 .consult-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 24px;
-  margin-top: 32px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--gutter-lg);
+  margin-top: var(--gutter-xl);
 }
 
 .consult-card {
   background: var(--c-white);
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius-lg);
-  padding: 32px 24px;
-  text-align: center;
-  transition: border-color 0.2s, transform 0.2s;
+  border: 1px solid var(--c-line-soft);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
 }
 
 .consult-card:hover {
   border-color: var(--c-aqua);
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
-.consult-card-symbol {
-  font-size: 32px;
-  margin-bottom: 16px;
-  display: block;
+.consult-card-icon {
+  font-family: var(--font-mono);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--c-aqua);
+  line-height: 1;
 }
 
-.consult-card h3 {
-  font-size: var(--fs-h3);
-  font-weight: 700;
-  color: var(--c-ink);
-  margin: 0 0 12px;
-}
-
-.consult-card p {
-  text-align: left;
-  color: var(--c-muted);
-  font-size: var(--fs-body-sm);
-  line-height: 1.6;
+.consult-card-title {
+  font-family: var(--font-sans);
+  font-size: var(--fs-title-lg);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+  color: var(--c-dark-text);
   margin: 0;
 }
 
-.consult-steps {
+.consult-card-text {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-md);
+  line-height: 1.5;
+  color: var(--c-secondary-text);
+  margin: 0;
+}
+
+.consult-cta-section {
+  padding: var(--section-padding) 0;
+  background: var(--c-blue-50);
+}
+
+.consult-cta-band {
+  background: var(--c-blue-100);
+  border: 1px solid var(--c-deep-aqua);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  margin-top: 32px;
-}
-
-.consult-step {
-  display: flex;
   align-items: flex-start;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
-.consult-step-num {
-  display: flex;
+.consult-cta-heading {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  line-height: 1.25;
+  color: var(--c-blue-800);
+  margin: 0;
+}
+
+.consult-cta-description {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-md);
+  line-height: 1.5;
+  color: var(--c-dark-text);
+  margin: 0;
+  max-width: 40rem;
+}
+
+.consult-cta-btn {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
+  min-height: var(--control);
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-pill);
   background: var(--c-aqua);
   color: var(--c-white);
-  font-weight: 700;
-  font-size: var(--fs-body-sm);
-  flex-shrink: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label-lg);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+  transition: background 150ms var(--ease-out), transform 150ms var(--ease-out);
 }
 
-.consult-step h4 {
-  font-size: var(--fs-h4);
-  font-weight: 700;
-  color: var(--c-ink);
-  margin: 0 0 4px;
+.consult-cta-btn:hover {
+  background: var(--c-blue-800);
+  transform: translateY(-1px);
 }
 
-.consult-step p {
-  text-align: left;
-  color: var(--c-muted);
-  font-size: var(--fs-body-sm);
-  line-height: 1.5;
-  margin: 0;
+@media (max-width: 768px) {
+  .consult-cta-band {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .consult-cta-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consult-card,
+  .consult-cta-btn {
+    transition: none;
+  }
 }
