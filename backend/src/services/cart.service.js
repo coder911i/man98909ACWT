@@ -146,6 +146,46 @@ const replaceCart = async (userId, lines = []) => {
   return { items };
 };
 
+/**
+ * PRD H10.3 - record that the cart page was opened.
+ *
+ * Best-effort by design: a failure here must never stop a customer from seeing
+ * their cart. The write is only interesting to the KPI, not to the shopper.
+ */
+const markViewed = async (userId) => {
+  try {
+    const models = require('../models');
+    const Cart = models.Cart || models.prisma.cart;
+    await Cart.updateMany({
+      where: { userId },
+      data: { lastViewedAt: new Date() }
+    });
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * PRD H10.3 - a cart that produced an order is not abandoned.
+ *
+ * Called when an order is placed from the cart. Clears the view signal by setting
+ * convertedAt, so the KPI's "viewed and never converted" query stops counting it.
+ */
+const markConverted = async (userId) => {
+  try {
+    const models = require('../models');
+    const Cart = models.Cart || models.prisma.cart;
+    await Cart.updateMany({
+      where: { userId },
+      data: { convertedAt: new Date() }
+    });
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 module.exports = {
   lineKeyFor,
   choiceStringFor,
@@ -153,5 +193,7 @@ module.exports = {
   mergeGuestCart,
   getCart,
   replaceCart,
+  markViewed,
+  markConverted,
   MAX_QUANTITY
 };

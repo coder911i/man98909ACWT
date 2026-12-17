@@ -42,6 +42,8 @@ describe('admin KPIs (PRD H10)', () => {
       { rating: 5 }, { rating: 4 }, { rating: 3 }
     ]);
 
+    // PRD H10.3: the abandonment KPI counts viewed and abandoned carts.
+    mockModels.Cart.count = jest.fn(async () => 0);
     mockModels.Payment.findMany = jest.fn(async () => [
       { status: 'success', amount: '1000' },
       { status: 'success', amount: '2000' },
@@ -97,9 +99,11 @@ describe('admin KPIs (PRD H10)', () => {
 
     expect(data.visitors).toBeNull();
     expect(data.visitorsNote).toBeTruthy();
-    expect(data.cartAbandonment).toBeNull();
-    expect(data.cartAbandonmentNote).toBeTruthy();
     expect(data.conversionRate).toBeNull();
+    // PRD H10.3 is now computed, so with nothing viewed it is null (not zero) and
+    // there is no "not available" note for it any more.
+    expect(data.cartAbandonment).toBeNull();
+    expect(data.viewedCarts).toBe(0);
   });
 
   it('clamps the window to a sane range', async () => {
@@ -111,6 +115,7 @@ describe('admin KPIs (PRD H10)', () => {
     mockModels.Order.findMany = jest.fn(async () => []);
     mockModels.Review.findMany = jest.fn(async () => []);
     mockModels.Payment.findMany = jest.fn(async () => []);
+    mockModels.Cart.count = jest.fn(async () => 0);
     mockModels.ReturnRequest.findMany = jest.fn(async () => []);
 
     const res = await request(app).get('/api/v1/admin/kpi').set(asAdmin()).expect(200);

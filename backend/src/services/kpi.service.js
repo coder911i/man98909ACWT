@@ -1,4 +1,4 @@
-const { prisma, Order, User, ReturnRequest, Review, Payment } = require('../models');
+const { prisma, Order, User, ReturnRequest, Review, Payment, Cart } = require('../models');
 
 /**
  * Business KPIs for the admin (PRD H10).
@@ -32,7 +32,7 @@ const kpiReport = async ({ days = 30 } = {}) => {
 
   const paidStatuses = ['paid', 'confirmed', 'processing', 'packed', 'shipped', 'out_for_delivery', 'delivered'];
 
-  const [orders, users, returns, reviews, payments] = await Promise.all([
+  const [orders, users, returns, reviews, payments, abandonedCarts, viewedCarts] = await Promise.all([
     Order.findMany({
       where: { createdAt: { gte: since } },
       select: { id: true, userId: true, total: true, status: true, createdAt: true }
@@ -40,7 +40,18 @@ const kpiReport = async ({ days = 30 } = {}) => {
     User.findMany({ select: { id: true, createdAt: true } }),
     ReturnRequest.findMany({ where: { createdAt: { gte: since } }, select: { id: true, status: true } }),
     Review.findMany({ where: { createdAt: { gte: since } }, select: { rating: true } }),
-    Payment.findMany({ where: { createdAt: { gte: since } }, select: { status: true, amount: true } })
+    Payment.findMany({ where: { createdAt: { gte: since } }, select: { status: true, amount: true } }),
+    // PRD H10.3 - a cart is abandoned when it was looked at in the window, still
+    // holds something, and never converted.
+    Cart.count({
+      where: {
+        lastViewedAt: { gte: since },
+        convertedAt: null,
+        items: { some: {} }
+      }
+    }),
+    // The denominator: every cart looked at in the window.
+    Cart.count({ where: { lastViewedAt: { gte: since } } })
   ]);
 
   const completed = orders.filter((o) => o.status !== 'cancelled');
@@ -94,10 +105,14 @@ const kpiReport = async ({ days = 30 } = {}) => {
     newCustomers: users.filter((u) => new Date(u.createdAt) >= since).length,
 
     // Reported as unavailable, with the reason, rather than invented.
+    // PRD H10.3. Null (not zero) when nothing was viewed: "no carts viewed" and
+    // "no carts abandoned" are different facts and a zero would merge them.
+    cartAbandonment: viewedCarts ? round((abandonedCarts / viewedCarts) * 100) : null,
+    abandonedCarts,
+    viewedCarts,
+
     visitors: null,
     visitorsNote: 'Only GA4 knows visitor counts; connect REACT_APP_GA4_ID and read it there.',
-    cartAbandonment: null,
-    cartAbandonmentNote: 'Needs a client-side "cart viewed but not ordered" event; not yet collected.',
     conversionRate: null,
     conversionRateNote: 'Needs a visitor count, which is GA4-only.'
   };

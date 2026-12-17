@@ -232,6 +232,12 @@ const createOrder = async (userId, orderData) => {
     return order;
   });
 
+  // PRD H10.3: a cart that produced an order is not abandoned. Best-effort — the
+  // order is already placed and must not fail on a KPI write.
+  if (userId) {
+    require('./cart.service').markConverted(userId).catch(() => {});
+  }
+
   // 2. Log initial tracking event
   await OrderTracking.create({
     data: {

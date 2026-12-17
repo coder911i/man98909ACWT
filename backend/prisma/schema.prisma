@@ -1236,6 +1236,15 @@ model Cart {
   createdAt DateTime   @default(now()) @map("created_at")
   updatedAt DateTime   @updatedAt @map("updated_at")
 
+  // PRD H10.3 - cart abandonment.
+  //
+  // The signal has to come from the client: only the browser knows that someone
+  // looked at their cart and left. `lastViewedAt` is written when the cart page is
+  // opened, and an order clears `convertedAt`'s absence by setting it. A cart that
+  // was viewed, still has items, and never converted past the window is abandoned.
+  lastViewedAt DateTime? @map("last_viewed_at")
+  convertedAt  DateTime? @map("converted_at")
+
   @@map("carts")
 }
 

@@ -49,4 +49,22 @@ const replaceCart = async (req, res, next) => {
   }
 };
 
-module.exports = { mergeCart, getCart, replaceCart };
+/**
+ * POST /cart/viewed (signed in)
+ *
+ * PRD H10.3. Records that the cart page was opened, which is the only way to know
+ * a cart was looked at and left. Best-effort: a failure here must never block the
+ * customer from seeing their cart.
+ */
+const markCartViewed = async (req, res, next) => {
+  try {
+    const cartService = require('../services/cart.service');
+    await cartService.markViewed(req.user.id);
+    return successResponse(res, 'Cart view recorded', { recorded: true });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+module.exports = {
+  markCartViewed, mergeCart, getCart, replaceCart };

@@ -286,6 +286,7 @@ module.exports = {
   Announcement: genericDelegate(),
   ProductOnDemandSubmission: genericDelegate(),
   ConsultationRequest: genericDelegate(),
+  Cart: genericDelegate(),
   Product: genericDelegate(),
   ProductImage: genericDelegate(),
   ProductOptionGroup: genericDelegate(),
