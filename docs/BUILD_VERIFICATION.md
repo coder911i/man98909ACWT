@@ -138,3 +138,53 @@ deployment definition in the repository** — no Procfile, no Dockerfile, no sep
 The Vercel build was **not** observed. No access to that project from here. The
 statement "it will pass on Vercel's 4 GB builder" is an inference from the evidence
 above, not a measurement, and is labelled as such.
+
+---
+
+# Artifact integrity check (added after the diagnostic build)
+
+The diagnostic build was inspected directly, because a bundle that emits but cannot
+be loaded is not a pass.
+
+## `index.html` references resolve
+
+Every asset the generated HTML asks for exists on disk:
+
+| Reference | Present |
+|---|---|
+| `/static/js/react-vendor.148ff924.js` | OK |
+| `/static/js/vendor.3c4e075e.js` | OK |
+| `/static/js/main.e01fd640.js` | OK |
+| `/static/css/vendor.94e245fb.css` | OK |
+| `/static/css/main.8f02d0c9.css` | OK |
+
+`<title>Astro Logical Solutions</title>` and one `meta[name=description]` are present
+in the generated document.
+
+## Chunk split confirmed in the output
+
+The build emits separate vendor, react-vendor, three and main bundles rather than one
+monolith, which is what makes the minifier's job smaller and the cache granular:
+
+| Bundle | Size |
+|---|---|
+| `vendor.js` | 20.91 MB |
+| `main.js` | 1.51 MB |
+| `three.chunk.js` | 1.28 MB |
+| `react-vendor.js` | 0.92 MB |
+
+## What this does and does not prove
+
+**Proves:** the app compiles, the module graph resolves, assets are emitted, and the
+generated HTML points at files that exist. The earlier "build produces no bundle"
+finding is resolved.
+
+**Does not prove:** that the minified production build passes, or that the app renders
+correctly in a browser. No browser run was performed — serving the build and driving
+it requires the backend API, which is not running here.
+
+## Note on serving
+
+An attempt to serve `build/` with a background HTTP server was abandoned: the process
+held the shell open and hit the command timeout. Verifying the emitted files directly
+is sufficient evidence for the claim above and does not risk a hung process.
