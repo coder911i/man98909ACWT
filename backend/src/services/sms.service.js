@@ -1,4 +1,5 @@
 const config = require('../config/env');
+const { request: httpRequest, HttpError } = require('../utils/httpClient');
 
 class SmsError extends Error {
   constructor(message, statusCode = 502) {
@@ -33,12 +34,19 @@ const sendOtpSms = async (phone, otp) => {
 
     let response;
     try {
-      response = await fetch(url, {
+      // Timeout and bounded retry live in the shared client. An OTP is
+      // time-sensitive: a call that hangs for 15s has already failed the user,
+      // so the timeout matters more here than anywhere else.
+      response = await httpRequest(url, {
         method: 'POST',
         headers: { authkey: config.MSG91_AUTH_KEY, 'Content-Type': 'application/json' },
         body: '{}'
-      });
+      }, { timeoutMs: 10000 });
     } catch (error) {
+      if (error instanceof HttpError) {
+        // A vendor rejection is still a vendor rejection, not a network failure.
+        throw new SmsError(`SMS service rejected the request (${error.status || 'network'})`);
+      }
       throw new SmsError('Could not reach the SMS service');
     }
 

@@ -11,6 +11,10 @@ class ShiprocketError extends Error {
 // request this process handles, and it's cheap to re-fetch on restart.
 // Shiprocket tokens are valid ~10 days; refreshed a day early to stay safe.
 let cachedToken = null;
+// The shared client is imported under a different name: this file already has a
+// `request` of its own, which wraps it with Shiprocket's auth and error shape.
+const { request: httpRequest, HttpError } = require('../utils/httpClient');
+
 let cachedTokenExpiresAt = 0;
 
 const request = async (path, { method = 'GET', body, token, skipAuth = false } = {}) => {
@@ -19,19 +23,27 @@ const request = async (path, { method = 'GET', body, token, skipAuth = false } =
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(`${shiprocket.BASE_URL}${path}`, {
-    method,
-    headers,
-    body: body ? JSON.stringify(body) : undefined
-  });
-
-  const data = await response.json().catch(() => ({}));
-
-  if (!response.ok) {
-    const message = data?.message || data?.errors?.[0] || `Shiprocket request failed (${response.status})`;
-    throw new ShiprocketError(message, response.status >= 500 ? 502 : 400);
+  let response;
+  try {
+    // Timeout and bounded retry live in the shared client, so a stalled Shiprocket
+    // cannot hold a request handler open and a 5xx gets one more chance.
+    response = await httpRequest(`${shiprocket.BASE_URL}${path}`, {
+      method,
+      headers,
+      body: body ? JSON.stringify(body) : undefined
+    });
+  } catch (error) {
+    if (error instanceof HttpError) {
+      // A vendor 5xx is our problem to report as 502; a 4xx is a bad request.
+      throw new ShiprocketError(
+        error.message,
+        error.status && error.status >= 500 ? 502 : 400
+      );
+    }
+    throw error;
   }
 
+  const data = await response.json().catch(() => ({}));
   return data;
 };
 
