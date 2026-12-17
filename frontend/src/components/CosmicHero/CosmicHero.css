@@ -301,6 +301,23 @@
 }
 
 /* ------------------------------------------------------------- responsive */
+@media (max-width: 480px) {
+  /* Measured at 320px: a 280px card plus two 44px arrows plus gaps needs 384px, so
+     the arrows were clipped by the viewport edge. Wrap them onto a row beneath the
+     card rather than shrinking the tap targets below 44px. */
+  .cosmicHero__carousel {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .cosmicHero__card {
+    order: -1;
+    flex-basis: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
 @media (max-width: 768px) {
   .cosmicHero {
     min-height: 88vh;
