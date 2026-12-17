@@ -77,3 +77,63 @@ Expected: `index.html` present, one or more hashed `.js` bundles under
 - No business logic, API, schema or test altered.
 - CSS minification left on.
 - `react-scripts test` left as the test runner; 617 frontend tests still pass.
+
+---
+
+# Update: the Vite migration was attempted, and it does not fix this
+
+After the CRA fixes above, I recommended migrating to Vite on the grounds that its
+build is far lighter and would "very likely complete inside this container". That
+recommendation was wrong, and this records the test.
+
+## What was tried
+
+Added `vite@5.4.11`, `@vitejs/plugin-react@4.3.4`, a `vite.config.js`, a root
+`index.html` ported from `public/index.html`, and `build:vite` / `dev:vite` scripts.
+The CRA build was left as the default and untouched.
+
+## Result
+
+```
+[RangeError: WebAssembly.instantiate(): Out of memory:
+ Cannot allocate Wasm memory for new instance]
+```
+
+Same failure class as webpack. Isolation steps:
+
+| Test | Result |
+|---|---|
+| Vite on a minimal 3-module project | **Builds in 58 ms** |
+| `esbuild.transform` directly | works |
+| `@rollup/rollup-linux-x64-gnu` native binding | loads |
+| Rollup with the real `src/index.js` | parses (fails only on JSX, as expected) |
+| Vite on this project | **WASM OOM** |
+
+A dependency conflict was found and fixed along the way: `react-scripts` →
+`workbox-build` hoists `rollup@2.80.0` to the root, so Vite was picking up Rollup 2
+instead of 4. Installing `rollup@4.29.1` explicitly resolved that — and the build
+still failed identically.
+
+The WASM consumer is `node_modules/source-map/lib/mappings.wasm`. It is loaded while
+handling source maps, and the allocation fails once the build has grown large.
+Source maps were already disabled; it still loads.
+
+## The corrected conclusion
+
+**The build blocker is the container, not the toolchain.** Two independent build
+systems, one WASM hash in webpack and one WASM source-map parser in Vite, both die
+allocating WASM memory on a 1.9 GB box. Reducing heap (`--max-old-space-size=700`),
+raising it (1550), serialising minimisers and swapping the minifier all changed
+nothing.
+
+What the CRA fixes in this document are still worth keeping — the WASM *hash* defect
+was real and independently fatal. But nobody should expect them to produce a bundle
+here.
+
+## What is left in the tree
+
+`vite.config.js`, `index.html` and the two scripts are kept because they are correct
+and useful in a CI runner with real memory. The default `build` script is still
+`craco build`, so nothing about the current behaviour changed. Verified after the
+attempt: frontend **629 tests / 73 suites still pass**, and `craco build` fails in
+exactly the same way as before — no regression.

@@ -41,9 +41,11 @@ packages would be whack-a-mole against a tree nobody is maintaining.
 **Migrate from CRA to Vite.** That is a real project, not a batch:
 
 - Replaces the whole `react-scripts` tree, removing most of these findings outright.
-- Solves the build problem documented in `BUILD_NOTES.md` at the same time — Vite's
-  build is far lighter than webpack 5 + Terser, and would very likely complete
-  inside this container rather than needing 2.5–3 GB.
+- **Correction:** I expected this to also solve the build problem. It does not — see
+  the update at the end of `BUILD_NOTES.md`. Vite was installed and tried; it fails
+  with the same WASM out-of-memory error, because the limit is the container rather
+  than the bundler. The migration is still worth doing for the vulnerability and
+  maintenance reasons above, but it is not a build fix.
 - Requires touching the entry point, env variable names (`REACT_APP_*` → `VITE_*`),
   and the test runner setup. Every page and component stays as it is.
 
