@@ -14,8 +14,33 @@
   flex-direction: column;
 }
 
+/* Shown when WebGL is unavailable, the scene chunk fails to load, or reduced motion
+   is set. It must not look like a broken black box: a sun bloom, a scatter of stars
+   and the orbital hint make it read as a deliberate still frame. */
 .solar-hero--poster {
-  background: linear-gradient(180deg, #02040a 0%, #071a2f 100%);
+  background:
+    radial-gradient(circle at 50% 54%, rgba(255, 214, 107, 0.55) 0%, rgba(255, 184, 60, 0.22) 11%, rgba(255, 150, 40, 0) 30%),
+    radial-gradient(ellipse 46% 30% at 50% 56%, rgba(216, 180, 91, 0.22) 0%, rgba(216, 180, 91, 0) 70%),
+    radial-gradient(ellipse 62% 46% at 14% 86%, rgba(118, 84, 200, 0.28) 0%, transparent 62%),
+    radial-gradient(ellipse 58% 44% at 86% 14%, rgba(61, 139, 255, 0.22) 0%, transparent 62%),
+    linear-gradient(180deg, #05070D 0%, #0A1024 58%, #05070D 100%);
+}
+
+/* A thin orbital hint, drawn in CSS because there is no canvas to draw it. */
+.solar-hero--poster::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: min(78vmin, 760px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(216, 180, 91, 0.16);
+  box-shadow:
+    0 0 0 6vmin rgba(216, 180, 91, 0.05),
+    0 0 0 14vmin rgba(216, 180, 91, 0.03);
+  pointer-events: none;
 }
 
 /* --- 3D stage --- */

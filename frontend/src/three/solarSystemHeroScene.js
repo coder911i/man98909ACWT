@@ -618,6 +618,11 @@ export const createScene = (
 
       // Orbit highlight for selected / hovered.
     }
+
+    // Draw the frame. Without this the scene was built, lit and animated every
+    // frame and never shown - a transparent canvas over a dark page, which is
+    // exactly the blank hero this fixes.
+    renderer.render(scene, camera);
   };
 
   // Hover raycasting.
@@ -645,6 +650,7 @@ export const createScene = (
         );
       }
     }
+
   };
 
   const loop = (elapsedMs) => {
@@ -711,6 +717,11 @@ export const createScene = (
     renderer.dispose();
     if (renderer.forceContextLoss) renderer.forceContextLoss();
   };
+
+  // Size the renderer and set the camera aspect before the first frame. resize()
+  // owns both, and nothing called it on construction, so the projection stayed at
+  // the default aspect of 1 until a window resize happened to fire.
+  resize(canvas.clientWidth || canvas.width, canvas.clientHeight || canvas.height);
 
   return {
     start,

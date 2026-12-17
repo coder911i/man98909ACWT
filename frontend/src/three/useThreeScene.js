@@ -103,12 +103,19 @@ export const useThreeScene = (loadScene, sceneOptions = {}) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [quality, optionsKey]);
 
+  // `quality` is null until detectQuality runs after mount. Before that, `ready` is
+  // false and `poster` used to be false too - so the caller rendered neither a canvas
+  // nor a poster and the hero was an empty box for the first paint. Treat "not
+  // decided yet" as poster: a still frame is always better than a blank rectangle.
+  const decided = quality !== null;
+  const usable = Boolean(quality) && quality !== QUALITY.OFF;
+
   return {
     containerRef,
     canvasRef,
     quality,
-    poster: quality === QUALITY.OFF,
-    ready: Boolean(quality) && quality !== QUALITY.OFF,
+    poster: !decided || quality === QUALITY.OFF,
+    ready: usable,
     sceneApi: sceneApiRef.current,
   };
 };
