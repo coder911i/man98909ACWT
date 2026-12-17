@@ -3067,7 +3067,7 @@ width: 38px;
   }
 
   .about-small-title {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .about-difference-header h2 {
@@ -3226,7 +3226,7 @@ width: 38px;
   margin-bottom: 18px;
  color: var(--sc-gold);
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: var(--fs-legal);
   font-weight: 800;
   letter-spacing: 2.5px;
   line-height: 1.8;
@@ -3392,7 +3392,7 @@ width: 38px;
   margin-bottom: 11px;
  color: var(--sc-gold);
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: var(--fs-legal);
   font-weight: 700;
   letter-spacing: 1.8px;
   line-height: 1.7;
@@ -3512,7 +3512,7 @@ width: 38px;
   margin-top: 31px;
  color: var(--sc-gold);
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: var(--fs-legal);
   font-weight: 700;
   letter-spacing: 2px;
   line-height: 1.8;
@@ -3543,7 +3543,7 @@ width: 38px;
   .spiritual-calculator-card__button {
     padding: 11px 14px;
     gap: 8px;
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 }
 
@@ -4239,7 +4239,7 @@ width: 38px;
     gap: 7px;
     flex-wrap: wrap;
     align-items: center;
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .breadcrumb a,
@@ -4802,7 +4802,7 @@ width: 38px;
   }
 
   .pwStatText span {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   /* Philosophy */
@@ -4948,7 +4948,7 @@ width: 38px;
   }
 
   .about-small-title {
-    font-size: 10px;
+    font-size: var(--fs-legal);
     letter-spacing: 1.5px;
   }
 
@@ -5052,7 +5052,7 @@ width: 38px;
 
   .spiritual-calculator-card__button {
     width: 100%;
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .spiritual-calculators__footer {

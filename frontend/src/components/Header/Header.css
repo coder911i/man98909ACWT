@@ -1416,7 +1416,7 @@ color:#fff;
 
 .companyName p {
   margin: 2px 0 0;
-  font-size: 10px;
+  font-size: var(--fs-legal);
  color: var(--c-muted);
 }
 
@@ -1640,7 +1640,7 @@ color:#fff;
 
   .languageBox select {
     padding: 4px 7px;
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .announcement-wrapper {
@@ -1679,7 +1679,7 @@ color:#fff;
   }
 
   .ab-item {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .ab-sep {
@@ -1806,6 +1806,6 @@ color:#fff;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 11px;
+  font-size: var(--fs-legal);
   font-weight: 700;
 }

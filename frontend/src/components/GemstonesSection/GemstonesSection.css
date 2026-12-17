@@ -1039,7 +1039,7 @@ padding: 20px 14px;
     .product-category {
         display: inline-block;
        color: var(--c-gold-ink);
-        font-size: 10px;
+        font-size: var(--fs-legal);
         font-weight: 600;
         margin-bottom: 10px;
     }
@@ -1049,7 +1049,7 @@ padding: 20px 14px;
     }
 
     .discount-badge {
-        font-size: 11px;    left: 99px;
+        font-size: var(--fs-legal);    left: 99px;
 
     }
 

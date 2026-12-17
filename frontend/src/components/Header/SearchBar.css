@@ -139,7 +139,7 @@
 }
 
 .site-search-item-stock {
-  font-size: 11px;
+  font-size: var(--fs-legal);
  color: var(--c-danger);
 }
 

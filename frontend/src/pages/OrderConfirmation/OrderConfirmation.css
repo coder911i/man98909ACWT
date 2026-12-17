@@ -63,7 +63,7 @@
 }
 
 .confirmation-order-details span {
-  font-size: 11px;
+  font-size: var(--fs-legal);
  color: var(--c-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;

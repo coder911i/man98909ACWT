@@ -391,3 +391,33 @@
     min-height: 44px;
   }
 }
+
+/* =========================================================
+   BATCH 3 — CHECKOUT GLASS
+
+   Checkout is where glass must never cost clarity. Sections get a
+   near-solid surface with the glass edge; only the sticky summary
+   gets real blur, because it floats over scrolling content.
+   ========================================================= */
+.checkout-section,
+.checkout-address-card,
+.checkout-payment-card,
+.checkout-addon-card {
+  background: var(--glass-bg-solid);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
+}
+
+.checkout-summary {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-highlight-strong), var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .checkout-summary { background: rgba(255, 255, 255, 0.98); }
+}

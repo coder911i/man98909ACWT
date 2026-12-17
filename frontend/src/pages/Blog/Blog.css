@@ -107,7 +107,7 @@
   padding: 0 0 0 9px;
  color: var(--blog-navy);
   font-family: "var(--font-sans)", sans-serif;
-  font-size: 10px;
+  font-size: var(--fs-legal);
 }
 .blog-search input::placeholder {
  color: #7a8189;
@@ -128,7 +128,7 @@
 }
 
 .blog-result-label {
-  font-size: 10px;
+  font-size: var(--fs-legal);
  color: #727b84;
 }
 
@@ -279,7 +279,7 @@ font-family: var(--font-display);
   text-decoration: none;
   white-space: nowrap;
   font-family: "var(--font-sans)", sans-serif;
-  font-size: 11px;
+  font-size: var(--fs-legal);
   transition: background 0.2s ease, color 0.2s ease;
 }
 
@@ -305,7 +305,7 @@ font-family: var(--font-display);
   border-radius: 50%;
   text-decoration: none;
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: var(--fs-legal);
   font-weight: 700;
   cursor: pointer;
   flex-shrink: 0;
@@ -545,7 +545,7 @@ font-family: var(--font-display);
   }
 
   .read-more-link {
-    font-size: 10px;
+    font-size: var(--fs-legal);
     min-height: 30px;
     padding: 6px 12px;
   }
@@ -664,7 +664,7 @@ font-family: var(--font-display);
  color: white;
   border-radius: 20px;
   padding: 5px 13px;
-  font-size: 10px;
+  font-size: var(--fs-legal);
   font-weight: 700;
 }
 
@@ -675,7 +675,7 @@ font-family: var(--font-display);
   display: flex;
   gap: 12px;
  color: white;
-  font-size: 11px;
+  font-size: var(--fs-legal);
   font-weight: 600;
   text-shadow: 0 1px 4px #000;
 }
@@ -711,13 +711,13 @@ font-family: var(--font-display);
     gap: 7px;
     font-family: system-ui;
    color: #6a7480;
-    font-size: 10px;
+    font-size: var(--fs-legal);
     margin-bottom: 8px;
 }
 
 .nrDescription {
  color: #485567;
-  font-size: 10.5px;
+  font-size: var(--fs-legal);
   line-height: 1.65;    font-family: system-ui;
   margin: 0 0 9px;
 }
@@ -731,7 +731,7 @@ font-family: var(--font-display);
   border-radius: 22px;
  background: linear-gradient(100deg, var(--c-yellow-600), var(--c-yellow-700));
  color: white;
-  font-size: 10px;
+  font-size: var(--fs-legal);
   font-weight: 600;
   text-decoration: none;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -851,7 +851,7 @@ font-family: var(--font-display);
     flex-wrap: wrap;
     font-family: system-ui;
     gap: 5px;
-    font-size: 10px;
+    font-size: var(--fs-legal);
     line-height: 1.3;
    color: #6c7580;
 }
@@ -916,7 +916,7 @@ font-family: var(--font-display);
 .featureText p {
   margin: 3px 0 0;
  color: #737b83;
-     font-size: 11px;
+     font-size: var(--fs-legal);
     font-family: system-ui;
   line-height: 1.45;
 }
@@ -969,7 +969,7 @@ font-family: var(--font-display);
   }
 
   .nrPopularTitle {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .featureContainer {
@@ -1004,7 +1004,7 @@ font-family: var(--font-display);
   }
 
   .nrIntroCategories {
-        font-size: 10px;
+        font-size: var(--fs-legal);
     gap: 5px;
     margin-bottom: 12px;
   }
@@ -1035,7 +1035,7 @@ font-family: var(--font-display);
   }
 
   .nrMetaInfo {
-    font-size: 10px;
+    font-size: var(--fs-legal);
     gap: 6px;
   }
 
@@ -1065,7 +1065,7 @@ font-family: var(--font-display);
     font-size: 20px;
   }
   .nrPopularHeader p {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
   .nrPopularCard {
     grid-template-columns: 86px minmax(0, 1fr);
@@ -1122,7 +1122,7 @@ font-family: var(--font-display);
   }
 
   .featureText p {
-    font-size: 10px;
+    font-size: var(--fs-legal);
   }
 }
 
@@ -1462,7 +1462,7 @@ font-family: var(--font-display);
 .highlight-diamond {
   flex-shrink: 0;
  color: var(--c-yellow-500);
-  font-size: 10px;
+  font-size: var(--fs-legal);
 }
 
 .blog-highlights-empty {
@@ -1765,7 +1765,7 @@ font-family: var(--font-display);
 .related-blog-category {
   margin-bottom: 8px;
  color: #9b7d40;
-  font-size: 11px;
+  font-size: var(--fs-legal);
   font-weight: 600;
   text-transform: uppercase;
 }
@@ -2086,7 +2086,7 @@ font-family: var(--font-display);
   }
 
   .blog-meta {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .read-more-link {
@@ -2354,7 +2354,7 @@ font-family: var(--font-display);
 
   .blog-result-label,
   .blog-sort {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .blog-grid {
@@ -2392,7 +2392,7 @@ font-family: var(--font-display);
   }
 
   .read-more-link {
-    font-size: 11px;
+    font-size: var(--fs-legal);
     padding: 8px 11px;
   }
 
@@ -2418,7 +2418,7 @@ font-family: var(--font-display);
   .nrIntroCategories {
     width: fit-content;
     max-width: 100%;
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .nrBlogHeading {
@@ -2461,7 +2461,7 @@ font-family: var(--font-display);
   }
 
   .nrPopularHeader p {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .nrPopularCard {
@@ -2476,7 +2476,7 @@ font-family: var(--font-display);
   }
 
   .nrPopularTitle {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .nrPopularMeta {
@@ -2519,7 +2519,7 @@ font-family: var(--font-display);
   }
 
   .featureText p {
-    font-size: 10px;
+    font-size: var(--fs-legal);
   }
 
 
@@ -2735,11 +2735,11 @@ font-family: var(--font-display);
   }
 
   .blog-result-label {
-    font-size: 10px;
+    font-size: var(--fs-legal);
   }
 
   .blog-sort {
-    font-size: 10px;
+    font-size: var(--fs-legal);
     gap: 4px;
   }
 
@@ -2771,7 +2771,7 @@ font-family: var(--font-display);
 
   .blog-meta {
     gap: 8px;
-    font-size: 10px;
+    font-size: var(--fs-legal);
     margin-bottom: 9px;
   }
 
@@ -2781,7 +2781,7 @@ font-family: var(--font-display);
   }
 
   .blog-date {
-    font-size: 10px;
+    font-size: var(--fs-legal);
   }
 
   .blog-content h3 {
@@ -2812,7 +2812,7 @@ font-family: var(--font-display);
   .read-more-link {
     min-height: 32px;
     padding: 7px 12px;
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .blog-social-actions {
@@ -2826,7 +2826,7 @@ font-family: var(--font-display);
   }
 
   .blog-stat {
-    font-size: 10px;
+    font-size: var(--fs-legal);
   }
 
 
@@ -2853,7 +2853,7 @@ font-family: var(--font-display);
     width: fit-content;
     max-width: 100%;
     padding: 6px 9px;
-    font-size: 10px;
+    font-size: var(--fs-legal);
     gap: 5px;
     margin-bottom: 12px;
     line-height: 1.5;
@@ -2892,7 +2892,7 @@ font-family: var(--font-display);
   }
 
   .nrImageStats {
-    font-size: 10px;
+    font-size: var(--fs-legal);
     gap: 8px;
   }
 
@@ -2912,7 +2912,7 @@ font-family: var(--font-display);
   }
 
   .nrMetaInfo {
-    font-size: 10px;
+    font-size: var(--fs-legal);
     gap: 7px;
   }
 
@@ -2952,7 +2952,7 @@ font-family: var(--font-display);
   }
 
   .nrPopularHeader p {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .nrPopularList {
@@ -3024,7 +3024,7 @@ font-family: var(--font-display);
   }
 
   .featureText p {
-    font-size: 11px;
+    font-size: var(--fs-legal);
     line-height: 1.5;
   }
 
@@ -3048,12 +3048,12 @@ font-family: var(--font-display);
     gap: 6px;
     padding: 9px 0;
     margin: 0 0 12px;
-    font-size: 11px;
+    font-size: var(--fs-legal);
     line-height: 1.6;
   }
 
   .blog-breadcrumb a {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .breadcrumb-separator {
@@ -3086,7 +3086,7 @@ font-family: var(--font-display);
     display: flex;
     flex-wrap: wrap;
     gap: 9px 13px;
-    font-size: 11px;
+    font-size: var(--fs-legal);
     margin: 14px 0 17px;
   }
 
@@ -3331,7 +3331,7 @@ font-family: var(--font-display);
   }
 
   .related-blog-category {
-    font-size: 10px;
+    font-size: var(--fs-legal);
   }
 
   .related-blog-content h3 {
@@ -3443,7 +3443,7 @@ font-family: var(--font-display);
   }
 
   .nrPopularTitle {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .blog-article-header h1,
@@ -3456,7 +3456,7 @@ font-family: var(--font-display);
   }
 
   .blog-highlights nav a {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .related-blog-image {
@@ -3664,7 +3664,7 @@ text-decoration: none;
   margin-bottom: 18px;
  color: var(--sc-gold);
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: var(--fs-legal);
   font-weight: 800;
   letter-spacing: 2.5px;
   line-height: 1.8;
@@ -3830,7 +3830,7 @@ text-decoration: none;
   margin-bottom: 11px;
  color: var(--sc-gold);
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: var(--fs-legal);
   font-weight: 700;
   letter-spacing: 1.8px;
   line-height: 1.7;
@@ -3950,7 +3950,7 @@ text-decoration: none;
   margin-top: 31px;
  color: var(--sc-gold);
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: var(--fs-legal);
   font-weight: 700;
   letter-spacing: 2px;
   line-height: 1.8;
@@ -3981,7 +3981,7 @@ text-decoration: none;
   .spiritual-calculator-card__button {
     padding: 11px 14px;
     gap: 8px;
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 }
 

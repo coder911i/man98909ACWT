@@ -218,7 +218,7 @@
 
     .vv-tag {
 
-        font-size: 11px;
+        font-size: var(--fs-legal);
     }
 
     .vv-hero h1 {
@@ -798,7 +798,7 @@ font-size: 13px;
 }
 
 .ritual-divider span:nth-child(2) {
-  font-size: 10px;
+  font-size: var(--fs-legal);
 }
 
 .ritual-slider-wrapper {
@@ -992,7 +992,7 @@ cursor: pointer;
 
  color: var(--c-navy);
 
-  font-size: 11px;
+  font-size: var(--fs-legal);
   font-weight: 600;
 
   letter-spacing: 1px;

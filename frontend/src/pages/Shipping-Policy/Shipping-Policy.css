@@ -44,7 +44,7 @@
   border-radius: 20px;
  color: var(--c-gold);
  background: var(--c-ivory);
-  font-size: 10px;
+  font-size: var(--fs-legal);
   font-weight: 700;
   letter-spacing: 2px;
 }
@@ -331,7 +331,7 @@
   .hero-stars {
     gap: 12px;
     margin-bottom: 9px;
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .hero-description {
@@ -349,7 +349,7 @@
     display: block;
     min-height: 27px;
     padding: 4px 9px;
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .shipping-details {
@@ -407,7 +407,7 @@
   .timeline-table td {
     padding: 7px;
     font-family: system-ui;
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .timeline-table th {
@@ -1083,7 +1083,7 @@
   .shipping-points span {
     min-height: 28px;
     padding: 5px 10px;
-    font-size: 11px;
+    font-size: var(--fs-legal);
     white-space: normal;
     text-align: center;
     justify-content: center;
@@ -1343,7 +1343,7 @@
   }
 
   .shipping-points span {
-    font-size: 10px;
+    font-size: var(--fs-legal);
     padding: 5px 8px;
   }
 
@@ -1373,7 +1373,7 @@
   .timeline-table th,
   .timeline-table td {
     padding: 7px;
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .shipping-info-cards {
@@ -1451,7 +1451,7 @@
   }
 
   .hero-description {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .shipping-points span {
@@ -1468,7 +1468,7 @@
   }
 
   .content-section > p {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .shipping-info-card h4 {
@@ -1476,7 +1476,7 @@
   }
 
   .shipping-info-card p {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .seller-grievance-box {

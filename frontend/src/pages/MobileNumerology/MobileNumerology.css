@@ -250,7 +250,7 @@
 }
 .mn-cell.is-on {background: var(--c-navy);border-color: var(--c-navy);color: var(--c-gold-light); }
 .mn-cell-digit { font-size: 26px; font-weight: 700; }
-.mn-cell-count { position: absolute; bottom: 4px; font-size: 11px; letter-spacing: 1px; opacity: 0.85; }
+.mn-cell-count { position: absolute; bottom: 4px; font-size: var(--fs-legal); letter-spacing: 1px; opacity: 0.85; }
 .mn-grid-missing { font-size: 14px; }
 
 .mn-patterns { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }

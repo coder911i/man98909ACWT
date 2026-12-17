@@ -1325,7 +1325,7 @@
     }
 
     .contact-subtitle {
-        font-size: 11px
+        font-size: var(--fs-legal)
     }
 
     .info-item {
@@ -1560,7 +1560,7 @@
 
     .breadcrumb a,
     .breadcrumb span {
-        font-size: 11px
+        font-size: var(--fs-legal)
     }
 
     .contact-section {
@@ -1581,7 +1581,7 @@
     }
 
     .contact-subtitle {
-        font-size: 10px;
+        font-size: var(--fs-legal);
         letter-spacing: 2px;
         margin-bottom: 8px
     }
@@ -1736,7 +1736,7 @@
     }
 
     .offer-small-title {
-        font-size: 10px;
+        font-size: var(--fs-legal);
         letter-spacing: 2px;
         margin: 0 0 8px
     }
@@ -1835,7 +1835,7 @@
         align-items: center;
         justify-content: center;
         padding: 6px 9px;
-        font-size: 11px;
+        font-size: var(--fs-legal);
         white-space: nowrap;
         flex-shrink: 0
     }
@@ -1876,17 +1876,17 @@
     }
 
     .cardBody h5 {
-        font-size: 11px;
+        font-size: var(--fs-legal);
         margin-bottom: 8px
     }
 
     .rating {
-        font-size: 11px;
+        font-size: var(--fs-legal);
         flex-wrap: wrap
     }
 
     .rating span {
-        font-size: 10px
+        font-size: var(--fs-legal)
     }
 }
 
@@ -1918,7 +1918,7 @@
     }
 
     .viewAll {
-        font-size: 10px;
+        font-size: var(--fs-legal);
         padding: 5px 7px
     }
 

@@ -303,3 +303,22 @@
     min-height: 44px;
   }
 }
+
+/* =========================================================
+   BATCH 3 — CART DRAWER GLASS
+
+   The drawer is an overlay, so it earns real blur: it sits above
+   page content and a see-through panel reads as depth rather than
+   as a missing background. Strong tint keeps prices legible.
+   ========================================================= */
+.cart-drawer {
+  background: var(--glass-bg-strong);
+  border-left: 1px solid var(--glass-border-strong);
+  box-shadow: var(--glass-highlight-strong), var(--glass-shadow);
+  backdrop-filter: blur(calc(var(--glass-blur) * 1.5)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 1.5)) saturate(var(--glass-saturate));
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cart-drawer { background: rgba(255, 255, 255, 0.98); }
+}

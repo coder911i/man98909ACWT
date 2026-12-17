@@ -139,7 +139,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 .cn-stepper { list-style: none; display: flex; justify-content: space-between; gap: 4px; margin: 0 0 22px; padding: 0; }
 .cn-stepper li { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;color: var(--c-muted); text-align: center; }
 .cn-stepper span { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;background: #fff;border: 2px solid var(--c-line); font-weight: 800; font-size: 14px; }
-.cn-stepper em { font-style: normal; font-size: 11px; line-height: 1.2; }
+.cn-stepper em { font-style: normal; font-size: var(--fs-legal); line-height: 1.2; }
 .cn-stepper .is-current {color: var(--c-ink); }
 .cn-stepper .is-current span {background: var(--c-gold);border-color: var(--c-gold);color: var(--c-navy); }
 .cn-stepper .is-done span {background: var(--c-navy);border-color: var(--c-navy);color: var(--c-gold-light); }
@@ -163,7 +163,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 .cn-dates { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 10px; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
 .cn-date { flex: none; width: 64px; min-height: 76px; border-radius: 12px;border: 2px solid var(--c-line);background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; scroll-snap-align: start;color: var(--c-ink); }
 .cn-date strong { font-size: 20px; }
-.cn-date small { font-size: 11px;color: var(--c-muted); }
+.cn-date small { font-size: var(--fs-legal);color: var(--c-muted); }
 .cn-date.is-active {background: var(--c-navy);border-color: var(--c-navy);color: var(--c-gold-light); }
 .cn-date.is-active small {color: var(--c-line); }
 .cn-times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
@@ -1457,7 +1457,7 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
 
   .cn-tab {
     padding: 7px 9px;
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .cn-panel {

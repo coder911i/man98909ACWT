@@ -115,7 +115,7 @@
     height: 37px;
     border-radius: 3px;
     padding: 0 17px;
-    font-size: 11px;
+    font-size: var(--fs-legal);
     font-weight: 600;
     cursor: pointer;
     transition: all 0.25s ease;
@@ -226,7 +226,7 @@
 .review-user-info span {
    color: var(--c-ink-soft);
     font-family: var(--font-sans);
-    font-size: 10px;
+    font-size: var(--fs-legal);
 }
 
 .review-arrow {
@@ -249,7 +249,7 @@
 }
 
 .review-arrow svg {
-    font-size: 11px;
+    font-size: var(--fs-legal);
 }
 
 .review-arrow:hover {
@@ -332,7 +332,7 @@
     }
 
     .reviews-heading p {
-        font-size: 10px;
+        font-size: var(--fs-legal);
         padding: 0 15px;
     }
 
@@ -397,11 +397,11 @@
     }
 
     .rating-row span {
-        font-size: 10px;
+        font-size: var(--fs-legal);
     }
 
     .review-text {
-        font-size: 10px;
+        font-size: var(--fs-legal);
     }
 
 }
