@@ -229,6 +229,74 @@ export const productBreadcrumbs = (product) => {
  * The page emits a single script tag, so two components can never produce
  * duplicate Product markup.
  */
+/**
+ * Article structured data for a blog post (Batch 24).
+ *
+ * The brief lists Article among the schemas to emit, and nothing produced it —
+ * blog posts carried only a title and a canonical. Article markup is what lets a
+ * post appear with an author and a date rather than as a bare link.
+ *
+ * Nothing is invented. Every field is emitted only when the post actually has it,
+ * and the function returns null when there is no usable title, because an Article
+ * with no headline is invalid rather than merely incomplete.
+ */
+export const buildArticleJsonLd = (post, { origin = "", path = "" } = {}) => {
+  if (!post || typeof post !== "object") return null;
+
+  const headline = String(post.title || post.heading || "").trim();
+  if (!headline) return null;
+
+  const url = absoluteUrl(path || `/blog/${post.slug || post.id || ""}`, origin);
+
+  const data = {
+    "@context": SCHEMA_CONTEXT,
+    "@type": "Article",
+    headline: headline.slice(0, 110), // Google truncates beyond this
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    url
+  };
+
+  const description = String(post.metaDescription || post.excerpt || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  if (description) data.description = description.slice(0, 300);
+
+  const image = post.imageUrl || post.image;
+  if (image) {
+    // Article.image must be an absolute URL. Without an explicit origin we fall
+    // back to the canonical site, because a relative path here is invalid markup
+    // that validators reject.
+    const resolved = absoluteUrl(image, origin || "https://astrologicalsolutions.in");
+    if (resolved) data.image = [resolved];
+  }
+
+  // A date is only emitted when the row has one. A guessed date is worse than none.
+  const published = post.publishedAt || post.createdAt;
+  if (published) {
+    const d = new Date(published);
+    if (!Number.isNaN(d.getTime())) data.datePublished = d.toISOString();
+  }
+  if (post.updatedAt) {
+    const d = new Date(post.updatedAt);
+    if (!Number.isNaN(d.getTime())) data.dateModified = d.toISOString();
+  }
+
+  const authorName = String(post.authorName || post.author?.name || "").trim();
+  if (authorName) {
+    data.author = { "@type": "Person", name: authorName };
+  } else {
+    // Fall back to the publisher rather than leaving the field out: an Article
+    // without an author is flagged by validators.
+    data.author = { "@type": "Organization", name: "Astro Logical Solutions" };
+  }
+
+  data.publisher = {
+    "@type": "Organization",
+    name: "Astro Logical Solutions",
+    url: origin || undefined
+  };
+
+  return data;
+};
+
 export const buildGraph = (nodes) => {
   const clean = (Array.isArray(nodes) ? nodes : []).filter(Boolean);
   if (clean.length === 0) return null;

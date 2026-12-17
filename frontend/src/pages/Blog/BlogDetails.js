@@ -442,6 +442,7 @@ import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import RelatedBlogs from "./RelatedBlogs";
 import Seo from "../../seo/Seo";
+import { buildArticleJsonLd } from "../../seo/structuredData";
 import { imageSrc } from "../../utils/productImages";
 
 import DOMPurify from "dompurify";
@@ -998,6 +999,7 @@ const { slug } = useParams();
         path={`/blog/${blog?.slug || ""}`}
         image={blog?.imageUrl || undefined}
         type="article"
+        jsonLd={buildArticleJsonLd(blog, { path: `/blog/${blog?.slug || ""}` })}
       />
       <Header />
 
