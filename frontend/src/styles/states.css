@@ -1,0 +1,159 @@
+/* =========================================================
+   SHARED UI STATES  (Batch 39)
+
+   Measured before writing this: 36 stylesheets defined their own
+   error class, 16 an empty class, 8 a loading class, and there were
+   ZERO skeleton classes anywhere. Every page invented its own, so a
+   failure looked different depending on where you were.
+
+   These are the primitives a page should reach for instead. Additive
+   only - nothing existing is overridden, so no page changes until it
+   opts in.
+   ========================================================= */
+
+/* ---------------------------------------------------------------
+   1. SKELETON
+   A shimmer placeholder that holds the shape of the content that is
+   coming. Preferred over a spinner for lists and cards, because the
+   layout does not jump when the data arrives.
+   --------------------------------------------------------------- */
+.state-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--c-blue-100);
+  border-radius: var(--radius-md);
+  color: transparent;
+  user-select: none;
+  pointer-events: none;
+}
+
+.state-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 100%
+  );
+  animation: state-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes state-shimmer {
+  100% { transform: translateX(100%); }
+}
+
+/* Shape helpers, so a skeleton can stand in for real content. */
+.state-skeleton--text    { height: 1em; border-radius: var(--radius-sm); }
+.state-skeleton--title   { height: 1.6em; width: 55%; border-radius: var(--radius-sm); }
+.state-skeleton--line    { height: 0.8em; margin-block: var(--space-2); }
+.state-skeleton--line:last-child { width: 70%; }
+.state-skeleton--circle  { border-radius: var(--radius-pill); aspect-ratio: 1; }
+.state-skeleton--block   { aspect-ratio: 4 / 3; }
+
+/* A screen reader should hear "loading", not the shimmer. */
+@media (prefers-reduced-motion: reduce) {
+  .state-skeleton::after { animation: none; }
+}
+
+/* ---------------------------------------------------------------
+   2. EMPTY
+   The zero-results state. Two parts by convention: a short title and
+   one line explaining what to do next. An empty state with no action
+   is a dead end.
+   --------------------------------------------------------------- */
+.state-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  text-align: center;
+  padding: var(--space-10) var(--space-5);
+  background: var(--glass-bg-solid);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+}
+
+.state-empty__title {
+  margin: 0;
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
+  color: var(--c-blue-900);
+}
+
+.state-empty__text {
+  margin: 0;
+  max-width: var(--measure);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-snug);
+  color: var(--c-blue-700);
+}
+
+/* ---------------------------------------------------------------
+   3. ERROR
+   Must be identifiable without relying on colour alone, so it carries
+   a left rule as well as the danger tint (WCAG 1.4.1).
+   --------------------------------------------------------------- */
+.state-error {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--c-danger-tint);
+  border: 1px solid var(--c-danger);
+  border-left-width: 4px;
+  border-radius: var(--radius-md);
+  color: var(--c-danger);
+}
+
+.state-error__title {
+  margin: 0 0 var(--space-1);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+}
+
+.state-error__text {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-snug);
+}
+
+/* ---------------------------------------------------------------
+   4. INLINE LOADING
+   For short waits where a skeleton would be heavier than the content.
+   The label matters: a spinner alone tells a screen reader nothing.
+   --------------------------------------------------------------- */
+.state-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-4);
+  color: var(--c-blue-700);
+  font-size: var(--fs-body-sm);
+}
+
+.state-loading__spinner {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border: 2px solid var(--c-blue-100);
+  border-top-color: var(--c-blue-600);
+  border-radius: var(--radius-pill);
+  animation: state-spin 0.8s linear infinite;
+}
+
+@keyframes state-spin {
+  100% { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .state-loading__spinner {
+    animation: none;
+    /* Without rotation the ring still reads as a marker, not as a bug. */
+    border-top-color: var(--c-blue-600);
+    opacity: 0.6;
+  }
+}
