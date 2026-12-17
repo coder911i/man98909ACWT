@@ -478,3 +478,22 @@
     font-size: 28px;
   }
 }
+/* =========================================================
+   BATCH 6 — ADMIN LOGIN GLASS
+
+   The admin sign-in is a standalone route and the first thing staff
+   see. It earns real blur: a single centred card over the page
+   background is exactly the case glass is for.
+   ========================================================= */
+.login-card {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-highlight-strong), var(--glass-shadow);
+  backdrop-filter: blur(calc(var(--glass-blur) * 1.4)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 1.4)) saturate(var(--glass-saturate));
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .login-card { background: rgba(255, 255, 255, 0.98); }
+}

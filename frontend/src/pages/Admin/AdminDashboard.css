@@ -2030,3 +2030,52 @@
 
 
 
+
+/* =========================================================
+   BATCH 6 — ADMIN GLASS
+
+   AdminDashboard.css is 2032 lines with 156 token references and
+   zero glass. Every admin module renders inside this shell, so the
+   shell is where the visual language has to be set.
+
+   Admin is a dense, data-heavy surface: tables, forms and numbers.
+   So the rule here is the opposite of the marketing pages - glass is
+   used only to group, never to decorate, and never under a table
+   row. Blur appears only on the page-level panels; every repeated
+   card stays solid so figures stay crisp.
+   ========================================================= */
+
+.dashboard-box,
+.catalog-panel,
+.system-status {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+/* Repeated cards: solid surface, no blur. A dashboard can show dozens
+   of these at once, and blur behind numbers costs both frames and
+   legibility. */
+.stat-card,
+.cat-form-card,
+.catalog-form-box,
+.catalog-list-box,
+.options-group-card {
+  background: var(--glass-bg-solid);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
+}
+
+/* Tables are deliberately excluded from the glass treatment: a
+   translucent row behind numbers is harder to read, not richer. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .dashboard-box,
+  .catalog-panel,
+  .system-status {
+    background: rgba(255, 255, 255, 0.98);
+  }
+}
