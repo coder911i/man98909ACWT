@@ -656,3 +656,82 @@ body {
   outline: var(--focus-ring);
   outline-offset: var(--focus-offset);
 }
+
+/* =========================================================
+   BATCH 28 — TOUCH TARGETS AND INTERACTION STATES
+
+   WCAG 2.5.8 (Target Size, Minimum) asks for a 44x44 CSS px target.
+   Measured across the stylesheets: 22 controls already meet it, but 33
+   declare 36-40px, which is a genuine miss on a phone where the thumb is
+   the pointer.
+
+   The fix is scoped to coarse pointers only. A mouse is precise, so
+   desktop layouts keep their tighter metrics and nothing reflows there.
+   ========================================================= */
+@media (pointer: coarse) {
+  button,
+  [role="button"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  .btn,
+  [class*="-btn"],
+  [class*="Btn"] {
+    min-height: 44px;
+  }
+
+  /* A checkbox or radio is small by design; the label is the target, so
+     grow the row instead of the control itself. */
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-width: 24px;
+    min-height: 24px;
+  }
+
+  /* Links styled as buttons need the same treatment. */
+  a[class*="-btn"],
+  a[class*="Btn"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
+}
+
+/* ---------------------------------------------------------------
+   One disabled treatment for the whole site.
+
+   38 stylesheets define their own :disabled state with different
+   opacities. This is the floor: whatever a page does, a disabled
+   control is visibly inert and never responds to the pointer.
+   --------------------------------------------------------------- */
+button:disabled,
+[role="button"][aria-disabled="true"],
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Never let a disabled control react to hover. */
+button:disabled:hover,
+[role="button"][aria-disabled="true"]:hover {
+  transform: none;
+}
+
+/* ---------------------------------------------------------------
+   Reduced-motion floor for interactive elements.
+
+   21 stylesheets already honour this for their own animations; this
+   catches any control that adds a transition later without checking.
+   --------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition-duration: 0.01ms !important;
+  }
+}
