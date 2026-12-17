@@ -3325,7 +3325,7 @@ const AdminDashboard = () => {
             </div>
 
             {loadingBlogs ? (
-              <div className="loading-state">Loading blog posts...</div>
+              <div className="loading-state"><Loader label="Loading blog posts..." /></div>
             ) : blogs.length === 0 ? (
               <div className="empty-state">No blog posts found.</div>
             ) : (
@@ -3696,7 +3696,7 @@ const AdminDashboard = () => {
             </div>
 
             {loadingCoupons ? (
-              <div className="loading-state">Loading coupons...</div>
+              <div className="loading-state"><Loader label="Loading coupons..." /></div>
             ) : coupons.length === 0 ? (
               <div className="empty-state">No coupons found.</div>
             ) : (
@@ -3849,7 +3849,7 @@ const AdminDashboard = () => {
           </div>
 
           {loadingReviews ? (
-            <div className="loading-state">Loading reviews...</div>
+            <div className="loading-state"><Loader label="Loading reviews..." /></div>
           ) : reviews.length === 0 ? (
             <div className="empty-state">No reviews found.</div>
           ) : (
@@ -4212,7 +4212,7 @@ const AdminDashboard = () => {
           </div>
 
           {loadingCategories ? (
-            <div className="loading-state">Loading categories...</div>
+            <div className="loading-state"><Loader label="Loading categories..." /></div>
           ) : categories.length === 0 ? (
             <div className="empty-state">
               No categories created yet. Use “New Category” to add the first
@@ -4732,7 +4732,7 @@ const AdminDashboard = () => {
           </div>
 
           {loadingInventory && inventoryProducts.length === 0 ? (
-            <div className="loading-state">Loading products...</div>
+            <div className="loading-state"><Loader label="Loading products..." /></div>
           ) : inventoryProducts.length === 0 ? (
             <div className="empty-state">
               {inventorySearch.trim() || inventoryStatusFilter

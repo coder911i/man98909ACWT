@@ -184,7 +184,7 @@ function Bookings({ token, flash }) {
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan="6">Loading...</td></tr>
+              <tr><td colSpan="6"><Loader label="Loading consultations..." /></td></tr>
             ) : rows.length === 0 ? (
               <tr><td colSpan="6">No bookings found.</td></tr>
             ) : (
