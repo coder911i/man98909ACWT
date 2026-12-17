@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import usePrefersReducedMotion from "../hooks/usePrefersReducedMotion";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import PlaceholderImg from "../components/ProductImage/PlaceholderImg";
 import BASE_URL from "../config";
@@ -128,6 +129,8 @@ const features = [
 ];
 
 export default function ProductDetails() {
+  // Batch 7: autoplaying product video is motion; honour the OS preference.
+  const reduceMotion = usePrefersReducedMotion();
   const { id } = useParams();
   const navigate = useNavigate();
   const { isLoggedIn, accessToken } = useAuth();
@@ -978,7 +981,7 @@ export default function ProductDetails() {
                         className="premium-main-video"
                         src={getImageUrl(productVideo.videoUrl)}
                         controls
-                        autoPlay
+                        autoPlay={!reduceMotion}
                         playsInline
                         preload="metadata"
                         aria-label={`${productTitle} video`}

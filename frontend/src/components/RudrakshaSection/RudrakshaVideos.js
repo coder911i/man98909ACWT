@@ -2,6 +2,7 @@
 import React from "react";
 import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import "./RudrakshaVideos.css";
+import usePrefersReducedMotion from "../../hooks/usePrefersReducedMotion";
 
 import video1 from "../../assets/images/product-video1.mp4";
 import video2 from "../../assets/images/product-video2.mp4";
@@ -47,6 +48,9 @@ const videos = [
 ];
 
 export default function RudrakshaVideos() {
+  // Batch 7: an autoplaying video is motion. A visitor who asked their system to
+  // reduce motion gets a still frame instead (WCAG 2.2.2).
+  const reduceMotion = usePrefersReducedMotion();
   return (
     <>
       {/* Rudraksha Wear & Care Guide */}
@@ -190,7 +194,7 @@ export default function RudrakshaVideos() {
               <div className="video-card" key={item.id}>
                 <video
                   src={item.video}
-                  autoPlay
+                  autoPlay={!reduceMotion}
                   muted
                   loop
                   playsInline
