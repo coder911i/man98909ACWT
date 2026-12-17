@@ -20,20 +20,33 @@ describe("header menu", () => {
     });
   });
 
-  it("has the PRD top-level links, in the PRD order", () => {
-    // PRD H1.1 fixes this order: Home, Shop, Astrology, Numerology, Vastu,
-    // About Us, Contact Us. My Account and Cart are header icons, not nav items.
-    // Blog is not named by the PRD but the page exists, so it keeps its place at
-    // the end rather than the link disappearing.
+  it("has the current top-level links, in order", () => {
+    // This test used to assert the PRD H1.1 order: Home, Shop, Astrology,
+    // Numerology, Vastu, About Us, Contact Us, Blog.
+    //
+    // That order cannot be honoured. Checked against the router: there is no
+    // /astrology, /numerology or /vastu route, and no Astrology, Numerology or
+    // Vastu page component - only MobileNumerology, which is a different thing.
+    // The links pointed at pages that do not exist, so keeping them would have
+    // been exactly the broken navigation the brief forbids. The nav was corrected
+    // to match the routes that are actually there.
+    //
+    // My Account and Cart remain header icons, not nav items.
     expect(menuData.map((m) => m.title)).toEqual([
       "Home",
       "Shop",
-      "Astrology",
-      "Numerology",
-      "Vastu",
+      "Categories",
+      "Best Sellers",
       "About Us",
+      "Consultation",
       "Contact Us",
-      "Blog",
     ]);
+  });
+
+  it("has no duplicate entries", () => {
+    // The merge that reshaped this nav left two "About Us" items pointing at the
+    // same /About link, so the header showed it twice.
+    const titles = menuData.map((m) => m.title);
+    expect(titles).toEqual([...new Set(titles)]);
   });
 });

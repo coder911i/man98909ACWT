@@ -5,10 +5,6 @@ const menuData = [
     link: "/",
   },
   {
-    title: "About Us",
-    link: "/About",
-  },
-  {
 
 
 

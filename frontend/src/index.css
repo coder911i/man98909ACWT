@@ -17,9 +17,9 @@
   /* Aqua blue — the base. Deep for text, mid for actions, light for tint.
      White + aqua blue Apple-inspired palette. */
   --c-blue-900: #172126;
-  --c-blue-800: #008F9E;
-  --c-blue-700: #00B8C9;
-  --c-blue-600: #00B8C9;
+  --c-blue-800: #00555D;
+  --c-blue-700: #00747F;
+  --c-blue-600: #00808C;
   --c-blue-500: #00B8C9;   /* primary action */
   --c-blue-400: #00C9D8;
   --c-blue-300: #00C9D8;
