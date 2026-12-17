@@ -2,16 +2,16 @@ import FeaturedGroups from "../../components/FeaturedGroups/FeaturedGroups";
 import BestSellers from "../../components/BestSellers/BestSellers";
 import NewsletterSignup from "../../components/NewsletterSignup/NewsletterSignup";
 import CategoryTiles from "../../components/CategoryTiles/CategoryTiles";
+import CosmicHero from "../../components/CosmicHero/CosmicHero";
+import NavagrahaSection from "../../components/NavagrahaSection/NavagrahaSection";
 import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { getImageSrc } from "../../utils/image";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../../components/Header/Header";
-<<<<<<< HEAD
-import CinematicHero from "../../components/CinematicHero/CinematicHero";
 import ScrollReveal from "../../components/ScrollReveal/ScrollReveal";
-=======
->>>>>>> origin/main
+import CosmicHero from "../../components/CosmicHero/CosmicHero";
+import NavagrahaSection from "../../components/NavagrahaSection/NavagrahaSection";
 import Featured3D from "../../components/Featured3D/Featured3D";
 import NewArrivals from "../../components/NewArrivals/NewArrivals";
 import ConsultationSection from "../../components/ConsultationSection/ConsultationSection";
@@ -202,9 +202,15 @@ const Home = () => {
       </Helmet>
       <Header />
 
-      {/* Cinematic 3D hero: a carved rudraksha bead floats in a particle field
-          with pointer-driven parallax. DOM overlay keeps the copy SEO-friendly. */}
-      <CinematicHero />
+      {/* Cosmic hero: nine grahas around Surya, with the graha carousel.
+          CinematicHero (the rudraksha-bead hero) is still imported and still in the
+          tree, but only one hero can lead the page. This one follows the most recent
+          brief; swapping back is a one-line change. */}
+      <CosmicHero />
+      {/* The hero's "Discover Your Grahas" anchor lands here. */}
+      <NavagrahaSection />
+
+      {/* PRD H1.3: the six category tiles, above the product rails. */}
       <ScrollReveal variant="fade-3d">
         <CategoryTiles />
         <CategorySection />

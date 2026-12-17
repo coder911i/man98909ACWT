@@ -1,0 +1,196 @@
+/* =========================================================
+   NAVAGRAHA SECTION
+   Continues the cosmic palette from the hero so the page reads as
+   one experience rather than a hero bolted onto a shop.
+   ========================================================= */
+
+.navagraha {
+  position: relative;
+  padding: clamp(var(--space-12), 8vw, var(--space-16)) var(--gutter);
+  background:
+    radial-gradient(900px 500px at 12% 0%, rgba(106, 75, 181, 0.22) 0%, transparent 62%),
+    radial-gradient(800px 460px at 88% 100%, rgba(47, 111, 158, 0.20) 0%, transparent 60%),
+    linear-gradient(180deg, #05060f 0%, #080b1a 60%, #05060f 100%);
+  color: #f6f2e8;
+}
+
+.navagraha__inner {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.navagraha__head {
+  max-width: 62ch;
+  margin: 0 auto var(--space-10);
+  text-align: center;
+}
+
+.navagraha__eyebrow {
+  margin: 0 0 var(--space-3);
+  font-size: var(--fs-meta);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: #d9c07a;
+}
+
+.navagraha__title {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  background: linear-gradient(180deg, #fdf3d4 0%, #e8c46a 55%, #b8892f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.navagraha__lede {
+  margin: var(--space-4) auto 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: rgba(246, 242, 232, 0.76);
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------------ grid */
+.navagraha__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navagraha__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: rgba(12, 16, 32, 0.62);
+  border: 1px solid rgba(217, 192, 122, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  transition: transform var(--dur-base) var(--ease-out),
+              border-color var(--dur-base) var(--ease-out);
+}
+
+/* The graha's own colour, used as a hairline along the top edge rather than as a
+   wash - nine tinted panels would fight each other. */
+.navagraha__card::before {
+  content: "";
+  position: absolute;
+  inset-inline: var(--space-4);
+  top: 0;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, transparent, var(--graha-accent), transparent);
+  opacity: 0.75;
+}
+
+.navagraha__card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(217, 192, 122, 0.42);
+}
+
+.navagraha__glyph {
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--graha-accent);
+}
+
+.navagraha__name {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: var(--fs-h4);
+  font-weight: 600;
+  color: #f8f3e6;
+}
+
+.navagraha__english {
+  font-family: inherit;
+  font-size: var(--fs-meta);
+  font-weight: 400;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: rgba(246, 242, 232, 0.5);
+}
+
+.navagraha__meaning {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-snug);
+  color: rgba(246, 242, 232, 0.74);
+}
+
+/* ---------------------------------------------------------------- footer */
+.navagraha__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-10);
+  text-align: center;
+}
+
+.navagraha__note {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  color: rgba(246, 242, 232, 0.72);
+}
+
+.navagraha__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control);
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #241704;
+  background: linear-gradient(180deg, #fbe7a4 0%, #e8b93a 52%, #c79a16 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 10px 28px rgba(232, 185, 58, 0.3);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.navagraha__cta:hover {
+  transform: translateY(-2px);
+}
+
+.navagraha__cta:focus-visible {
+  outline: 2px solid #e8c46a;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navagraha__card,
+  .navagraha__cta {
+    transition: none;
+  }
+  .navagraha__card:hover,
+  .navagraha__cta:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .navagraha__grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--space-3);
+  }
+  .navagraha__card {
+    padding: var(--space-4) var(--space-3);
+  }
+}
