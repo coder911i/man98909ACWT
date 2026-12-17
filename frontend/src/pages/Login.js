@@ -7,6 +7,7 @@ import logo from "../assets/images/Logo-New.png";
 import GoogleSignIn from "../components/GoogleSignIn/GoogleSignIn";
 import LoginPlanet from "../components/LoginPlanet/LoginPlanet";
 import "./Login.css";
+import Seo from "../seo/Seo";
 
 const BENEFITS = [
   ["Track your orders", "See every order and its delivery status in one place."],
@@ -96,6 +97,9 @@ const Login = () => {
 
   return (
     <div className="auth-page">
+      {/* Batch 11: a sign-in page must not be indexed - it invites credential
+          stuffing and shows a customer nothing useful in search. */}
+      <Seo title="Sign In" noIndex path="/login" />
       <LoginPlanet />
       <div className="auth-scrim" aria-hidden="true" />
       <aside className="auth-brand">

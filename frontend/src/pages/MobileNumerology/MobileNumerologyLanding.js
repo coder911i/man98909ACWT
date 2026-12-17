@@ -6,6 +6,7 @@ import MobileNumberChecker from "./MobileNumberChecker";
 import MobileNumberRequestForm from "./MobileNumberRequestForm";
 import "./MobileNumerology.css";
 import "./MobileNumerologyPage.css";
+import Seo from "../../seo/Seo";
 
 const SEO = {
   title: "Mobile Numerology Consultation | Personalised Mobile Number – Vaidik Vidhya™",
@@ -154,6 +155,12 @@ export default function MobileNumerologyLanding() {
 
   return (
     <>
+      {/* Batch 11: public landing surface - indexed, with a real canonical. */}
+      <Seo
+        title="Mobile Numerology"
+        description="Discover what your mobile number says about you. Numerology reading by Astro Logical Solutions."
+        path="/mobile-numerology"
+      />
       <Header />
       <main className="mnp">
         {/* ------------------------------------------------------------ hero */}
