@@ -7,8 +7,7 @@ import { getImageSrc } from "../../utils/image";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../../components/Header/Header";
-import "./HeroBanner.css";
-import HeroBanner from "../../components/HeroBanner/HeroBanner";
+import SolarIntro from "../../components/SolarIntro/SolarIntro";
 import Featured3D from "../../components/Featured3D/Featured3D";
 import NewArrivals from "../../components/NewArrivals/NewArrivals";
 import ConsultationSection from "../../components/ConsultationSection/ConsultationSection";
@@ -201,7 +200,7 @@ const Home = () => {
 
       {/* Premium hero band. The 3D layer is decorative and falls back to a CSS
           poster on devices without WebGL or with reduced motion enabled. */}
-      <HeroBanner />
+      <SolarIntro />
       {/* PRD H1.3: the six category tiles, above the product rails. */}
       <CategoryTiles />
       <CategorySection />
