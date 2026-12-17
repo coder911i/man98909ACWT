@@ -15,6 +15,7 @@ import { FiHeadphones, FiShare2 } from "react-icons/fi";
 import { FiTruck, FiPackage, FiCreditCard } from "react-icons/fi";
 
 import { FaGem, FaAward, FaSeedling, FaBoxOpen } from "react-icons/fa";
+import { Helmet } from "react-helmet-async";
 
 import ProductFaq from "../components/ProductFaq/ProductFaq";
 import ProductOptions from "../components/ProductOptions/ProductOptions";
@@ -739,6 +740,47 @@ export default function ProductDetails() {
   return (
     <>
       <Header />
+
+      {product && (
+        <Helmet>
+          <script type="application/ld+json">
+            {JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Product",
+              name: productTitle,
+              image: productImages
+                .slice(0, 3)
+                .map((img) => getImageUrl(img)),
+              description:
+                product.shortDescription ||
+                product.description ||
+                `Authentic ${productTitle} from Astro Logical Solutions.`,
+              brand: {
+                "@type": "Brand",
+                name: "Astro Logical Solutions",
+              },
+              offers: {
+                "@type": "Offer",
+                url: `https://astrologicalsolutions.in/product/${id}`,
+                price: String(
+                  payableAfterDiscount
+                    ? payableAfterDiscount(product.price, 0, selectionKey)
+                    : product.price || 0
+                ),
+                priceCurrency: "INR",
+                availability: "https://schema.org/InStock",
+              },
+              aggregateRating: reviewSummary.totalReviews
+                ? {
+                    "@type": "AggregateRating",
+                    ratingValue: String(reviewSummary.averageRating),
+                    reviewCount: reviewSummary.totalReviews,
+                  }
+                : undefined,
+            })}
+          </script>
+        </Helmet>
+      )}
       <div className="breadcrumb premium-breadcrumb">
         <Link to="/">Home</Link>
 
@@ -966,9 +1008,14 @@ export default function ProductDetails() {
                   </div>
                 ) : (
                   <div className="coupon-input-row">
+                    <label htmlFor="coupon-code-input" className="sr-only">
+                      Coupon code
+                    </label>
                     <input
+                      id="coupon-code-input"
                       type="text"
                       placeholder="Enter coupon code"
+                      aria-label="Enter coupon code"
                       value={couponCodeInput}
                       onChange={(e) =>
                         setCouponCodeInput(e.target.value.toUpperCase())
