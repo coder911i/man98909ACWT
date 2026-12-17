@@ -422,11 +422,11 @@ export default function Checkout() {
     <>
       <Header />
       <div className="checkout-page">
-        <div className="checkout-container">
+        <div className="checkout-container checkout-layout">
           <h1>Checkout</h1>
 
           <form className="checkout-grid" onSubmit={handlePlaceOrder}>
-            <div className="checkout-main">
+            <div className="checkout-main checkout-form-section">
               {/* STEP 1 - LOGIN (only when guests cannot check out, i.e. while mobile OTP is switched on) */}
               {!canCheckout && (
                 <section className="checkout-section checkout-gate">
@@ -436,7 +436,7 @@ export default function Checkout() {
                     For a safe delivery we confirm every order with an OTP sent to your mobile number. Log in to
                     continue - your cart stays right here.
                   </p>
-                  <Link className="checkout-place-order-btn checkout-gate-btn" to="/login" state={loginState}>
+                  <Link className="checkout-place-order-btn place-order-btn checkout-gate-btn" to="/login" state={loginState}>
                     LOGIN WITH MOBILE OTP
                   </Link>
                 </section>
@@ -451,7 +451,7 @@ export default function Checkout() {
                       <p className="checkout-section-hint">
                         No account needed to pay online. We send your order details to this email and mobile number.
                       </p>
-                      <div className="address-form-grid">
+                      <div className="address-form-grid checkout-row">
                         <div className="address-field">
                           <label htmlFor="guest-name">YOUR NAME</label>
                           <input
@@ -635,7 +635,7 @@ export default function Checkout() {
                         {availableAddOns
                           .filter((a) => !chosenAddOns.some((c) => c.id === a.id))
                           .map((addOn) => (
-                            <div className="checkout-addon-card" key={addOn.id}>
+                            <div className="checkout-addon-card addon-item" key={addOn.id}>
                               {addOn.image && <img src={addOn.image} alt="" loading="lazy" />}
                               <strong>{addOn.name}</strong>
                               <span>{money(addOn.price)}</span>
@@ -657,7 +657,7 @@ export default function Checkout() {
                       </p>
                     )}
                     <div className="checkout-payment-options">
-                      <label className={`checkout-payment-card ${paymentMethod === "payu" ? "active" : ""}`}>
+                      <label className={`checkout-payment-card payment-method ${paymentMethod === "payu" ? "active" : ""}`}>
                         <input
                           type="radio"
                           name="paymentMethod"
@@ -679,7 +679,7 @@ export default function Checkout() {
 
                       {codOffered && (
                         <label
-                          className={`checkout-payment-card ${paymentMethod === "cod" ? "active" : ""} ${codNeedsLogin ? "is-disabled" : ""}`}
+                          className={`checkout-payment-card payment-method ${paymentMethod === "cod" ? "active" : ""} ${codNeedsLogin ? "is-disabled" : ""}`}
                         >
                           <input
                             type="radio"
@@ -770,32 +770,32 @@ export default function Checkout() {
                 </div>
               ))}
 
-              <div className="checkout-summary-row">
+              <div className="checkout-summary-row total-row">
                 <span>Product Price</span>
                 <strong>{money(current.subtotal)}</strong>
               </div>
 
-              <div className="checkout-summary-row">
+              <div className="checkout-summary-row total-row">
                 <span>Shipping</span>
                 <strong>{current.shippingFee > 0 ? money(current.shippingFee) : "FREE"}</strong>
               </div>
 
               {paymentMethod === "cod" && (
-                <div className="checkout-summary-row">
+                <div className="checkout-summary-row total-row">
                   <span>COD Fee</span>
                   <strong>{current.codFee > 0 ? money(current.codFee) : "₹0"}</strong>
                 </div>
               )}
 
               {current.discount > 0 && (
-                <div className="checkout-summary-row">
+                <div className="checkout-summary-row total-row">
                   <span>Discount{coupon.code ? ` (${coupon.code})` : ""}</span>
                   <strong className="checkout-discount">− {money(current.discount)}</strong>
                 </div>
               )}
 
               {current.prepaidDiscount > 0 && (
-                <div className="checkout-summary-row">
+                <div className="checkout-summary-row total-row">
                   <span>Prepaid discount</span>
                   <strong className="checkout-discount">− {money(current.prepaidDiscount)}</strong>
                 </div>
@@ -807,18 +807,18 @@ export default function Checkout() {
                 <p className="checkout-free-ship">Add {money(current.freeShippingGap)} more for free shipping</p>
               )}
 
-              <div className="checkout-summary-row checkout-summary-total">
+              <div className="checkout-summary-row total-row checkout-summary-total total-row final">
                 <span>Total Payable</span>
                 <strong>{money(current.total)}</strong>
               </div>
 
               {current.advance > 0 && (
                 <>
-                  <div className="checkout-summary-row checkout-advance-row">
+                  <div className="checkout-summary-row total-row checkout-advance-row">
                     <span>Pay now (advance)</span>
                     <strong>{money(current.advance)}</strong>
                   </div>
-                  <div className="checkout-summary-row">
+                  <div className="checkout-summary-row total-row">
                     <span>Pay in cash on delivery</span>
                     <strong>{money(current.payOnDelivery)}</strong>
                   </div>
@@ -827,7 +827,7 @@ export default function Checkout() {
 
               {deliveryBy && <p className="checkout-summary-delivery">{deliveryBy}</p>}
 
-              <button type="submit" className="checkout-place-order-btn" disabled={placingOrder || !canCheckout || unserviceable}>
+              <button type="submit" className="checkout-place-order-btn place-order-btn" disabled={placingOrder || !canCheckout || unserviceable}>
                 {placingOrder
                   ? "PLACING ORDER..."
                   : !canCheckout
