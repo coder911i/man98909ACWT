@@ -205,9 +205,75 @@ const trackByAwb = async (awbCode) => {
   return data?.tracking_data;
 };
 
+/**
+ * PRD H4.5 / H6.10 - schedule a reverse pickup for a return.
+ *
+ * A return is the mirror of a shipment: the parcel travels from the customer back
+ * to the pickup location. Shiprocket exposes this as a separate endpoint with its
+ * own payload, so it is a separate function rather than a flag on createShipmentOrder.
+ *
+ * Code-complete and credential-blocked: without SHIPROCKET_PICKUP_LOCATION or the
+ * API user it throws a clear error rather than pretending to have booked anything.
+ * The admin can always arrange the pickup by hand from the Shiprocket panel; this
+ * is the automation, not the only path.
+ */
+const createReversePickup = async (returnRequest, order) => {
+  if (!shiprocket.PICKUP_LOCATION) {
+    throw new ShiprocketError('SHIPROCKET_PICKUP_LOCATION is not configured', 500);
+  }
+  if (!returnRequest || !order) {
+    throw new ShiprocketError('A return needs both the request and its order', 400);
+  }
+
+  const { address } = order;
+  const { firstName, lastName } = splitName(address?.fullName || returnRequest.customerName || 'Customer');
+
+  const payload = {
+    order_id: `RET-${returnRequest.id}`,
+    order_date: new Date(returnRequest.createdAt || Date.now()).toISOString().slice(0, 10),
+    // The pickup happens at the customer's address and the drop at ours, which is
+    // the reverse of a forward shipment.
+    pickup_customer_name: firstName,
+    pickup_last_name: lastName,
+    pickup_address: address?.line1 || returnRequest.pickupAddress || '',
+    pickup_address_2: address?.line2 || '',
+    pickup_city: address?.city || '',
+    pickup_state: address?.state || '',
+    pickup_country: 'India',
+    pickup_pincode: address?.pincode || '',
+    pickup_email: order.guestEmail || returnRequest.customerEmail || '',
+    pickup_phone: String(order.guestPhone || returnRequest.customerPhone || '').replace(/\D/g, '').slice(-10),
+    shipping_customer_name: 'Astro Logical Solutions',
+    shipping_last_name: '',
+    shipping_address: shiprocket.PICKUP_LOCATION,
+    shipping_city: shiprocket.PICKUP_CITY || '',
+    shipping_pincode: shiprocket.PICKUP_PINCODE || '',
+    shipping_state: shiprocket.PICKUP_STATE || '',
+    shipping_country: 'India',
+    shipping_email: shiprocket.PICKUP_EMAIL || '',
+    shipping_phone: shiprocket.PICKUP_PHONE || '',
+    // One unit: a reverse pickup is for the returned item, not the whole order.
+    order_items: [{
+      name: returnRequest.productName || 'Returned item',
+      sku: returnRequest.sku || 'RETURN',
+      units: 1,
+      selling_price: Number(returnRequest.refundAmount || 0)
+    }],
+    payment_method: 'prepaid',
+    sub_total: Number(returnRequest.refundAmount || 0),
+    weight: 0.5,
+    length: 10,
+    breadth: 10,
+    height: 10
+  };
+
+  return request('/orders/create/return', { method: 'POST', body: payload });
+};
+
 module.exports = {
   ShiprocketError,
   createShipmentOrder,
+  createReversePickup,
   checkServiceability,
   trackByAwb
 };

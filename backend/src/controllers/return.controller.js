@@ -1,5 +1,6 @@
 const { Order, ReturnRequest } = require('../models');
 const { sendReturnStatusEmail } = require('../services/notification.service');
+const shiprocketService = require('../services/shiprocket.service');
 const { successResponse, errorResponse } = require('../utils/response');
 const {
   RETURN_WINDOW_DAYS,
@@ -136,6 +137,30 @@ const decideReturn = async (req, res, next) => {
       // Money still has to go back to the buyer; that is the existing manual path.
       await Order.update({ where: { id: order.id }, data: { refundRequired: true } });
 
+      // PRD H4.5 - schedule the reverse pickup. Fire and forget for the same reason
+      // as the email: the decision is already written and stock already restored,
+      // so a Shiprocket outage must not turn a successful approval into an error.
+      //
+      // The outcome is reported back in the response so an admin can see whether the
+      // courier was booked or has to be arranged by hand.
+      let pickup = { booked: false, reason: 'not attempted' };
+      try {
+        const shipment = await shiprocketService.createReversePickup(request, order);
+        pickup = { booked: true, shipmentId: shipment?.shipment_id || null, awb: shipment?.awb_code || null };
+
+        await ReturnRequest.update({
+          where: { id: request.id },
+          data: {
+            reversePickupId: shipment?.shipment_id ? String(shipment.shipment_id) : null,
+            reverseAwb: shipment?.awb_code ? String(shipment.awb_code) : null
+          }
+        }).catch(() => {});
+      } catch (error) {
+        // Credential-blocked or a vendor outage: say so plainly, do not fail the
+        // approval. The admin can still book the pickup from the Shiprocket panel.
+        pickup = { booked: false, reason: error.message || 'reverse pickup could not be booked' };
+      }
+
       // Fire and forget: the decision is already written, and a broken mail server
       // must not turn a successful approval into an error for the admin.
       sendReturnStatusEmail(request.id, 'Approved').catch((error) =>
@@ -144,7 +169,8 @@ const decideReturn = async (req, res, next) => {
 
       return successResponse(res, 'Return approved, stock restored and refund flagged', {
         request: updated,
-        restock
+        restock,
+        reversePickup: pickup
       });
     }
 

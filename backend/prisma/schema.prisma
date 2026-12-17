@@ -1103,6 +1103,10 @@ model ReturnRequest {
 
   @@index([orderId])
   @@index([status, createdAt])
+  // PRD H4.5 - the reverse pickup, once the courier has booked it. Null until
+  // then; a return approved while Shiprocket is unreachable simply has none.
+  reversePickupId String? @map("reverse_pickup_id") @db.VarChar(60)
+  reverseAwb      String? @map("reverse_awb") @db.VarChar(60)
   @@map("return_requests")
 }
 

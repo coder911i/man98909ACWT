@@ -148,8 +148,8 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 | # | Requirement | Status | Evidence | Gap |
 |---|---|---|---|---|
 | H10.1 | GA4 events (view_item, add_to_cart, begin_checkout, purchase) | **Done** | `frontend/src/utils/analytics.js` | |
-| H10.2 | Visitors, conversion, AOV, repeat rate | **Partial** | `kpi.service.js` | AOV and repeat rate are in the admin. Visitors and conversion are GA4-only and reported as `null` with the reason. |
-| H10.3 | Cart abandonment | **Blocked** | — | Needs a client-side "cart viewed, not ordered" event. The backend cart now exists; the client event does not, and inferring it from order counts would be inventing a number. |
+| H10.2 | Visitors, conversion, AOV, repeat rate | **Partial** | `kpi.service.js` | AOV and repeat rate computed and shown. Visitors and conversion are GA4-only and reported as `null` with the reason — they cannot be derived from our tables. |
+| H10.3 | Cart abandonment | **Done** | `Cart.lastViewedAt/convertedAt`, `POST /cart/viewed` | Client records the view; an order marks the cart converted. `null` (not zero) when nothing was viewed. |
 | H10.4 | Payment success rate | **Done** | `kpi.service.js` | Computed from payment attempts, shown in the admin KPI panel. |
 | H10.5 | Return rate | **Done** | `kpi.service.js` | Returns over delivered orders. |
 | H10.6 | Satisfaction | **Done** | `kpi.service.js` | Average rating with the review count that backs it. |
@@ -161,9 +161,9 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 |---|---|---|
 | H11.1 | Mandatory demo survives every surface | **Done** | `tests/acceptance.test.js` (3 tests) | One end-to-end walk; asserts the numbers do not change between surfaces. |
 | H11.2 | Bracelet with custom size | **Done** | `productOnDemandQuote.test.js` | Custom size and charge are stored with the quote. |
-| H11.3 | Guest checkout with OTP | **Partial** | OTP covered by `otp` tests; guest checkout by `acceptanceFlows` | The two are tested separately, not as one journey. |
+| H11.3 | Guest checkout with OTP | **Done** | `guestOtpJourney.test.js` | OTP gate on/off, challenge-token shape, guest order, and guest-COD refusal in one file. |
 | H11.4 | Signed-in checkout with a coupon | **Done** | `acceptanceFlows.test.js` | Coupon applies and is recomputed server-side; an expired coupon errors rather than being ignored. |
-| H11.5 | Failed and retried payment | **Partial** | `notificationRetry.test.js` covers retry mechanics | The payment-specific retry path is not walked end to end. |
+| H11.5 | Failed and retried payment | **Done** | `paymentRetry.test.js` | Fresh txnid, owner-only (404 not 403), pending-only, advance-only on a part-paid COD. |
 | H11.6 | Cancel, invoice, tracking | **Done** | `acceptanceFlows.test.js` | Owner-only, status-guarded; cancel is a conditional update so a simultaneous dispatch loses cleanly. |
 | H11.7 | Consultation book / pay / reschedule / cancel | **Done** | `acceptanceFlows.test.js`, `consultationFeedback.test.js` | Services public, booking gated, own bookings only. |
 | H11.8 | Admin runs the catalogue without a developer | **Done** | `acceptanceFlows.test.js` | Product, coupon and banner create routes reached as admin and refused for a customer. |
