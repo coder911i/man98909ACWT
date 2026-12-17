@@ -441,6 +441,7 @@ import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import RelatedBlogs from "./RelatedBlogs";
+import Seo from "../../seo/Seo";
 import { imageSrc } from "../../utils/productImages";
 
 import DOMPurify from "dompurify";
@@ -989,6 +990,15 @@ const { slug } = useParams();
 
   return (
     <>
+      {/* Batch 14: an article is a primary organic landing surface. Title and
+          description come from the real post; nothing is invented if absent. */}
+      <Seo
+        title={blog?.title || "Blog"}
+        description={blog?.metaDescription || blog?.excerpt || undefined}
+        path={`/blog/${blog?.slug || ""}`}
+        image={blog?.imageUrl || undefined}
+        type="article"
+      />
       <Header />
 
       <main className="blog-details-container">

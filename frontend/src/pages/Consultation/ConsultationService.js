@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
+import Seo from "../../seo/Seo";
 import { FiCheck } from "react-icons/fi";
 import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import Header from "../../components/Header/Header";
@@ -473,6 +474,12 @@ export default function ConsultationService() {
 
   return (
     <>
+      {/* Batch 14: a consultation service page is a commercial landing surface. */}
+      <Seo
+        title={service?.title || "Consultation"}
+        description={service?.shortDescription || service?.description || undefined}
+        path={`/consultation/${service?.category?.slug || ""}/${service?.slug || ""}`}
+      />
       <Header />
 
       <section className="cn-hero cn-hero-left">
