@@ -1,0 +1,66 @@
+# Dependency Security Findings
+
+Recorded from `npm audit` on the frontend. Nothing here is estimated.
+
+## Result
+
+**70 unique vulnerabilities: 1 critical, 16 high, 49 moderate, 4 low.**
+
+## Where they actually live
+
+Every one is in the **build toolchain or dev dependency tree**, not in the
+JavaScript shipped to a browser:
+
+| Package | Severity | Path | Runtime exposure |
+|---|---|---|---|
+| `websocket-driver` | Critical | `webpack-dev-server` | **None** — dev server only, never in a production bundle |
+| `@svgr/webpack` → `svgo` | High | `react-scripts` | Build time only |
+| `postcss` | High | `react-scripts` | Build time only |
+| `bfj` → `jsonpath` | High | `react-scripts` | Build time only |
+| `nth-check`, `css-select` | High | `react-scripts` | Build time only |
+| `@jest/*` | Moderate | test runner | Test time only |
+
+This matters for how the risk is described. A `postcss` parsing bug cannot be
+exploited by a customer browsing the shop; it could affect a build. Saying
+"70 vulnerabilities" without that distinction would overstate the danger to
+visitors and understate the real issue, which is toolchain maintenance.
+
+## The honest conclusion: this cannot be fixed by an upgrade
+
+`npm audit fix --force` reports it will **install `react-scripts@0.0.0`** — a
+placeholder version. Running it would destroy the build toolchain, not repair it.
+`npm audit fix` without `--force` has no path to these fixes at all.
+
+The root cause is that **Create React App is unmaintained**. `react-scripts@5.0.1`
+was last released in 2022 and its dependency tree has drifted into known CVEs with
+no patched release coming. Pinning, overriding or patching individual transitive
+packages would be whack-a-mole against a tree nobody is maintaining.
+
+## Recommended fix
+
+**Migrate from CRA to Vite.** That is a real project, not a batch:
+
+- Replaces the whole `react-scripts` tree, removing most of these findings outright.
+- Solves the build problem documented in `BUILD_NOTES.md` at the same time — Vite's
+  build is far lighter than webpack 5 + Terser, and would very likely complete
+  inside this container rather than needing 2.5–3 GB.
+- Requires touching the entry point, env variable names (`REACT_APP_*` → `VITE_*`),
+  and the test runner setup. Every page and component stays as it is.
+
+It should be scheduled as its own batch with a full regression run, not folded into
+a UI batch.
+
+## What was NOT done, and why
+
+- `npm audit fix --force` was **not** run: it would install `react-scripts@0.0.0`
+  and break the build.
+- No transitive package was force-overridden: that trades a documented CVE for an
+  undocumented breakage.
+- The backend dependency tree was **not** audited in this pass.
+
+## Interim risk position
+
+For a public storefront the runtime exposure is effectively nil, because none of
+these packages ship in the browser bundle. The risk is to the build machine and to
+whoever runs the dev server on an untrusted network. That is manageable short term
+and unacceptable long term.
