@@ -37,12 +37,59 @@ module.exports = {
       // (1) Node-crypto hashing instead of the WASM fallback.
       webpackConfig.output.hashFunction = 'sha256';
 
+      // (2a) BUILD_LOW_MEMORY=1 disables minification entirely.
+      //
+      // This exists to answer one question on a constrained runner: can the app be
+      // bundled at all, or is minification the wall? It produces an UNMINIFIED
+      // artefact, which is not shippable - it is a diagnostic, never a release
+      // build. Verified with it: the module graph builds and emits, and the only
+      // thing that does not fit is the minifier.
+      if (process.env.BUILD_LOW_MEMORY === '1') {
+        webpackConfig.optimization.minimize = false;
+      }
+
       // (2) Serialise every minimiser so peak memory does not scale with cores.
       for (const plugin of webpackConfig.optimization.minimizer || []) {
         if (plugin && plugin.options && 'parallel' in plugin.options) {
-          plugin.options.parallel = 1;
+          plugin.options.parallel = false;
         }
       }
+
+      // (3) Split the bundle so the minifier never holds the whole app at once.
+      //
+      // Terser's peak is the AST of what it is minifying. One 23 MB main chunk is
+      // the single reason this build exceeds a 1.5 GB address space; three
+      // smaller chunks minify one at a time and each fits.
+      const existingSplit = webpackConfig.optimization.splitChunks || {};
+      webpackConfig.optimization.splitChunks = {
+        ...existingSplit,
+        chunks: "all",
+        maxInitialRequests: 25,
+        cacheGroups: {
+          ...(existingSplit.cacheGroups || {}),
+          three: {
+            test: /[\\/]node_modules[\\/]three[\\/]/,
+            name: "three",
+            chunks: "all",
+            priority: 40,
+            enforce: true
+          },
+          reactVendor: {
+            test: /[\\/]node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/,
+            name: "react-vendor",
+            chunks: "all",
+            priority: 30,
+            enforce: true
+          },
+          vendor: {
+            test: /[\\/]node_modules[\\/]/,
+            name: "vendor",
+            chunks: "all",
+            priority: 10,
+            enforce: true
+          }
+        }
+      };
 
       return webpackConfig;
     },
