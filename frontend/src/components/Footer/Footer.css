@@ -987,3 +987,32 @@
   white-space: nowrap;
  border: 0;
 }
+/* =========================================================
+   BATCH 26 — FOOTER CARD GLASS
+
+   The footer itself keeps its own deep-aqua gradient: it is a dark
+   surface by design, and a light glass panel over it would fight the
+   brand rather than support it.
+
+   What does benefit is the cards sitting *inside* the footer. They get
+   a translucent light overlay with a hairline top highlight, which reads
+   as glass on a dark field without turning the footer pale.
+   ========================================================= */
+.astroFooterCard,
+.astroContactBox {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 8px 24px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .astroFooterCard,
+  .astroContactBox {
+    background: rgba(255, 255, 255, 0.10);
+  }
+}

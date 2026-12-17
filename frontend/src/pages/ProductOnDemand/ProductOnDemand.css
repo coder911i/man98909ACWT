@@ -1079,3 +1079,11 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* BATCH 26 — product-on-demand glass */
+.pod-faq-card, .pod-card-info {
+  background: var(--glass-bg-solid);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
+}

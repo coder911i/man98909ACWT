@@ -632,3 +632,11 @@
     transition: none;
   }
 }
+
+/* BATCH 26 — community card glass */
+.community-card {
+  background: var(--glass-bg-solid);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
+}

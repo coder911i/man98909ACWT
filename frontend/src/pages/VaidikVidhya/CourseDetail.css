@@ -1603,3 +1603,10 @@ font-size:28px;
 }
 
 }
+/* BATCH 26 — course detail glass */
+.batch-card, .benefit-card, .benefit-cardf {
+  background: var(--glass-bg-solid);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
+}

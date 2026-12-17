@@ -1633,3 +1633,14 @@
  outline: 3px solid var(--c-blue-900);
   outline-offset: 3px;
 }
+
+/* BATCH 26 — section glass */
+.info-card {
+  background: var(--glass-bg-solid);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
+}
+.image-box, .icon-boxx, .info-box {
+  border-radius: var(--radius-md);
+}
