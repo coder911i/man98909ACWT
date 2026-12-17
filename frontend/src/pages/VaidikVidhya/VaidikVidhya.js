@@ -46,12 +46,12 @@ const VaidikVidhya = () => {
             </p>
 
             <div className="vaidikHero-buttons">
-              <Link to="/course/numerology" className="vaidikHero-primaryBtn">
+              <Link to="/course/numerology/recorded" className="vaidikHero-primaryBtn">
                 Explore Courses
               </Link>
 
               <Link
-                to="/service/kundli-reading"
+                to="/consultation"
                 className="vaidikHero-secondaryBtn"
               >
                 Book Consultation

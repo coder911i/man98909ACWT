@@ -1536,7 +1536,7 @@ export default function ProductDetails() {
                   <li>Taxes and shipping charges are non-refundable.</li>
                 </ul>
 
-                <Link to="/refund" className="learn-btn">
+                <Link to="/refund-Policy" className="learn-btn">
                   View Return Policy
                 </Link>
               </div>

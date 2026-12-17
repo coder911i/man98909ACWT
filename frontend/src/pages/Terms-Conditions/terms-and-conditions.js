@@ -696,8 +696,8 @@ function Terms() {
 
                 <p>
                   These Terms incorporate our  <a href="/privacy-policy">Privacy Policy</a> ,
-                  <a href="/refund-policy">Refund Policy</a> and
-                  <a href="/shipping-policy">Shipping Policy</a>
+                  <a href="/refund-Policy">Refund Policy</a> and
+                  <a href="/Shipping-Policy">Shipping Policy</a>
                   by reference.
                 </p>
               </div>
