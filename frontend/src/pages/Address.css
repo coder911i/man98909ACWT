@@ -2668,3 +2668,45 @@ margin-bottom: 10px;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* =========================================================
+   BATCH 4 — CUSTOMER ACCOUNT GLASS
+
+   Address.css is 2670 lines and powers the whole account area
+   (profile, orders, addresses, returns) but had 244 token
+   references and zero glass. These surfaces now share the same
+   edge language as the rest of the site.
+
+   Account cards are repeated in lists, so they take the solid
+   surface without blur. The page-level sections get real glass.
+   ========================================================= */
+.account-top-section,
+.account-section-box,
+.address-section,
+.contact-method-section {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+.account-section-card,
+.account-reward-box,
+.address-card,
+.address-form-card {
+  background: var(--glass-bg-solid);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .account-top-section,
+  .account-section-box,
+  .address-section,
+  .contact-method-section {
+    background: rgba(255, 255, 255, 0.98);
+  }
+}
