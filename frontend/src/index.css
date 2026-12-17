@@ -18,7 +18,10 @@
   --c-blue-900: #06303D;
   --c-blue-800: #07485C;
   --c-blue-700: #086378;
-  --c-blue-600: #0787A0;
+  /* Batch 21: was #0787A0, which measured 4.21:1 on white - just under the 4.5:1
+     WCAG AA floor for body text, and this token is used as a link colour in seven
+     places. #067D94 measures 4.81:1 and is visually almost identical. */
+  --c-blue-600: #067D94;
   --c-blue-500: #0891B2;   /* primary action */
   --c-blue-400: #06B6D4;
   --c-blue-300: #38D3E8;
