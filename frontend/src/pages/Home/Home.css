@@ -7004,3 +7004,47 @@ text-decoration: none;
     transform: none;
   }
 }
+
+/* ============================================================
+   3D Tilt Card — product cards lean toward the cursor
+   ============================================================ */
+
+.tilt-card {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  transform: perspective(1000px);
+}
+
+.tilt-card img,
+.tilt-card .product-image {
+  transform: translateZ(20px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card {
+    transition: none !important;
+    transform: none !important;
+  }
+  .tilt-card img,
+  .tilt-card .product-image {
+    transform: none !important;
+  }
+}
+
+/* ============================================================
+   Magnetic Button — buttons pull toward the cursor
+   ============================================================ */
+
+.magnetic-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magnetic-btn {
+    transition: none;
+  }
+}

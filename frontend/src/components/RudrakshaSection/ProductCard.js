@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import {
@@ -6,6 +6,7 @@ import {
   FiEye,
   FiStar,
 } from "react-icons/fi";
+import gsap from "gsap";
 
 import "../../pages/Home/Home.css";
 import BASE_URL from "../../config";
@@ -40,6 +41,48 @@ export const getProductImage = (image) => {
 const ProductCard = ({ product }) => {
   const [imageError, setImageError] = useState(false);
   const [added, setAdded] = useState(false);
+  const cardRef = useRef(null);
+
+  // 3D tilt on mouse move — the card leans toward the cursor.
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el) return undefined;
+
+    const handleMove = (event) => {
+      const rect = el.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -5;
+      const rotateY = ((x - centerX) / centerX) * 5;
+
+      gsap.to(el, {
+        rotationX: rotateX,
+        rotationY: rotateY,
+        duration: 0.4,
+        ease: "power2.out",
+        transformPerspective: 1000,
+      });
+    };
+
+    const handleLeave = () => {
+      gsap.to(el, {
+        rotationX: 0,
+        rotationY: 0,
+        duration: 0.5,
+        ease: "power2.out",
+      });
+    };
+
+    el.addEventListener("pointermove", handleMove);
+    el.addEventListener("pointerleave", handleLeave);
+
+    return () => {
+      el.removeEventListener("pointermove", handleMove);
+      el.removeEventListener("pointerleave", handleLeave);
+    };
+  }, []);
 
   // CART CONTEXT
   const { addToCart } = useCart();
@@ -143,7 +186,7 @@ const ProductCard = ({ product }) => {
   };
 
   return (
-    <div className="product-card">
+    <div className="product-card tilt-card" ref={cardRef}>
 
       {discount > 0 && (
         <span className="discount-badge">

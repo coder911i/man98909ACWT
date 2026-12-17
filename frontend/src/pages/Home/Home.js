@@ -7,7 +7,8 @@ import { getImageSrc } from "../../utils/image";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../../components/Header/Header";
-import SolarIntro from "../../components/SolarIntro/SolarIntro";
+import CinematicHero from "../../components/CinematicHero/CinematicHero";
+import ScrollReveal from "../../components/ScrollReveal/ScrollReveal";
 import Featured3D from "../../components/Featured3D/Featured3D";
 import NewArrivals from "../../components/NewArrivals/NewArrivals";
 import ConsultationSection from "../../components/ConsultationSection/ConsultationSection";
@@ -198,24 +199,23 @@ const Home = () => {
       </Helmet>
       <Header />
 
-      {/* Premium hero band. The 3D layer is decorative and falls back to a CSS
-          poster on devices without WebGL or with reduced motion enabled. */}
-      <SolarIntro />
-      {/* PRD H1.3: the six category tiles, above the product rails. */}
-      <CategoryTiles />
-      <CategorySection />
-      {/* PRD H1.10: newsletter on the homepage as well as the footer. */}
-      <div className="home-newsletter">
-        <NewsletterSignup source="homepage" />
-      </div>
-      <NewArrivals limit={8} />
-      {/* PRD H1.4: ranked server-side, admin override first, then units sold. */}
-      <BestSellers limit={8} />
-      <FeaturedProducts limit={4} />
-      {/* PRD H1.6: the four named groups, including AMMOGH Premium Collection. */}
-      <FeaturedGroups />
-      <ConsultationSection limit={4} />
-      <WhyChooseUs />
+      {/* Cinematic 3D hero: a carved rudraksha bead floats in a particle field
+          with pointer-driven parallax. DOM overlay keeps the copy SEO-friendly. */}
+      <CinematicHero />
+      <ScrollReveal variant="fade-3d">
+        <CategoryTiles />
+        <CategorySection />
+      </ScrollReveal>
+      <ScrollReveal variant="fade-3d">
+        <NewArrivals limit={8} />
+        <BestSellers limit={8} />
+        <FeaturedProducts limit={4} />
+      </ScrollReveal>
+      <ScrollReveal variant="fade">
+        <FeaturedGroups />
+        <ConsultationSection limit={4} />
+        <WhyChooseUs />
+      </ScrollReveal>
       <CategoryGate slugs={["rudraksha"]}>
         <RudrakshaSection />
       </CategoryGate>

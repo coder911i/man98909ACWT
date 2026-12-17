@@ -1,0 +1,251 @@
+/* ============================================================
+   Cinematic Hero — full-screen 3D hero with DOM overlay
+   ============================================================ */
+
+.cinematic-hero {
+  position: relative;
+  width: 100%;
+  min-height: 90vh;
+  height: 100vh;
+  max-height: 900px;
+  overflow: hidden;
+  background: #06303d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cinematic-hero-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.cinematic-hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Content sits above the canvas. */
+.cinematic-hero-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1000px;
+  padding: 0 var(--space-5);
+  box-sizing: border-box;
+  text-align: center;
+  pointer-events: none;
+}
+
+.cinematic-hero-content > * {
+  pointer-events: auto;
+}
+
+/* Typography */
+.hero-eyebrow {
+  display: inline-block;
+  color: var(--c-yellow-500);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+  opacity: 0;
+}
+
+.hero-title {
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--c-white);
+  font-size: clamp(2rem, 6vw, 4rem);
+  opacity: 0;
+}
+
+.hero-title span {
+  display: block;
+}
+
+.hero-title span:nth-child(2) {
+  color: var(--c-yellow-400);
+  font-style: italic;
+}
+
+.hero-text {
+  margin: 0 0 var(--space-10);
+  font-size: var(--fs-body-lg);
+  line-height: 1.7;
+  color: var(--c-white-90);
+  max-width: 64ch;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0;
+}
+
+/* CTAs */
+.hero-actions {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+}
+
+.hero-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-10);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.hero-cta--primary {
+  background: var(--gradient-gold);
+  color: #20180a;
+  box-shadow: var(--shadow-gold);
+}
+
+.hero-cta--primary:hover {
+  background: var(--gradient-gold-hover);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 16px 48px rgba(232, 185, 58, 0.55);
+}
+
+.hero-cta--ghost {
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: var(--c-white);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.hero-cta--ghost:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 36px rgba(6, 48, 61, 0.25);
+}
+
+.cta-arrow {
+  font-size: 0.9em;
+  transition: transform 0.2s ease;
+}
+
+.hero-cta:hover .cta-arrow {
+  transform: translateX(4px);
+}
+
+/* Scroll cue */
+.hero-cue {
+  position: absolute;
+  bottom: var(--space-6);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--c-white-70);
+  font-size: 1.5rem;
+  animation: heroCueBounce 2s ease-in-out infinite;
+  opacity: 0;
+}
+
+@keyframes heroCueBounce {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(8px);
+  }
+}
+
+/* Poster fallback — CSS stand-in when WebGL is unavailable. */
+.cinematic-hero--poster .cinematic-hero-stage {
+  background:
+    radial-gradient(800px 500px at 30% -10%, rgba(232, 185, 58, 0.15), transparent 50%),
+    radial-gradient(600px 400px at 90% 20%, rgba(8, 145, 178, 0.10), transparent 50%),
+    linear-gradient(180deg, #06303d 0%, #07485c 100%);
+}
+
+.cinematic-hero--poster .hero-eyebrow,
+.cinematic-hero--poster .hero-title,
+.cinematic-hero--poster .hero-text,
+.cinematic-hero--poster .hero-actions,
+.cinematic-hero--poster .hero-cue {
+  opacity: 1;
+  transition: none;
+}
+
+.cinematic-hero--poster .hero-cue {
+  animation: none;
+}
+
+/* Reduced motion: kill the bounce cue. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-cue {
+    animation: none;
+  }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .cinematic-hero {
+    min-height: 70vh;
+    max-height: 700px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.75rem, 8vw, 2.75rem);
+  }
+
+  .hero-text {
+    font-size: var(--fs-body);
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-cta {
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .cinematic-hero {
+    min-height: 60vh;
+    max-height: 600px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.5rem, 9vw, 2.25rem);
+  }
+
+  .hero-text {
+    font-size: var(--fs-body-sm);
+  }
+
+  .hero-cue {
+    display: none;
+  }
+}
