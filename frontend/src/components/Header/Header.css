@@ -558,7 +558,7 @@ body {
 
   animation: fadeMenu .3s ease;
 
-  z-index: 9999;
+  z-index: var(--z-dropdown);
 }
 
 @keyframes fadeMenu{
@@ -675,7 +675,7 @@ inset:0;background:rgba(0,0,0,.45);
 opacity:0;
 visibility:hidden;
 transition:.3s;
-z-index:9998;
+z-index: var(--z-overlay);
 }
 
 .mobile-overlay.show{
@@ -703,7 +703,7 @@ overflow-y:auto;
 transition:.35s;
 
 /* z-index:9999; */
-    z-index:99999;
+    z-index: var(--z-modal);
 box-shadow:0 0 20px rgba(0,0,0,.25);
 
 }
@@ -1135,7 +1135,7 @@ max-height:420px;
 
 overflow:auto;
 
-z-index:99999;
+z-index: var(--z-dropdown);
 
 }
 
@@ -1247,7 +1247,7 @@ padding:30px;
     border-radius: 10px;
    box-shadow: 0 15px 40px rgba(0, 0, 0, .15);
     overflow: hidden;
-    z-index: 99999;
+    z-index: var(--z-dropdown);
 }
 
 /* LEFT */
@@ -1442,7 +1442,7 @@ color:#fff;
     position:absolute;
     top:100%;
     left:0;
-    z-index:9999;
+    z-index: var(--z-dropdown);
 }
 
 /* .offerbar {

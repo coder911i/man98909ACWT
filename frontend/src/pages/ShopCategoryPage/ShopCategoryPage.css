@@ -780,7 +780,7 @@ font-size: var(--fs-label);
 
   inset: 0;
 
-  z-index: 99999;
+  z-index: var(--z-overlay);
 
  background: rgba(0, 0, 0, 0.38);
 

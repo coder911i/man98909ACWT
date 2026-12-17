@@ -22,7 +22,7 @@
   justify-content: center;
  background: rgba(255, 253, 248, 0.94);
   backdrop-filter: blur(2px);
-  z-index: 9999;
+  z-index: var(--z-skip);
 }
 
 .astro-loader-inline {

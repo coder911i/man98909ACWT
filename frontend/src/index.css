@@ -207,13 +207,28 @@
   --dur-base: 200ms;
   --dur-slow: 320ms;
 
-  /* ---- Layering ---------------------------------------------------- */
+  /* ---- Layering ----------------------------------------------------
+     Batch 38: this scale was being bypassed. Measured values in the
+     stylesheets included 99999, 9999, 9998, 3000, 2000 and 999 - the
+     classic z-index arms race, where each new element adds a 9 until
+     nobody can reason about the order.
+
+     The concrete bug that created: header dropdowns sat at 99999 while
+     modal overlays sat at 2000-3000, so a mega menu rendered ABOVE an
+     open dialog. That is backwards.
+
+     One ordered scale, lowest to highest:
+     ---------------------------------------------------------------- */
   --z-base: 0;
-  --z-raised: 10;
-  --z-sticky: 100;
-  /* Above the floating WhatsApp button (1200), so the opening covers it. */
-  --z-overlay: 1300;
-  --z-toast: 1100;
+  --z-raised: 10;         /* lifted cards, sticky table headers */
+  --z-sticky: 100;        /* the header bar itself */
+  --z-dropdown: 200;      /* mega menu, search results */
+  --z-sidebar: 300;       /* mobile navigation drawer */
+  --z-overlay: 1300;      /* modal backdrop */
+  --z-modal: 1310;        /* modal panel, above its own backdrop */
+  --z-toast: 1400;        /* notifications, above modals */
+  /* Above everything: a keyboard user must be able to reach it. */
+  --z-skip: 9999;
 
   /* ================================================================
      TYPE SCALE  (Batch 1 — Foundation)
@@ -677,7 +692,7 @@ body {
   position: absolute;
   top: -100px;
   left: var(--space-4);
-  z-index: 9999;
+  z-index: var(--z-skip);
   padding: var(--space-3) var(--space-5);
   border-radius: var(--radius-md);
   background: var(--c-blue-800);
