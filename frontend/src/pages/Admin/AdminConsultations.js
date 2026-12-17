@@ -376,7 +376,7 @@ function Consultants({ token, flash }) {
                   <label className="ac-check">
                     <input type="checkbox" checked={link.on} onChange={(e) => setLink(s.id, { on: e.target.checked })} /> {s.title}
                   </label>
-                  <input className="ac-input ac-fee" type="number" min="0" placeholder="Fee ₹" disabled={!link.on} value={link.fee} onChange={(e) => setLink(s.id, { fee: e.target.value })} />
+                  <input className="ac-input ac-fee" type="number" min="0" aria-label="Consultation fee in rupees" placeholder="Fee ₹" disabled={!link.on} value={link.fee} onChange={(e) => setLink(s.id, { fee: e.target.value })} />
                 </div>
               );
             })}

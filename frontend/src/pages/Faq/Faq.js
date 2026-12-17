@@ -432,7 +432,7 @@ function Refund() {
           </p>
 
           <div className="faq-search">
-            <input type="text" placeholder="Search for a Question" />
+            <input type="text" placeholder="Search for a Question" aria-label="Search frequently asked questions" />
             <FiSearch className="search-iconv" />
           </div>
         </div>
