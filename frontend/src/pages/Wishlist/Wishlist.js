@@ -8,6 +8,7 @@ import { useAuth } from "../../context/AuthContext";
 import { getWishlist, removeFromWishlist } from "../../api/wishlistApi";
 import { trackWishlistToggle } from "../../utils/analytics";
 import "../../styles/wishlist.css";
+import Seo from "../../seo/Seo";
 
 const imageOf = (product) => {
   const images = (product && product.images) || [];
@@ -63,6 +64,7 @@ const Wishlist = () => {
 
   return (
     <>
+      <Seo title="My Wishlist" noIndex path="/wishlist" />
       <Header />
       <main className="wishlist-page">
         <h1>My Wishlist</h1>

@@ -6,6 +6,7 @@ import Footer from "../../components/Footer/Footer";
 import coursesData from "../../data/coursesData";
 // import "./RecordedCourse.css";
 import "../../pages/VaidikVidhya/CourseDetail.css";
+import Seo from "../../seo/Seo";
 
 const RecordedCourse = () => {
   const { slug } = useParams();
@@ -26,6 +27,7 @@ const RecordedCourse = () => {
 
   return (
     <>
+      <Seo title="Recorded Course" noIndex path="/course" />
       <Header />
 
       {/* Hero */}

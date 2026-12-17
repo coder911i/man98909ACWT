@@ -15,6 +15,7 @@ import { getCategories } from "../../api/getCategories";
 import poojaBanner from "../../assets/images/pooja-essentials-banner.webp";
 
 import "./CategoryProducts.css";
+import Seo from "../../seo/Seo";
 
 export default function CategoryProducts() {
   const { mainCategory, subCategory } = useParams();
@@ -337,6 +338,7 @@ export default function CategoryProducts() {
 
   return (
     <>
+      <Seo title="Shop" path="/shop" />
       <Header />
 
     {/* {mainCategory === "pooja" ? (

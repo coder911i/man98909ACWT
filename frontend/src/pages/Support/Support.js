@@ -4,6 +4,7 @@ import { createTicket, getMyTickets, replyToTicket } from "../../api/supportApi"
 import { WHATSAPP_NUMBER } from "../../constants/socialLinks";
 import Footer from "../../components/Footer/Footer";
 import "./Support.css";
+import Seo from "../../seo/Seo";
 
 // The PRD asks for a WhatsApp link alongside the ticket form. The number comes
 // from the same constant the footer uses — one source, never a second copy.
@@ -114,6 +115,7 @@ const Support = () => {
 
   return (
     <>
+      <Seo title="Support" description="Get help with your order, delivery or consultation." path="/support" />
       <main className="support-page">
       <h1 className="support-title">Support</h1>
       <p className="support-lede">

@@ -26,6 +26,7 @@ import {
 } from "react-icons/gi";
 import { FiHeadphones, FiArrowRight, FiSend, FiUploadCloud } from "react-icons/fi";
 import "./ProductOnDemand.css";
+import Seo from "../../seo/Seo";
 
 const CUSTOM_CATEGORIES = [
   {
@@ -262,6 +263,7 @@ export default function ProductOnDemand() {
 
   return (
     <>
+      <Seo title="Product On Demand" description="Request a custom Rudraksha, gemstone or pooja item and get a quote." path="/product-on-demand" />
       <Header />
 
       {/* HERO SECTION */}

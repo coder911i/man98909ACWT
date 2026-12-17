@@ -3,6 +3,7 @@ import { useAuth } from "../../context/AuthContext";
 import { createReturn, getMyReturns } from "../../api/returnsApi";
 import Footer from "../../components/Footer/Footer";
 import "./Returns.css";
+import Seo from "../../seo/Seo";
 
 // Timelines published on /refund-Policy (docs/WEBSITE_POLICY_AUDIT.md). They are
 // shown to the customer, never invented here.
@@ -104,6 +105,7 @@ const Returns = () => {
 
   return (
     <>
+      <Seo title="Returns & Refunds" description="Return and refund policy for Astro Logical Solutions orders." path="/returns" />
       <main className="returns-page">
       <h1 className="returns-title">Returns &amp; refunds</h1>
       <p className="returns-lede">

@@ -10,10 +10,12 @@ import { FiHeadphones } from "react-icons/fi";
 import Reviews from "../../components/Reviews/Reviews";
 // import { Link } from "react-router-dom"; // used by the commented-out hero section
 import consultationBanner from "../../assets/images/consultation-banner.webp";
+import Seo from "../../seo/Seo";
 
 const VaidikVidhya = () => {
   return (
     <>
+      <Seo title="Vaidik Vidhya" description="Vedic learning resources from Astro Logical Solutions." path="/vaidik-vidhya" />
       <Header />
       <section className="consultation-banner">
         <PlaceholderImg slot="vaidik-vidhya"

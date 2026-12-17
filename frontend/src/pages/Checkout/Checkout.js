@@ -20,6 +20,7 @@ import { computeCheckout, formatDeliveryWindow } from "../../utils/checkoutTotal
 import { round2 } from "../../utils/orderPricing";
 import "../Address.css";
 import "./Checkout.css";
+import Seo from "../../seo/Seo";
 
 const emptyAddressForm = {
   fullName: "",
@@ -411,6 +412,7 @@ export default function Checkout() {
 
   return (
     <>
+      <Seo title="Checkout" noIndex path="/checkout" />
       <Header />
       <div className="checkout-page">
         <div className="checkout-container">

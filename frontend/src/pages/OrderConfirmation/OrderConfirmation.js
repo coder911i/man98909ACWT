@@ -10,6 +10,7 @@ import BASE_URL from "../../config";
 import { useAuth } from "../../context/AuthContext";
 import { formatDeliveryWindow } from "../../utils/checkoutTotals";
 import "./OrderConfirmation.css";
+import Seo from "../../seo/Seo";
 
 export default function OrderConfirmation() {
   const { isLoggedIn } = useAuth();
@@ -55,6 +56,7 @@ export default function OrderConfirmation() {
 
   return (
     <>
+      <Seo title="Order Confirmed" noIndex path="/order-confirmation" />
       <Header />
 
       <div className="confirmation-page">
