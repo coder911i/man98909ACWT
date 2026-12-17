@@ -269,6 +269,31 @@
 
   /* Measure — the readable line length for body copy. */
   --measure: 68ch;
+
+  /* ================================================================
+     CONTAINER WIDTHS  (Batch 36)
+
+     Measured across the stylesheets: containers were declared at 12
+     different max-widths — 1400, 1401, 1320, 1308, 1300, 1250, 1200,
+     1120, 1100, 850... Because each page picked its own, content did
+     not line up from one page to the next, which is exactly the
+     "incorrect container widths" defect.
+
+     1401px alongside 1400px is the clearest symptom: a one-pixel
+     difference that can only be a local hack, not a design decision.
+
+     Three widths, chosen by content type rather than by page:
+     ================================================================ */
+  --container-wide: 1400px;    /* full-bleed commerce and hero sections */
+  --container: 1200px;         /* standard page content */
+  --container-narrow: 850px;   /* policy, legal and long-form reading */
+
+  /* Horizontal page gutter. One value, so every page breathes the same. */
+  --gutter: var(--space-5);
+}
+
+@media (max-width: 768px) {
+  :root { --gutter: var(--space-4); }
 }
 
 /* Responsive breakpoints (media queries cannot read custom properties,

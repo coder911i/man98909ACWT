@@ -459,7 +459,7 @@ margin: 0;
 
 .product-details .containerb {
     width: 91%;
-    max-width: 1401px;
+    max-width: var(--container-wide);
 margin-bottom: -40px;}
 
 .details-grid {
@@ -730,7 +730,7 @@ margin-bottom: -40px;}
     }
 .product-details .containerb {
     width: 94%;
-    max-width: 1401px;
+    max-width: var(--container-wide);
     margin: auto;
 }
     .image-box {
