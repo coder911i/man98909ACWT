@@ -7,10 +7,11 @@ Recorded from actual command output. Nothing here is estimated.
 | Tier | Suites | Tests | Result |
 |---|---|---|---|
 | Backend | 85 | 993 | All pass |
-| Frontend | 73 | 629 | All pass |
-| **Combined** | **158** | **1,622** | **All pass** |
+| Frontend | 75 | 653 | All pass |
+| **Combined** | **160** | **1,646** | **All pass** |
 
-Frontend grew from 617 to 629 tests during this work (+12 SEO helper tests).
+Frontend grew from 617 to 653 tests during this work: +12 SEO helpers, +14 contrast
+guards, +10 Article schema.
 
 ## Responsive overflow probe
 
@@ -71,6 +72,35 @@ Breakdown:
 Indexed pages get a canonical, Open Graph and Twitter metadata. Private surfaces
 are explicitly noindex: admin login, admin dashboard, account, wishlist, checkout,
 order confirmation, confirm-order, search results, booking steps, recorded course.
+
+## Accessibility
+
+| Check | Result |
+|---|---|
+| Text below 12px | 0 (was 152 across 23 stylesheets) |
+| Contrast, body text on white | 14.02:1 |
+| Contrast, link on white | 4.81:1 (was 4.21 — failed AA, fixed) |
+| Contrast, white on deep blue | 10.05:1 |
+| Skip-to-content link | present (WCAG 2.4.1) |
+| Reduced-motion for autoplay video | honoured (WCAG 2.2.2) |
+| Form inputs with no accessible name | 0 (8 fixed) |
+
+14 automated contrast tests now read the real palette tokens and fail if a pair
+drops below AA, so the blue-600 regression cannot come back silently.
+
+## Links
+
+Every internal `to=` / `href=` compared against the real router: **6 were broken**,
+all fixed. Three pointed at routes that do not exist (`/refund`,
+`/service/kundli-reading`, `/course/numerology`); three were case mismatches that
+break on a full page load. Re-run reports 0.
+
+## Structured data
+
+Product, Offer, AggregateRating, Review, BreadcrumbList, Organization, WebSite,
+FAQPage and now **Article** for blog posts. Nothing fabricated: reviews require a
+body and an author, ratings outside 1–5 are dropped, dates are omitted rather than
+guessed.
 
 ## Not verified
 
