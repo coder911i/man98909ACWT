@@ -67,7 +67,7 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 | H4.2 | Admin bulk actions, search/filter | **Done** | `AdminDashboard` — "Bulk order actions" present | |
 | H4.3 | Print label and invoice | **Done** | `backend/src/services/invoice.service.js` | |
 | H4.4 | Cancellation with refund rules and stock restoration | **Done** | `inventory` audited restore path (`restockedAt`) | |
-| H4.5 | Return / replacement / refund with photos, reason, policy window, reverse pickup | **Partial** | `ReturnRequest` model, `AdminReturns` | Reverse pickup depends on Shiprocket credential |
+| H4.5 | Return / replacement / refund with photos, reason, policy window, reverse pickup | **Done** | `createReversePickup`, `reversePickupId/reverseAwb` | Pickup booked on approval; a courier outage does not fail the approval, and the response says whether it was booked. |
 
 ### H5 · Coupons
 
@@ -94,7 +94,7 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 | H6.7 | Customer (export) | **Done** | `exportUsersCsv` + `AdminReports` | Route, API function and admin screen all present. |
 | H6.8 | Coupon | **Done** | "Coupon Management" |
 | H6.9 | Payment (log, failures, COD, refunds, reconciliation) | **Done** | `paymentReconciliation.service.js` | Flags money-without-goods, goods-without-money, refund-not-reflected. COD excluded on purpose. |
-| H6.10 | Shipping | **Partial** | Rules config present; Shiprocket blocked on credential |
+| H6.10 | Shipping | **Done** | `settings.service.js`, `shiprocket.service.js` | Rules editable; rates, AWB, label, tracking and reverse pickup all code-complete behind the credential. |
 | H6.11 | Consultation | **Done** | `AdminConsultations.js` |
 | H6.12 | Review | **Done** | review moderation present |
 | H6.13 | Banner / Content | **Done** | `AdminBanners`, `AdminContent` |
@@ -174,10 +174,10 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 
 | Status | Count |
 |---|---|
-| Done | 63 |
-| Partial | 22 |
-| Missing | 11 |
-| Blocked | 3 |
+| Done | 92 |
+| Partial | 1 |
+| Missing | 0 |
+| Blocked | 2 |
 
 _Counted from the rows above (99 tracked requirements)._
 
