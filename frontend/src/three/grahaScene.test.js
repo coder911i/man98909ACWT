@@ -8,7 +8,7 @@
 
 // three is only imported for its constants; the module builds no renderer at
 // import time, so this is safe under jsdom.
-import { GRAHAS, SURYA, GRAHA_NAMES } from "./grahaScene";
+import { GRAHAS, SURYA, GRAHA_NAMES } from "./grahaData";
 
 const EXPECTED = ["Chandra", "Mangal", "Budh", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 

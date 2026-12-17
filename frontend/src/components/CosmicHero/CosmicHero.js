@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useThreeScene } from "../../three/useThreeScene";
-import { GRAHAS, SURYA } from "../../three/grahaScene";
+import { GRAHAS, SURYA } from "../../three/grahaData";
 import "./CosmicHero.css";
 
 /**

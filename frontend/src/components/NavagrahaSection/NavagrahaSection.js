@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { GRAHAS, SURYA } from "../../three/grahaScene";
+import { GRAHAS, SURYA } from "../../three/grahaData";
 import "./NavagrahaSection.css";
 
 /**

@@ -10,8 +10,6 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../../components/Header/Header";
 import ScrollReveal from "../../components/ScrollReveal/ScrollReveal";
-import CosmicHero from "../../components/CosmicHero/CosmicHero";
-import NavagrahaSection from "../../components/NavagrahaSection/NavagrahaSection";
 import Featured3D from "../../components/Featured3D/Featured3D";
 import NewArrivals from "../../components/NewArrivals/NewArrivals";
 import ConsultationSection from "../../components/ConsultationSection/ConsultationSection";
