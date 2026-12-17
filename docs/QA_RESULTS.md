@@ -32,6 +32,24 @@ It measures `documentElement.scrollWidth` against `window.innerWidth` at load.
 
 No horizontal overflow at any required width.
 
+### Re-run after the CSS tokenisation batches
+
+Batches 27-32 changed 2,336 declarations mechanically (1,243 font sizes, 825 spacing,
+268 border-radius) plus glass on every remaining page group. That is enough churn to
+warrant re-measuring rather than trusting the earlier result.
+
+Re-ran the probe against the updated stylesheets at 320, 375, 430, 768 and 1280 px:
+
+| Viewport | Scroll width | Overflow |
+|---|---|---|
+| 320 | 320 | **0** |
+| 375 | 375 | **0** |
+| 430 | 430 | **0** |
+| 768 | 768 | **0** |
+| 1280 | 1280 | **0** |
+
+No regression.
+
 ## Dead code analysis
 
 Every one of the 51 component folders is referenced outside its own directory.
