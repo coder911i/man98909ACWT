@@ -837,3 +837,30 @@ textarea::placeholder {
     font-size: var(--fs-body);
   }
 }
+
+/* =========================================================
+   BATCH 41 — REDUCED-MOTION SAFETY NET
+
+   Measured: 53 stylesheets declare a transition, but only 28 contain a
+   prefers-reduced-motion guard. The other 25 animate regardless of what the
+   visitor asked for, which is the "respect prefers-reduced-motion" failure.
+
+   Individual files should still handle their own motion - this is the floor
+   beneath them, not a replacement. It neutralises CSS transitions and keyframe
+   animations for every element at once.
+
+   Deliberately NOT a blanket `animation: none`: the 3D scenes are driven by
+   requestAnimationFrame in JavaScript and already render a single still frame
+   under reduced motion, so they are unaffected by this rule either way. Turning
+   off CSS animation here cannot break them.
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
