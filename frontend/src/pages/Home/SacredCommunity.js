@@ -1,4 +1,5 @@
 import React from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import "./SacredCommunity.css";
 
 import { FaInstagram, FaHeart } from "react-icons/fa";
@@ -63,7 +64,7 @@ export default function SacredCommunity() {
           <span>COMMUNITY & DEVOTEES</span>
           <h2>Our Sacred Community</h2>
             <div className="about-heading-line">
-          <img
+          <PlaceholderImg slot="sacred-community"
             src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
             alt="Heading decoration"
           />
@@ -86,7 +87,7 @@ export default function SacredCommunity() {
               key={`original-${index}`}
             >
 
-              <img
+              <PlaceholderImg slot="sacred-community"
                 src={item.image}
                 alt={item.title}
               />
@@ -128,7 +129,7 @@ export default function SacredCommunity() {
               key={`duplicate-${index}`}
             >
 
-              <img
+              <PlaceholderImg slot="sacred-community"
                 src={item.image}
                 alt={item.title}
               />

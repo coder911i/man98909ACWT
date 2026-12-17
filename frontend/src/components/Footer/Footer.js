@@ -1,4 +1,6 @@
+import { ENABLE_RUDRAKSHA_CALCULATOR } from "../../config/features";
 import React, { useState } from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import "./Footer.css";
 import {
   FaFacebookF,
@@ -14,8 +16,15 @@ import {
   FaGlobeAsia,
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import { INSTAGRAM_URL, FACEBOOK_URL } from "../../constants/socialLinks";
+import {
+  INSTAGRAM_URL,
+  FACEBOOK_URL,
+  WHATSAPP_NUMBER,
+  WHATSAPP_MESSAGE
+} from "../../constants/socialLinks";
 import { useHiddenCategories } from "../../api/hiddenCategories";
+import { subscribeToNewsletter } from "../../api/newsletterApi";
+import { trackNewsletterSignup } from "../../utils/analytics";
 import logo from "../../assets/images/Logo-New.png";
 
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -25,30 +34,6 @@ import "swiper/css";
 
 const Footer = () => {
   const { isCategoryHidden } = useHiddenCategories();
-  const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [newsletterStatus, setNewsletterStatus] = useState(null); // null | 'success' | 'error'
-
-  const handleNewsletterSubscribe = (e) => {
-    e.preventDefault();
-    const email = newsletterEmail.trim();
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setNewsletterStatus("error");
-      return;
-    }
-    try {
-      const existing = JSON.parse(localStorage.getItem("astro_newsletter") || "[]");
-      if (!existing.includes(email)) {
-        existing.push(email);
-        localStorage.setItem("astro_newsletter", JSON.stringify(existing));
-      }
-      setNewsletterStatus("success");
-      setTimeout(() => setNewsletterStatus(null), 4000);
-    } catch {
-      setNewsletterStatus("error");
-      setTimeout(() => setNewsletterStatus(null), 4000);
-    }
-  };
-
   const data = [
     {
       icon: <FaLock />,
@@ -74,6 +59,36 @@ const Footer = () => {
   const [active, setActive] = useState("");
   const toggleAccordion = (section) => {
     setActive(active === section ? "" : section);
+  };
+
+  // Newsletter signup. The backend is idempotent, so pressing Subscribe twice
+  // is not an error — it just says "already on the list".
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [newsletterState, setNewsletterState] = useState({ status: "idle", message: "" });
+
+  const handleNewsletterSubmit = async (event) => {
+    event.preventDefault();
+    if (newsletterState.status === "loading") return;
+
+    const email = newsletterEmail.trim();
+    if (!email) {
+      setNewsletterState({ status: "error", message: "Please enter your email address." });
+      return;
+    }
+
+    setNewsletterState({ status: "loading", message: "" });
+    const result = await subscribeToNewsletter(email, "footer");
+
+    if (result.ok) {
+      trackNewsletterSignup("footer");
+      setNewsletterState({ status: "success", message: "Thanks — you are subscribed." });
+      setNewsletterEmail("");
+      return;
+    }
+    setNewsletterState({
+      status: "error",
+      message: result.message || "Could not subscribe. Please try again.",
+    });
   };
   return (
     <>
@@ -111,7 +126,7 @@ const Footer = () => {
       <footer className="astroFooter">
         <div className="astroFooterContainer">
           <div className="astroFooterCol">
-            <img
+            <PlaceholderImg slot="footer"
               src={logo}
               alt="Astro Logical Solutions"
               className="astroFooterLogo"
@@ -142,7 +157,7 @@ const Footer = () => {
                 </li>
               )}
 
-              {!isCategoryHidden("rudrakshas") && (
+              {ENABLE_RUDRAKSHA_CALCULATOR && !isCategoryHidden("rudrakshas") && (
                 <li>
                   <Link to="/rudraksha-calculator">Rudraksha Calculator</Link>
                 </li>
@@ -203,6 +218,8 @@ const Footer = () => {
               </li>
               <li>
                 <Link to="/contact">Contact Us</Link>
+                <Link to="/support">Support</Link>
+                <Link to="/business-details">Business Details</Link>
               </li>
               <li>
                 <Link to="/faq">FAQ</Link>
@@ -302,42 +319,43 @@ const Footer = () => {
 
               <h4 className="astroNewsletterTitle">Join Our Newsletter Now</h4>
 
-              <div className="astroNewsletter">
-                {newsletterStatus === "success" ? (
-                  <div className="newsletter-confirm">
-                    <p>Thank you for subscribing!</p>
-                  </div>
-                ) : (
-                  <>
-                    <label
-                      htmlFor="footer-newsletter-email"
-                      className="footer-sr-only"
-                    >
-                      Enter your email
-                    </label>
+              <form className="astroNewsletter" onSubmit={handleNewsletterSubmit} noValidate>
+                <label
+                  htmlFor="footer-newsletter-email"
+                  className="footer-sr-only"
+                >
+                  Enter your email
+                </label>
 
-                    <input
-                      id="footer-newsletter-email"
-                      type="email"
-                      placeholder="Your email address..."
-                      aria-label="Your email address for newsletter"
-                      value={newsletterEmail}
-                      onChange={(e) => setNewsletterEmail(e.target.value)}
-                    />
+                <input
+                  id="footer-newsletter-email"
+                  type="email"
+                  name="email"
+                  placeholder="Your email address..."
+                  aria-label="Your email address for newsletter"
+                  value={newsletterEmail}
+                  onChange={(event) => setNewsletterEmail(event.target.value)}
+                  disabled={newsletterState.status === "loading"}
+                />
 
-                    <button
-                      type="button"
-                      aria-label="Subscribe to newsletter"
-                      onClick={handleNewsletterSubscribe}
-                    >
-                      SUBSCRIBE
-                    </button>
-                    {newsletterStatus === "error" && (
-                      <p className="newsletter-error">Please enter a valid email.</p>
-                    )}
-                  </>
-                )}
-              </div>
+                <button
+                  type="submit"
+                  aria-label="Subscribe to newsletter"
+                  disabled={newsletterState.status === "loading"}
+                >
+                  {newsletterState.status === "loading" ? "..." : "SUBSCRIBE"}
+                </button>
+              </form>
+
+              {newsletterState.message && (
+                <p
+                  className={`astroNewsletterMessage astroNewsletterMessage--${newsletterState.status}`}
+                  role="status"
+                  aria-live="polite"
+                >
+                  {newsletterState.message}
+                </p>
+              )}
             </div>
           </div>
         </div>
@@ -348,7 +366,7 @@ const Footer = () => {
         </h3>
       </footer>
       <a
-        href="https://api.whatsapp.com/send/?phone=917351739191&text=Hello+Astro+Logical+Solutions%2C+I+would+like+some+guidance.&type=phone_number&app_absent=0"
+        href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`}
         className="atelier-btn"
         target="_blank"
         rel="noopener noreferrer"
@@ -359,10 +377,6 @@ const Footer = () => {
         <span className="atelier-text">Ask Astro-Logical</span>
 
         <span className="atelier-arrow">→</span>
-        <img
-          src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1793266238/chat-bead_jdckha.png"
-          alt=""
-        />
       </a>
     </>
   );

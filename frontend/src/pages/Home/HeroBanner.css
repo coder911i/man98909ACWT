@@ -1,0 +1,128 @@
+/* Homepage hero — the same sky as the opening, without a second render loop.
+   The 3D lives in SolarIntro; this is the version every returning visitor sees,
+   so it has to load instantly and still feel like the same product. */
+.hero-banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(360px, 56vh, 560px);
+  padding: 72px 20px 64px;
+  overflow: hidden;
+ /* Rendered solar system as the backdrop. A second live WebGL context on the
+    homepage would cost more than it gives; this is the same scene, painted once. */
+  background-image:
+    linear-gradient(180deg, rgba(3, 6, 15, 0.42) 0%, rgba(3, 6, 15, 0.62) 58%, rgba(3, 6, 15, 0.88) 100%),
+    url("../../assets/images/hero-sky.png");
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* A static star field: two layers of pin-pricks, no GPU cost. */
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 24%, rgba(255, 255, 255, 0.85) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 30%, rgba(255, 255, 255, 0.75) 50%, transparent 51%),
+    radial-gradient(1px 1px at 34% 72%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 82%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 58%, rgba(255, 255, 255, 0.55) 50%, transparent 51%);
+}
+
+.hero-banner-content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  text-align: center;
+ color: var(--c-ivory);
+}
+
+.hero-banner-eyebrow {
+  display: inline-block;
+  margin-bottom: var(--space-4);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+ color: var(--c-gold-light);
+}
+
+.hero-banner-title {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5.4vw, 4rem);
+  font-weight: var(--weight-regular);
+  line-height: 1.06;
+ background: linear-gradient(180deg, #FFF7DE 0%, #F7D98C 38%, var(--c-yellow-500) 72%, #B98F16 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+ color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 16px rgba(232, 185, 58, 0.3));
+}
+
+.hero-banner-text {
+  margin: 0 auto var(--space-8);
+  max-width: 540px;
+  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+  line-height: var(--leading-relaxed);
+ color: rgba(250, 247, 238, 0.8);
+}
+
+.hero-banner-actions {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.hero-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.hero-banner-cta--primary {
+ border: 1px solid rgba(255, 240, 190, 0.55);
+ background: var(--gradient-gold);
+ color: #1a1206;
+ box-shadow:
+    0 0 0 4px rgba(232, 185, 58, 0.14),
+    0 10px 30px rgba(232, 185, 58, 0.3);
+}
+
+.hero-banner-cta--ghost {
+ border: 1px solid rgba(232, 185, 58, 0.6);
+ color: var(--c-gold-light);
+ background: transparent;
+}
+
+.hero-banner-cta:hover {
+  transform: translateY(-2px);
+}
+
+.hero-banner-cta--ghost:hover {
+ background: rgba(232, 185, 58, 0.1);
+}
+
+@media (max-width: 480px) {
+  .hero-banner {
+    padding: 48px 16px 44px;
+    min-height: 420px;
+  }
+
+  .hero-banner-cta {
+    width: 100%;
+  }
+}

@@ -116,12 +116,12 @@ export default function AdminAnnouncements({ token }) {
 
           <label>
             Message * <small className="an-count">{form.text.length}/300</small>
-            <input className="ac-input" required maxLength={300} value={form.text} onChange={(e) => set("text", e.target.value)} placeholder="Flat 20% OFF on all Rudraksha - use code RUDRA20" />
+            <input className="ac-input" required maxLength={300} value={form.text} onChange={(e) => set("text", e.target.value)} aria-label="Announcement text" placeholder="Flat 20% OFF on all Rudraksha - use code RUDRA20" />
           </label>
 
           <label>
             Link (optional)
-            <input className="ac-input" value={form.linkUrl} onChange={(e) => set("linkUrl", e.target.value)} placeholder="/shop/rudraksha  or  https://..." />
+            <input className="ac-input" value={form.linkUrl} onChange={(e) => set("linkUrl", e.target.value)} aria-label="Announcement link URL" placeholder="/shop/rudraksha  or  https://..." />
           </label>
 
           <div className="ac-grid">

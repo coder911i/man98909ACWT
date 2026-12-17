@@ -5,23 +5,23 @@
   justify-content: center;
   width: 34px;
   height: 34px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--c-ink-soft, #5b6b7d);
+ border: 1px solid transparent;
+  border-radius: var(--radius-md);
+ background: transparent;
+ color: var(--c-ink-soft, #5b6b7d);
   cursor: pointer;
   transition: background 0.15s, border-color 0.15s;
 }
 
 .order-menu-btn:hover:not(:disabled),
 .order-menu-btn[aria-expanded="true"] {
-  background: var(--c-ivory, #faf7ee);
-  border-color: var(--c-line, #ddd5bf);
-  color: var(--c-ink, #0e2238);
+ background: var(--c-ivory, var(--c-blue-50));
+ border-color: var(--c-line, #ddd5bf);
+ color: var(--c-ink, #0e2238);
 }
 
 .order-menu-btn:focus-visible {
-  outline: 2px solid var(--c-gold, #c9a227);
+ outline: 2px solid var(--c-gold, var(--c-yellow-500));
   outline-offset: 1px;
 }
 
@@ -37,11 +37,13 @@
   min-width: 170px;
   display: flex;
   flex-direction: column;
-  padding: 4px;
-  background: #ffffff;
-  border: 1px solid var(--c-line, #ddd5bf);
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  padding: var(--space-1);
+ background: #ffffff;
+ border: 1px solid var(--c-line, #ddd5bf);
+  border-radius: var(--radius-md);
+ box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .order-menu-item {
@@ -50,26 +52,26 @@
   gap: 10px;
   width: 100%;
   padding: 9px 12px;
-  border: none;
-  border-radius: 6px;
-  background: none;
-  font-size: 13px;
+ border: none;
+  border-radius: var(--radius-sm);
+ background: none;
+  font-size: var(--fs-meta);
   text-align: left;
-  color: var(--c-ink, #0e2238);
+ color: var(--c-ink, #0e2238);
   cursor: pointer;
 }
 
 .order-menu-item:hover,
 .order-menu-item:focus-visible {
-  background: var(--c-ivory, #faf7ee);
-  outline: none;
+ background: var(--c-ivory, var(--c-blue-50));
+ outline: none;
 }
 
 .order-menu-item.danger {
-  color: #c62828;
+ color: var(--c-danger);
 }
 
 .order-menu-item.danger:hover,
 .order-menu-item.danger:focus-visible {
-  background: rgba(239, 68, 68, 0.1);
+ background: rgba(239, 68, 68, 0.1);
 }

@@ -160,10 +160,103 @@ const PhoneOtp = {
   }
 };
 
+// Newsletter subscribers: a real in-memory store rather than the generic
+// no-op, because the subscribe flow's whole point is the duplicate/undo case.
+let newsletterSubscribers = [];
+const NewsletterSubscriber = {
+  async findUnique({ where }) {
+    const row = newsletterSubscribers.find((r) => matchWhere(r, where));
+    return row ? clone(row) : null;
+  },
+  async findMany({ orderBy, take, skip } = {}) {
+    let rows = newsletterSubscribers.map(clone);
+    if (orderBy && orderBy.createdAt === 'desc') rows.sort((a, b) => b.createdAt - a.createdAt);
+    const start = skip || 0;
+    return rows.slice(start, take ? start + take : undefined);
+  },
+  async count() {
+    return newsletterSubscribers.length;
+  },
+  async create({ data }) {
+    const record = { id: nextId(), isActive: true, unsubscribedAt: null, createdAt: new Date(), ...data };
+    newsletterSubscribers.push(record);
+    return clone(record);
+  },
+  async update({ where, data }) {
+    const record = newsletterSubscribers.find((r) => matchWhere(r, where));
+    if (!record) throw notFoundError();
+    Object.assign(record, data);
+    return clone(record);
+  }
+};
+
+// Saved products, unique per (userId, productId) like the real table.
+let wishlistItems = [];
+const WishlistItem = {
+  async findMany({ where = {}, orderBy, select, include } = {}) {
+    let rows = wishlistItems.filter((r) => matchWhere(r, where)).map(clone);
+    if (orderBy && orderBy.createdAt === 'desc') rows.sort((a, b) => b.createdAt - a.createdAt);
+    if (select) return rows.map((r) => applySelect(r, select));
+    if (include) {
+      rows = rows.map((r) => ({ ...r, product: { id: r.productId, name: 'Test product', slug: 'test-product', price: 100 } }));
+    }
+    return rows;
+  },
+  async findFirst({ where = {} } = {}) {
+    const row = wishlistItems.find((r) => matchWhere(r, where));
+    return row ? clone(row) : null;
+  },
+  async create({ data }) {
+    const record = { id: nextId(), createdAt: new Date(), ...data };
+    wishlistItems.push(record);
+    return clone(record);
+  },
+  async delete({ where }) {
+    const idx = wishlistItems.findIndex((r) => matchWhere(r, where));
+    if (idx === -1) throw notFoundError();
+    const [removed] = wishlistItems.splice(idx, 1);
+    return clone(removed);
+  }
+};
+
+// Coupons: a real store with the unique-code rule, because the first-login
+// discount retries on a code collision.
+let coupons = [];
+const Coupon = {
+  async findUnique({ where }) {
+    const row = coupons.find((c) => matchWhere(c, where));
+    return row ? clone(row) : null;
+  },
+  async findFirst({ where = {} } = {}) {
+    const row = coupons.find((c) => matchWhere(c, where));
+    return row ? clone(row) : null;
+  },
+  async findMany({ where = {} } = {}) {
+    return coupons.filter((c) => matchWhere(c, where)).map(clone);
+  },
+  async create({ data }) {
+    if (data.code && coupons.some((c) => c.code === data.code)) {
+      throw Object.assign(new Error('Unique constraint failed on the fields: (`code`)'), { code: 'P2002' });
+    }
+    const record = { id: nextId(), usedCount: 0, isActive: true, createdAt: new Date(), ...data };
+    coupons.push(record);
+    return clone(record);
+  },
+  async update({ where, data }) {
+    const row = coupons.find((c) => matchWhere(c, where));
+    if (!row) throw notFoundError();
+    Object.assign(row, data);
+    return clone(row);
+  }
+};
+
 const reset = () => {
   users = [];
   refreshTokens = [];
   phoneOtps = [];
+  newsletterSubscribers = [];
+  wishlistItems = [];
+  coupons = [];
   counter = 0;
 };
 
@@ -178,9 +271,22 @@ module.exports = {
   User,
   RefreshToken,
   PhoneOtp,
+  NewsletterSubscriber,
+  Coupon,
+  AuditLog: genericDelegate(),
+  Banner: genericDelegate(),
+  FaqEntry: genericDelegate(),
+  ContentPoint: genericDelegate(),
+  ReturnRequest: genericDelegate(),
+  SupportTicket: genericDelegate(),
+  SupportMessage: genericDelegate(),
+  WishlistItem,
   Category: genericDelegate(),
   Subcategory: genericDelegate(),
   Announcement: genericDelegate(),
+  ProductOnDemandSubmission: genericDelegate(),
+  ConsultationRequest: genericDelegate(),
+  Cart: genericDelegate(),
   Product: genericDelegate(),
   ProductImage: genericDelegate(),
   ProductOptionGroup: genericDelegate(),

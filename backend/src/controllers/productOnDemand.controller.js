@@ -193,6 +193,130 @@ const updateProductOnDemandStatus = async (req, res, next) => {
 /**
  * Delete Submission (Admin Only)
  */
+/**
+ * POST /product-on-demand/admin/:id/quote (Admin only)
+ *
+ * PRD H2: a request is not a sale until a human has priced it. The price, the
+ * timeline and who quoted it are recorded together, so a customer asking "who told
+ * me two weeks" has an answer.
+ */
+const quoteSubmission = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { quoteAmount, quoteTimeline, quoteNote, customSize, customCharge } = req.body || {};
+
+    const amount = Number(quoteAmount);
+    if (!Number.isFinite(amount) || amount <= 0) {
+      return errorResponse(res, 'Quote amount must be a number greater than zero', 400);
+    }
+    if (!quoteTimeline || !String(quoteTimeline).trim()) {
+      return errorResponse(res, 'Please give the customer a timeline', 400);
+    }
+
+    const submission = await ProductOnDemandSubmission.findUnique({ where: { id } });
+    if (!submission) return errorResponse(res, 'Request not found', 404);
+
+    if (['accepted', 'declined'].includes(submission.customerDecision)) {
+      return errorResponse(res, 'This request has already been answered by the customer', 409);
+    }
+
+    const updated = await ProductOnDemandSubmission.update({
+      where: { id },
+      data: {
+        quoteAmount: amount,
+        quoteTimeline: String(quoteTimeline).trim().slice(0, 120),
+        quoteNote: quoteNote ? String(quoteNote).trim().slice(0, 2000) : null,
+        customSize: customSize ? String(customSize).trim().slice(0, 80) : null,
+        customCharge: customCharge === undefined || customCharge === null || customCharge === ''
+          ? null
+          : Number(customCharge),
+        quotedAt: new Date(),
+        quotedBy: req.user?.id || null,
+        status: 'quoted'
+      }
+    });
+
+    return successResponse(res, 'Quote sent to the customer', updated);
+  } catch (error) {
+    return next(error);
+  }
+};
+
+/**
+ * POST /product-on-demand/:id/decision (Customer)
+ *
+ * PRD H2. Declining is a normal outcome, not an error, so it is recorded with a
+ * reason rather than deleted — the shop learns what it is quoting badly on.
+ */
+const decideOnQuote = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { decision, reason } = req.body || {};
+
+    if (!['accepted', 'declined'].includes(decision)) {
+      return errorResponse(res, 'Decision must be "accepted" or "declined"', 400);
+    }
+
+    const submission = await ProductOnDemandSubmission.findUnique({ where: { id } });
+    if (!submission) return errorResponse(res, 'Request not found', 404);
+
+    if (!submission.quoteAmount) {
+      return errorResponse(res, 'This request has not been quoted yet', 400);
+    }
+    if (submission.customerDecision) {
+      return errorResponse(res, 'You have already answered this quote', 409);
+    }
+
+    const updated = await ProductOnDemandSubmission.update({
+      where: { id },
+      data: {
+        customerDecision: decision,
+        decisionAt: new Date(),
+        declineReason: decision === 'declined' && reason
+          ? String(reason).trim().slice(0, 1000)
+          : null,
+        status: decision === 'accepted' ? 'accepted' : 'declined'
+      }
+    });
+
+    return successResponse(
+      res,
+      decision === 'accepted' ? 'Thank you — we will start on it' : 'Thank you for letting us know',
+      updated
+    );
+  } catch (error) {
+    return next(error);
+  }
+};
+
+/**
+ * PUT /product-on-demand/admin/:id/production-notes (Admin only)
+ *
+ * PRD H2: the notes have to reach the person packing, not stay in this thread.
+ * Once the order exists they are copied onto it.
+ */
+const setProductionNotes = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { productionNotes, orderId } = req.body || {};
+
+    const submission = await ProductOnDemandSubmission.findUnique({ where: { id } });
+    if (!submission) return errorResponse(res, 'Request not found', 404);
+
+    const updated = await ProductOnDemandSubmission.update({
+      where: { id },
+      data: {
+        productionNotes: productionNotes ? String(productionNotes).trim().slice(0, 2000) : null,
+        orderId: orderId ? String(orderId) : submission.orderId
+      }
+    });
+
+    return successResponse(res, 'Production notes saved', updated);
+  } catch (error) {
+    return next(error);
+  }
+};
+
 const deleteProductOnDemandSubmission = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -211,6 +335,9 @@ const deleteProductOnDemandSubmission = async (req, res, next) => {
 };
 
 module.exports = {
+  quoteSubmission,
+  decideOnQuote,
+  setProductionNotes,
   submitProductOnDemandForm,
   getAllProductOnDemandSubmissions,
   updateProductOnDemandStatus,

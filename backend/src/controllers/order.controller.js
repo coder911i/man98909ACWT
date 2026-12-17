@@ -3,6 +3,8 @@ const selfService = require('../services/orderSelfService');
 const notificationService = require('../services/notification.service');
 const shiprocketService = require('../services/shiprocket.service');
 const { successResponse, errorResponse } = require('../utils/response');
+const { recordAudit } = require('../services/audit.service');
+const { csvRow } = require('../utils/csv');
 const codConfirmation = require('../services/codConfirmation.service');
 const { prisma, Order, OrderTracking, EmailLog } = require('../models');
 
@@ -19,7 +21,8 @@ const createOrder = async (req, res, next) => {
       addressId,
       couponCode,
       currency = 'INR',
-      paymentMethod = 'payu'
+      paymentMethod = 'payu',
+      idempotencyKey
     } = req.body;
 
     // Check if logged in
@@ -71,6 +74,24 @@ const createOrder = async (req, res, next) => {
     const order = await orderService.createOrder(userId, orderData);
     return successResponse(res, 'Order initiated successfully', selfService.publicOrder(order), 201);
   } catch (error) {
+    // PRD Phase G: a double-click sends the same idempotency key twice. The second
+    // insert loses at the unique index, which is exactly the outcome we want — so
+    // it is answered with the order that already exists, not with an error. The
+    // customer pressed the button once; they should not see a failure.
+    if (error?.code === 'P2002' && String(error?.meta?.target || '').includes('idempotency')) {
+      try {
+        const existing = await Order.findFirst({
+          where: { idempotencyKey: String(req.body?.idempotencyKey || '') },
+          include: { orderItems: true }
+        });
+        if (existing) {
+          return successResponse(res, 'Order already placed', existing, 200);
+        }
+      } catch {
+        // Fall through to the generic handling below.
+      }
+    }
+
     if (error.statusCode) {
       return errorResponse(res, error.message, error.statusCode);
     }
@@ -442,15 +463,209 @@ const cancelMyOrder = selfServiceHandler((userId, orderId, body) => selfService.
 const updateMyOrderAddress = selfServiceHandler(selfService.updateOrderAddress);
 const rescheduleMyOrderDelivery = selfServiceHandler(selfService.rescheduleDelivery);
 
+
+/* ------------------------------------------------------- sales report */
+
+const EXPORT_MAX_ROWS = 5000;
+
+// A CSV cell that contains a comma, quote or newline must be quoted, and any
+// internal quote doubled. Without this a product name like `5 Mukhi, "Nepal"`
+// silently shifts every later column.
+// One CSV implementation for every report — see src/utils/csv.js.
+
+/**
+ * GET /orders/admin/export?from=YYYY-MM-DD&to=YYYY-MM-DD
+ *
+ * A CSV of orders for the selected window, newest first. Defaults to the last
+ * 30 days; `to` is inclusive of the whole day. Capped at 5000 rows so a wide
+ * range cannot exhaust memory on shared hosting.
+ */
+const exportOrdersCsv = async (req, res, next) => {
+  try {
+    const to = req.query.to ? new Date(req.query.to) : new Date();
+    const from = req.query.from
+      ? new Date(req.query.from)
+      : new Date(to.getTime() - 30 * 24 * 60 * 60 * 1000);
+
+    if (Number.isNaN(from.getTime()) || Number.isNaN(to.getTime())) {
+      return errorResponse(res, 'from and to must be valid dates', 400);
+    }
+    if (from > to) {
+      return errorResponse(res, 'from must be before to', 400);
+    }
+
+    // `to` is inclusive: a report for a single day must include that day.
+    const end = new Date(to);
+    // setUTCHours, not setHours: `from` is parsed as UTC midnight, so a local
+    // setHours() would shift the window by the server's offset (5h30m on IST).
+    end.setUTCHours(23, 59, 59, 999);
+
+    const orders = await Order.findMany({
+      where: { createdAt: { gte: from, lte: end } },
+      // id as the tiebreaker: two orders written in the same millisecond would
+      // otherwise come back in an arbitrary order between runs.
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      take: EXPORT_MAX_ROWS,
+      include: {
+        user: { select: { name: true, email: true } },
+        _count: { select: { orderItems: true } }
+      }
+    });
+
+    const header = csvRow([
+      'Order number', 'Date', 'Customer', 'Email', 'Items',
+      'Subtotal', 'Discount', 'Shipping', 'Total', 'Status', 'Payment method'
+    ]);
+
+    const lines = orders.map((order) =>
+      csvRow([
+        order.orderNumber,
+        new Date(order.createdAt).toISOString(),
+        (order.user && order.user.name) || order.guestName || '',
+        (order.user && order.user.email) || order.guestEmail || '',
+        order._count ? order._count.orderItems : '',
+        order.subtotal,
+        order.discountAmount,
+        order.shippingFee,
+        order.total,
+        order.status,
+        order.paymentMethod
+      ])
+    );
+
+    const csv = [header, ...lines].join('\n');
+
+    // Record who exported which window and how many rows — never the rows
+    // themselves, so the audit table holds no customer data.
+    await recordAudit({
+      actor: req.user,
+      action: 'orders.export',
+      entityType: 'order',
+      metadata: {
+        from: from.toISOString(),
+        to: to.toISOString(),
+        rowCount: orders.length,
+        truncated: orders.length === EXPORT_MAX_ROWS
+      },
+      req
+    });
+
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename="orders-${from.toISOString().slice(0, 10)}-to-${to.toISOString().slice(0, 10)}.csv"`);
+    // Reports contain customer data: never let a shared cache keep a copy.
+    res.setHeader('Cache-Control', 'private, no-store');
+    return res.send(csv);
+  } catch (error) {
+    return next(error);
+  }
+};
+
+
+/* ------------------------------------------------------- refund queue */
+
+/**
+ * GET /orders/admin/refunds
+ *
+ * Orders whose money still has to go back to the buyer. The flag is set by
+ * cancellation and by return approval; until this endpoint existed nothing ever
+ * read it, so refunds were invisible to the admin.
+ *
+ * This queue is a to-do list, not a payment action: the repository has no PayU
+ * refund API, so the money moves outside the system and an admin records that it
+ * did. Nothing here claims a refund happened on its own.
+ */
+const getRefundQueue = async (req, res, next) => {
+  try {
+    const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 50, 1), 200);
+
+    const where = { refundRequired: true };
+
+    const [orders, total] = await Promise.all([
+      Order.findMany({
+        where,
+        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+        skip: (page - 1) * limit,
+        take: limit,
+        select: {
+          id: true,
+          orderNumber: true,
+          total: true,
+          status: true,
+          paymentMethod: true,
+          cancelledAt: true,
+          createdAt: true,
+          user: { select: { name: true, email: true } },
+          guestName: true,
+          guestEmail: true
+        }
+      }),
+      Order.count({ where })
+    ]);
+
+    return successResponse(res, 'Refund queue retrieved successfully', { orders, total, page, limit });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+/**
+ * PATCH /orders/admin/refunds/:id
+ *
+ * Records that the money was actually returned. Clears the flag so the order
+ * leaves the queue; the audit row is what makes the claim attributable.
+ */
+const markRefunded = async (req, res, next) => {
+  try {
+    const order = await Order.findUnique({ where: { id: req.params.id }, select: { id: true, refundRequired: true } });
+    if (!order) return errorResponse(res, 'Order not found', 404);
+    if (!order.refundRequired) return errorResponse(res, 'This order is not awaiting a refund', 409);
+
+    const updated = await Order.update({
+      where: { id: order.id },
+      data: { refundRequired: false }
+    });
+
+    await recordAudit({
+      actor: req.user,
+      action: 'order.refund_recorded',
+      entityType: 'order',
+      entityId: order.id,
+      metadata: { note: String((req.body && req.body.note) || '').slice(0, 300) },
+      req
+    });
+
+    return successResponse(res, 'Refund recorded', { order: { id: updated.id, refundRequired: updated.refundRequired } });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+
+/** POST /orders/:orderId/retry-payment (owner only) — resume an abandoned payment. */
+const retryMyOrderPayment = async (req, res, next) => {
+  try {
+    const data = await orderService.retryPayment(req.user.id, req.params.orderId);
+    return successResponse(res, 'Payment retry ready', data);
+  } catch (error) {
+    if (error.statusCode) return errorResponse(res, error.message, error.statusCode);
+    return next(error);
+  }
+};
+
 module.exports = {
   getCodConfirmation,
   confirmCodOrder,
   cancelMyOrder,
   updateMyOrderAddress,
   rescheduleMyOrderDelivery,
+  retryMyOrderPayment,
   createOrder,
   getMyOrders,
   getAllOrders,
+  exportOrdersCsv,
+  getRefundQueue,
+  markRefunded,
   deleteOrder,
   deleteOrders,
   addTrackingUpdate,

@@ -9,6 +9,7 @@ import { confirmCodOrder, getCodConfirmation } from "../../api/checkoutApi";
 import { formatDeliveryWindow } from "../../utils/checkoutTotals";
 import "../OrderConfirmation/OrderConfirmation.css";
 import "./ConfirmOrder.css";
+import Seo from "../../seo/Seo";
 
 const money = (n) => `₹${Number(n).toLocaleString("en-IN")}`;
 
@@ -51,6 +52,7 @@ export default function ConfirmOrder() {
 
   return (
     <>
+      <Seo title="Confirm Order" noIndex path="/confirm-order" />
       <Header />
       <div className="confirmation-page">
         <div className="confirmation-card confirm-order-card">

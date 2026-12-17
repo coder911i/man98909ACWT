@@ -1,6 +1,6 @@
 .confirm-order-card { max-width: 560px; }
-.confirm-order-items { list-style: none; margin: 16px 0 0; padding: 0; text-align: left; font-size: 14px; }
-.confirm-order-items li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--c-line-soft); }
-.confirm-order-error { margin: 14px 0 0; padding: 10px 12px; border-radius: 8px; background: #fdecea; color: #8a1c13; font-size: 14px; }
-.confirm-order-foot { margin-top: 18px; font-size: 13px; }
-.confirmation-confirm-note { padding: 12px 14px; border-radius: 8px; background: #fff6e0; color: #6b4a00; }
+.confirm-order-items { list-style: none; margin: 16px 0 0; padding: 0; text-align: left; font-size: var(--fs-label); }
+.confirm-order-items li { display: flex; justify-content: space-between; gap: var(--space-3); padding: 8px 0;border-bottom: 1px dashed var(--c-line-soft); }
+.confirm-order-error { margin: 14px 0 0; padding: 10px 12px; border-radius: var(--radius-md);background: rgba(163, 21, 21, 0.08);color: var(--c-danger); font-size: var(--fs-label); }
+.confirm-order-foot { margin-top: 18px; font-size: var(--fs-meta); }
+.confirmation-confirm-note { padding: 12px 14px; border-radius: var(--radius-md);background: var(--c-yellow-200);color: var(--c-yellow-700); }

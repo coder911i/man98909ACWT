@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#03060F}
+#stage{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
+#err{position:fixed;top:8px;left:8px;color:#ff6b6b;font:13px monospace;white-space:pre-wrap;z-index:9}
+</style>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js" } }
+</script>
+</head>
+<body>
+<div id="stage"></div><div id="err"></div>
+<script type="module">
+const errBox = document.getElementById('err');
+const log = (m) => { errBox.textContent += m + '\n'; };
+try {
+  log('step1: importing three...');
+  const THREE = await import('three');
+  log('step2: three OK v' + THREE.REVISION);
+
+  log('step3: importing scene...');
+  const mod = await import('/src/three/solarSystemScene.js');
+  log('step4: scene module OK, exports: ' + Object.keys(mod).join(','));
+
+  const stage = document.getElementById('stage');
+  const canvas = document.createElement('canvas');
+  stage.appendChild(canvas);
+  const scene = mod.createScene(canvas, { quality: 'high' });
+  scene.resize(window.innerWidth, window.innerHeight);
+  scene.start();
+  log('step5: scene started');
+  setTimeout(() => { errBox.textContent = 'RENDER OK'; }, 2500);
+} catch (e) {
+  log('ERROR: ' + (e && e.message ? e.message : String(e)));
+  log('stack: ' + (e && e.stack ? e.stack.split('\n')[1] : ''));
+}
+</script>
+</body></html>

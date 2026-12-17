@@ -20,14 +20,20 @@ describe("header menu", () => {
     });
   });
 
-  it("still has the public top-level links, in order", () => {
+  it("has the PRD top-level links, in the PRD order", () => {
+    // PRD H1.1 fixes this order: Home, Shop, Astrology, Numerology, Vastu,
+    // About Us, Contact Us. My Account and Cart are header icons, not nav items.
+    // Blog is not named by the PRD but the page exists, so it keeps its place at
+    // the end rather than the link disappearing.
     expect(menuData.map((m) => m.title)).toEqual([
       "Home",
-      "Our Philosophy",
-      "The Shoppe",
-      "Consultations Offered",
-      "Blog",
+      "Shop",
+      "Astrology",
+      "Numerology",
+      "Vastu",
+      "About Us",
       "Contact Us",
+      "Blog",
     ]);
   });
 });

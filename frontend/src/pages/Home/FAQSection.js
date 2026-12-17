@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import "./Home.css";
 import { FiPlus, FiMinus, FiSearch } from "react-icons/fi";
 // import left from "../../assets/images/heading-left1.jpg";
@@ -299,7 +300,7 @@ export default function QuestionsFAQ() {
             Questions About <span>Astro Logical</span>
           </h2>
           <div className="about-heading-line">
-            <img
+            <PlaceholderImg slot="f-a-q-section"
               src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
               alt="Heading decoration"
             />

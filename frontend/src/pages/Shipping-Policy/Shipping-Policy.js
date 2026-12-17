@@ -1,4 +1,5 @@
 import React from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import "./Shipping-Policy.css";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
@@ -51,7 +52,7 @@ const ShippingPolicy = () => {
           <h1 className="page-title">
             Shipping Policy
             <div className="about-heading-line">
-              <img
+              <PlaceholderImg slot="shipping--policy"
                 src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
                 alt="Heading decoration"
               />

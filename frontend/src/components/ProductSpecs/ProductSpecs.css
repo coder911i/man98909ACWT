@@ -1,0 +1,63 @@
+.product-specs {
+  margin-top: var(--space-6);
+  padding: 18px 20px;
+ border: 1px solid var(--c-line-soft);
+  border-radius: var(--radius-lg);
+}
+
+.product-specs-heading {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+}
+
+.product-specs-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 24px;
+  margin: 0;
+}
+
+.product-specs-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: 6px;
+ border-bottom: 1px dashed var(--c-line-soft);
+  font-size: 0.9rem;
+}
+
+.product-specs-row dt {
+ color: var(--c-muted);
+  margin: 0;
+}
+
+.product-specs-row dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.product-specs-certificate {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
+}
+
+.product-specs-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+ background: var(--c-success-tint);
+ color: var(--c-success);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.product-specs-certificate a {
+  font-size: 0.85rem;
+  text-decoration: underline;
+}

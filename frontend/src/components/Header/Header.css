@@ -41,9 +41,9 @@ body {
 .offerbar-text {
   flex: 1;
   text-align: center;
-  color: #fff;
-    font-size: 14px;
-  font-family: Mulish, sans-serif;
+ color: #fff;
+    font-size: var(--fs-label);
+  font-family: var(--font-sans);
   font-weight: 500;
 }
 
@@ -54,23 +54,23 @@ body {
 }
 .offerbar-text strong {
   font-weight: 700;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 }
 /*
 .offerbar-btn button {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   border: none;
   outline: none;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   cursor: pointer;
   background: #fff;
   color: ink;
   border-radius: 30px;
   padding: 6px 13px;
   border: 1px solid gold-ink;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 600;
   transition: .3s;
 }
@@ -92,12 +92,12 @@ body {
 
   .offerbar-text {
     text-align: left;
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .offerbar-btn button {
     padding: 8px 15px;
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
 }
@@ -114,24 +114,24 @@ body {
   }
 
   .offerbar-text {
-    font-size: 12px;
+    font-size: var(--fs-legal);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     padding-right: 10px;
   }
 
   .offerbar-btn button {
     padding: 7px 12px;
-    font-family: Mulish, sans-serif;
-    font-size: 12px;
+    font-family: var(--font-sans);
+    font-size: var(--fs-legal);
     gap: 5px;
   }
 
   .offerbar-btn button svg {
-    font-size: 12px;
-    font-family: Mulish, sans-serif;
+    font-size: var(--fs-legal);
+    font-family: var(--font-sans);
   }
 
 } */
@@ -149,7 +149,14 @@ body {
 .topHeader {
   width: 100%;
   height: 82px;
-    background: linear-gradient(90deg, var(--c-ivory), var(--c-ivory-2));  border-bottom: 1px solid var(--c-line);
+   /* Aqua-tinted glass, same material as the nav below it. */
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(214, 244, 251, 0.55) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 2px 14px rgba(7, 72, 92, 0.06);
 
 
   display: flex;
@@ -166,30 +173,32 @@ body {
 
 .topLeft {
     display: flex;
-    background: linear-gradient(135deg, var(--c-navy) 0%, var(--c-navy-2) 45%, var(--c-aqua) 70%);
+   background: linear-gradient(135deg, var(--c-navy) 0%, var(--c-navy-2) 45%, var(--c-aqua) 70%);
     align-items: center;
-    padding: 8px;
+    padding: var(--space-2);
     border-radius: 24px 24px 24px 24px;
     margin-left: 38%;
-    gap: 12px;
+    gap: var(--space-3);
 }
 .topLeft button {
-  border: 2px solid var(--c-gold);
-  background: #fff;
-  color: var(--c-ink);
-  border-radius: 30px;    margin-left: 8px;
-    font-family: Mulish, sans-serif;
+ border: 2px solid rgba(232, 185, 58, 0.55);
+ background: rgba(255, 255, 255, 0.82);
+ backdrop-filter: blur(10px) saturate(140%);
+ -webkit-backdrop-filter: blur(10px) saturate(140%);
+ color: var(--c-ink);
+  border-radius: 30px;    margin-left: var(--space-2);
+    font-family: var(--font-sans);
   padding: 5px 20px;
   cursor: pointer;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 500;
 
   transition: .35s;
 }
 
 .topLeft button:hover {
-  background: var(--c-gold);
-  color: var(--c-navy-2);
+ background: var(--c-gold);
+ color: var(--c-navy-2);
 }
 
 /* LOGO */
@@ -221,13 +230,15 @@ body {
   position: relative;
   isolation: isolate;
 
-  background: #fff;
+ /* Glass pill, matching the icon buttons beside it. */
+  background: rgba(255, 255, 255, 0.75);
   border-radius: 50px;
-
-  border: 1px solid rgba(197, 155, 61, 0.25);
-
+  border: 1px solid rgba(8, 145, 178, 0.22);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
   box-shadow:
-    0 6px 20px rgba(15, 30, 50, 0.08);
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 4px 16px rgba(7, 72, 92, 0.08);
 
   overflow: hidden;
 }
@@ -248,20 +259,14 @@ body {
 
   padding: 1.5px;
 
-  background: linear-gradient(
+ /* Static gold ring. The old version animated background-position, which
+    repaints the element every frame for a shimmer nobody asked for. */
+ background: linear-gradient(
     90deg,
-    transparent 0%,
-    transparent 35%,
-    var(--c-gold) 45%,
-    #fff4b8 50%,
-    var(--c-gold) 55%,
-    transparent 65%,
-    transparent 100%
+    var(--c-yellow-500) 0%,
+    var(--c-yellow-300) 50%,
+    var(--c-yellow-500) 100%
   );
-
-  background-size: 250% 100%;
-
-  animation: movingLine 2.5s linear infinite;
 
   /* border ko sirf outline mein rakhta hai */
   -webkit-mask:
@@ -276,21 +281,6 @@ body {
 }
 
 
-/* =========================================
-   MOVING LINE ANIMATION
-========================================= */
-
-@keyframes movingLine {
-
-  0% {
-    background-position: 250% 0;
-  }
-
-  100% {
-    background-position: -250% 0;
-  }
-
-}
 
 
 /* =========================================
@@ -303,7 +293,7 @@ body {
 
   flex-shrink: 0;
 
-  color: #7d8794;
+ color: var(--c-muted-light);
 
   transition: all 0.3s ease;
 
@@ -323,23 +313,23 @@ body {
 
   padding: 0;
 
-  border: none;
-  outline: none;
+ border: none;
+ outline: none;
 
-  background: transparent;
+ background: transparent;
 
-  font-family: "Mulish", sans-serif;
+  font-family: "var(--font-sans)", sans-serif;
 
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 500;
 
-  color: var(--c-navy);
+ color: var(--c-navy);
 
   z-index: 2;
 }
 
 .searchBox input::placeholder {
-  color: #9aa2ad;
+ color: var(--c-muted-light);
   font-weight: 400;
 }
 
@@ -349,13 +339,13 @@ body {
 ========================================= */
 
 .searchBox:hover {
-  box-shadow:
-    0 10px 30px rgba(15, 30, 50, 0.13),
-    0 0 15px rgba(197, 155, 61, 0.10);
+ box-shadow:
+    0 10px 30px rgba(7, 72, 92, 0.16),
+    0 0 15px rgba(232, 185, 58, 0.18);
 }
 
 .searchBox:hover svg {
-  color: var(--c-gold);
+ color: var(--c-gold);
   transform: scale(1.08);
 }
 
@@ -365,13 +355,13 @@ body {
 ========================================= */
 
 .searchBox:focus-within {
-  box-shadow:
-    0 0 0 3px rgba(197, 155, 61, 0.08),
-    0 10px 30px rgba(15, 30, 50, 0.14);
+ box-shadow:
+    0 0 0 3px rgba(232, 185, 58, 0.16),
+    0 10px 30px rgba(7, 72, 92, 0.18);
 }
 
 .searchBox:focus-within svg {
-  color: var(--c-gold);
+ color: var(--c-gold);
 }
 
 
@@ -401,6 +391,26 @@ body {
 .cartIcon {
   position: relative;
   cursor: pointer;
+  /* Glass circle, same material as the search pill beside it. */
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(8, 145, 178, 0.22);
+  color: var(--c-blue-700);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 14px rgba(7, 72, 92, 0.08);
+  transition: background 160ms ease-out, border-color 160ms ease-out, transform 160ms ease-out;
+}
+
+.cartIcon:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(8, 145, 178, 0.4);
+  transform: translateY(-1px);
 }
 
 .cartIcon svg {
@@ -419,14 +429,14 @@ body {
 
   border-radius: 50%;
 
-  background: var(--c-aqua);
-  color: white;
+ background: var(--c-aqua);
+ color: white;
 
   display: flex;
   justify-content: center;
   align-items: center;
 
-  font-size: 12px;
+  font-size: var(--fs-legal);
 }
 
 /*=========================
@@ -437,16 +447,26 @@ body {
 
   height: 52px;
 
-    background: linear-gradient(90deg, var(--c-ivory), var(--c-ivory-2));
-  border-top: 1px solid var(--c-gold);
+  /* Light glass bar on a white site: the nav carries dark aqua text, not white.
+     White here was invisible against this background. */
+ /* Aqua-tinted glass. Pure white on a light page does not read as glass - the
+    tint is what makes the pane visible. */
+ background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(214, 244, 251, 0.62) 100%);
+ border-top: 1px solid rgba(255, 255, 255, 0.85);
+ border-bottom: 1px solid rgba(8, 145, 178, 0.22);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+ box-shadow:
+   inset 0 1px 0 rgba(255, 255, 255, 0.95),
+   inset 0 -1px 0 rgba(8, 145, 178, 0.10),
+   0 6px 26px rgba(7, 72, 92, 0.10);
 
-  border-bottom: 1px solid var(--c-gold);
-
-    position: relative;
+  /* PRD: "All pages — sticky header". relative left it scrolling away. */
+  position: sticky;
 
   top: 0;
 
-  z-index: 999;
+  z-index: var(--z-sticky, 100);
 }
 
 .navbar ul {
@@ -467,9 +487,9 @@ body {
     align-items: center;
     gap: 5px;
     padding: 0 32px;
-        font-family: Mulish, sans-serif;
+        font-family: var(--font-sans);
     cursor: pointer;
-    font-size: 16px;
+    font-size: var(--fs-body);
     color: ink;
     font-weight: 600;
     transition: .3s;
@@ -485,24 +505,24 @@ body {
 
 .navLink {
   display: flex;
-  align-items: center;    font-family: Mulish, sans-serif;
+  align-items: center;    font-family: var(--font-sans);
   justify-content: center;
   width: 100%;
   height: 100%;
   padding: 18px 25px;   /* apne design ke hisab se */
   text-decoration: none;
-  color: #000;
+ color: #000;
   box-sizing: border-box;
 }
 
 .navbar ul li:hover {
 
-  color: var(--c-aqua-ink);
+ color: var(--c-aqua-ink);
 }
 
 .downIcon {
 
-  font-size: 12px;    margin-left: 7px;
+  font-size: var(--fs-legal);    margin-left: 7px;
 
 }
 
@@ -522,11 +542,11 @@ body {
 
   width: 1300px;
 
-  background: white;
+ background: white;
 
   border-radius: 0 0 12px 12px;
 
-  box-shadow: 0 15px 40px rgba(0,0,0,.15);
+ box-shadow: 0 15px 40px rgba(0,0,0,.15);
 
   display: grid;
 
@@ -538,7 +558,7 @@ body {
 
   animation: fadeMenu .3s ease;
 
-  z-index: 9999;
+  z-index: var(--z-dropdown);
 }
 
 @keyframes fadeMenu{
@@ -563,14 +583,12 @@ transform:translateX(-50%) translateY(0);
 
 .megaColumn h4{
 
-font-size:18px;
-
+font-size: var(--fs-h4);
 color: var(--c-aqua-ink);
 
 margin-bottom:15px;
 
-padding-bottom:8px;
-
+padding-bottom: var(--space-2);
 border-bottom: 2px solid var(--c-line-soft);
 
 }
@@ -591,10 +609,9 @@ padding:8px 0;
 
 height:auto;
 
-font-size:15px;
+font-size: var(--fs-body-sm);
 
 font-weight:400;
-
 color: var(--c-ink-soft);
 
 }
@@ -602,7 +619,6 @@ color: var(--c-ink-soft);
 .megaColumn ul li:hover{
 
 padding-left:10px;
-
 color: var(--c-aqua-ink);
 
 }
@@ -624,7 +640,6 @@ left:50%;
 width:0;
 
 height:3px;
-
 background: var(--c-aqua);
 
 transition:.3s;
@@ -656,12 +671,11 @@ cursor:pointer;
 
 .mobile-overlay{
 position:fixed;
-inset:0;
-background:rgba(0,0,0,.45);
+inset:0;background:rgba(0,0,0,.45);
 opacity:0;
 visibility:hidden;
 transition:.3s;
-z-index:9998;
+z-index: var(--z-overlay);
 }
 
 .mobile-overlay.show{
@@ -682,7 +696,6 @@ width:320px;
 max-width:90%;
 
 height:100vh;
-
 background:white;
 
 overflow-y:auto;
@@ -690,8 +703,7 @@ overflow-y:auto;
 transition:.35s;
 
 /* z-index:9999; */
-    z-index:99999;
-
+    z-index: var(--z-modal);
 box-shadow:0 0 20px rgba(0,0,0,.25);
 
 }
@@ -705,7 +717,6 @@ left:0;
 .mobile-header{
 
 height:60px;
-
 background: var(--c-aqua);
 
 display:flex;
@@ -713,7 +724,6 @@ display:flex;
 align-items:center;
 
 padding:0 20px;
-
 color:white;
 
 gap:15px;
@@ -721,11 +731,8 @@ gap:15px;
 }
 
 .mobile-header button{
-
 border:none;
-
 background:none;
-
 color:white;
 
 font-size:20px;
@@ -750,10 +757,9 @@ align-items:center;
 
 padding:16px 20px;
 
-font-size:16px;
+font-size: var(--fs-body);
 
 font-weight:500;
-
 border-bottom: 1px solid var(--c-line-soft);
 
 cursor:pointer;
@@ -761,7 +767,6 @@ cursor:pointer;
 }
 
 .mobile-link:hover{
-
 background: var(--c-ivory);
 
 }
@@ -804,15 +809,13 @@ max-height:3000px;
 .mobile-category{
 
 padding:15px 22px;
-
 border-bottom: 1px solid var(--c-ivory);
 
 }
 
 .mobile-category h4{
 
-font-size:15px;
-
+font-size: var(--fs-body-sm);
 color: var(--c-aqua-ink);
 
 margin-bottom:10px;
@@ -821,8 +824,7 @@ margin-bottom:10px;
 
 .mobile-category p{
 
-font-size:14px;
-
+font-size: var(--fs-label);
 color: var(--c-ink-soft);
 
 padding:6px 0;
@@ -834,10 +836,9 @@ transition:.3s;
 }
 
 .mobile-category p:hover{
-
 color: var(--c-aqua-ink);
 
-padding-left:8px;
+padding-left: var(--space-2);
 
 }
 
@@ -849,16 +850,27 @@ display:none;
 
 }
 .mobile-link {
-    color: black;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    text-decoration: none;
-    padding: 16px 20px;
-    font-size: 16px;
-    font-weight: 500;
-    border-bottom: 1px solid var(--c-line-soft);
-    cursor: pointer;
+  /* Was hardcoded black, which ignored the palette and failed on any dark
+     surface the drawer might sit over. */
+  color: var(--c-blue-900);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-decoration: none;
+  /* 16px padding each side plus a 16px font gives a 48px+ row: comfortable
+     under a thumb. */
+  padding: 16px 20px;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  border-bottom: 1px solid rgba(8, 145, 178, 0.14);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.mobile-link:active {
+  background: rgba(8, 145, 178, 0.08);
+  color: var(--c-blue-600);
 }
 .searchBox{
 
@@ -880,7 +892,7 @@ align-items:center;
 
 height:52px;
 
-padding-left:20px;
+padding-left: var(--space-5);
 
 }
 
@@ -932,9 +944,7 @@ min-height:520px;
 /* LEFT */
 
 .mega-left{
-
 background: var(--c-ivory);
-
 border-right: 1px solid var(--c-line-soft);
 
 }
@@ -943,28 +953,23 @@ border-right: 1px solid var(--c-line-soft);
 
 padding:18px 22px;
 
-font-size:16px;
+font-size: var(--fs-body);
 
 cursor:pointer;
 
 transition:.3s;
-
 border-bottom: 1px solid var(--c-line-soft);
 
 }
 
 .mega-category:hover{
-
 background:#fff;
-
 color: var(--c-aqua-ink);
 
 }
 
 .mega-category.active{
-
 background: var(--c-aqua);
-
 color:white;
 
 font-weight:600;
@@ -984,7 +989,6 @@ padding:35px;
 margin-bottom:25px;
 
 font-size:26px;
-
 color: var(--c-aqua-ink);
 
 }
@@ -1003,7 +1007,7 @@ gap:15px;
 
 padding:15px;
 
-border-radius:8px;
+border-radius: var(--radius-md);
 
 background: ivory;
 
@@ -1016,16 +1020,14 @@ border: 1px solid line-soft;
 } */
 .mega-item {
     padding: 15px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     /* background: ivory; */
     transition: .3s;
     cursor: pointer;
     /* border: 1px solid line-soft; */
 }
 .mega-item:hover{
-
 background: var(--c-aqua);
-
 color:white;
 
 transform:translateX(8px);
@@ -1037,9 +1039,7 @@ transform:translateX(8px);
 .mega-right{
 
 padding:25px;
-
 background: var(--c-ivory);
-
 border-left: 1px solid var(--c-line-soft);
 
 display:flex;
@@ -1057,14 +1057,13 @@ height:220px;
 
 object-fit:cover;
 
-border-radius:12px;
+border-radius: var(--radius-lg);
 
-margin-bottom:20px;
+margin-bottom: var(--space-5);
 
 }
 
 .mega-offer h2{
-
 color: var(--c-aqua-ink);
 
 margin-bottom:10px;
@@ -1073,8 +1072,7 @@ margin-bottom:10px;
 
 .mega-offer p{
 
-margin-bottom:20px;
-
+margin-bottom: var(--space-5);
 color: var(--c-ink-soft);
 
 }
@@ -1082,11 +1080,8 @@ color: var(--c-ink-soft);
 .mega-offer button{
 
 padding:12px 30px;
-
 border:none;
-
 background: var(--c-aqua);
-
 color:white;
 
 border-radius:30px;
@@ -1098,7 +1093,6 @@ transition:.3s;
 }
 
 .mega-offer button:hover{
-
 background: var(--c-aqua);
 
 }
@@ -1112,19 +1106,15 @@ width:420px;
 .search-box{
 height:48px;
 display:flex;
-align-items:center;
-background:#fff;
-border: 1px solid var(--c-line);
-border-radius:8px;
+align-items:center;background: rgba(255, 255, 255, 0.78);border: 1px solid var(--c-line);
+border-radius: var(--radius-md);
 padding:0 15px;
 }
 
 .search-box input{
-flex:1;
-border:none;
-outline:none;
+flex:1;border:none;outline:none;
 padding-left:10px;
-font-size:15px;
+font-size: var(--fs-body-sm);
 }
 
 .search-dropdown{
@@ -1136,18 +1126,16 @@ top:55px;
 left:0;
 
 width:100%;
-
 background:white;
 
 border-radius:10px;
-
 box-shadow:0 10px 25px rgba(0,0,0,.15);
 
 max-height:420px;
 
 overflow:auto;
 
-z-index:99999;
+z-index: var(--z-dropdown);
 
 }
 
@@ -1168,7 +1156,6 @@ transition:.3s;
 }
 
 .search-item:hover{
-
 background: var(--c-ivory);
 
 }
@@ -1181,13 +1168,13 @@ height:65px;
 
 object-fit:cover;
 
-border-radius:8px;
+border-radius: var(--radius-md);
 
 }
 
 .no-result{
 
-padding:20px;
+padding: var(--space-5);
 
 text-align:center;
 
@@ -1195,17 +1182,15 @@ text-align:center;
 
 
 .category-card{
-
 background:white;
 
-border-radius:12px;
+border-radius: var(--radius-lg);
 
 overflow:hidden;
 
 cursor:pointer;
 
 transition:.3s;
-
 box-shadow:0 8px 20px rgba(0,0,0,.08);
 
 }
@@ -1232,7 +1217,7 @@ padding:15px;
 
 text-align:center;
 
-font-size:17px;
+font-size: var(--fs-body-lg);
 
 }
 
@@ -1243,7 +1228,7 @@ display:grid;
 
 grid-template-columns:repeat(6,1fr);
 
-gap:20px;
+gap: var(--space-5);
 
 padding:30px;
 
@@ -1254,12 +1239,15 @@ padding:30px;
     left: 0;
     top: 100%;
     width: 760px;
-    background: #fff;
+   /* Near-solid: dropdown text must not compete with content behind it. */
+   background: rgba(255, 255, 255, 0.97);
+   backdrop-filter: blur(24px) saturate(180%);
+   -webkit-backdrop-filter: blur(24px) saturate(180%);
     display: flex;
     border-radius: 10px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, .15);
+   box-shadow: 0 15px 40px rgba(0, 0, 0, .15);
     overflow: hidden;
-    z-index: 99999;
+    z-index: var(--z-dropdown);
 }
 
 /* LEFT */
@@ -1267,26 +1255,22 @@ padding:30px;
 .dropdownLeft{
 
 width:260px;
-
 background: var(--c-ivory);
-
 border-right: 1px solid var(--c-line-soft);
 
 }
 .leftItem {
     padding: 14px 20px;
     cursor: pointer;
-    font-size: 14px;
+    font-size: var(--fs-label);
     font-weight: 500;
     transition: .3s;
-    border-bottom: 1px solid var(--c-line-soft);
+   border-bottom: 1px solid var(--c-line-soft);
 }
 
 .leftItem:hover,
 .leftItem.active{
-
 background: var(--c-aqua);
-
 color:white;
 
 }
@@ -1298,28 +1282,26 @@ color:white;
 width:300px;
 
 padding:25px;
-
 border-right: 1px solid var(--c-line-soft);
 
 }
 
 .dropdownMiddle h3{
 
-margin-bottom:20px;
-    font-size: 14px;
-
+margin-bottom: var(--space-5);
+    font-size: var(--fs-label);
 color: var(--c-aqua-ink);
 
 }
 
 .middleItem{
 
-padding:12px;
-    font-size: 14px;
+padding: var(--space-3);
+    font-size: var(--fs-label);
 
-border-radius:8px;
+border-radius: var(--radius-md);
 
-margin-bottom:8px;
+margin-bottom: var(--space-2);
 
 cursor:pointer;
 
@@ -1329,9 +1311,7 @@ transition:.3s;
 
 .middleItem:hover,
 .middleItem.active{
-
 background: var(--c-ivory);
-
 color: var(--c-aqua-ink);
 
 }
@@ -1348,8 +1328,7 @@ padding:25px;
 
 .dropdownRight h3{
 
-margin-bottom:20px;
-
+margin-bottom: var(--space-5);
 color: var(--c-aqua-ink);
 
 }
@@ -1367,10 +1346,9 @@ gap:15px;
 .productItem{
 
 padding:14px;
-
 border: 1px solid var(--c-line-soft);
 
-border-radius:8px;
+border-radius: var(--radius-md);
 
 cursor:pointer;
 
@@ -1379,9 +1357,7 @@ transition:.3s;
 }
 
 .productItem:hover{
-
 background: var(--c-aqua);
-
 color:#fff;
 
 }
@@ -1405,20 +1381,20 @@ color:#fff;
 .mobile-sub-link{
     display:block;
     padding:8px 0;
-    color: var(--c-ink-soft);
+   color: var(--c-ink-soft);
     text-decoration:none;
-    font-size:14px;
+    font-size: var(--fs-label);
 }
 
 .mobile-sub-link:hover{
-    color: var(--c-gold);
+   color: var(--c-gold);
 }
 
 
 .logoArea {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
 }
 .logoArea img {
     width: 83px;
@@ -1431,16 +1407,17 @@ color:#fff;
     /* margin: 0; */
     font-size: 20px;
     font-weight: 700;
-    color: var(--c-gold);
-  font-family: "Cormorant Garamond", serif;
+   /* Gold on a white header fails contrast. Deep aqua reads at 8:1. */
+   color: var(--c-blue-900);
+  font-family: var(--font-display), serif;
     line-height: 1.3;
 }
 
 
 .companyName p {
   margin: 2px 0 0;
-  font-size: 10px;
-  color: var(--c-muted);
+  font-size: var(--fs-legal);
+ color: var(--c-muted);
 }
 
 
@@ -1465,7 +1442,7 @@ color:#fff;
     position:absolute;
     top:100%;
     left:0;
-    z-index:9999;
+    z-index: var(--z-dropdown);
 }
 
 /* .offerbar {
@@ -1486,12 +1463,12 @@ color:#fff;
 .languageBox {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .globeIcon {
   color: var(--c-gold);
-  font-size: 16px;
+  font-size: var(--fs-body);
 }
 
 .languageBox select {
@@ -1509,7 +1486,7 @@ color:#fff;
 }
 
 .offerbar-text {
-  font-size: 14px;    font-family: Mulish, sans-serif;
+  font-size: var(--fs-label);    font-family: var(--font-sans);
   font-weight: 500;
   letter-spacing: .5px;
 }
@@ -1517,7 +1494,7 @@ color:#fff;
 .offerbar-btn button {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   background: #fff;
   color: var(--c-navy);
   border: none;
@@ -1563,8 +1540,8 @@ color:#fff;
 
 .offerbar {
   width: 100%;
-  background: var(--c-navy);
-  color: #fff;
+ background: var(--c-navy);
+ color: #fff;
   padding: 0;
   overflow: hidden;
 }
@@ -1572,7 +1549,7 @@ color:#fff;
 .offerbar-wrapper {
     margin-left: 2%;
     width: 100%;
-  min-height: 45px;
+  min-height: var(--control);
 
   display: flex;
   align-items: center;
@@ -1586,32 +1563,32 @@ color:#fff;
 .languageBox {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   flex-shrink: 0;
   z-index: 5;
 }
 
 .globeIcon {
-  color: var(--c-gold);
-  font-size: 16px;
+ color: var(--c-gold);
+  font-size: var(--fs-body);
   flex-shrink: 0;
 }
 
 .languageBox select {
-  background: transparent;
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+ background: transparent;
+ color: #fff;
+ border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 5px;
   padding: 5px 12px;
   cursor: pointer;
-  outline: none;
-  font-family: Mulish, sans-serif;
-  font-size: 13px;
+ outline: none;
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
 }
 
 .languageBox select option {
-  color: #000;
-  background: #fff;
+ color: #000;
+ background: rgba(255, 255, 255, 0.78);
 }
 
 /* ================================
@@ -1629,7 +1606,7 @@ color:#fff;
 .announcement-wrapper .offerbar {
   width: 100%;
   padding: 0;
-  background: transparent;
+ background: transparent;
 }
 
 .announcement-wrapper .offerbar-wrapper {
@@ -1650,7 +1627,7 @@ color:#fff;
     flex-direction: row;
     align-items: center;
 
-    gap: 12px;
+    gap: var(--space-3);
   }
 
   .languageBox {
@@ -1658,12 +1635,12 @@ color:#fff;
   }
 
   .globeIcon {
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .languageBox select {
     padding: 4px 7px;
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .announcement-wrapper {
@@ -1672,7 +1649,7 @@ color:#fff;
   }
 
   .ab-item {
-    font-size: 12px;
+    font-size: var(--fs-legal);
     padding: 8px 0;
   }
 
@@ -1689,7 +1666,7 @@ color:#fff;
 
   .offerbar-wrapper {
     padding: 0 8px;
-    gap: 8px;
+    gap: var(--space-2);
   }
 
   .languageBox {
@@ -1702,7 +1679,7 @@ color:#fff;
   }
 
   .ab-item {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .ab-sep {
@@ -1728,10 +1705,10 @@ color:#fff;
      margin-top: 4%;
     width: 30px;
     height: 15px;
-  border: none;
+ border: none;
   border-radius: 50%;
-  background: #ffffff;
-  color: var(--c-navy-2);
+ background: #ffffff;
+ color: var(--c-navy-2);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1747,10 +1724,10 @@ color:#fff;
     margin-top: -1%;
     width: 44px;
     height: 44px;
-    border: none;
+   border: none;
     border-radius: 50%;
-    background: #ffffff;
-    color: var(--c-navy-2);
+   background: #ffffff;
+   color: var(--c-navy-2);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1774,10 +1751,10 @@ color:#fff;
      margin-top: 1%;
     width: 39px;
     height: 39px;
-  border: none;
+ border: none;
   border-radius: 50%;
-  background: #ffffff;
-  color: var(--c-navy-2);
+ background: #ffffff;
+ color: var(--c-navy-2);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1793,7 +1770,7 @@ color:#fff;
 } */
 
 .headerIconBtn .icon {
-  font-size: 17px;
+  font-size: var(--fs-body-lg);
 }
 
 
@@ -1805,14 +1782,14 @@ color:#fff;
   position: relative;
   width: 45px;
   height: 45px;
-  border: none;
-  background: #fff;
+ border: none;
+ background: #fff;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 23px;
-  color: #17344a;
+ color: var(--c-blue-800);
   cursor: pointer;
 }
 
@@ -1823,12 +1800,49 @@ color:#fff;
   min-width: 20px;
   height: 20px;
   padding: 0 5px;
-  background: #0086a4;
-  color: #fff;
+ background: var(--c-blue-500);
+ color: #fff;
   border-radius: 50px;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 11px;
+  font-size: var(--fs-legal);
   font-weight: 700;
+}
+
+/* =========================================================
+   BATCH 31 — HEADER OVERLAY GLASS
+
+   The navbar itself already carried glass from earlier work, but the
+   three overlay surfaces did not: the mega menu, the mobile sidebar and
+   the search dropdown. Those are exactly the places glass belongs - they
+   float above the page, so a see-through panel reads as depth rather
+   than as a missing background.
+
+   All three get the strong tint so menu text stays legible over whatever
+   is scrolling behind.
+   ========================================================= */
+.mega-menu-container,
+.search-dropdown,
+.mobile-sidebar {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-highlight-strong), var(--glass-shadow);
+  backdrop-filter: blur(calc(var(--glass-blur) * 1.4)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 1.4)) saturate(var(--glass-saturate));
+}
+
+/* The mobile sidebar is a full-height panel, so it keeps square edges at
+   the screen side and only rounds the inner corner. */
+.mobile-sidebar {
+  border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mega-menu-container,
+  .search-dropdown,
+  .mobile-sidebar {
+    background: rgba(255, 255, 255, 0.98);
+  }
 }

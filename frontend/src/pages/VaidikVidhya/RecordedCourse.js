@@ -1,10 +1,12 @@
 import React from "react";
 import { Link, useParams } from "react-router-dom";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import coursesData from "../../data/coursesData";
 // import "./RecordedCourse.css";
 import "../../pages/VaidikVidhya/CourseDetail.css";
+import Seo from "../../seo/Seo";
 
 const RecordedCourse = () => {
   const { slug } = useParams();
@@ -25,6 +27,7 @@ const RecordedCourse = () => {
 
   return (
     <>
+      <Seo title="Recorded Course" noIndex path="/course" />
       <Header />
 
       {/* Hero */}
@@ -67,7 +70,7 @@ const RecordedCourse = () => {
 
           <div className="record-right">
 
-            <img
+            <PlaceholderImg slot="recorded-course"
               src={course.image}
               alt={course.title}
             />

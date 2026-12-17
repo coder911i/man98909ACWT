@@ -1,4 +1,5 @@
 import React from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import "./VaidikVidhya.css";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
@@ -9,13 +10,15 @@ import { FiHeadphones } from "react-icons/fi";
 import Reviews from "../../components/Reviews/Reviews";
 // import { Link } from "react-router-dom"; // used by the commented-out hero section
 import consultationBanner from "../../assets/images/consultation-banner.webp";
+import Seo from "../../seo/Seo";
 
 const VaidikVidhya = () => {
   return (
     <>
+      <Seo title="Vaidik Vidhya" description="Vedic learning resources from Astro Logical Solutions." path="/vaidik-vidhya" />
       <Header />
       <section className="consultation-banner">
-        <img
+        <PlaceholderImg slot="vaidik-vidhya"
           src={consultationBanner}
           alt="Vaidik Vidhya - Professional Astrology Consultation"
         />
@@ -43,12 +46,12 @@ const VaidikVidhya = () => {
             </p>
 
             <div className="vaidikHero-buttons">
-              <Link to="/course/numerology" className="vaidikHero-primaryBtn">
+              <Link to="/course/numerology/recorded" className="vaidikHero-primaryBtn">
                 Explore Courses
               </Link>
 
               <Link
-                to="/service/kundli-reading"
+                to="/consultation"
                 className="vaidikHero-secondaryBtn"
               >
                 Book Consultation
@@ -58,7 +61,7 @@ const VaidikVidhya = () => {
 
            Right Image 
           <div className="vaidikHero-image">
-            <img
+            <PlaceholderImg slot="vaidik-vidhya"
               src={require("../../assets/images/vedik.png")}
               alt="Vaidik Vidhya"
             />

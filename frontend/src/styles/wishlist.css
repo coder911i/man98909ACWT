@@ -1,0 +1,147 @@
+/* Wishlist heart on the product page + the saved-items grid. */
+.premium-title-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.wishlist-heart {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px var(--radius-lg);
+ border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+ background: transparent;
+ color: inherit;
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.wishlist-heart:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.wishlist-heart:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.wishlist-heart.is-saved {
+ background: var(--c-danger-tint);
+ border-color: var(--c-danger);
+ color: var(--c-danger);
+}
+
+.wishlist-heart span {
+  font-size: 1.05rem;
+}
+
+.astroNewsletterMessage {
+  margin-top: var(--space-3);
+  font-size: 0.85rem;
+}
+
+.astroNewsletterMessage--success {
+ color: var(--c-success);
+}
+
+.astroNewsletterMessage--error {
+ color: var(--c-danger);
+}
+
+.wishlist-page {
+  padding: 32px 16px 64px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}
+
+.wishlist-card {
+ border: 1px solid var(--c-line-soft);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.wishlist-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.wishlist-card-body {
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.wishlist-card-price {
+  font-weight: 600;
+}
+
+.wishlist-card-actions {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: auto;
+}
+
+.wishlist-card-actions a,
+.wishlist-card-actions button {
+  flex: 1;
+  text-align: center;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+ border: 1px solid var(--c-line);
+ background: transparent;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.wishlist-empty {
+  margin-top: var(--space-8);
+ color: var(--c-muted);
+}
+
+/* Pending order: the payment never finished, so offer a way back. */
+.order-retry-payment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  margin: var(--space-3) 0;
+  padding: var(--space-3) var(--space-4);
+ background: var(--c-warning-tint);
+  border-radius: var(--radius-md);
+}
+
+.order-retry-payment p {
+  margin: 0;
+  font-size: var(--text-sm);
+ color: var(--c-ink);
+}
+
+.retry-payment-btn {
+  min-height: var(--control);
+  padding: 0 var(--space-5);
+ border: none;
+  border-radius: var(--radius-pill);
+ background: var(--c-navy);
+ color: var(--c-ivory);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.retry-payment-btn:disabled { opacity: 0.55; cursor: not-allowed; }

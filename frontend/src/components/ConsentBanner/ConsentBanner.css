@@ -1,0 +1,104 @@
+/* Analytics consent prompt. Glass, like the rest of the site, and pinned to the
+   bottom so it never covers the header or a primary action. */
+
+.consent-banner {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 1200;
+
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  width: min(720px, calc(100vw - 24px));
+  padding: 14px 18px;
+
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(8, 145, 178, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 16px 44px rgba(7, 72, 92, 0.20);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+
+  font-family: var(--font-sans);
+  animation: consent-in 260ms var(--ease-out) both;
+}
+
+@keyframes consent-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.consent-text {
+  margin: 0;
+  flex: 1 1 280px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--c-blue-900);
+}
+
+.consent-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.consent-btn {
+  min-height: var(--control);
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.consent-btn--ghost {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(8, 145, 178, 0.26);
+  color: var(--c-blue-800);
+}
+
+.consent-btn--ghost:hover {
+  background: #ffffff;
+  border-color: rgba(8, 145, 178, 0.45);
+}
+
+.consent-btn--primary {
+  background: var(--gradient-gold);
+  border: 1px solid rgba(255, 244, 200, 0.65);
+  color: #20180A;
+  box-shadow: var(--shadow-gold);
+}
+
+@media (max-width: 560px) {
+  .consent-banner {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    gap: var(--space-3);
+  }
+
+  /* In a column, flex-basis becomes HEIGHT. The 280px basis that sizes the text
+     column on desktop turned the banner into a 280px-tall slab covering the page
+     on a phone. Reset it to content height. */
+  .consent-text {
+    flex: 0 0 auto;
+  }
+
+  .consent-actions {
+    justify-content: center;
+  }
+
+  .consent-btn {
+    min-height: var(--control);
+    flex: 1;
+  }
+}

@@ -14,19 +14,23 @@ describe('checkout charges', () => {
   const settings = { shippingFee: 80, freeShippingAbove: 999, codFee: 49, codEnabled: true };
 
   it('charges shipping below the free threshold and waives it above', () => {
-    expect(computeCharges(settings, 500, 'payu')).toEqual({ shippingFee: 80, codFee: 0 });
-    expect(computeCharges(settings, 999, 'payu')).toEqual({ shippingFee: 0, codFee: 0 });
+    // shippingSource says WHERE the number came from (PRD H6.10); the number itself
+    // is unchanged.
+    expect(computeCharges(settings, 500, 'payu')).toEqual({ shippingFee: 80, codFee: 0, shippingSource: 'flat' });
+    expect(computeCharges(settings, 999, 'payu')).toEqual({ shippingFee: 0, codFee: 0, shippingSource: 'free-threshold' });
   });
 
   it('adds the COD fee only for cash on delivery', () => {
-    expect(computeCharges(settings, 500, 'cod')).toEqual({ shippingFee: 80, codFee: 49 });
-    expect(computeCharges(settings, 2000, 'cod')).toEqual({ shippingFee: 0, codFee: 49 });
+    expect(computeCharges(settings, 500, 'cod')).toEqual({ shippingFee: 80, codFee: 49, shippingSource: 'flat' });
+    expect(computeCharges(settings, 2000, 'cod')).toEqual({ shippingFee: 0, codFee: 49, shippingSource: 'free-threshold' });
   });
 
   it('is all free with the default settings', () => {
     expect(computeCharges({ shippingFee: 0, freeShippingAbove: null, codFee: 0, codEnabled: true }, 100, 'cod')).toEqual({
       shippingFee: 0,
-      codFee: 0
+      codFee: 0,
+      // No threshold set, so this is the flat fee — which happens to be zero.
+      shippingSource: 'flat'
     });
   });
 });

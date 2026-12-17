@@ -1,6 +1,7 @@
 
 import React from "react";
 import { Link } from "react-router-dom";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import API from "../../config";
 import { imageSrc } from "../../utils/productImages";
 import "./Blog.css";
@@ -29,7 +30,7 @@ const RelatedBlogs = ({ blogs = [] }) => {
                 className="related-blog-image"
               >
                 {blog.image ? (
-                  <img
+                  <PlaceholderImg slot="related-blogs"
                     src={imageSrc(blog.image, API)}
                     alt={blog.title || "Related blog"}
                     loading="lazy"

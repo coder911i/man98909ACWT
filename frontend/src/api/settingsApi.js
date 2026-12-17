@@ -23,6 +23,28 @@ const DEFAULT_SETTINGS = {
   deliveryMinDays: 4,
   deliveryMaxDays: 6,
   addOnMaxPrice: 0,
+  // PRD B5. Null means "no admin value saved", so the caller keeps its own
+  // constant. That is deliberate: an admin clearing the field should restore the
+  // shipped default, not blank the WhatsApp link.
+  whatsappNumber: null,
+  whatsappMessage: null,
+  whatsappSupportHours: null,
+  whatsappVisible: true,
+};
+
+/**
+ * Public storefront settings: the WhatsApp contact details an admin can edit.
+ *
+ * Returns the defaults on any failure, so a settings outage degrades to the
+ * built-in number rather than removing the contact link entirely.
+ */
+export const getPublicSettings = async () => {
+  try {
+    const result = await json(await fetch(`${BASE_URL}/settings/public`));
+    return result.ok && result.success ? { ...DEFAULT_SETTINGS, ...result.data } : DEFAULT_SETTINGS;
+  } catch {
+    return DEFAULT_SETTINGS;
+  }
 };
 
 // Shipping / COD charges, so the checkout can show them from the first screen.

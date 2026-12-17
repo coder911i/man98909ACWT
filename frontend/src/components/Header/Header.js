@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import "./Header.css";
 import logo from "../../assets/images/Logo-New.png";
 import rawMenuData from "./MenuData";
@@ -87,7 +88,7 @@ const Header = () => {
       <div className="topHeader">
         {/* LOGO */}
         <div className="logoArea">
-          <img src={logo} alt="Astro Logical Solutions" />
+          <PlaceholderImg slot="header" src={logo} alt="Astro Logical Solutions" />
 
           <div className="companyName">
             <h2>Astro Logical™ Solutions</h2>

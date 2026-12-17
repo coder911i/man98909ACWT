@@ -1,3 +1,4 @@
+import { mergeCart } from "../api/cartApi";
 import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import * as authApi from "../api/authApi";
 
@@ -62,10 +63,47 @@ export const AuthProvider = ({ children }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  /**
+   * Push whatever the guest had in localStorage up to the account cart.
+   *
+   * Deliberately fire-and-forget: signing in must never wait on, or fail because
+   * of, a cart sync. The guest cart is cleared only after the server confirms,
+   * so a failed sync leaves the customer's items where they were.
+   */
+  const syncGuestCart = (token) => {
+    if (!token) return;
+
+    let guestItems = [];
+    try {
+      guestItems = JSON.parse(localStorage.getItem("my_cart")) || [];
+    } catch {
+      guestItems = [];
+    }
+    if (!Array.isArray(guestItems) || guestItems.length === 0) return;
+
+    const payload = guestItems.map((item) => ({
+      productId: item.productId,
+      choiceIds: item.selectedChoiceIds || [],
+      quantity: item.quantity || 1
+    }));
+
+    mergeCart(token, payload)
+      .then((result) => {
+        if (result && result.ok) {
+          // The server is now the source of truth for this account.
+          localStorage.removeItem("my_cart");
+        }
+      })
+      .catch(() => {
+        // Keep the guest cart; the next sign-in will try again.
+      });
+  };
+
   const startSession = (payload) => {
     setAccessToken(payload.token);
     setUser(payload.user || null);
     startAutoRefresh();
+    syncGuestCart(payload.token);
   };
 
   // Customers whose phone isn't verified yet get no session from login/signup -
@@ -79,6 +117,18 @@ export const AuthProvider = ({ children }) => {
     }
     startSession(data.data);
     return { user: data.data.user };
+  };
+
+  // Google sign-in. A brand-new account also comes back with the 5% welcome
+  // coupon, which the caller can show once.
+  const loginWithGoogle = async (credential) => {
+    const { ok, data } = await authApi.googleLogin(credential);
+    if (ok && data?.data?.requiresPhoneVerification) return { challenge: data.data };
+    if (!ok || !data?.data?.token) {
+      throw new Error(data?.message || "Could not sign in with Google.");
+    }
+    startSession(data.data);
+    return { user: data.data.user, welcomeCoupon: data.data.welcomeCoupon || null };
   };
 
   const signup = async (payload) => {
@@ -132,6 +182,7 @@ export const AuthProvider = ({ children }) => {
         initializing,
         phoneOtpRequired,
         login,
+        loginWithGoogle,
         signup,
         sendOtp,
         verifyOtp,

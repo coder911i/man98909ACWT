@@ -1,5 +1,6 @@
 // import React from "react";
 // import PolicyPage from "../../components/PolicyPage/PolicyPage";
+import Footer from "../../components/Footer/Footer";
 // import consultationPolicyData from "./consultationPolicyData";
 
 // export default function ConsultationPolicy() {
@@ -78,6 +79,8 @@ export default function ConsultationPolicy() {
       </Helmet>
 
       <PolicyPage data={consultationPolicyData} />
+
+      <Footer />
     </>
   );
 }

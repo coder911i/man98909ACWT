@@ -2,6 +2,7 @@
 // import { useNavigate } from "react-router-dom";
 // import API from "../../config";
 // import "./AdminLogin.css";
+import Seo from "../../seo/Seo";
 // const AdminLogin = () => {
 //   const [email, setEmail] = useState("");
 //   const [password, setPassword] = useState("");
@@ -240,7 +241,7 @@
 //           <div className="login-logo">
 //             <h2>Rudraksha Admin</h2>
 //             <div className="about-heading-line">
-//               <img
+//               <PlaceholderImg slot="admin-login"
 //                 src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
 //                 alt="Heading decoration"
 //               />
@@ -318,6 +319,7 @@
 
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import API from "../../config";
 import "./AdminLogin.css";
 
@@ -353,7 +355,6 @@ const AdminLogin = () => {
 
       const loginUrl = `${API}/auth/login`;
 
-      console.log("Login API URL:", loginUrl);
 
       const response = await fetch(loginUrl, {
         method: "POST",
@@ -369,7 +370,6 @@ const AdminLogin = () => {
         }),
       });
 
-      console.log("Login Status:", response.status);
 
       // ==============================
       // RESPONSE
@@ -377,7 +377,6 @@ const AdminLogin = () => {
 
       const resData = await response.json();
 
-      console.log("Login Response:", resData);
 
       if (!response.ok) {
         throw new Error(
@@ -404,8 +403,6 @@ const AdminLogin = () => {
         resData?.user ||
         null;
 
-      console.log("LOGIN TOKEN:", token);
-      console.log("LOGIN USER:", user);
 
       // ==============================
       // TOKEN CHECK
@@ -429,7 +426,6 @@ const AdminLogin = () => {
       // Admin ke liye bhi token save
       localStorage.setItem("adminToken", token);
 
-      console.log("TOKEN SAVED SUCCESSFULLY");
 
       // ==============================
       // SAVE USER
@@ -455,14 +451,12 @@ const AdminLogin = () => {
         user?.role || ""
       ).toUpperCase();
 
-      console.log("USER ROLE:", role);
 
       // ==============================
       // ADMIN LOGIN
       // ==============================
 
       if (role === "ADMIN") {
-        console.log("ADMIN LOGIN SUCCESS");
 
         navigate("/admin/dashboard");
 
@@ -474,7 +468,6 @@ const AdminLogin = () => {
       // ==============================
 
       if (role === "USER") {
-        console.log("USER LOGIN SUCCESS");
 
         navigate("/account");
 
@@ -485,9 +478,6 @@ const AdminLogin = () => {
       // ROLE NOT FOUND
       // ==============================
 
-      console.log(
-        "Login successful but role was not returned."
-      );
 
       navigate("/account");
     } catch (err) {
@@ -509,6 +499,9 @@ const AdminLogin = () => {
 
   return (
     <div className="admin-login-container">
+      {/* Batch 10: the admin sign-in must never be indexed. A staff login page in
+          search results invites credential-stuffing and looks broken to customers. */}
+      <Seo title="Admin Sign In" noIndex path="/admin/login" />
 
       {/* BACKGROUND */}
       <div className="celestial-bg"></div>
@@ -526,7 +519,7 @@ const AdminLogin = () => {
             <h2>Rudraksha Login</h2>
 
             <div className="about-heading-line">
-              <img
+              <PlaceholderImg slot="admin-login"
                 src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
                 alt="Heading decoration"
               />

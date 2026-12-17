@@ -10,6 +10,8 @@ module.exports = {
   Subcategory: prisma.subcategory,
   Product: prisma.product,
   ProductImage: prisma.productImage,
+  Cart: prisma.cart,
+  CartItem: prisma.cartItem,
   Address: prisma.address,
   OrderTracking: prisma.orderTracking,
   EmailLog: prisma.emailLog,
@@ -36,5 +38,14 @@ module.exports = {
   MobileNumerologyReport: prisma.mobileNumerologyReport,
   MobileNumberRequest: prisma.mobileNumberRequest,
   RudrakshaReport: prisma.rudrakshaReport,
-  ProductFaq: prisma.productFaq
+  ProductFaq: prisma.productFaq,
+  NewsletterSubscriber: prisma.newsletterSubscriber,
+  WishlistItem: prisma.wishlistItem,
+  AuditLog: prisma.auditLog,
+  Banner: prisma.banner,
+  FaqEntry: prisma.faqEntry,
+  ContentPoint: prisma.contentPoint,
+  ReturnRequest: prisma.returnRequest,
+  SupportTicket: prisma.supportTicket,
+  SupportMessage: prisma.supportMessage
 };

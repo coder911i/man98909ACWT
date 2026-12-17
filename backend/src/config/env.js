@@ -65,6 +65,10 @@ module.exports = {
   // Payment Links / split-settlement REST APIs, not the hosted-checkout
   // hash flow used by createOrder/verifyAndCompleteOrder below.
   PAYU_CLIENT_ID: process.env.PAYU_CLIENT_ID,
+  // Google Identity Services client ID. The same value is set as
+  // REACT_APP_GOOGLE_CLIENT_ID on the frontend; the backend uses it as the
+  // required audience when verifying every sign-in token.
+  GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
   PAYU_CLIENT_SECRET: process.env.PAYU_CLIENT_SECRET,
   // Where PayU redirects the buyer's browser (via a server-side POST) after
   // payment. Must be publicly reachable API routes, not frontend pages.
@@ -112,6 +116,11 @@ module.exports = {
   WHATSAPP_TEMPLATE_ORDER_CONFIRMED: process.env.WHATSAPP_TEMPLATE_ORDER_CONFIRMED,
   WHATSAPP_TEMPLATE_COD_CONFIRM: process.env.WHATSAPP_TEMPLATE_COD_CONFIRM,
   WHATSAPP_TEMPLATE_ORDER_STATUS: process.env.WHATSAPP_TEMPLATE_ORDER_STATUS,
+  // PRD H9.5 / B1 - the inbound webhook. The verify token is what Meta echoes
+  // back when the URL is first saved; the app secret is what signs every later
+  // delivery, so an unsigned POST is not from Meta.
+  WHATSAPP_VERIFY_TOKEN: process.env.WHATSAPP_VERIFY_TOKEN,
+  WHATSAPP_APP_SECRET: process.env.WHATSAPP_APP_SECRET,
 
   // Order status emails (SMTP)
   SMTP_HOST: process.env.SMTP_HOST,

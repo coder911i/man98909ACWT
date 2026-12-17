@@ -400,7 +400,7 @@
 //                     key={index}
 //                   >
 
-//                     <img
+//                     <PlaceholderImg slot="crystal-section"
 //                       src={image}
 //                       alt="Crystals & Healing Stones"
 //                     />
@@ -504,6 +504,7 @@
 import { useEffect, useState } from "react";
 
 import { Swiper, SwiperSlide } from "swiper/react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { Navigation, Autoplay } from "swiper/modules";
 
 import "swiper/css";
@@ -582,7 +583,6 @@ export default function CrystalsSection() {
 
         const result = await getCategories();
 
-        console.log("All Categories:", result);
 
         if (!result?.success) {
 
@@ -600,7 +600,6 @@ export default function CrystalsSection() {
             CRYSTALS_CATEGORY_SLUG.toLowerCase()
         );
 
-        console.log("Crystals Category:", crystals);
 
         if (!crystals) {
 
@@ -627,10 +626,6 @@ export default function CrystalsSection() {
             crystals.subcategories
           );
 
-          console.log(
-            "Sorted Crystals Subcategories:",
-            sorted
-          );
 
           setSubcategories(sorted);
 
@@ -652,10 +647,6 @@ export default function CrystalsSection() {
 
           const subResult = await subResponse.json();
 
-          console.log(
-            "Crystals Subcategories API:",
-            subResult
-          );
 
           if (subResult?.success) {
 
@@ -663,10 +654,6 @@ export default function CrystalsSection() {
               subResult.data || []
             );
 
-            console.log(
-              "Sorted Crystals Subcategories:",
-              sorted
-            );
 
             setSubcategories(sorted);
 
@@ -720,10 +707,6 @@ export default function CrystalsSection() {
 
       });
 
-      console.log(
-        "All Crystals Products:",
-        result
-      );
 
       if (result?.success) {
 
@@ -784,10 +767,6 @@ export default function CrystalsSection() {
 
       });
 
-      console.log(
-        "Crystals Products By Subcategory:",
-        result
-      );
 
       if (result?.success) {
 
@@ -951,7 +930,7 @@ export default function CrystalsSection() {
 
                 <SwiperSlide key={index}>
 
-                  <img
+                  <PlaceholderImg slot="crystal-section"
                     src={image}
                     alt="Crystals & Healing Stones"
                   />

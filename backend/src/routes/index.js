@@ -28,6 +28,15 @@ const settingsRoutes = require('./settings.routes');
 const mobileNumerologyRoutes = require('./mobileNumerology.routes');
 const mobileNumberRequestRoutes = require('./mobileNumberRequest.routes');
 const rudrakshaRoutes = require('./rudraksha.routes');
+const newsletterRoutes = require('./newsletter.routes');
+const wishlistRoutes = require('./wishlist.routes');
+const cartRoutes = require('./cart.routes');
+const auditRoutes = require('./audit.routes');
+const bannerRoutes = require('./banner.routes');
+const faqRoutes = require('./faq.routes');
+const contentRoutes = require('./content.routes');
+const returnRoutes = require('./return.routes');
+const supportRoutes = require('./support.routes');
 
 // Mount routes
 router.use('/auth', authRoutes);
@@ -49,12 +58,28 @@ router.use('/contact', contactRoutes);
 router.use('/blogs', blogRoutes);
 router.use('/vaidik-vidhya', vaidikVidhyaRoutes);
 router.use('/product-on-demand', productOnDemandRoutes);
+router.use('/admin/kpi', require('./kpi.routes'));
+router.use('/admin/backup', require('./backup.routes'));
+router.use('/whatsapp', require('./whatsapp.routes'));
+
+// PRD Phase E: the sitemap is generated from the database, not a hand-written file
+// that goes stale the moment a product is added.
+router.get('/sitemap.xml', require('../controllers/sitemap.controller').getSitemap);
 router.use('/consultations', consultationRoutes);
 router.use('/announcements', announcementRoutes);
 router.use('/settings', settingsRoutes);
 router.use('/numerology', mobileNumerologyRoutes);
 router.use('/mobile-number-requests', mobileNumberRequestRoutes);
 router.use('/rudraksha', rudrakshaRoutes);
+router.use('/newsletter', newsletterRoutes);
+router.use('/wishlist', wishlistRoutes);
+router.use('/cart', cartRoutes);
+router.use('/audit', auditRoutes);
+router.use('/banners', bannerRoutes);
+router.use('/faqs', faqRoutes);
+router.use('/content', contentRoutes);
+router.use('/returns', returnRoutes);
+router.use('/support', supportRoutes);
 // Mounted as '/courier' rather than '/shiprocket' — Shiprocket's own
 // webhook-URL field rejects URLs containing "shiprocket"/"kartrocket"/"sr"/"kr".
 router.use('/courier', shiprocketRoutes);

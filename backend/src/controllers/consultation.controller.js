@@ -6,9 +6,12 @@ const {
   prisma,
   ConsultationService,
   Consultant,
-  ConsultationBooking
+  ConsultationBooking,
+  AuditLog
 } = require('../models');
 const { successResponse, errorResponse } = require('../utils/response');
+const { csvDocument } = require('../utils/csv');
+const { recordAudit } = require('../services/audit.service');
 const consultationService = require('../services/consultation.service');
 const { genericContent } = require('../data/consultationCatalog');
 const config = require('../config/env');
@@ -161,12 +164,79 @@ const getConsultantSlots = async (req, res, next) => {
 
 const createBooking = async (req, res, next) => {
   try {
-    const { serviceId, consultantId, slotStart } = req.body || {};
+    const { serviceId, consultantId, slotStart, consent } = req.body || {};
     if (!serviceId || !consultantId || !slotStart) {
       return errorResponse(res, 'serviceId, consultantId and slotStart are required', 400);
     }
-    const data = await consultationService.createBooking(req.body, req.user);
+
+    // PRD H8.6 / DPDP: a date, time and place of birth is personal data, and
+    // submitting a form is not the same as agreeing to it being processed. The
+    // tick is required and the timestamp is stored with the booking.
+    if (consent !== true) {
+      return errorResponse(
+        res,
+        'Please agree to us using your birth details for this consultation.',
+        400
+      );
+    }
+
+    const data = await consultationService.createBooking(
+      { ...req.body, consentAt: new Date() },
+      req.user
+    );
     return successResponse(res, 'Booking created. Continue to payment.', data, 201);
+  } catch (error) {
+    return handle(res, next, error);
+  }
+};
+
+/**
+ * POST /consultations/bookings/:id/feedback
+ *
+ * PRD H7.8. Feedback is only accepted for a session that actually happened, and
+ * only once: an owner who could quietly edit ratings would make the number
+ * meaningless.
+ */
+const submitBookingFeedback = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { rating, feedback } = req.body || {};
+
+    // Number, not parseInt: parseInt(2.5) is 2, which would silently accept a
+    // rating nobody gave. A star rating is a whole number or it is not a rating.
+    const parsed = Number(rating);
+    if (!Number.isInteger(parsed) || parsed < 1 || parsed > 5) {
+      return errorResponse(res, 'Rating must be a whole number between 1 and 5', 400);
+    }
+
+    const booking = await ConsultationBooking.findUnique({ where: { id } });
+    if (!booking) return errorResponse(res, 'Booking not found', 404);
+
+    // Only the customer who booked it may rate it.
+    if (booking.userId && req.user && booking.userId !== req.user.id) {
+      return errorResponse(res, 'You can only leave feedback on your own consultation', 403);
+    }
+
+    // A session that has not happened cannot have an opinion about it.
+    if (booking.status !== 'completed') {
+      return errorResponse(res, 'You can leave feedback once the consultation is completed', 400);
+    }
+
+    if (booking.feedbackAt) {
+      return errorResponse(res, 'You have already left feedback for this consultation', 409);
+    }
+
+    const updated = await ConsultationBooking.update({
+      where: { id },
+      data: {
+        rating: parsed,
+        feedback: String(feedback || '').trim().slice(0, 2000) || null,
+        feedbackAt: new Date()
+      },
+      select: { id: true, rating: true, feedback: true, feedbackAt: true }
+    });
+
+    return successResponse(res, 'Thank you for the feedback', updated, 201);
   } catch (error) {
     return handle(res, next, error);
   }
@@ -507,6 +577,31 @@ const adminDeleteService = async (req, res, next) => {
 // Admin: bookings
 // ---------------------------------------------------------------------------
 
+/**
+ * PRD H9.8 - birth details are the most sensitive thing we store: a date, a time
+ * and a place of birth together identify a person far more precisely than a name.
+ * Every admin read of them is recorded, so "who looked at whose chart" has an
+ * answer.
+ *
+ * The write is fire-and-forget: an audit failure must not deny an admin the
+ * record they legitimately need.
+ */
+const recordBirthDataAccess = async (req, scope, count = 1) => {
+  try {
+    await AuditLog.create({
+      data: {
+        actorId: req.user?.id || null,
+        action: 'BIRTH_DATA_READ',
+        entity: 'ConsultationBooking',
+        entityId: null,
+        detail: JSON.stringify({ scope, count })
+      }
+    });
+  } catch {
+    // Never block a legitimate read on an audit write.
+  }
+};
+
 const adminListBookings = async (req, res, next) => {
   try {
     const page = Math.max(1, parseInt(req.query.page, 10) || 1);
@@ -541,6 +636,9 @@ const adminListBookings = async (req, res, next) => {
       })
     ]);
 
+    // The list carries dateOfBirth/timeOfBirth/placeOfBirth for every row.
+    if (bookings.length) await recordBirthDataAccess(req, 'admin-list', bookings.length);
+
     return successResponse(res, 'Bookings retrieved successfully', {
       bookings,
       pagination: { total, page, limit, pages: Math.ceil(total / limit) }
@@ -573,12 +671,106 @@ const adminUpdateBooking = async (req, res, next) => {
   }
 };
 
+
+/**
+ * GET /consultations/bookings/my (signed-in customer)
+ *
+ * The customer's own consultation history, split into upcoming and past. The PRD
+ * asks for "past and upcoming bookings" in the account area; the only existing
+ * endpoint was GET /bookings/:id, which needs the id beforehand — so a customer
+ * had no way to find their own bookings at all.
+ */
+const listMyBookings = async (req, res, next) => {
+  try {
+    const now = new Date();
+
+    const bookings = await ConsultationBooking.findMany({
+      where: { userId: req.user.id },
+      orderBy: [{ slotStart: 'desc' }, { id: 'desc' }],
+      include: {
+        consultant: { select: { id: true, name: true } },
+        service: { select: { id: true, title: true } }
+      }
+    });
+
+    const upcoming = bookings
+      .filter((booking) => new Date(booking.slotStart) >= now)
+      .sort((a, b) => new Date(a.slotStart) - new Date(b.slotStart));
+    const past = bookings.filter((booking) => new Date(booking.slotStart) < now);
+
+    return successResponse(res, 'Bookings retrieved successfully', { upcoming, past });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+
+/**
+ * GET /consultations/admin/bookings/export (Admin Only)
+ *
+ * The consultation bookings as CSV. Same rules as the other reports: shared CSV
+ * implementation, row cap, private cache and an audit row.
+ */
+const exportBookingsCsv = async (req, res, next) => {
+  try {
+    const MAX_ROWS = 5000;
+
+    const bookings = await ConsultationBooking.findMany({
+      orderBy: [{ slotStart: 'desc' }, { id: 'desc' }],
+      take: MAX_ROWS,
+      include: {
+        consultant: { select: { name: true } },
+        service: { select: { title: true } }
+      }
+    });
+
+    const header = [
+      'Reference', 'Service', 'Consultant', 'Customer', 'Email',
+      'Slot', 'Duration (min)', 'Amount', 'Status', 'Booked'
+    ];
+
+    const rows = bookings.map((booking) => [
+      booking.ref,
+      booking.service ? booking.service.title : '',
+      booking.consultant ? booking.consultant.name : '',
+      booking.customerName,
+      booking.customerEmail,
+      booking.slotStart ? new Date(booking.slotStart).toISOString() : '',
+      booking.durationMinutes,
+      booking.amount,
+      booking.status,
+      booking.createdAt ? new Date(booking.createdAt).toISOString() : ''
+    ]);
+
+    const csv = csvDocument(header, rows);
+
+    await recordAudit({
+      actor: req.user,
+      action: 'consultations.export',
+      entityType: 'consultation',
+      metadata: { rowCount: bookings.length, truncated: bookings.length === MAX_ROWS },
+      req
+    });
+
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="consultations.csv"');
+    // Customer names and emails: never let a shared cache keep a copy.
+    res.setHeader('Cache-Control', 'private, no-store');
+    return res.send(csv);
+  } catch (error) {
+    return next(error);
+  }
+};
+
 module.exports = {
+  submitBookingFeedback,
   listServices,
   getService,
   getConsultantSlots,
   createBooking,
   getBooking,
+  listMyBookings,
+  exportBookingsCsv,
   adminListConsultants,
   adminCreateConsultant,
   adminUpdateConsultant,

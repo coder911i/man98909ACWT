@@ -1,12 +1,12 @@
 /* Consultation landing page for Mobile Numerology + the customization form. */
 .mnp {
-  background: var(--c-ivory);
-  color: var(--c-ink);
+ background: var(--c-ivory);
+ color: var(--c-ink);
 }
 .mnp h1,
 .mnp h2,
 .mnp h3 {
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display), serif;
 }
 .mnp-wrap {
   max-width: 1100px;
@@ -18,7 +18,7 @@
 }
 .mnp-center {
   display: flex;
-  gap: 12px;
+  gap: var(--space-3);
   justify-content: center;
   flex-wrap: wrap;
   margin-top: 28px;
@@ -26,14 +26,14 @@
 
 /* ------------------------------------------------------------------ hero */
 .mnp-hero {
-  background: linear-gradient(160deg, var(--c-navy) 0%, var(--c-navy-2) 100%);
-  color: #fff;
+ background: linear-gradient(160deg, var(--c-navy) 0%, var(--c-navy-2) 100%);
+ color: #fff;
   text-align: center;
   padding: 64px 0 56px;
 }
 .mnp-eyebrow {
   display: inline-block;
-  color: var(--c-gold-light);
+ color: var(--c-gold-light);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-size: 12.5px;
@@ -42,7 +42,7 @@
 .mnp-hero h1 {
   font-size: clamp(34px, 6vw, 56px);
   font-weight: 600;
-  color: var(--c-gold-light);
+ color: var(--c-gold-light);
   margin: 0 0 14px;
 }
 .mnp-lead {
@@ -52,7 +52,7 @@
   opacity: 0.93;
 }
 .mnp-cta {
-  font-size: 18px;
+  font-size: var(--fs-h4);
   padding: 16px 30px;
 }
 .mnp-support {
@@ -61,9 +61,9 @@
   opacity: 0.9;
 }
 .mnp-textlink {
-  background: none;
-  border: 0;
-  color: var(--c-aqua-light);
+ background: none;
+ border: 0;
+ color: var(--c-aqua-light);
   font: inherit;
   text-decoration: underline;
   cursor: pointer;
@@ -75,11 +75,11 @@
   padding: 52px 0;
 }
 .mnp-alt {
-  background: #fff;
+ background: #fff;
 }
 .mnp-section h2 {
   font-size: clamp(28px, 4vw, 38px);
-  color: var(--c-navy);
+ color: var(--c-navy);
   margin: 0 0 12px;
   text-align: center;
 }
@@ -88,7 +88,7 @@
 }
 .mnp-section p {
   line-height: 1.7;
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
 }
 .mnp-sub {
   max-width: 760px;
@@ -109,22 +109,22 @@
   margin: 26px 0 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
+  gap: var(--space-4);
 }
 .mnp-steps li {
-  background: #fff;
-  border: 1px solid var(--c-ivory-2);
+ background: #fff;
+ border: 1px solid var(--c-ivory-2);
   border-radius: 14px;
   padding: 18px;
 }
 .mnp-alt .mnp-steps li {
-  background: var(--c-ivory);
+ background: var(--c-ivory);
 }
 .mnp-step-no {
   display: inline-block;
-  background: var(--c-navy);
-  color: var(--c-gold-light);
-  font-size: 12px;
+ background: var(--c-navy);
+ color: var(--c-gold-light);
+  font-size: var(--fs-legal);
   font-weight: 700;
   padding: 3px 10px;
   border-radius: 99px;
@@ -132,7 +132,7 @@
 .mnp-steps h3 {
   margin: 10px 0 6px;
   font-size: 22px;
-  color: var(--c-navy);
+ color: var(--c-navy);
 }
 .mnp-steps p {
   margin: 0;
@@ -143,32 +143,32 @@
   margin: 30px auto 0;
   max-width: 720px;
   padding: 22px 26px;
-  border-left: 4px solid var(--c-gold);
-  background: #fff;
+ border-left: 4px solid var(--c-gold);
+ background: #fff;
   border-radius: 10px;
   font-size: 19px;
   font-style: italic;
-  color: var(--c-ink);
+ color: var(--c-ink);
 }
 .mnp-quote cite {
   display: block;
   margin-top: 10px;
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-style: normal;
-  color: var(--c-muted);
+ color: var(--c-muted);
 }
 
 .mnp-notes {
   margin: 22px 0 0;
   padding-left: 18px;
   display: grid;
-  gap: 8px;
-  color: var(--c-ink-soft);
+  gap: var(--space-2);
+ color: var(--c-ink-soft);
   line-height: 1.6;
 }
 .mnp-formula {
   font-weight: 600;
-  color: var(--c-navy) !important;
+ color: var(--c-navy) !important;
 }
 
 .mnp-two {
@@ -181,25 +181,25 @@
   text-align: left;
 }
 .mnp-list {
-  padding-left: 20px;
+  padding-left: var(--space-5);
   display: grid;
-  gap: 8px;
+  gap: var(--space-2);
   line-height: 1.6;
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
 }
 .mnp-fine {
   font-size: 13.5px;
-  color: var(--c-muted) !important;
+ color: var(--c-muted) !important;
 }
 .mnp-price {
-  background: var(--c-navy);
-  color: #fff;
-  border-radius: 16px;
+ background: var(--c-navy);
+ color: #fff;
+  border-radius: var(--radius-xl);
   padding: 26px;
 }
 .mnp-price h2,
 .mnp-price h3 {
-  color: var(--c-gold-light);
+ color: var(--c-gold-light);
   text-align: left;
 }
 .mnp-price h3 {
@@ -208,44 +208,44 @@
 }
 .mnp-price .mnp-list,
 .mnp-price .mnp-fine {
-  color: #dbe4ee !important;
+ color: #dbe4ee !important;
 }
 .mnp-badge {
   display: inline-block;
-  background: var(--c-gold);
-  color: var(--c-navy);
+ background: var(--c-gold);
+ color: var(--c-navy);
   font-weight: 700;
-  font-size: 12px;
+  font-size: var(--fs-legal);
   padding: 4px 12px;
   border-radius: 99px;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
 }
 .mnp-amount {
   display: flex;
   align-items: baseline;
-  gap: 12px;
+  gap: var(--space-3);
   font-size: 22px;
   margin: 6px 0 !important;
-  color: #fff !important;
+ color: #fff !important;
 }
 .mnp-amount s {
   opacity: 0.55;
-  font-size: 18px;
+  font-size: var(--fs-h4);
 }
 .mnp-amount strong {
   font-size: 40px;
-  color: var(--c-gold-light);
+ color: var(--c-gold-light);
 }
 
 .mnp-form-title {
   font-size: 26px;
-  color: var(--c-navy);
+ color: var(--c-navy);
   margin: 20px 0 10px;
 }
 
 .mnp-faq details {
-  background: var(--c-ivory);
-  border: 1px solid var(--c-ivory-2);
+ background: var(--c-ivory);
+ border: 1px solid var(--c-ivory-2);
   border-radius: 10px;
   padding: 14px 16px;
   margin-bottom: 10px;
@@ -253,7 +253,7 @@
 .mnp-faq summary {
   cursor: pointer;
   font-weight: 700;
-  color: var(--c-navy);
+ color: var(--c-navy);
 }
 .mnp-faq p {
   margin: 10px 0 0;
@@ -266,20 +266,20 @@
 }
 .mnp-links a {
   padding: 8px 14px;
-  border: 1px solid #d8d1b8;
+ border: 1px solid var(--c-line);
   border-radius: 99px;
-  background: #fff;
-  color: var(--c-aqua-ink);
+ background: #fff;
+ color: var(--c-aqua-ink);
   text-decoration: none;
-  font-size: 14px;
+  font-size: var(--fs-label);
 }
 .mnp-links a:hover {
-  border-color: var(--c-aqua);
+ border-color: var(--c-aqua);
 }
 .mnp-disclaimer {
   margin-top: 22px;
-  font-size: 13px;
-  color: var(--c-muted) !important;
+  font-size: var(--fs-meta);
+ color: var(--c-muted) !important;
 }
 
 /* --------------------------------------------------------------- buttons */
@@ -291,21 +291,21 @@
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  border: 2px solid transparent;
+ border: 2px solid transparent;
 }
 .mnr-btn-gold {
-  background: linear-gradient(135deg, var(--c-gold-light), var(--c-gold));
-  color: var(--c-navy);
-  box-shadow: 0 6px 18px rgba(201, 162, 39, 0.35);
+ background: linear-gradient(135deg, var(--c-gold-light), var(--c-gold));
+ color: var(--c-navy);
+ box-shadow: 0 6px 18px rgba(232, 185, 58, 0.35);
 }
 .mnr-btn-line {
-  background: transparent;
-  color: var(--c-aqua-ink);
-  border-color: var(--c-aqua);
+ background: transparent;
+ color: var(--c-aqua-ink);
+ border-color: var(--c-aqua);
 }
 .mnp-small {
   padding: 6px 14px;
-  font-size: 14px;
+  font-size: var(--fs-label);
 }
 .mnr-btn:disabled {
   opacity: 0.6;
@@ -314,15 +314,15 @@
 
 /* ------------------------------------------------------------------ form */
 .mnr-form {
-  background: #fff;
-  border: 1px solid var(--c-ivory-2);
-  border-radius: 16px;
+ background: #fff;
+ border: 1px solid var(--c-ivory-2);
+  border-radius: var(--radius-xl);
   padding: 22px;
-  box-shadow: 0 6px 20px rgba(7, 26, 47, 0.06);
+ box-shadow: 0 6px 20px rgba(6, 48, 61, 0.06);
 }
 .mnr-section {
   font-size: 22px;
-  color: var(--c-navy);
+ color: var(--c-navy);
   margin: 6px 0 12px;
 }
 .mnr-section:not(:first-child) {
@@ -330,8 +330,8 @@
 }
 .mnr-hint {
   margin: 0 0 10px;
-  color: var(--c-muted) !important;
-  font-size: 14px;
+ color: var(--c-muted) !important;
+  font-size: var(--fs-label);
 }
 .mnr-grid {
   display: grid;
@@ -344,7 +344,7 @@
   gap: 6px;
 }
 .mnr-field > label {
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-weight: 600;
 }
 .mnr-field input[type="text"],
@@ -353,26 +353,26 @@
 .mnr-field input[type="email"],
 .mnr-field input[type="time"] {
   padding: 11px 12px;
-  border: 1px solid #cfc7ad;
-  border-radius: 8px;
+ border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
   font: inherit;
-  background: #fff;
-  color: var(--c-ink);
+ background: rgba(255, 255, 255, 0.78);
+ color: var(--c-ink);
 }
 .mnr-field input:focus {
-  outline: 2px solid var(--c-aqua);
+ outline: 2px solid var(--c-aqua);
   outline-offset: 1px;
 }
 .mnr-field input:disabled {
-  background: #f1eddc;
+ background: #f1eddc;
 }
 .mnr-field.has-error input {
-  border-color: #d9483b;
+ border-color: #d9483b;
 }
 .mnr-field small,
 .mnr-consents small {
-  color: #b3261e;
-  font-size: 13px;
+ color: var(--c-danger);
+  font-size: var(--fs-meta);
 }
 .mnr-inline {
   display: flex !important;
@@ -384,35 +384,35 @@
 .mnr-radios {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 8px;
+  gap: var(--space-2);
 }
 .mnr-radio {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   padding: 11px 12px;
-  border: 1px solid #d8d1b8;
+ border: 1px solid var(--c-line);
   border-radius: 10px;
   cursor: pointer;
   font-size: 14.5px;
-  background: var(--c-ivory);
+ background: var(--c-ivory);
 }
 .mnr-radio.is-on {
-  border-color: var(--c-aqua);
-  background: #e6f4f8;
+ border-color: var(--c-aqua);
+ background: #e6f4f8;
   font-weight: 600;
 }
 .mnr-consents {
   display: grid;
-  gap: 12px;
+  gap: var(--space-3);
   margin: 24px 0 16px;
   padding: 14px;
-  border: 1px dashed #d8d1b8;
+ border: 1px dashed var(--c-line);
   border-radius: 10px;
-  background: var(--c-ivory);
+ background: var(--c-ivory);
 }
 .mnr-consents.has-error {
-  border-color: #d9483b;
+ border-color: #d9483b;
 }
 .mnr-consent {
   display: flex;
@@ -420,39 +420,39 @@
   align-items: flex-start;
   font-size: 13.5px;
   line-height: 1.55;
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
 }
 .mnr-consent input {
   margin-top: 3px;
   flex: none;
 }
 .mnr-consent a {
-  color: var(--c-aqua-ink);
+ color: var(--c-aqua-ink);
 }
 .mnr-error {
   margin: 0 0 12px;
   padding: 12px 14px;
-  border-radius: 8px;
-  background: #fdecea;
-  color: #8a1c13;
-  border: 1px solid #f3b8b2;
-  font-size: 14px;
+  border-radius: var(--radius-md);
+ background: rgba(163, 21, 21, 0.08);
+ color: var(--c-danger);
+ border: 1px solid #f3b8b2;
+  font-size: var(--fs-label);
 }
 .mnr-submit {
   width: 100%;
-  font-size: 17px;
+  font-size: var(--fs-body-lg);
   letter-spacing: 0.04em;
 }
 .mnr-done {
-  background: #fff;
-  border: 2px solid var(--c-gold);
-  border-radius: 16px;
+ background: #fff;
+ border: 2px solid var(--c-gold);
+  border-radius: var(--radius-xl);
   padding: 28px 22px;
   text-align: center;
 }
 .mnr-done h3 {
   font-size: 28px;
-  color: var(--c-navy);
+ color: var(--c-navy);
   margin: 0 0 8px;
 }
 .mnr-ref {
@@ -462,27 +462,27 @@
   font-size: 28px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: var(--c-navy);
-  background: var(--c-ivory-2);
+ color: var(--c-navy);
+ background: var(--c-ivory-2);
   border-radius: 10px;
   user-select: all;
 }
 
 /* checker sign-in prompt */
 .mn-signin {
-  background: #fff;
-  border: 1px solid var(--c-ivory-2);
+ background: #fff;
+ border: 1px solid var(--c-ivory-2);
   border-radius: 14px;
-  padding: 24px;
+  padding: var(--space-6);
   text-align: center;
 }
 .mn-signin h3 {
   margin: 0 0 6px;
   font-size: 24px;
-  color: var(--c-navy);
+ color: var(--c-navy);
 }
 .mn-signin .mn-submit {
-  margin-top: 8px;
+  margin-top: var(--space-2);
 }
 
 @media (max-width: 800px) {
@@ -492,4 +492,17 @@
   .mnp-section {
     padding: 38px 0;
   }
+}
+
+/* BATCH 26 — numerology glass */
+.mnp-section, .mnr-section {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mnp-section, .mnr-section { background: rgba(255, 255, 255, 0.98); }
 }

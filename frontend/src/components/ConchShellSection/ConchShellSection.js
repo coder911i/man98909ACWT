@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { Autoplay, Navigation } from "swiper/modules";
 
 import "swiper/css";
+import "./ConchShellSection.css";
 import "swiper/css/navigation";
 
 import ProductCard from "../RudrakshaSection/ProductCard";
@@ -55,7 +57,6 @@ export default function ShankhSeaShellsSection() {
 
         const result = await getCategories();
 
-        console.log("All Categories:", result);
 
         if (!result?.success) {
           setShankhCategory(null);
@@ -71,7 +72,6 @@ export default function ShankhSeaShellsSection() {
             SHANKH_CATEGORY_SLUG.toLowerCase()
         );
 
-        console.log("Shankh Category:", shankh);
 
         if (!shankh) {
           console.error("Shankh & Sea Shells category not found");
@@ -92,7 +92,6 @@ export default function ShankhSeaShellsSection() {
             shankh.subcategories
           );
 
-          console.log("Sorted Shankh Subcategories:", sorted);
 
           setSubcategories(sorted);
         } else {
@@ -109,17 +108,12 @@ export default function ShankhSeaShellsSection() {
 
           const subResult = await subResponse.json();
 
-          console.log("Shankh Subcategories API:", subResult);
 
           if (subResult?.success) {
             const sorted = sortSubcategories(
               subResult.data || []
             );
 
-            console.log(
-              "Sorted Shankh Subcategories:",
-              sorted
-            );
 
             setSubcategories(sorted);
           } else {
@@ -152,7 +146,6 @@ export default function ShankhSeaShellsSection() {
         limit: 12,
       });
 
-      console.log("All Shankh Products:", result);
 
       if (result?.success) {
         setProducts(result?.data?.products || []);
@@ -181,10 +174,6 @@ export default function ShankhSeaShellsSection() {
         limit: 12,
       });
 
-      console.log(
-        "Shankh Products By Subcategory:",
-        result
-      );
 
       if (result?.success) {
         setProducts(result?.data?.products || []);
@@ -285,7 +274,7 @@ export default function ShankhSeaShellsSection() {
             >
               {banners.map((image, index) => (
                 <SwiperSlide key={index}>
-                  <img
+                  <PlaceholderImg slot="conch-section"
                     src={image}
                     alt="Shankh & Sea Shells"
                   />

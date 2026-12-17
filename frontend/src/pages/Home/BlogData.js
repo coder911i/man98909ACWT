@@ -143,7 +143,7 @@ export default function JournalSection() {
               ))}
             </div>
 
-            <a href="/Blog" className="journal-all-btn">
+            <a href="/blog" className="journal-all-btn">
               <span>View All Blogs</span>
               <FiArrowRight />
             </a>

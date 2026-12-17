@@ -300,7 +300,7 @@
 //           {/* Main image: layout preserved */}
 //           {blog.image && (
 //             <div className="blog-article-image-wrapper">
-//               <img
+//               <PlaceholderImg slot="blog-details"
 //                 src={blog.image}
 //                 alt={blog.title}
 //                 className="blog-article-image"
@@ -437,9 +437,12 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import RelatedBlogs from "./RelatedBlogs";
+import Seo from "../../seo/Seo";
+import { buildArticleJsonLd } from "../../seo/structuredData";
 import { imageSrc } from "../../utils/productImages";
 
 import DOMPurify from "dompurify";
@@ -988,6 +991,16 @@ const { slug } = useParams();
 
   return (
     <>
+      {/* Batch 14: an article is a primary organic landing surface. Title and
+          description come from the real post; nothing is invented if absent. */}
+      <Seo
+        title={blog?.title || "Blog"}
+        description={blog?.metaDescription || blog?.excerpt || undefined}
+        path={`/blog/${blog?.slug || ""}`}
+        image={blog?.imageUrl || undefined}
+        type="article"
+        jsonLd={buildArticleJsonLd(blog, { path: `/blog/${blog?.slug || ""}` })}
+      />
       <Header />
 
       <main className="blog-details-container">
@@ -1033,7 +1046,7 @@ const { slug } = useParams();
           {/* Main Blog Image */}
           {blog.image && (
             <div className="blog-article-image-wrapper">
-              <img
+              <PlaceholderImg slot="blog-details"
                 src={imageSrc(blog.image, API_BASE_URL)}
                 alt={blog.title}
                 className="blog-article-image"

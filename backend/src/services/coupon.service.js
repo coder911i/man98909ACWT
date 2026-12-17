@@ -47,6 +47,21 @@ const resolveCouponDiscount = async (client, code, lineItems, { user } = {}) => 
     throw new CouponError('This coupon has already been used and is no longer valid', 400);
   }
 
+  // A first-order coupon is per customer, not global: usedCount counts every
+  // redemption by everyone, so it cannot answer this. The check is whether this
+  // customer has ever placed an order that was not cancelled.
+  if (coupon.firstOrderOnly) {
+    if (!user) {
+      throw new CouponError('Please log in to use this coupon', 401);
+    }
+    const priorOrders = await client.order.count({
+      where: { userId: user.id, status: { not: 'cancelled' } }
+    });
+    if (priorOrders > 0) {
+      throw new CouponError('This coupon is only valid on your first order', 400);
+    }
+  }
+
   const subtotal = lineItems.reduce((sum, item) => sum + item.lineTotal, 0);
 
   if (Number(coupon.minOrderAmount) > 0 && subtotal < Number(coupon.minOrderAmount)) {

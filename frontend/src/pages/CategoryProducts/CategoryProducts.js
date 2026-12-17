@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import {  FiHeadphones } from "react-icons/fi";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import ProductCard from "../../components/RudrakshaSection/ProductCard";
@@ -14,6 +15,7 @@ import { getCategories } from "../../api/getCategories";
 import poojaBanner from "../../assets/images/pooja-essentials-banner.webp";
 
 import "./CategoryProducts.css";
+import Seo from "../../seo/Seo";
 
 export default function CategoryProducts() {
   const { mainCategory, subCategory } = useParams();
@@ -82,10 +84,6 @@ export default function CategoryProducts() {
           return;
         }
 
-        console.log(
-          "MENU CATEGORY:",
-          menuCategory
-        );
 
         // ======================================
         // GET ALL CATEGORIES FROM API
@@ -93,10 +91,6 @@ export default function CategoryProducts() {
 
         const categoryResult = await getCategories();
 
-        console.log(
-          "CATEGORY API RESPONSE:",
-          categoryResult
-        );
 
         // ======================================
         // CHECK API RESPONSE
@@ -143,15 +137,7 @@ export default function CategoryProducts() {
             );
           });
 
-        console.log(
-          "CURRENT API CATEGORY:",
-          currentCategory
-        );
 
-        console.log(
-          "URL CATEGORY:",
-          mainCategory
-        );
 
         // ======================================
         // CATEGORY NOT FOUND
@@ -171,10 +157,6 @@ export default function CategoryProducts() {
         const categoryId =
           currentCategory.id;
 
-        console.log(
-          "CATEGORY ID:",
-          categoryId
-        );
 
         // ======================================
         // GET SUBCATEGORIES FROM CATEGORY
@@ -187,10 +169,6 @@ export default function CategoryProducts() {
             ? currentCategory.subcategories
             : [];
 
-        console.log(
-          "SUBCATEGORIES:",
-          subcategories
-        );
 
         // ======================================
         // FIND CURRENT SUBCATEGORY
@@ -225,10 +203,6 @@ export default function CategoryProducts() {
             }
           );
 
-        console.log(
-          "MATCHED SUBCATEGORY:",
-          matchedSubcategory
-        );
 
         // ======================================
         // SUBCATEGORY NOT FOUND
@@ -256,10 +230,6 @@ export default function CategoryProducts() {
         const subcategoryId =
           matchedSubcategory.id;
 
-        console.log(
-          "SUBCATEGORY ID:",
-          subcategoryId
-        );
 
         if (!subcategoryId) {
           setError(
@@ -282,10 +252,6 @@ export default function CategoryProducts() {
             signal: controller.signal,
           });
 
-        console.log(
-          "PRODUCT API RESPONSE:",
-          productResponse
-        );
 
         // ======================================
         // PRODUCT DATA
@@ -297,10 +263,6 @@ export default function CategoryProducts() {
         const productList =
           productData?.products || [];
 
-        console.log(
-          "PRODUCT LIST:",
-          productList
-        );
 
         setProducts(productList);
 
@@ -376,11 +338,12 @@ export default function CategoryProducts() {
 
   return (
     <>
+      <Seo title="Shop" path="/shop" />
       <Header />
 
     {/* {mainCategory === "pooja" ? (
   <section style={{ width: "100%" }}>
-    <img
+    <PlaceholderImg slot="category-products"
       src={poojaBanner}
       alt={menuCategory.title || "Pooja Essentials"}
       style={{

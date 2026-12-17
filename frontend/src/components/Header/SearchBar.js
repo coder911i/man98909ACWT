@@ -3,6 +3,7 @@ import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { FaSearch, FaTimes } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { suggestProducts } from "../../api/productApi";
 import { getProductImage } from "../RudrakshaSection/ProductCard";
 import useDebouncedValue from "../../hooks/useDebouncedValue";
@@ -228,13 +229,7 @@ const SearchBar = ({ className = "", onNavigate }) => {
                   onClick={() => goToProduct(item)}
                   onMouseEnter={() => setActiveIndex(index)}
                 >
-                  <img
-                    src={getProductImage(item.image)}
-                    alt=""
-                    loading="lazy"
-                    // Missing file: drop the src so the grey placeholder box shows
-                    onError={(e) => e.currentTarget.removeAttribute("src")}
-                  />
+                  <PlaceholderImg slot="search-result" className="product-image--compact" />
 
                   <div className="site-search-item-text">
                     <span className="site-search-item-name">{item.name}</span>

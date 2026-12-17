@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { Autoplay, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
@@ -51,7 +52,6 @@ export default function Shaligram() {
 
         const result = await getCategories();
 
-        console.log("All Categories:", result);
 
         if (!result?.success) {
           setShaligramCategory(null);
@@ -67,7 +67,6 @@ export default function Shaligram() {
             SHALIGRAM_CATEGORY_SLUG.toLowerCase()
         );
 
-        console.log("Shaligram Category:", shaligram);
 
         if (!shaligram) {
           console.error("Shaligram category not found");
@@ -85,7 +84,6 @@ export default function Shaligram() {
             shaligram.subcategories
           );
 
-          console.log("Sorted Shaligram Subcategories:", sorted);
 
           setSubcategories(sorted);
         } else {
@@ -96,14 +94,12 @@ export default function Shaligram() {
 
           const subResult = await subResponse.json();
 
-          console.log("Shaligram Subcategories:", subResult);
 
           if (subResult?.success) {
             const sorted = sortSubcategories(
               subResult.data || []
             );
 
-            console.log("Sorted Shaligram Subcategories:", sorted);
 
             setSubcategories(sorted);
           } else {
@@ -136,7 +132,6 @@ export default function Shaligram() {
         limit: 12,
       });
 
-      console.log("All Shaligram Products:", result);
 
       if (result?.success) {
         setProducts(result?.data?.products || []);
@@ -168,7 +163,6 @@ export default function Shaligram() {
         limit: 12,
       });
 
-      console.log("Shaligram Products By Subcategory:", result);
 
       if (result?.success) {
         setProducts(result?.data?.products || []);
@@ -270,7 +264,7 @@ export default function Shaligram() {
             >
               {banners.map((image, index) => (
                 <SwiperSlide key={index}>
-                  <img
+                  <PlaceholderImg slot="shaligram-section"
                     src={image}
                     alt="Shaligram"
                   />

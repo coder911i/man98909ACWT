@@ -21,7 +21,7 @@ const withTimeout = (promise, ms) =>
  */
 const checkDelivery = async (pincode, settings, { cod = false } = {}) => {
   const pin = String(pincode || '').trim();
-  const fallback = { minDays: settings.deliveryMinDays, maxDays: Math.max(settings.deliveryMaxDays, settings.deliveryMinDays), source: 'settings' };
+  const fallback = { minDays: settings.deliveryMinDays, maxDays: Math.max(settings.deliveryMaxDays, settings.deliveryMinDays), source: 'settings', freight: null, courier: null };
 
   if (isPincodeBlocked(settings, pin)) return { serviceable: false, reason: 'blocked', ...fallback };
 
@@ -38,12 +38,23 @@ const checkDelivery = async (pincode, settings, { cod = false } = {}) => {
     }
   }
 
-  if (!live) return { serviceable: true, ...fallback };
-  if (!live.serviceable) return { serviceable: false, reason: 'courier', ...fallback };
+  if (!live) return { serviceable: true, ...fallback, freight: null, courier: null };
+  if (!live.serviceable) return { serviceable: false, reason: 'courier', ...fallback, freight: null, courier: null };
 
   const minDays = live.minDays || fallback.minDays;
   const maxDays = Math.max(live.maxDays || fallback.maxDays, minDays);
-  return { serviceable: true, minDays, maxDays, source: 'shiprocket' };
+  return {
+    serviceable: true,
+    minDays,
+    maxDays,
+    source: 'shiprocket',
+    // PRD H6.10 - the courier's own quote for this pickup-to-delivery pair. Null
+    // when Shiprocket served the PIN but quoted nothing, which is a different fact
+    // from "free delivery"; the caller then falls back to the admin's flat fee.
+    freight: live.freight ?? null,
+    codCharge: live.codCharge ?? null,
+    courier: live.courier ?? null
+  };
 };
 
 /** The promised delivery window (calendar dates) for a result of checkDelivery. */

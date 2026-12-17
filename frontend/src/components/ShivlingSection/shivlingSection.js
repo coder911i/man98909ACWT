@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { Autoplay, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
@@ -44,7 +45,6 @@ export default function ShivlingSection() {
       try {
         setLoadingCategories(true);
         const result = await getCategories();
-        console.log("All Categories:", result);
         if (!result?.success) {
           setShivlingCategory(null);
           setSubcategories([]);
@@ -56,7 +56,6 @@ export default function ShivlingSection() {
             category?.slug?.toLowerCase() ===
             SHIVLING_CATEGORY_SLUG.toLowerCase(),
         );
-        console.log("Shivling Category:", shivling);
         if (!shivling) {
           console.error("Shivling category not found");
           setShivlingCategory(null);
@@ -75,7 +74,6 @@ export default function ShivlingSection() {
 
           const subResult = await subResponse.json();
 
-          console.log("Shivling Subcategories:", subResult);
 
           if (subResult?.success) {
            setSubcategories(
@@ -112,7 +110,6 @@ export default function ShivlingSection() {
         limit: 12,
       });
 
-      console.log("All Shivling Products:", result);
 
       if (result?.success) {
         setProducts(result?.data?.products || []);
@@ -146,7 +143,6 @@ export default function ShivlingSection() {
         limit: 12,
       });
 
-      console.log("Shivling Products By Subcategory:", result);
 
       if (result?.success) {
         setProducts(result?.data?.products || []);
@@ -234,7 +230,7 @@ export default function ShivlingSection() {
             >
               {banners.map((image, index) => (
                 <SwiperSlide key={index}>
-                  <img src={image} alt="Shivling" />
+                  <PlaceholderImg slot="shivling-section" src={image} alt="Shivling" />
                 </SwiperSlide>
               ))}
             </Swiper>

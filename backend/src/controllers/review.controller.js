@@ -1,10 +1,12 @@
-const { Review, Product } = require('../models');
+const { Review, Product, OrderItem } = require('../models');
 const { successResponse, errorResponse } = require('../utils/response');
 
 const REVIEWER_SELECT = {
   id: true,
   rating: true,
   comment: true,
+  // PRD H1.8: the badge has to reach the shopper, so it travels with the review.
+  isVerifiedPurchase: true,
   createdAt: true,
   updatedAt: true,
   user: {
@@ -43,12 +45,24 @@ const createReview = async (req, res, next) => {
       return errorResponse(res, 'You have already reviewed this product', 400);
     }
 
+    // PRD H1.8: the badge is evidence, so the server decides it. A completed
+    // order for this product by this reviewer is the only thing that earns it -
+    // never a field the reviewer can set.
+    const completedPurchase = await OrderItem.findFirst({
+      where: {
+        productId,
+        order: { userId: req.user.id, status: 'delivered' }
+      },
+      select: { id: true }
+    });
+
     const review = await Review.create({
       data: {
         productId,
         userId: req.user.id,
         rating: parsedRating,
-        comment: comment.trim()
+        comment: comment.trim(),
+        isVerifiedPurchase: Boolean(completedPurchase)
       },
       select: REVIEWER_SELECT
     });
@@ -244,11 +258,53 @@ const getAllReviews = async (req, res, next) => {
   }
 };
 
+
+/**
+ * GET /reviews/latest (public)
+ *
+ * The most recent reviews across products, for the homepage. Only the author's
+ * first name is exposed — a public page has no business publishing a customer's
+ * full name or email.
+ */
+const getLatestReviews = async (req, res, next) => {
+  try {
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 6, 1), 24);
+
+    const reviews = await Review.findMany({
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      take: limit,
+      select: {
+        id: true,
+        rating: true,
+        comment: true,
+        createdAt: true,
+        product: { select: { name: true, slug: true } },
+        user: { select: { name: true } }
+      }
+    });
+
+    // Trim the author to a first name before it leaves the server.
+    const items = reviews.map((review) => ({
+      id: review.id,
+      rating: review.rating,
+      comment: review.comment,
+      createdAt: review.createdAt,
+      product: review.product,
+      authorName: review.user && review.user.name ? String(review.user.name).trim().split(/\s+/)[0] : 'Customer'
+    }));
+
+    return successResponse(res, 'Latest reviews retrieved successfully', { items });
+  } catch (error) {
+    return next(error);
+  }
+};
+
 module.exports = {
   createReview,
   getProductReviews,
   getMyReview,
   updateReview,
   deleteReview,
-  getAllReviews
+  getAllReviews,
+  getLatestReviews
 };

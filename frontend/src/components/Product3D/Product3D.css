@@ -1,0 +1,91 @@
+/* The 3D stage occupies the same box as the flat image, so switching views
+   never shifts the page. */
+.product-3d {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+ background: radial-gradient(
+    circle at 50% 40%,
+    rgba(232, 185, 58, 0.08) 0%,
+    rgba(232, 185, 58, 0) 60%
+  );
+}
+
+.product-3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.product-3d-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* The toggle sits with the video thumbnail and shares its shape. */
+.premium-thumb-3d {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+ color: var(--c-navy);
+ background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(8, 145, 178, 0.08),
+    0 10px 30px rgba(7, 72, 92, 0.12);
+ border: var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.premium-thumb-3d.active {
+ border-color: var(--c-gold);
+ box-shadow: 0 0 0 2px var(--c-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-3d-canvas {
+    display: none;
+  }
+}
+
+/* Cross-fade: the photograph holds the stage until the scene is mounted, then
+   hands over to the canvas. No empty box, no pop. */
+.product-3d-poster--base {
+  position: absolute;
+  inset: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.product-3d--ready .product-3d-poster--base {
+  opacity: 0;
+}
+
+.product-3d-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.product-3d--ready .product-3d-canvas {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-3d-poster--base,
+  .product-3d-canvas {
+    transition: none;
+  }
+}

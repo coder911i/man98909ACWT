@@ -7,6 +7,7 @@ import Loader from "../../components/Loader/Loader";
 import { getConsultationBooking } from "../../api/consultationApi";
 import { formatINR, formatSlotDateTime } from "./consultationUtils";
 import "./Consultation.css";
+import Seo from "../../seo/Seo";
 
 export default function ConsultationConfirmation() {
   const [params] = useSearchParams();
@@ -36,6 +37,8 @@ export default function ConsultationConfirmation() {
 
   return (
     <>
+      {/* Batch 11: a post-booking confirmation page has no standalone value. */}
+      <Seo title="Booking Confirmed" noIndex path="/consultation/confirmation" />
       <Header />
       <section className="cn-section">
         <div className="cn-container cn-result">

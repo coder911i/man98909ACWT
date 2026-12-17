@@ -13,7 +13,12 @@ beforeEach(() => {
 
 describe('checkDelivery', () => {
   it('uses the admin delivery window when no courier answers', async () => {
-    expect(await checkDelivery('110001', settings)).toEqual({ serviceable: true, minDays: 4, maxDays: 6, source: 'settings' });
+    // PRD H6.10: freight and courier travel with the answer. Null here because no
+    // courier quoted anything — a different fact from "free delivery".
+    expect(await checkDelivery('110001', settings)).toEqual({
+      serviceable: true, minDays: 4, maxDays: 6, source: 'settings',
+      freight: null, courier: null
+    });
   });
 
   it('a blocked PIN is never served, and the courier is not even asked', async () => {
@@ -24,7 +29,10 @@ describe('checkDelivery', () => {
 
   it('takes the courier number of days when Shiprocket answers', async () => {
     shiprocket.checkServiceability.mockResolvedValue({ serviceable: true, minDays: 2, maxDays: 5 });
-    expect(await checkDelivery('110001', settings)).toEqual({ serviceable: true, minDays: 2, maxDays: 5, source: 'shiprocket' });
+    expect(await checkDelivery('110001', settings)).toEqual({
+      serviceable: true, minDays: 2, maxDays: 5, source: 'shiprocket',
+      freight: null, codCharge: null, courier: null
+    });
   });
 
   it('fills in a missing number from the settings, and never ends before it starts', async () => {

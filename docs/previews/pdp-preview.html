@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDP preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --b900:#06303D;--b800:#07485C;--b700:#086378;--b600:#0787A0;--b500:#0891B2;--b400:#06B6D4;
+  --b300:#38D3E8;--b200:#A5E9F5;--b100:#D6F4FB;--b50:#F0FBFE;
+  --y700:#8A6A05;--y600:#B08A0A;--y500:#E8B93A;--y400:#F5C542;--y300:#FFD966;
+  --ink:#06303D;--muted:#3E7183;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Segoe UI',Roboto,sans-serif;
+  --disp:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,sans-serif;
+  --glass:rgba(255,255,255,.55);--gb:rgba(255,255,255,.85);
+  --gs:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(8,145,178,.08), 0 10px 30px rgba(7,72,92,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);padding:32px 24px 80px;
+  background:radial-gradient(900px 620px at 8% -8%,rgba(6,182,212,.55),transparent 58%),
+    radial-gradient(760px 520px at 94% -2%,rgba(232,185,58,.30),transparent 55%),
+    linear-gradient(180deg,#CDEFF9,#E9F9FE 30%,#D8F2FA 68%,#C8EDF7);background-attachment:fixed;min-height:100vh}
+.wrap{max-width:1180px;margin:0 auto}
+.crumb{font-size:.78rem;color:var(--muted);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.gallery{display:grid;grid-template-columns:76px 1fr;gap:14px}
+.thumbs{display:flex;flex-direction:column;gap:10px}
+.thumb{aspect-ratio:1/1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,var(--b100),var(--b50) 55%,#fff);border:1px dashed rgba(8,145,178,.30)}
+.thumb b{color:var(--y600);font-size:12px}
+.thumb i{font-size:.44rem;font-style:normal;font-weight:700;color:var(--b600)}
+.main{aspect-ratio:1/1;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  background:radial-gradient(120% 90% at 30% 0%,rgba(255,255,255,.9),rgba(255,255,255,0) 60%),linear-gradient(160deg,var(--b100),var(--b50) 55%,#fff);
+  border:1px dashed rgba(8,145,178,.30)}
+.main b{color:var(--y600);font-size:22px}
+.main i{font-size:.7rem;font-style:normal;font-weight:700;color:var(--b600);text-transform:uppercase;letter-spacing:.04em}
+.main em{font-size:.66rem;font-style:normal;color:var(--muted)}
+.info{background:var(--glass);border:1px solid var(--gb);border-radius:20px;padding:26px;
+  backdrop-filter:blur(18px) saturate(165%);-webkit-backdrop-filter:blur(18px) saturate(165%);box-shadow:var(--gs)}
+.eyebrow{color:var(--y700);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.66rem}
+h1{font-family:var(--disp);font-size:clamp(1.5rem,3vw,2.1rem);font-weight:600;letter-spacing:-.02em;margin:8px 0 10px;color:var(--b900)}
+.price{font-family:var(--disp);font-size:1.8rem;font-weight:600;color:var(--b900)}
+.mrp{color:var(--muted);text-decoration:line-through;font-size:1rem;margin-left:10px}
+.off{background:rgba(20,102,60,.10);color:#14663C;border:1px solid rgba(20,102,60,.28);border-radius:999px;padding:3px 11px;font-size:.74rem;font-weight:600;margin-left:10px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.badge{padding:5px 13px;border-radius:999px;font-size:.74rem;font-weight:600;background:rgba(8,145,178,.10);border:1px solid rgba(8,145,178,.22);color:var(--b600)}
+.badge.ok{background:rgba(20,102,60,.10);border-color:rgba(20,102,60,.28);color:#14663C}
+.specs{margin:18px 0;border-top:1px solid rgba(8,145,178,.14)}
+.spec{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(8,145,178,.10);font-size:.86rem}
+.spec span:first-child{color:var(--muted)}
+.spec span:last-child{font-weight:600}
+.qty{display:flex;align-items:center;gap:12px;margin:18px 0}
+.qty button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(8,145,178,.22);background:rgba(255,255,255,.8);font-size:1.1rem;color:var(--b700)}
+.actions{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.btn{padding:14px 30px;border-radius:999px;font-weight:700;font-size:.95rem;border:none;cursor:pointer;font-family:var(--sans)}
+.btn-primary{background:linear-gradient(180deg,#FBE7A4,var(--y500) 52%,#C79A16);color:#20180A;border:1px solid rgba(255,244,200,.65);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 10px 30px rgba(232,185,58,.38)}
+.btn-glass{background:rgba(255,255,255,.8);border:1px solid rgba(8,145,178,.22);color:var(--b700);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.deliv{margin-top:18px;padding:16px;border-radius:16px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.85);
+  backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.deliv label{font-size:.72rem;color:var(--muted);display:block;margin-bottom:6px}
+.deliv input{width:100%;padding:11px 14px;border-radius:12px;border:1px solid rgba(8,145,178,.22);background:#fff;font-family:var(--sans);font-size:.9rem}
+</style></head><body>
+<div class="wrap">
+  <div class="crumb">Home / Rudraksha / 5 Mukhi Rudraksha</div>
+  <div class="grid">
+    <div class="gallery">
+      <div class="thumbs">
+        <div class="thumb"><b>+</b><i>1</i></div>
+        <div class="thumb"><b>+</b><i>2</i></div>
+        <div class="thumb"><b>+</b><i>3</i></div>
+        <div class="thumb"><b>+</b><i>4</i></div>
+      </div>
+      <div class="main"><b>+</b><i>product-main</i><em>image pending</em></div>
+    </div>
+    <div class="info">
+      <p class="eyebrow">Rudraksha</p>
+      <h1>5 Mukhi Rudraksha</h1>
+      <div><span class="price">Rs 1,200</span><span class="mrp">Rs 1,500</span><span class="off">20% off</span></div>
+      <div class="badges"><span class="badge ok">In stock</span><span class="badge">Lab certified</span><span class="badge">Origin: Nepal</span></div>
+      <div class="specs">
+        <div class="spec"><span>Mukhi</span><span>5</span></div>
+        <div class="spec"><span>Bead size</span><span>18 mm</span></div>
+        <div class="spec"><span>Material</span><span>Rudraksha, cotton thread</span></div>
+        <div class="spec"><span>Origin</span><span>Nepal</span></div>
+      </div>
+      <div class="qty"><button>-</button><strong>1</strong><button>+</button></div>
+      <div class="actions">
+        <button class="btn btn-primary">Add to cart</button>
+        <button class="btn btn-glass">Buy now</button>
+      </div>
+      <div class="deliv">
+        <label>Check your PIN code</label>
+        <input placeholder="251001" />
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

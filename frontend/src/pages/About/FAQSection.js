@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import "./About.css";
 import { FaPlus, FaMinus } from "react-icons/fa";
 import { Link } from "react-router-dom";
@@ -46,7 +47,7 @@ const FAQSection = () => {
           <h2 className="about-faq-title">
             Frequently Asked Questions{" "}
             <div className="about-heading-line">
-              <img
+              <PlaceholderImg slot="f-a-q-section"
                 src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
                 alt="Heading decoration"
               />
@@ -136,7 +137,7 @@ const FAQSection = () => {
             </div>
 
             <div className="about-consultation-image">
-              <img
+              <PlaceholderImg slot="f-a-q-section"
                 src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786004377/45813b9c6c33c11c7ffca772ce0ca80e-removebg-preview_nkshnu.png"
                 alt="Rudraksha"
               />

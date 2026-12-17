@@ -23,13 +23,24 @@ enum Role {
   USER
   ASTROLOGER
   ADMIN
+  // PRD H9.4 - a support/operations account that can do the daily work (look up
+  // an order, answer a ticket, reschedule a consultation) without being able to
+  // move money or change the shop's rules. Least privilege, in one place.
+  SUPPORT
 }
 
 enum OrderStatus {
   pending
+  // PRD order lifecycle: Placed -> Confirmed -> Processing -> Packed ->
+  // Shipped -> Out for Delivery -> Delivered. Three of those stages had no
+  // value here, so the shop could not tell a customer their parcel had left the
+  // hub, and the matching notification had nothing to hang on.
   paid
+  confirmed
+  processing
   packed
   shipped
+  out_for_delivery
   delivered
   cancelled
 }
@@ -67,6 +78,11 @@ enum CouponApplicability {
 }
 
 model User {
+  // PRD H9.3 - brute-force protection is per account, not just per IP. IP rate
+  // limiting already exists (authLimiter); this is the other half: an attacker
+  // spreading attempts across many IPs still gets locked out of one account.
+  failedLoginAttempts Int       @default(0) @map("failed_login_attempts")
+  lockedUntil         DateTime? @map("locked_until")
   id            String         @id @default(uuid())
   email         String         @unique
   password      String
@@ -86,6 +102,8 @@ model User {
   consultationBookings ConsultationBooking[]
   mobileNumerologyReports MobileNumerologyReport[]
   rudrakshaReports RudrakshaReport[]
+  wishlistItems WishlistItem[]
+  cart          Cart?
 }
 
 // One row per issued refresh token. We store a SHA-256 hash (not the raw
@@ -129,6 +147,11 @@ model Order {
   addressId      String          @map("address_id")
   address        Address         @relation(fields: [addressId], references: [uuid])
   orderNumber    String          @unique @map("order_number") @db.VarChar(30)
+  // PRD Phase G - double-click on "Place order" must not create two orders.
+  // The client sends a key per checkout attempt; the unique index makes the second
+  // request lose at the database, not at a race-prone check in application code.
+  // Nullable, so orders created without a key (admin, scripts) still work.
+  idempotencyKey String?         @unique @map("idempotency_key") @db.VarChar(80)
   subtotal       Decimal         @db.Decimal(10, 2)
   discountAmount Decimal         @default(0) @map("discount_amount") @db.Decimal(10, 2)
   couponId       String?         @map("coupon_id")
@@ -156,6 +179,9 @@ model Order {
   codConfirmedAt        DateTime? @map("cod_confirmed_at")
   deliveryPreferredDate DateTime? @map("delivery_preferred_date")
   deliveryNote          String?   @map("delivery_note") @db.VarChar(300)
+  // Set when the order first reaches `delivered`. The 7-day return window is
+  // measured from this instant, not from updatedAt, which changes on any edit.
+  deliveredAt           DateTime? @map("delivered_at")
   cancelledAt           DateTime? @map("cancelled_at")
   cancelReason          String?   @map("cancel_reason") @db.VarChar(300)
   // A paid online order was cancelled, so the money has to go back to the buyer.
@@ -166,6 +192,7 @@ model Order {
   trackings      OrderTracking[]
   orderItems     OrderItem[]
   emailLogs      EmailLog[]
+  returnRequests ReturnRequest[]
 
   @@map("orders")
 }
@@ -262,14 +289,53 @@ model Product {
   name             String               @db.VarChar(200)
   slug             String               @unique @db.VarChar(200)
   description      String?              @db.Text
+
+  // PRD H6.14 - per-product SEO. The site generates a title and description from
+  // the product itself, which is fine until an admin knows the phrase people
+  // actually search for. These let that be set without a deploy.
+  //
+  // All nullable: when empty the generated values are used, so nothing changes for
+  // products nobody has tuned.
+  metaTitle        String?              @map("meta_title") @db.VarChar(70)
+  metaDescription  String?              @map("meta_description") @db.VarChar(160)
+  metaKeywords     String?              @map("meta_keywords") @db.VarChar(255)
   price            Decimal              @db.Decimal(10, 2)
   // Optional list price shown struck-through next to `price` (discount = mrp vs price).
   mrp              Decimal?             @db.Decimal(10, 2)
   mukhiCount       Int?                 @map("mukhi_count")
   origin           String?              @db.VarChar(100)
   isCertified      Boolean              @default(false) @map("is_certified")
+  // Curated by an admin for the homepage "Featured" row. Default false, so no
+  // product is featured until someone deliberately features it.
+  isFeatured       Boolean              @default(false) @map("is_featured")
+  // PRD H1.4: Best Sellers runs in auto mode (ranked by units sold) with an admin
+  // override. This flag is the override - a product pinned here always appears,
+  // whatever the sales ranking says.
+  isBestSeller     Boolean              @default(false) @map("is_best_seller")
   certificationUrl String?              @map("certification_url") @db.VarChar(255)
+  // PRD feature 15 - Authenticity Information. Only evidence-supported claims:
+  // no "100% Genuine" or "Guaranteed" wording anywhere in the UI.
+  authenticityStatus String?           @map("authenticity_status") @db.VarChar(40)
+  sourceInfo         String?           @map("source_info") @db.VarChar(200)
+  qualityGrade       String?           @map("quality_grade") @db.VarChar(80)
+  testingInfo        String?           @map("testing_info") @db.VarChar(200)
+  // PRD feature 16 - Certificate Availability. A lab, a number and a date are
+  // what make a certificate checkable; the file itself is certificationUrl.
+  certificateLab    String?            @map("certificate_lab") @db.VarChar(120)
+  certificateNumber String?            @map("certificate_number") @db.VarChar(80)
+  certificateDate   DateTime?          @map("certificate_date")
+  // PRD feature 17 - Origin & Material Details, the category-specific fields that
+  // were still missing: gemstone carat/colour, rudraksha bead count, and length.
+  carat            String?              @db.VarChar(40)
+  colour           String?              @db.VarChar(60)
+  beadCount        Int?                 @map("bead_count")
+  lengthMm         String?              @map("length_mm") @db.VarChar(30)
   beadSizeMm       String?              @map("bead_size_mm") @db.VarChar(20)
+  // Bracelets are sold in S/M/L/XL plus custom sizes; stored as a comma
+  // separated list so a product can offer several without a join table.
+  braceletSizes    String?              @map("bracelet_sizes") @db.VarChar(100)
+  // What the item is made of (e.g. "5 Mukhi Rudraksha, red thread").
+  material         String?              @db.VarChar(120)
   stockQuantity    Int                  @default(0) @map("stock_quantity")
   status           ProductStatus        @default(draft)
   createdAt        DateTime             @default(now()) @map("created_at")
@@ -281,6 +347,10 @@ model Product {
   coupons          Coupon[]
   faqs             ProductFaq[]
   video            ProductVideo?
+
+  wishlistItems    WishlistItem[]
+
+  cartItems     CartItem[]
 
   @@map("products")
 }
@@ -334,6 +404,10 @@ model Coupon {
   isSingleUse       Boolean             @default(false) @map("is_single_use")
   // Login reward: only a signed-in customer with a verified phone may use it.
   requiresLogin     Boolean             @default(false) @map("requires_login")
+  // PRD coupon type: first-order. A coupon that only works on a customer's very
+  // first order cannot be expressed with the existing fields - usedCount is a
+  // global counter, not a per-customer one.
+  firstOrderOnly    Boolean             @default(false) @map("first_order_only")
   usedCount         Int                 @default(0) @map("used_count")
   isActive          Boolean             @default(true) @map("is_active")
   expiresAt         DateTime?           @map("expires_at")
@@ -356,6 +430,10 @@ model Review {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   rating    Int
   comment   String   @db.Text
+  // PRD H1.8: "Verified Purchase" shows only when the reviewer actually bought
+  // this product on a completed order. Computed on the server at write time and
+  // never accepted from the client - a badge the reviewer can set means nothing.
+  isVerifiedPurchase Boolean @default(false) @map("is_verified_purchase")
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
@@ -392,6 +470,17 @@ model ProductOptionChoice {
   priceDelta   Decimal            @default(0) @map("price_delta") @db.Decimal(10, 2)
   imageUrl     String?            @map("image_url") @db.VarChar(255)
   displayOrder Int                @default(0) @map("display_order")
+  // PRD H6.5 - a variant is a sellable thing in its own right, not just a price
+  // nudge on the parent. Without its own SKU it cannot be counted in stock or
+  // matched to a shipment line; without its own stock the shop oversells the
+  // popular size while the rare one sits unsold.
+  //
+  // All nullable: an existing option keeps behaving exactly as before (a delta on
+  // the parent) until an admin fills these in.
+  sku          String?            @unique @db.VarChar(60)
+  stockQuantity Int?              @map("stock_quantity")
+  // Absolute price for the variant when set; otherwise price + priceDelta.
+  price        Decimal?           @db.Decimal(10, 2)
   createdAt    DateTime           @default(now()) @map("created_at")
 
   @@map("product_option_choices")
@@ -445,6 +534,12 @@ model EmailLog {
   statusLabel   String?  @map("status_label") @db.VarChar(100)
   status        String   @default("sent") @db.VarChar(20)
   errorMessage  String?  @map("error_message") @db.Text
+  // PRD H3.10 - failures are retried with backoff rather than lost. An email that
+  // never went out is a customer who never heard from us, and nobody notices until
+  // they complain.
+  attemptCount  Int      @default(1) @map("attempt_count")
+  nextAttemptAt DateTime? @map("next_attempt_at")
+  lastAttemptAt DateTime? @map("last_attempt_at")
   createdAt     DateTime @default(now()) @map("created_at")
 
   @@index([orderId])
@@ -528,6 +623,31 @@ model ProductOnDemandSubmission {
   description     String?  @db.Text
   imageUrl        String?  @map("image_url") @db.VarChar(500)
   status          String   @default("pending") @db.VarChar(50)
+
+  // PRD H2 - the admin quote. A request is not a sale until a human has priced it,
+  // so the price and the timeline are recorded with who quoted and when.
+  quoteAmount     Decimal? @map("quote_amount") @db.Decimal(10, 2)
+  quoteTimeline   String?  @map("quote_timeline") @db.VarChar(120)
+  quoteNote       String?  @map("quote_note") @db.Text
+  quotedAt        DateTime? @map("quoted_at")
+  quotedBy        String?  @map("quoted_by")
+
+  // PRD H2 - the customer's answer. Declining is a normal outcome, not an error,
+  // so it is recorded with a reason rather than deleted.
+  customerDecision String? @map("customer_decision") @db.VarChar(20)
+  decisionAt       DateTime? @map("decision_at")
+  declineReason    String? @map("decline_reason") @db.Text
+
+  // PRD H2 - production notes carried into the order once it is accepted, so the
+  // person packing knows what was promised without reading this thread.
+  productionNotes String?  @map("production_notes") @db.Text
+  orderId         String?  @map("order_id")
+
+  // PRD H2 - custom size and the extra charge for it. A bracelet made to measure
+  // costs more than the listed one, and that difference has to reach fulfilment.
+  customSize      String?  @map("custom_size") @db.VarChar(80)
+  customCharge    Decimal? @map("custom_charge") @db.Decimal(10, 2)
+
   createdAt       DateTime @default(now()) @map("created_at")
   updatedAt       DateTime @updatedAt @map("updated_at")
 
@@ -618,9 +738,48 @@ model ConsultantService {
   serviceId    String              @map("service_id")
   service      ConsultationService @relation(fields: [serviceId], references: [id], onDelete: Cascade)
   fee          Decimal?            @db.Decimal(10, 2)
+  // PRD H7.5 - payment is a per-service switch, not a global one. A free
+  // introductory call and a paid chart reading live side by side, so the toggle
+  // belongs on the pairing of consultant and service rather than on either alone.
+  requiresPayment Boolean          @default(true) @map("requires_payment")
 
   @@id([consultantId, serviceId])
   @@map("consultant_services")
+}
+
+/// PRD H7.9 - a consultation the catalogue does not list.
+///
+/// Sometimes a customer needs something that is not one of the four services: a
+/// specific muhurat, a combined reading, a question that does not fit. Forcing that
+/// into the booking table would mean inventing a service for it, so it gets its own
+/// record and an admin decides whether and how to take it on.
+model ConsultationRequest {
+  id            String   @id @default(uuid())
+  ref           String   @unique @db.VarChar(50)
+  fullName      String   @map("full_name") @db.VarChar(150)
+  email         String?  @db.VarChar(150)
+  phone         String   @db.VarChar(50)
+  /// What they are asking for, in their words.
+  topic         String   @db.VarChar(200)
+  details       String?  @db.Text
+  preferredDate String?  @map("preferred_date") @db.VarChar(50)
+  budget        String?  @db.VarChar(100)
+
+  // The admin's answer. A request is not a booking until a human has said yes.
+  status        String   @default("pending") @db.VarChar(30)
+  adminNote     String?  @map("admin_note") @db.Text
+  quotedAmount  Decimal? @map("quoted_amount") @db.Decimal(10, 2)
+  respondedAt   DateTime? @map("responded_at")
+  respondedBy   String?  @map("responded_by")
+
+  /// Set once the admin turns this into a real booking.
+  bookingId     String?  @map("booking_id")
+
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@index([status, createdAt])
+  @@map("consultation_requests")
 }
 
 model ConsultationBooking {
@@ -635,6 +794,10 @@ model ConsultationBooking {
   customerName    String                    @map("customer_name") @db.VarChar(150)
   customerEmail   String                    @map("customer_email") @db.VarChar(150)
   customerPhone   String                    @map("customer_phone") @db.VarChar(20)
+  // PRD H8.6 / DPDP - birth details are personal data, so the customer's consent
+  // is recorded with a timestamp rather than assumed from them having submitted
+  // the form. Stored on the booking itself so it travels with the data it covers.
+  consentAt       DateTime?                 @map("consent_at")
   dateOfBirth     String?                   @map("date_of_birth") @db.VarChar(20)
   timeOfBirth     String?                   @map("time_of_birth") @db.VarChar(20)
   placeOfBirth    String?                   @map("place_of_birth") @db.VarChar(200)
@@ -656,8 +819,20 @@ model ConsultationBooking {
   createdAt       DateTime                  @default(now()) @map("created_at")
   updatedAt       DateTime                  @updatedAt @map("updated_at")
 
+  // PRD H7.8 - feedback after the session. Kept on the booking rather than in a
+  // separate table: one session, one rating, and the booking is already the record
+  // of that session.
+  rating          Int?                      @db.TinyInt
+  feedback        String?                   @db.Text
+  feedbackAt      DateTime?                 @map("feedback_at")
+
+  // PRD H3.6 - the reminder email. Written before the send, so a crash mid-send
+  // does not produce a second one on the next run; rolled back if the send fails.
+  reminderSentAt  DateTime?                 @map("reminder_sent_at")
+
   @@index([consultantId, slotStart])
   @@index([status, createdAt])
+  @@index([rating])
   @@map("consultation_bookings")
 }
 
@@ -699,6 +874,18 @@ model PhoneOtp {
 model StoreSettings {
   id                Int       @id @default(1)
   shippingFee       Decimal   @default(0) @map("shipping_fee") @db.Decimal(10, 2)
+
+  // PRD H6.10 - how the delivery charge is decided.
+  //
+  //   'flat' - the admin's shippingFee above, whatever the destination.
+  //   'live' - Shiprocket's own quote for this pickup-to-delivery pair, falling
+  //            back to the flat fee when the courier is unreachable, unconfigured,
+  //            or serves the PIN without quoting a price.
+  //
+  // The mode is a setting, not a hard-coded rule: which of these a shop wants is a
+  // business decision, and defaulting to 'flat' means an existing install behaves
+  // exactly as it does today.
+  shippingRateMode  String    @default("flat") @map("shipping_rate_mode") @db.VarChar(10)
   // Orders with a subtotal at or above this ship free (null = no free-shipping rule).
   freeShippingAbove Decimal?  @map("free_shipping_above") @db.Decimal(10, 2)
   codFee            Decimal   @default(0) @map("cod_fee") @db.Decimal(10, 2)
@@ -725,6 +912,30 @@ model StoreSettings {
   unserviceablePincodes String? @map("unserviceable_pincodes") @db.Text
   // Products priced at or below this are offered as add-ons at checkout (0 = no add-ons).
   addOnMaxPrice Decimal @default(0) @map("add_on_max_price") @db.Decimal(10, 2)
+
+  // PRD B5 - content that used to live in code constants. The PRD's rule is that
+  // routine updates never need a code change; the "Why Choose Us" copy and the
+  // WhatsApp number are exactly that kind of routine update.
+  //
+  // Stored as JSON text: the points are an ordered list of {title, text, icon,
+  // visible}, and a list of small objects does not deserve its own table.
+  whyChooseUsPoints String? @map("why_choose_us_points") @db.Text
+  whatsappNumber    String? @map("whatsapp_number") @db.VarChar(20)
+  whatsappMessage   String? @map("whatsapp_message") @db.VarChar(500)
+  whatsappSupportHours String? @map("whatsapp_support_hours") @db.VarChar(120)
+  whatsappVisible   Boolean @default(true) @map("whatsapp_visible")
+
+  // PRD H3.9 - notification templates an admin can edit without a deploy. JSON
+  // text: { ORDER_CONFIRMED: "...", COD_CONFIRM: "...", ORDER_STATUS: "..." }.
+  // A missing key falls back to the shipped copy in messaging.service.js, so a
+  // half-filled table still sends sensible messages.
+  messageTemplates  String? @map("message_templates") @db.Text
+
+  // PRD H1.5 - the "New Arrival" badge window and how many the homepage rail
+  // shows. Both were fixed numbers in the frontend; a shop that receives stock
+  // monthly and one that receives it weekly need different windows.
+  newArrivalDays    Int     @default(30) @map("new_arrival_days")
+  newArrivalCount   Int     @default(8) @map("new_arrival_count")
   updatedAt         DateTime  @updatedAt @map("updated_at")
 
   @@map("store_settings")
@@ -821,4 +1032,253 @@ model MobileNumberRequest {
   @@index([status, createdAt])
   @@index([whatsapp])
   @@map("mobile_number_requests")
+}
+
+
+// Email addresses collected from the footer newsletter form. A subscriber can
+// exist without an account, so there is no relation to User here.
+model NewsletterSubscriber {
+  id             String    @id @default(uuid())
+  email          String    @unique @db.VarChar(190)
+  source         String    @default("footer") @db.VarChar(40)
+  isActive       Boolean   @default(true) @map("is_active")
+  unsubscribedAt DateTime? @map("unsubscribed_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  @@index([isActive, createdAt])
+  @@map("newsletter_subscribers")
+}
+
+// One saved product per customer. The unique pair makes the heart button on
+// the product page a toggle instead of a counter that can drift.
+model WishlistItem {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  productId String   @map("product_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([userId, createdAt])
+  @@map("wishlist_items")
+}
+
+// Append-only record of privileged actions.
+//
+// Deliberately has no `updatedAt` and no relation to User: an audit row must
+// survive the deletion of the account that created it, and nothing in the
+// application may rewrite history. `actorId` is a plain string for that reason.
+model AuditLog {
+  id         String   @id @default(uuid())
+  actorId    String?  @map("actor_id") @db.VarChar(64)
+  // The actor's own login email — needed to attribute an action once the account
+  // is gone. Customer data is never stored here.
+  actorEmail String?  @map("actor_email") @db.VarChar(190)
+  action     String   @db.VarChar(60)
+  entityType String   @map("entity_type") @db.VarChar(40)
+  entityId   String?  @map("entity_id") @db.VarChar(64)
+  // Small, redacted context: ids, counts and previous/new values only.
+  metadata   Json?
+  ipAddress  String?  @map("ip_address") @db.VarChar(45)
+  userAgent  String?  @map("user_agent") @db.VarChar(255)
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([entityType, entityId])
+  @@index([actorId, createdAt])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+// A customer's request to return or replace a delivered order.
+//
+// The window and the timelines come from the published refund policy
+// (docs/WEBSITE_POLICY_AUDIT.md), not from the PRD, which specifies the workflow
+// but none of its rules.
+model ReturnRequest {
+  id          String   @id @default(uuid())
+  orderId     String   @map("order_id")
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  userId      String?  @map("user_id")
+  reason      String   @db.VarChar(500)
+  status      ReturnStatus @default(requested)
+  // Admin decision
+  decidedBy   String?  @map("decided_by") @db.VarChar(64)
+  decidedAt   DateTime? @map("decided_at")
+  decisionNote String? @map("decision_note") @db.VarChar(500)
+  // Set once the stock has been put back through the audited inventory path.
+  restockedAt DateTime? @map("restocked_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([orderId])
+  @@index([status, createdAt])
+  // PRD H4.5 - the reverse pickup, once the courier has booked it. Null until
+  // then; a return approved while Shiprocket is unreachable simply has none.
+  reversePickupId String? @map("reverse_pickup_id") @db.VarChar(60)
+  reverseAwb      String? @map("reverse_awb") @db.VarChar(60)
+  @@map("return_requests")
+}
+
+enum ReturnStatus {
+  requested
+  approved
+  rejected
+  restocked
+  refunded
+}
+
+// PRD section 10, Customer Support (P2): "Raise ticket, view replies".
+//
+// A ticket is a conversation, so replies live in their own table rather than a
+// JSON blob — they need ordering, authorship and a timestamp each.
+model SupportTicket {
+  id        String       @id @default(uuid())
+  userId    String?      @map("user_id")
+  email     String       @db.VarChar(190)
+  name      String?      @db.VarChar(150)
+  subject   String       @db.VarChar(200)
+  status    TicketStatus @default(open)
+  orderId   String?      @map("order_id") @db.VarChar(64)
+  createdAt DateTime     @default(now()) @map("created_at")
+  updatedAt DateTime     @updatedAt @map("updated_at")
+
+  messages SupportMessage[]
+
+  @@index([status, createdAt])
+  @@index([userId, createdAt])
+  @@map("support_tickets")
+}
+
+model SupportMessage {
+  id         String        @id @default(uuid())
+  ticketId   String        @map("ticket_id")
+  ticket     SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  // "customer" or "admin" — who is speaking, not who they are.
+  authorRole String        @map("author_role") @db.VarChar(10)
+  authorId   String?       @map("author_id") @db.VarChar(64)
+  body       String        @db.Text
+  createdAt  DateTime      @default(now()) @map("created_at")
+
+  @@index([ticketId, createdAt])
+  @@map("support_messages")
+}
+
+enum TicketStatus {
+  open
+  pending
+  resolved
+  closed
+}
+
+// Homepage banners (PRD "Banner and Content — Hero banners", P1).
+//
+// The hero text was hard-coded in the frontend, which breaks the PRD's own
+// principle that routine content updates must never require a code change.
+model Banner {
+  id        String   @id @default(uuid())
+  title     String   @db.VarChar(150)
+  subtitle  String?  @db.VarChar(300)
+  ctaLabel  String?  @map("cta_label") @db.VarChar(60)
+  ctaHref   String?  @map("cta_href") @db.VarChar(300)
+  imageUrl  String?  @map("image_url") @db.VarChar(300)
+  isActive  Boolean  @default(true) @map("is_active")
+  sortOrder Int      @default(0) @map("sort_order")
+  startsAt  DateTime? @map("starts_at")
+  endsAt    DateTime? @map("ends_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([isActive, sortOrder])
+  @@map("banners")
+}
+
+// Site FAQs (PRD "Banner and Content — FAQs", P1).
+//
+// The FAQ page carried its questions in a frontend constant, so a wording fix or a
+// new policy question needed a deploy. Product-level FAQs already had their own
+// table; this is the site-wide list.
+model FaqEntry {
+  id        String   @id @default(uuid())
+  category  String   @db.VarChar(80)
+  question  String   @db.VarChar(300)
+  answer    String   @db.Text
+  sortOrder Int      @default(0) @map("sort_order")
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([isActive, category, sortOrder])
+  @@map("faq_entries")
+}
+
+// Editable homepage copy (PRD "Banner and Content — Why Choose Us", P1).
+//
+// One table for the small repeating blocks rather than a model per section: the
+// "Why Choose Us" points and the shipping promises have the same shape, and a
+// second section should not need a migration.
+model ContentPoint {
+  id        String   @id @default(uuid())
+  section   String   @db.VarChar(40)
+  title     String   @db.VarChar(120)
+  detail    String?  @db.VarChar(300)
+  sortOrder Int      @default(0) @map("sort_order")
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([section, isActive, sortOrder])
+  @@map("content_points")
+}
+
+// ---------------------------------------------------------------------------
+// Cart
+//
+// The guest cart lives in localStorage; this is the account cart. On login the
+// guest cart is merged into it (POST /cart/merge), so a customer who adds
+// something before signing in does not lose it.
+//
+// `key` mirrors the frontend's line identity — productId plus the sorted option
+// choice ids — so the same variant always collapses into one line rather than
+// appearing twice.
+// ---------------------------------------------------------------------------
+model Cart {
+  id        String     @id @default(uuid())
+  userId    String     @unique @map("user_id")
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     CartItem[]
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
+
+  // PRD H10.3 - cart abandonment.
+  //
+  // The signal has to come from the client: only the browser knows that someone
+  // looked at their cart and left. `lastViewedAt` is written when the cart page is
+  // opened, and an order clears `convertedAt`'s absence by setting it. A cart that
+  // was viewed, still has items, and never converted past the window is abandoned.
+  lastViewedAt DateTime? @map("last_viewed_at")
+  convertedAt  DateTime? @map("converted_at")
+
+  @@map("carts")
+}
+
+model CartItem {
+  id          String   @id @default(uuid())
+  cartId      String   @map("cart_id")
+  cart        Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productId   String   @map("product_id")
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  // Sorted option-choice ids, joined. Empty string when the product has none.
+  choiceIds   String   @default("") @map("choice_ids") @db.VarChar(500)
+  // productId + ":" + choiceIds — the same identity the client uses.
+  lineKey     String   @map("line_key") @db.VarChar(600)
+  quantity    Int      @default(1)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@unique([cartId, lineKey])
+  @@index([cartId])
+  @@map("cart_items")
 }

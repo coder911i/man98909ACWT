@@ -1,0 +1,114 @@
+.new-arrivals {
+  padding: var(--space-10) var(--space-4);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.new-arrivals-head {
+  margin-bottom: var(--space-6);
+  text-align: center;
+}
+
+.new-arrivals-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-regular);
+ color: var(--c-ink);
+}
+
+.new-arrivals-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.new-arrival-card {
+  /* Glass tile. Transparent cards left the grid floating with no surface. */
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  padding: var(--space-3);
+  text-align: left;
+  cursor: pointer;
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(8, 145, 178, 0.08),
+    0 10px 30px rgba(7, 72, 92, 0.12);
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out, border-color 200ms ease-out;
+}
+
+.new-arrival-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(232, 185, 58, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 16px 40px rgba(7, 72, 92, 0.20);
+}
+
+.new-arrival-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+ background: var(--surface-sunken);
+}
+
+.new-arrivals-muted {
+  margin: 0;
+  text-align: center;
+  font-size: var(--text-sm);
+ color: var(--c-muted);
+}
+
+@media (max-width: 1024px) {
+  .new-arrivals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  .new-arrivals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+}
+
+@media (max-width: 480px) {
+  .new-arrivals { padding: var(--space-8) var(--space-3); }
+  .new-arrivals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+}
+
+/* PRD H1.5 — "New Arrival" badge.
+   Sits on the tile, top-left, clear of the discount badge (which is top-right on
+   the shop grid) so the two never collide. */
+.new-arrival-card {
+  position: relative;
+}
+
+.new-arrival-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  color: var(--c-blue-900);
+  background: var(--gradient-gold);
+  border: 1px solid rgba(255, 244, 200, 0.7);
+  box-shadow: 0 4px 14px rgba(232, 185, 58, 0.35);
+}
+
+@media (max-width: 767px) {
+  .new-arrival-badge {
+    top: 14px;
+    left: 14px;
+    padding: 3px 9px;
+    font-size: 0.58rem;
+  }
+}

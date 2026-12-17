@@ -18,10 +18,10 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #25d366;
-  color: #fff;
+ background: #25d366;
+ color: #fff;
   font-size: 32px;
-  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45);
+ box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45);
   /* gentle attention wiggle every few seconds */
   animation: wa-wiggle 5s ease-in-out 2s infinite;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -37,7 +37,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: #25d366;
+ background: #25d366;
   opacity: 0.55;
   animation: wa-pulse 2.4s ease-out infinite;
 }
@@ -48,13 +48,13 @@
 
 .wa-label {
   padding: 8px 14px;
-  border-radius: 999px;
-  background: #fff;
-  color: #0b2440;
-  font-size: 14px;
+  border-radius: var(--radius-pill);
+ background: #fff;
+ color: #0b2440;
+  font-size: var(--fs-label);
   font-weight: 700;
   white-space: nowrap;
-  box-shadow: 0 4px 14px rgba(7, 26, 47, 0.2);
+ box-shadow: 0 4px 14px rgba(6, 48, 61, 0.2);
   /* appears briefly after load, then tucks away; shows again on hover */
   opacity: 0;
   transform: translateX(10px);
@@ -73,7 +73,7 @@
 .wa-float:hover .wa-icon,
 .wa-float:focus-visible .wa-icon {
   transform: scale(1.1);
-  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.6);
+ box-shadow: 0 8px 24px rgba(37, 211, 102, 0.6);
   animation: none;
 }
 
@@ -103,5 +103,5 @@
   .wa-float { right: 14px; }
   .wa-icon { width: 54px; height: 54px; font-size: 30px; }
   /* no hover on touch: keep the label hidden after its intro */
-  .wa-label { font-size: 13px; padding: 7px 12px; }
+  .wa-label { font-size: var(--fs-meta); padding: 7px 12px; }
 }

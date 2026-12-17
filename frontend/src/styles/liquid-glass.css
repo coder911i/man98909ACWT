@@ -1,0 +1,481 @@
+/* ============================================================================
+   Liquid glass — the single surface material for the whole site
+   ============================================================================
+
+   Blue and white base, yellow as the only accent. Every panel, button, input,
+   card, modal, the header and the footer are one translucent pane over a blue
+   gradient.
+
+   Two tints, because one does not fit both:
+     - on the blue page (hero, header, footer, dark sections) the tint is white at
+       low alpha, so the glass reads as frosted light over blue
+     - on white sections the same white tint disappears, so those use a blue-tinted
+       glass that keeps the edge visible
+
+   `backdrop-filter` is the expensive part, so it is capped, disabled on small
+   screens, disabled under reduced-transparency, and never animated.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- page ---- */
+
+body {
+ /* Aqua field strong enough that white glass reads as glass. On a near-white
+    page the panes were invisible - the material needs something behind it. */
+  background:
+    radial-gradient(900px 620px at 8% -8%, rgba(6, 182, 212, 0.55), transparent 58%),
+    radial-gradient(760px 520px at 94% -2%, rgba(232, 185, 58, 0.30), transparent 55%),
+    radial-gradient(900px 700px at 50% 112%, rgba(8, 145, 178, 0.30), transparent 60%),
+    linear-gradient(180deg, #CDEFF9 0%, #E9F9FE 30%, #D8F2FA 68%, #C8EDF7 100%);
+  background-attachment: fixed;
+ color: var(--c-ink);
+}
+
+/* Dark sections opt into the inverse treatment. */
+.surface-dark,
+[class*="--dark"] {
+ background:
+    radial-gradient(900px 500px at 20% 0%, rgba(6, 182, 212, 0.30), transparent 60%),
+    linear-gradient(180deg, var(--c-blue-900) 0%, var(--c-blue-800) 100%);
+ color: var(--c-white);
+}
+
+/* ------------------------------------------------------------------ base ---- */
+
+.glass {
+ background: var(--glass-bg);
+ border: 1px solid var(--glass-border);
+ box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+.glass--strong {
+ background: var(--glass-bg-strong);
+ border-color: var(--glass-border-strong);
+ box-shadow: var(--glass-highlight-strong), var(--glass-shadow);
+}
+
+/* On white sections the white tint is invisible; this keeps the edge. */
+.glass--light {
+ background: var(--glass-light-bg);
+ border: 1px solid var(--glass-light-border);
+ box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), var(--glass-light-shadow);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+
+/* Text sits on a busy background here, so the tint carries it instead of blur. */
+.glass--solid {
+ background: var(--glass-bg-solid);
+ border-color: var(--glass-border-strong);
+ box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* --------------------------------------------------------------- buttons ---- */
+
+/*
+ * The site has dozens of hand-written button classes. Rather than editing every
+ * one, the material is applied to the element and each class keeps its own colour
+ * through `--glass-tint`.
+ */
+button,
+.btn,
+[class*="-btn"],
+[class*="-button"] {
+  --glass-tint: var(--glass-light-bg);
+
+ background: var(--glass-tint);
+ border: 1px solid var(--glass-light-border);
+ box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), var(--glass-light-shadow);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border-radius: var(--glass-radius-pill);
+ color: var(--c-blue-700);
+  font-weight: 600;
+  transition:
+    background 160ms ease-out,
+    box-shadow 160ms ease-out,
+    transform 160ms ease-out,
+    border-color 160ms ease-out;
+}
+
+button:hover:not(:disabled),
+.btn:hover:not(:disabled),
+[class*="-btn"]:hover:not(:disabled),
+[class*="-button"]:hover:not(:disabled) {
+ background: rgba(255, 255, 255, 0.88);
+ border-color: rgba(8, 145, 178, 0.34);
+ box-shadow: inset 0 1px 0 #fff, 0 12px 36px rgba(7, 72, 92, 0.16);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+.btn:focus-visible,
+[class*="-btn"]:focus-visible,
+[class*="-button"]:focus-visible {
+ outline: 2px solid var(--c-yellow-500);
+  outline-offset: 3px;
+}
+
+/* The primary action: solid blue, white label, yellow ring on hover. */
+/* The primary action is yellow on request. Dark text on gold, because white on
+   this yellow fails contrast badly. */
+[class*="cta--primary"],
+[class*="-primary"]:not([class*="--ghost"]):not([class*="-primary-"]),
+.hero-banner-cta--primary {
+  --glass-tint: var(--gradient-gold);
+
+ background: var(--glass-tint);
+ border-color: rgba(255, 244, 200, 0.65);
+ color: #20180A;
+ box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 10px 30px rgba(232, 185, 58, 0.38);
+}
+
+[class*="cta--primary"]:hover,
+[class*="-primary"]:hover:not([class*="--ghost"]) {
+ border-color: rgba(255, 255, 255, 0.85);
+ box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 14px 40px rgba(232, 185, 58, 0.52),
+    0 0 0 3px rgba(8, 145, 178, 0.22);
+}
+
+/* ---------------------------------------------------------------- cards ---- */
+
+[class*="-card"],
+[class*="-panel"],
+[class*="-box"],
+[class*="-block"],
+[class*="content-section"],
+[class*="product-list-item"],
+[class*="cart-item"],
+[class*="cn-container"],
+[class*="service-container"],
+[class*="table-container"],
+[class*="content-block"],
+[class*="-modal"],
+[class*="-drawer"],
+[class*="-sheet"] {
+  background: var(--glass-light-bg);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(8, 145, 178, 0.08),
+    0 10px 34px rgba(7, 72, 92, 0.14);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border-radius: var(--glass-radius);
+}
+
+/* Modals and drawers cover content, so text must not compete with what is behind. */
+[class*="-modal"],
+[class*="-drawer"],
+[class*="-sheet"] {
+ background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* --------------------------------------------------------------- inputs ---- */
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+textarea,
+select {
+ background: rgba(255, 255, 255, 0.80);
+ border: 1px solid rgba(8, 145, 178, 0.22);
+  border-radius: var(--radius-lg);
+ color: var(--c-ink);
+ box-shadow: inset 0 1px 2px rgba(7, 72, 92, 0.06);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  transition: border-color 160ms ease-out, background 160ms ease-out, box-shadow 160ms ease-out;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+textarea:focus,
+select:focus {
+ background: #FFFFFF;
+ border-color: var(--c-blue-500);
+ outline: none;
+ box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.16);
+}
+
+::placeholder {
+ color: var(--c-muted-light);
+}
+
+/* --------------------------------------------------- header, footer, nav ---- */
+
+.navbar,
+header nav,
+[class*="site-header"] {
+ background: rgba(6, 48, 61, 0.62);
+ border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+ box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 30px rgba(6, 48, 61, 0.35);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+/* The nav bar is light glass, so its links are dark aqua. White here was the
+   white-on-white bug: invisible against the bar behind it. */
+.navbar a,
+header nav a {
+ color: var(--c-blue-800);
+}
+
+.navbar a:hover,
+header nav a:hover {
+ color: var(--c-blue-600);
+  text-decoration-color: var(--c-yellow-500);
+}
+
+/* The dark header band above the nav keeps white text — it is on deep aqua. */
+[class*="header-top"] a,
+[class*="header-top"] button {
+ color: var(--c-white);
+}
+
+footer {
+ background: linear-gradient(180deg, var(--c-blue-900) 0%, var(--c-blue-800) 100%);
+ border-top: 1px solid rgba(255, 255, 255, 0.14);
+ color: var(--c-white-90);
+}
+
+footer a {
+ color: var(--c-white-90);
+}
+
+footer a:hover {
+ color: var(--c-yellow-400);
+}
+
+/* ------------------------------------------------------------------ chips --- */
+
+[class*="badge"],
+[class*="chip"],
+[class*="pill"],
+[class*="tag"] {
+ background: rgba(8, 145, 178, 0.10);
+ border: 1px solid rgba(8, 145, 178, 0.22);
+ color: var(--c-blue-600);
+ box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ---------------------------------------------------------------- headings -- */
+
+h1, h2, h3 {
+  color: var(--c-ink);
+  /* Tight negative tracking is what separates a designed headline from a default
+     one. Size-scaled: the bigger the type, the tighter it wants to be. */
+  letter-spacing: var(--tracking-heading, -0.014em);
+}
+
+h1 {
+  letter-spacing: var(--tracking-display, -0.022em);
+  font-weight: 600;
+  line-height: 1.08;
+}
+
+h2 {
+  letter-spacing: var(--tracking-display, -0.022em);
+  font-weight: 600;
+  line-height: 1.14;
+}
+
+h3 {
+  font-weight: 600;
+  line-height: 1.28;
+}
+
+/* Yellow is the accent for labels, eyebrows and small emphasis — never body
+   copy, where it would fail contrast on white. */
+[class*="eyebrow"],
+[class*="label-accent"],
+[class*="accent-text"] {
+ color: var(--c-yellow-700);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------- performance guards -- */
+
+@media (max-width: 720px) {
+  button,
+  .btn,
+  [class*="-btn"],
+  [class*="-button"],
+  [class*="-card"],
+  [class*="-panel"],
+  [class*="-box"],
+  [class*="-block"],
+  [class*="content-section"],
+  [class*="product-list-item"],
+  [class*="cart-item"],
+  .navbar,
+  footer,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  button,
+  .btn,
+  [class*="-btn"],
+  [class*="-button"],
+  [class*="-card"],
+  [class*="-panel"],
+  [class*="-box"],
+  [class*="-block"],
+  [class*="content-section"],
+  [class*="product-list-item"],
+  [class*="cart-item"] {
+   background: rgba(255, 255, 255, 0.94);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  button,
+  .btn,
+  [class*="-btn"],
+  [class*="-button"],
+  [class*="-card"],
+  [class*="-panel"],
+  [class*="-box"],
+  [class*="-block"],
+  [class*="content-section"],
+  [class*="product-list-item"],
+  [class*="cart-item"],
+  [class*="-modal"],
+  [class*="-drawer"],
+  .navbar,
+  footer,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  button,
+  .btn,
+  [class*="-btn"],
+  [class*="-button"],
+  [class*="-card"],
+  [class*="-panel"],
+  [class*="-box"],
+  [class*="-block"],
+  [class*="content-section"],
+  [class*="product-list-item"],
+  [class*="cart-item"] {
+   background: rgba(255, 255, 255, 0.96);
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  button,
+  .btn,
+  [class*="-btn"],
+  [class*="-button"],
+  [class*="-card"],
+  [class*="-panel"],
+  [class*="-box"],
+  [class*="-block"],
+  [class*="content-section"],
+  [class*="product-list-item"],
+  [class*="cart-item"] {
+   background: rgba(255, 255, 255, 0.96);
+  }
+}
+
+/* =========================================================
+   PAGE-LEVEL GLASS PRIMITIVES  (Batch 1 — Foundation)
+
+   The glass treatment existed but only at component level: the
+   header, a few cards. Of 40 sampled page stylesheets, none used
+   a glass class, so every page invented its own surface.
+
+   These primitives give a page something to reach for instead of
+   re-deciding what "a panel" looks like. They are deliberately
+   few and named by role, not by appearance.
+
+   Readability rule: glass sits on a light aqua background, so text
+   on it is always the deep blue ink token. Blur is never applied to
+   body copy — only to the surface behind it.
+   ========================================================= */
+
+/* The page canvas. One background for the whole site, so a page
+   does not have to compose its own gradient. */
+.page-shell {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 620px at 78% -8%, var(--c-blue-100) 0%, transparent 62%),
+    radial-gradient(900px 520px at 6% 4%, var(--c-blue-50) 0%, transparent 58%),
+    var(--c-white);
+  color: var(--c-blue-900);
+}
+
+/* A large section surface — the main building block of a page. */
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+/* A card inside a panel. Slightly more opaque so content stays legible
+   when two glass layers stack. */
+.glass-card {
+  background: var(--glass-bg-solid);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+/* A sticky action bar — cart totals, checkout pay, PDP buy. */
+.glass-toolbar {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-highlight-strong), var(--glass-shadow);
+  backdrop-filter: blur(calc(var(--glass-blur) * 1.4)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 1.4)) saturate(var(--glass-saturate));
+}
+
+/* A hairline separator that reads as a light edge rather than a border. */
+.glass-divider {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--glass-border-strong), transparent);
+}
+
+/* Fallback: a browser without backdrop-filter gets a near-opaque surface
+   instead of unreadable see-through text. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-panel,
+  .glass-card,
+  .glass-toolbar {
+    background: rgba(255, 255, 255, 0.97);
+  }
+}

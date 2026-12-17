@@ -18,6 +18,7 @@ import {
   formatSlotTime,
 } from "./consultationUtils";
 import "./Consultation.css";
+import Seo from "../../seo/Seo";
 
 const STEPS = ["Consultant", "Date & time", "Your details", "Review & pay"];
 
@@ -226,6 +227,9 @@ export default function ConsultationBooking() {
 
   return (
     <>
+      {/* Batch 11: a booking step is a flow, not a destination. Indexing it would
+          put a half-finished form in search results. */}
+      <Seo title="Book a Consultation" noIndex path="/consultation/book" />
       <Header />
 
       <section className="cn-hero cn-hero-compact">

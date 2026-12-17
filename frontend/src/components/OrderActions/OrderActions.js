@@ -303,7 +303,7 @@ export default function OrderActions({ order, token, onUpdated }) {
           </div>
           <label className="oa-field">
             <span>Note for the delivery team (optional)</span>
-            <input maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. Call before arriving" />
+            <input maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} aria-label="Delivery note" placeholder="e.g. Call before arriving" />
           </label>
           {order.status === "shipped" && (
             <p className="oa-text oa-small">Your parcel is already on its way. We will pass this request on to the courier.</p>

@@ -1,7 +1,11 @@
 const { v4: uuidv4 } = require('uuid');
-const { Product, Category, Subcategory, OrderItem, Review } = require('../models');
+const { prisma, Product, Category, Subcategory, OrderItem, Review } = require('../models');
+const { importProducts } = require('../services/productImport.service');
 const { successResponse, errorResponse } = require('../utils/response');
 const { getCheckoutSettings } = require('../services/settings.service');
+const { buildAuditData, recordAudit } = require('../services/audit.service');
+const { csvDocument } = require('../utils/csv');
+const { AuditLog } = require('../models');
 const { removeAllVideoFiles } = require('../services/productVideoStorage');
 
 /**
@@ -59,8 +63,28 @@ const createProduct = async (req, res, next) => {
       mukhiCount,
       origin,
       isCertified,
+      isFeatured,
+      isBestSeller,
+      metaTitle,
+      metaDescription,
+      metaKeywords,
       certificationUrl,
+      // PRD 15/16
+      authenticityStatus,
+      sourceInfo,
+      qualityGrade,
+      testingInfo,
+      certificateLab,
+      certificateNumber,
+      certificateDate,
+      // PRD 17
+      carat,
+      colour,
+      beadCount,
+      lengthMm,
       beadSizeMm,
+      braceletSizes,
+      material,
       stockQuantity,
       status
     } = req.body;
@@ -114,8 +138,27 @@ const createProduct = async (req, res, next) => {
         mukhiCount: mukhiCount ? parseInt(mukhiCount, 10) : null,
         origin: origin || null,
         isCertified: isCertified === true || isCertified === 'true',
+        isFeatured: isFeatured === true || isFeatured === 'true',
+        isBestSeller: isBestSeller === true || isBestSeller === 'true',
+        // PRD H6.14 - null when empty, so the generated title/description is used.
+        metaTitle: metaTitle ? String(metaTitle).trim().slice(0, 70) || null : null,
+        metaDescription: metaDescription ? String(metaDescription).trim().slice(0, 160) || null : null,
+        metaKeywords: metaKeywords ? String(metaKeywords).trim().slice(0, 255) || null : null,
         certificationUrl: certificationUrl || null,
+        authenticityStatus: authenticityStatus || null,
+        sourceInfo: sourceInfo || null,
+        qualityGrade: qualityGrade || null,
+        testingInfo: testingInfo || null,
+        certificateLab: certificateLab || null,
+        certificateNumber: certificateNumber || null,
+        certificateDate: certificateDate ? new Date(certificateDate) : null,
+        carat: carat || null,
+        colour: colour || null,
+        beadCount: beadCount === undefined || beadCount === '' ? null : Number(beadCount),
+        lengthMm: lengthMm || null,
         beadSizeMm: beadSizeMm || null,
+        braceletSizes: braceletSizes || null,
+        material: material || null,
         stockQuantity: stockQuantity ? parseInt(stockQuantity, 10) : 0,
         status: status || 'draft'
       },
@@ -200,7 +243,13 @@ const getProducts = async (req, res, next) => {
       status,
       mukhiCount,
       isCertified,
+      isFeatured,
+      isBestSeller,
+      metaTitle,
+      metaDescription,
+      metaKeywords,
       beadSizeMm,
+      material,
       search,
       sortBy,
       page = 1,
@@ -262,6 +311,9 @@ const getProducts = async (req, res, next) => {
       where.status = { not: 'draft' };
     }
     if (beadSizeMm) where.beadSizeMm = beadSizeMm;
+    // The shop sends a Material filter; without this the choice was silently
+    // ignored and the customer got the unfiltered list.
+    if (material) where.material = material;
     if (mukhiCount) {
       where.mukhiCount = parseInt(mukhiCount, 10);
     }
@@ -681,8 +733,30 @@ const updateProduct = async (req, res, next) => {
       mukhiCount,
       origin,
       isCertified,
+      isFeatured,
+      isBestSeller,
+      metaTitle,
+      metaDescription,
+      metaKeywords,
       certificationUrl,
+      // PRD 15/16
+      authenticityStatus,
+      sourceInfo,
+      qualityGrade,
+      testingInfo,
+      certificateLab,
+      certificateNumber,
+      certificateDate,
+      // PRD 17
+      carat,
+      colour,
+      beadCount,
+      lengthMm,
       beadSizeMm,
+      // These two are written below; without them here every product update
+      // threw "braceletSizes is not defined" and returned 500.
+      braceletSizes,
+      material,
       stockQuantity,
       status
     } = req.body;
@@ -803,12 +877,50 @@ const updateProduct = async (req, res, next) => {
       data.isCertified = isCertified === true || isCertified === 'true';
     }
 
+    if (isFeatured !== undefined) {
+      data.isFeatured = isFeatured === true || isFeatured === 'true';
+    }
+
+    if (isBestSeller !== undefined) {
+      data.isBestSeller = isBestSeller === true || isBestSeller === 'true';
+    }
+
+    // PRD H6.14. An empty string clears the override and falls back to generated.
+    if (metaTitle !== undefined) {
+      data.metaTitle = String(metaTitle || '').trim().slice(0, 70) || null;
+    }
+    if (metaDescription !== undefined) {
+      data.metaDescription = String(metaDescription || '').trim().slice(0, 160) || null;
+    }
+    if (metaKeywords !== undefined) {
+      data.metaKeywords = String(metaKeywords || '').trim().slice(0, 255) || null;
+    }
+
     if (certificationUrl !== undefined) {
+    if (authenticityStatus !== undefined) data.authenticityStatus = authenticityStatus || null;
+    if (sourceInfo !== undefined) data.sourceInfo = sourceInfo || null;
+    if (qualityGrade !== undefined) data.qualityGrade = qualityGrade || null;
+    if (testingInfo !== undefined) data.testingInfo = testingInfo || null;
+    if (certificateLab !== undefined) data.certificateLab = certificateLab || null;
+    if (certificateNumber !== undefined) data.certificateNumber = certificateNumber || null;
+    if (certificateDate !== undefined) data.certificateDate = certificateDate ? new Date(certificateDate) : null;
+    if (carat !== undefined) data.carat = carat || null;
+    if (colour !== undefined) data.colour = colour || null;
+    if (beadCount !== undefined) data.beadCount = beadCount === '' ? null : Number(beadCount);
+    if (lengthMm !== undefined) data.lengthMm = lengthMm || null;
       data.certificationUrl = certificationUrl || null;
     }
 
     if (beadSizeMm !== undefined) {
       data.beadSizeMm = beadSizeMm || null;
+    }
+
+    if (braceletSizes !== undefined) {
+      data.braceletSizes = braceletSizes || null;
+    }
+
+    if (material !== undefined) {
+      data.material = material || null;
     }
 
     if (stockQuantity !== undefined) {
@@ -877,9 +989,407 @@ const deleteProduct = async (req, res, next) => {
   }
 };
 
+
+/* ------------------------------------------------------------ inventory */
+
+// Below this many units the admin screen flags the product as low stock. The
+// storefront badge uses the same threshold, so the two never disagree.
+const LOW_STOCK_THRESHOLD = 5;
+const INVENTORY_MAX_ROWS = 100;
+// A stock figure above this is a typo, not a real quantity, and would also
+// overflow the DECIMAL column's practical range in reporting.
+const MAX_STOCK_QUANTITY = 1000000;
+
+const INVENTORY_SELECT = {
+  id: true,
+  name: true,
+  slug: true,
+  status: true,
+  stockQuantity: true,
+  price: true,
+  updatedAt: true,
+  category: { select: { id: true, name: true } }
+};
+
+/**
+ * GET /products/admin/inventory
+ *
+ * Stock overview for the admin screen. `filter` is one of all | low | out:
+ *   out -> nothing left, low -> at or below the threshold, all -> everything.
+ */
+const getInventory = async (req, res, next) => {
+  try {
+    const filter = String(req.query.filter || 'all').toLowerCase();
+    const search = String(req.query.search || '').trim();
+    const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 50, 1), 200);
+
+    const where = {};
+
+    if (filter === 'out') where.stockQuantity = { lte: 0 };
+    else if (filter === 'low') where.stockQuantity = { gt: 0, lte: LOW_STOCK_THRESHOLD };
+
+    if (search) {
+      where.OR = [
+        { name: { contains: search } },
+        { slug: { contains: search } }
+      ];
+    }
+
+    const [items, total, lowCount, outCount] = await Promise.all([
+      Product.findMany({
+        where,
+        select: INVENTORY_SELECT,
+        orderBy: [{ stockQuantity: 'asc' }, { name: 'asc' }],
+        skip: (page - 1) * limit,
+        take: limit
+      }),
+      Product.count({ where }),
+      Product.count({ where: { stockQuantity: { gt: 0, lte: LOW_STOCK_THRESHOLD } } }),
+      Product.count({ where: { stockQuantity: { lte: 0 } } })
+    ]);
+
+    return successResponse(res, 'Inventory retrieved successfully', {
+      items,
+      total,
+      page,
+      limit,
+      lowStockThreshold: LOW_STOCK_THRESHOLD,
+      summary: { low: lowCount, out: outCount }
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+/**
+ * PATCH /products/admin/inventory
+ *
+ * Sets stock for up to 100 products in one request. Every row is validated
+ * before anything is written, so a single bad value cannot leave the batch
+ * half-applied.
+ */
+const adjustInventory = async (req, res, next) => {
+  try {
+    const updates = req.body && req.body.updates;
+
+    if (!Array.isArray(updates) || updates.length === 0) {
+      return errorResponse(res, 'Send an array of { id, stockQuantity } updates', 400);
+    }
+    if (updates.length > INVENTORY_MAX_ROWS) {
+      return errorResponse(res, `A single request may update at most ${INVENTORY_MAX_ROWS} products`, 400);
+    }
+
+    const seen = new Set();
+    const cleaned = [];
+
+    for (const row of updates) {
+      const id = row && typeof row.id === 'string' ? row.id.trim() : '';
+      const rawStock = row && row.stockQuantity;
+      const blank =
+        rawStock === null ||
+        rawStock === undefined ||
+        (typeof rawStock === 'string' && rawStock.trim() === '');
+
+      if (!id) return errorResponse(res, 'Every update needs a product id', 400);
+      if (blank) {
+        return errorResponse(res, `stockQuantity is required (product ${id})`, 400);
+      }
+
+      // Number(), not parseInt(): parseInt('1.5') silently becomes 1, which
+      // would write a stock figure the admin never entered.
+      const stock = typeof rawStock === 'number' ? rawStock : Number(String(rawStock).trim());
+
+      if (!Number.isInteger(stock) || stock < 0) {
+        return errorResponse(res, `stockQuantity must be a non-negative integer (product ${id})`, 400);
+      }
+      if (stock > MAX_STOCK_QUANTITY) {
+        return errorResponse(
+          res,
+          `stockQuantity must be ${MAX_STOCK_QUANTITY} or less (product ${id})`,
+          400
+        );
+      }
+      if (seen.has(id)) {
+        return errorResponse(res, `Product ${id} appears twice in the same request`, 400);
+      }
+
+      seen.add(id);
+      cleaned.push({ id, stockQuantity: stock });
+    }
+
+    const existing = await Product.findMany({
+      where: { id: { in: cleaned.map((row) => row.id) } },
+      select: { id: true, name: true, stockQuantity: true }
+    });
+    const known = new Set(existing.map((row) => row.id));
+    const missing = cleaned.filter((row) => !known.has(row.id)).map((row) => row.id);
+    if (missing.length > 0) {
+      return errorResponse(res, `Unknown product id(s): ${missing.join(', ')}`, 404);
+    }
+
+    const before = new Map(existing.map((row) => [row.id, row]));
+
+    // The audit row is part of the same transaction: a stock change that commits
+    // without its record would be exactly the gap this table exists to close.
+    const results = await prisma.$transaction([
+      ...cleaned.map((row) =>
+        Product.update({
+          where: { id: row.id },
+          data: { stockQuantity: row.stockQuantity },
+          select: INVENTORY_SELECT
+        })
+      ),
+      AuditLog.create({
+        data: buildAuditData({
+          actor: req.user,
+          action: 'inventory.adjust',
+          entityType: 'product',
+          metadata: {
+            count: cleaned.length,
+            changes: cleaned.map((row) => ({
+              productId: row.id,
+              name: before.get(row.id) ? before.get(row.id).name : null,
+              from: before.get(row.id) ? before.get(row.id).stockQuantity : null,
+              to: row.stockQuantity
+            }))
+          },
+          req
+        })
+      })
+    ]);
+
+    const updated = results.slice(0, cleaned.length);
+
+    return successResponse(res, 'Inventory updated successfully', { updated });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+
+/**
+ * GET /products/featured (public)
+ *
+ * The admin-curated homepage row (PRD R06). A product is only here because
+ * someone marked it featured — there is no automatic rule that could quietly
+ * promote a product.
+ */
+/**
+ * GET /products/best-sellers
+ *
+ * PRD H1.4: Best Sellers, auto or manual with an admin override and a count.
+ *
+ * Two sources, merged:
+ *  1. Admin override - products pinned with `isBestSeller`. These always lead,
+ *     because a human decided they should.
+ *  2. Auto - ranked by units actually sold, taken from order items on orders that
+ *     were not cancelled. Computed at read time, so it is never stale and needs no
+ *     nightly job.
+ *
+ * A product that appears in both is not duplicated; the override position wins.
+ */
+const getBestSellers = async (req, res, next) => {
+  try {
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 8, 1), 24);
+    // mode=manual skips the sales ranking entirely, for an admin who wants only
+    // what they pinned.
+    const manualOnly = String(req.query.mode || '').toLowerCase() === 'manual';
+
+    const include = { images: true, category: true, subcategory: true };
+
+    const pinned = await Product.findMany({
+      where: { isBestSeller: true, isActive: true },
+      orderBy: [{ updatedAt: 'desc' }, { id: 'desc' }],
+      take: limit,
+      include
+    });
+
+    if (manualOnly || pinned.length >= limit) {
+      return successResponse(res, 'Best sellers retrieved successfully', {
+        products: pinned.slice(0, limit),
+        mode: 'manual'
+      });
+    }
+
+    const remaining = limit - pinned.length;
+    const pinnedIds = pinned.map((p) => p.id);
+
+    // Units sold per product, best first. Only orders that actually completed
+    // count; a cancelled order did not sell anything.
+    const sold = await OrderItem.groupBy({
+      by: ['productId'],
+      where: {
+        productId: { notIn: pinnedIds },
+        order: { status: { notIn: ['cancelled'] } }
+      },
+      _sum: { quantity: true },
+      orderBy: { _sum: { quantity: 'desc' } },
+      take: remaining
+    });
+
+    const rankedIds = sold.map((row) => row.productId).filter(Boolean);
+
+    let auto = [];
+    if (rankedIds.length > 0) {
+      const found = await Product.findMany({
+        where: { id: { in: rankedIds }, isActive: true },
+        include
+      });
+      // findMany does not preserve the order of `in`, so restore the ranking.
+      const byId = new Map(found.map((p) => [p.id, p]));
+      auto = rankedIds.map((id) => byId.get(id)).filter(Boolean);
+    }
+
+    // Defensive dedupe: a product can be pinned between the two queries, or the
+    // ranking can still name one that is already pinned. The PRD asks for a list
+    // of products, not a list of slots.
+    const seen = new Set();
+    const products = [...pinned, ...auto].filter((product) => {
+      if (!product || seen.has(product.id)) return false;
+      seen.add(product.id);
+      return true;
+    }).slice(0, limit);
+
+    return successResponse(res, 'Best sellers retrieved successfully', {
+      products,
+      mode: auto.length > 0 ? 'auto' : 'manual'
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+const getFeaturedProducts = async (req, res, next) => {
+  try {
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 8, 1), 24);
+
+    const products = await Product.findMany({
+      where: { isFeatured: true, isActive: true },
+      orderBy: [{ updatedAt: 'desc' }, { id: 'desc' }],
+      take: limit,
+      include: { images: true, category: true, subcategory: true }
+    });
+
+    return successResponse(res, 'Featured products retrieved successfully', { products });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+
+/**
+ * POST /products/admin/import (Admin Only)
+ *
+ * PRD B3: the counterpart to the CSV export. Dry run unless `commit=true`, and
+ * rows are matched by SKU - a name is a label, a SKU is an identity.
+ */
+const importProductsCsv = async (req, res, next) => {
+  try {
+    // Accept either a raw text body (what a script sends) or a JSON { csv } field
+    // (what the admin screen sends after reading the file in the browser).
+    const csvText = typeof req.body === 'string' ? req.body : req.body?.csv;
+
+    if (!csvText || typeof csvText !== 'string') {
+      return errorResponse(res, 'Send the CSV as a JSON { csv } field', 400);
+    }
+
+    const commit = req.body?.commit === true || req.body?.commit === 'true';
+
+    const result = await importProducts({
+      csvText,
+      commit,
+      actorId: req.user?.id || null
+    });
+
+    if (!result.ok) {
+      return errorResponse(res, result.error, 400);
+    }
+
+    // Every import is audited: who, when, and how many rows changed.
+    await AuditLog.create({
+      data: {
+        actorId: req.user?.id || null,
+        action: commit ? 'PRODUCT_IMPORT_COMMIT' : 'PRODUCT_IMPORT_DRY_RUN',
+        entity: 'Product',
+        entityId: null,
+        detail: JSON.stringify(result.summary)
+      }
+    }).catch(() => {
+      // The audit write must never fail the import that already happened.
+    });
+
+    return successResponse(
+      res,
+      commit ? 'Import applied' : 'Dry run complete - nothing was written',
+      { committed: result.committed, summary: result.summary, report: result.report }
+    );
+  } catch (error) {
+    return next(error);
+  }
+};
+
+/**
+ * GET /products/admin/export (Admin Only)
+ *
+ * Products as a CSV, for the "Reports: products" requirement. Same safety rules
+ * as the sales report: one shared csv implementation, a row cap, and a private
+ * cache header because the file describes the catalogue.
+ */
+const exportProductsCsv = async (req, res, next) => {
+  try {
+    const MAX_ROWS = 5000;
+
+    const products = await Product.findMany({
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      take: MAX_ROWS,
+      include: { category: { select: { name: true } }, subcategory: { select: { name: true } } }
+    });
+
+    const header = [
+      'Name', 'Slug', 'Category', 'Subcategory', 'Price', 'MRP', 'Stock',
+      'Status', 'Featured', 'Mukhi', 'Material', 'Created'
+    ];
+
+    const rows = products.map((product) => [
+      product.name,
+      product.slug,
+      product.category ? product.category.name : '',
+      product.subcategory ? product.subcategory.name : '',
+      product.price,
+      product.mrp,
+      product.stockQuantity,
+      product.status,
+      product.isFeatured ? 'yes' : 'no',
+      product.mukhiCount,
+      product.material,
+      product.createdAt ? new Date(product.createdAt).toISOString() : ''
+    ]);
+
+    const csv = csvDocument(header, rows);
+
+    await recordAudit({
+      actor: req.user,
+      action: 'products.export',
+      entityType: 'product',
+      metadata: { rowCount: products.length, truncated: products.length === MAX_ROWS },
+      req
+    });
+
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="products.csv"');
+    res.setHeader('Cache-Control', 'private, no-store');
+    return res.send(csv);
+  } catch (error) {
+    return next(error);
+  }
+};
+
 module.exports = {
   createProduct,
   getProducts,
+  getBestSellers,
+  importProductsCsv,
   getTopRatedProducts,
   suggestProducts,
   getAddOns,
@@ -887,6 +1397,10 @@ module.exports = {
   getRelatedProducts,
   updateProduct,
   deleteProduct,
+  getInventory,
+  getFeaturedProducts,
+  exportProductsCsv,
+  adjustInventory,
   // shared with the product-FAQ controller so both apply the same visibility rule
   isAdminRequest,
   isProductHidden

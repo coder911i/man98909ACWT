@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { CKEditor } from "@ckeditor/ckeditor5-react";
 
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import {
   ClassicEditor,
   Essentials,
@@ -51,7 +52,7 @@ import {
   updateOptionGroup,
   deleteOptionGroup,
 } from "../../api/productOptionApi";
-import { createShipment, deleteOrder, deleteOrders } from "../../api/orderApi";
+import { createShipment, deleteOrder, deleteOrders, exportOrdersCsv } from "../../api/orderApi";
 import { buildDeleteConfirmMessage } from "../../utils/orderDelete";
 import OrderRowMenu from "./OrderRowMenu";
 import ProductImagesManager from "./ProductImagesManager";
@@ -61,6 +62,17 @@ import { validateImageFiles } from "../../utils/productImages";
 import { uploadNewProductMedia } from "../../utils/uploadProductMedia";
 import AdminConsultations from "./AdminConsultations";
 import AdminAnnouncements from "./AdminAnnouncements";
+import AdminInventory from "./AdminInventory";
+import AdminReturns from "./AdminReturns";
+import AdminRefunds from "./AdminRefunds";
+import AdminAudit from "./AdminAudit";
+import AdminReports from "./AdminReports";
+import AdminNewsletter from "./AdminNewsletter";
+import AdminBanners from "./AdminBanners";
+import AdminFaqs from "./AdminFaqs";
+import AdminContent from "./AdminContent";
+import OrderEmailLogs from "../../components/OrderEmailLogs/OrderEmailLogs";
+import AdminSupport from "./AdminSupport";
 import AdminCheckoutSettings from "./AdminCheckoutSettings";
 import AdminMobileNumerology from "./AdminMobileNumerology";
 import AdminRudraksha from "./AdminRudraksha";
@@ -69,6 +81,7 @@ import AdminAccountSettings from "./AdminAccountSettings";
 import BlogImagePicker from "./BlogImagePicker";
 import { buildBlogFormData } from "../../utils/blogImage";
 import "./AdminDashboard.css";
+import Seo from "../../seo/Seo";
 
 const initialAstrologers = [
   {
@@ -120,6 +133,11 @@ const initialAstrologers = [
 const AdminDashboard = () => {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("dashboard");
+  // Sales report export: the button is disabled while the CSV is being built.
+  const [exportingOrders, setExportingOrders] = useState(false);
+  const [roleBusyId, setRoleBusyId] = useState("");
+  const [usersError, setUsersError] = useState("");
+  const [ordersError, setOrdersError] = useState("");
   const [adminUser, setAdminUser] = useState(null);
   const [users, setUsers] = useState([]);
   const [loadingUsers, setLoadingUsers] = useState(false);
@@ -213,8 +231,11 @@ const AdminDashboard = () => {
   const [prodMukhiCount, setProdMukhiCount] = useState("");
   const [prodOrigin, setProdOrigin] = useState("");
   const [prodIsCertified, setProdIsCertified] = useState(false);
+  const [prodIsFeatured, setProdIsFeatured] = useState(false);
   const [prodCertificationUrl, setProdCertificationUrl] = useState("");
   const [prodBeadSizeMm, setProdBeadSizeMm] = useState("");
+  const [prodBraceletSizes, setProdBraceletSizes] = useState("");
+  const [prodMaterial, setProdMaterial] = useState("");
   const [prodStockQuantity, setProdStockQuantity] = useState("");
   const [prodStatus, setProdStatus] = useState("draft");
   const [prodImages, setProdImages] = useState([]);
@@ -1503,10 +1524,13 @@ const AdminDashboard = () => {
         mukhiCount: prodMukhiCount ? parseInt(prodMukhiCount, 10) : undefined,
         origin: prodOrigin.trim() ? prodOrigin.trim() : undefined,
         isCertified: prodIsCertified,
+        isFeatured: prodIsFeatured,
         certificationUrl: prodCertificationUrl.trim()
           ? prodCertificationUrl.trim()
           : undefined,
         beadSizeMm: prodBeadSizeMm.trim() ? prodBeadSizeMm.trim() : undefined,
+        braceletSizes: prodBraceletSizes.trim() ? prodBraceletSizes.trim() : undefined,
+        material: prodMaterial.trim() ? prodMaterial.trim() : undefined,
         stockQuantity: prodStockQuantity ? parseInt(prodStockQuantity, 10) : 0,
         status: prodStatus,
       };
@@ -1602,8 +1626,11 @@ const AdminDashboard = () => {
       mukhiCount: prod.mukhiCount != null ? String(prod.mukhiCount) : "",
       origin: prod.origin || "",
       isCertified: !!prod.isCertified,
+      isFeatured: !!prod.isFeatured,
       certificationUrl: prod.certificationUrl || "",
       beadSizeMm: prod.beadSizeMm || "",
+      braceletSizes: prod.braceletSizes || "",
+      material: prod.material || "",
       stockQuantity:
         prod.stockQuantity != null ? String(prod.stockQuantity) : "",
       status: prod.status || "draft",
@@ -1669,8 +1696,11 @@ const AdminDashboard = () => {
             : null,
         origin: editProductForm.origin.trim(),
         isCertified: editProductForm.isCertified,
+        isFeatured: editProductForm.isFeatured,
         certificationUrl: editProductForm.certificationUrl.trim(),
         beadSizeMm: editProductForm.beadSizeMm.trim(),
+        braceletSizes: editProductForm.braceletSizes.trim(),
+        material: editProductForm.material.trim(),
         stockQuantity:
           editProductForm.stockQuantity !== ""
             ? parseInt(editProductForm.stockQuantity, 10)
@@ -1878,6 +1908,37 @@ const AdminDashboard = () => {
         astro.id === id ? { ...astro, isApproved: !astro.isApproved } : astro,
       ),
     );
+  };
+
+  // Role changes are the most dangerous button on this screen, so the server
+  // guards them too (no self-change, no demoting the last admin).
+  const changeUserRole = async (id, role) => {
+    setRoleBusyId(id);
+    try {
+      const token = localStorage.getItem("adminToken");
+      const response = await fetch(`${API}/users/${id}/role`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ role }),
+      });
+      const data = await response.json().catch(() => ({}));
+
+      if (response.ok) {
+        setUsers((current) =>
+          current.map((u) => (u.id === id ? { ...u, role } : u))
+        );
+        setUsersError("");
+      } else {
+        setUsersError(data.message || "Could not change the role.");
+      }
+    } catch {
+      setUsersError("Could not change the role.");
+    } finally {
+      setRoleBusyId("");
+    }
   };
 
   const deleteUser = async (id) => {
@@ -2125,9 +2186,17 @@ const AdminDashboard = () => {
                     </td>
                     <td>{u.phone || "N/A"}</td>
                     <td>
-                      <span className={`role-badge ${u.role.toLowerCase()}`}>
-                        {u.role}
-                      </span>
+                      <select
+                        className={`role-select role-badge ${u.role.toLowerCase()}`}
+                        value={u.role}
+                        disabled={roleBusyId === u.id}
+                        aria-label={`Role for ${u.email}`}
+                        onChange={(event) => changeUserRole(u.id, event.target.value)}
+                      >
+                        <option value="USER">USER</option>
+                        <option value="ASTROLOGER">ASTROLOGER</option>
+                        <option value="ADMIN">ADMIN</option>
+                      </select>
                     </td>
                     <td>{new Date(u.createdAt).toLocaleDateString()}</td>
                     <td>
@@ -2308,7 +2377,26 @@ const AdminDashboard = () => {
               <option value="cancelled">Cancelled</option>
             </select>
           </div>
+          <button
+            type="button"
+            className="view-order-btn"
+            onClick={async () => {
+              setExportingOrders(true);
+              const result = await exportOrdersCsv(localStorage.getItem("adminToken"));
+              setExportingOrders(false);
+              if (!result.ok) setOrdersError("Could not export the sales report.");
+            }}
+            disabled={exportingOrders}
+          >
+            {exportingOrders ? "EXPORTING..." : "EXPORT CSV"}
+          </button>
         </div>
+
+        {ordersError && (
+          <p className="inv-error" role="alert">
+            {ordersError}
+          </p>
+        )}
 
         {selectedOrderIds.length > 0 && (
           <div className="orders-bulk-bar" role="region" aria-label="Bulk order actions">
@@ -2458,6 +2546,7 @@ const AdminDashboard = () => {
                       {o.refundRequired && (
                         <div className="ac-warn">Refund due to customer</div>
                       )}
+                      <OrderEmailLogs orderId={o.id} token={localStorage.getItem("adminToken")} />
                     </td>
                     <td>
                       {o.shiprocketShipmentId ? (
@@ -4038,7 +4127,7 @@ const AdminDashboard = () => {
                   {(catImagePreview ||
                     (catExistingImage && !catRemoveImage)) && (
                     <div className="cat-image-preview">
-                      <img
+                      <PlaceholderImg slot="admin-dashboard"
                         src={
                           catImagePreview ||
                           getUploadedImageSrc(catExistingImage)
@@ -4182,7 +4271,7 @@ const AdminDashboard = () => {
                             <div className="inv-title-cell indent">
                               <span className="inv-branch">↳</span>
                               {sub.imageUrl ? (
-                                <img
+                                <PlaceholderImg slot="admin-dashboard"
                                   className="inv-thumb round"
                                   src={getUploadedImageSrc(sub.imageUrl)}
                                   alt={sub.name}
@@ -4356,6 +4445,28 @@ const AdminDashboard = () => {
               </div>
 
               <div className="form-group">
+                <label htmlFor="prod-bracelet">Bracelet Sizes (Optional)</label>
+                <input
+                  id="prod-bracelet"
+                  type="text"
+                  placeholder="e.g. 6,7,8"
+                  value={prodBraceletSizes}
+                  onChange={(e) => setProdBraceletSizes(e.target.value)}
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="prod-material">Material (Optional)</label>
+                <input
+                  id="prod-material"
+                  type="text"
+                  placeholder="e.g. Rudraksha, cotton thread"
+                  value={prodMaterial}
+                  onChange={(e) => setProdMaterial(e.target.value)}
+                />
+              </div>
+
+              <div className="form-group">
                 <label htmlFor="prod-stock">Stock Quantity *</label>
                 <input
                   id="prod-stock"
@@ -4439,6 +4550,21 @@ const AdminDashboard = () => {
                   />
                 </div>
               )}
+            </div>
+
+            {/* Only a featured product appears in the homepage Featured row. */}
+            <div className="form-row">
+              <div className="form-group checkbox-group">
+                <label className="checkbox-label" htmlFor="prod-featured">
+                  <input
+                    id="prod-featured"
+                    type="checkbox"
+                    checked={prodIsFeatured}
+                    onChange={(e) => setProdIsFeatured(e.target.checked)}
+                  />
+                  Show in the homepage Featured row
+                </label>
+              </div>
             </div>
 
             {/* <div className="form-group full-width-group">
@@ -4663,7 +4789,7 @@ const AdminDashboard = () => {
                         <td>
                           <div className="inv-title-cell">
                             {imgUrl ? (
-                              <img
+                              <PlaceholderImg slot="admin-dashboard"
                                 src={imgUrl}
                                 alt={prod.name}
                                 className="inv-thumb"
@@ -4823,6 +4949,8 @@ const AdminDashboard = () => {
 
   return (
     <div className="admin-dashboard-container">
+      {/* Batch 10: the admin console is private. It must never be indexed. */}
+      <Seo title="Admin Dashboard" noIndex path="/admin/dashboard" />
       {/* Sidebar Navigation */}
       <aside className="dashboard-sidebar">
         <div className="sidebar-logo">
@@ -4887,6 +5015,96 @@ const AdminDashboard = () => {
             }}
           >
             <FaShoppingBag /> Orders & Sales
+          </button>
+          <button
+            className={`nav-item ${activeTab === "inventory" ? "active" : ""}`}
+            onClick={() => {
+              setActiveTab("inventory");
+              setSearchTerm("");
+            }}
+          >
+            <FaBoxes /> Inventory
+          </button>
+          <button
+            className={`nav-item ${activeTab === "returns" ? "active" : ""}`}
+            onClick={() => {
+              setActiveTab("returns");
+              setSearchTerm("");
+            }}
+          >
+            <FaBoxes /> Returns
+          </button>
+          <button
+            className={`nav-item ${activeTab === "refunds" ? "active" : ""}`}
+            onClick={() => {
+              setActiveTab("refunds");
+              setSearchTerm("");
+            }}
+          >
+            <FaBoxes /> Refunds
+          </button>
+          <button
+            className={`nav-item ${activeTab === "audit" ? "active" : ""}`}
+            onClick={() => {
+              setActiveTab("audit");
+              setSearchTerm("");
+            }}
+          >
+            <FaBoxes /> Audit Log
+          </button>
+          <button
+            className={`nav-item ${activeTab === "support" ? "active" : ""}`}
+            onClick={() => {
+              setActiveTab("support");
+              setSearchTerm("");
+            }}
+          >
+            <FaBoxes /> Support Tickets
+          </button>
+          <button
+            className={`nav-item ${activeTab === "reports" ? "active" : ""}`}
+            onClick={() => {
+              setActiveTab("reports");
+              setSearchTerm("");
+            }}
+          >
+            <FaBoxes /> Reports
+          </button>
+          <button
+            className={`nav-item ${activeTab === "newsletter" ? "active" : ""}`}
+            onClick={() => {
+              setActiveTab("newsletter");
+              setSearchTerm("");
+            }}
+          >
+            <FaBoxes /> Newsletter
+          </button>
+          <button
+            className={`nav-item ${activeTab === "banners" ? "active" : ""}`}
+            onClick={() => {
+              setActiveTab("banners");
+              setSearchTerm("");
+            }}
+          >
+            <FaBoxes /> Banners
+          </button>
+          <button
+            className={`nav-item ${activeTab === "faqs" ? "active" : ""}`}
+            onClick={() => {
+              setActiveTab("faqs");
+              setSearchTerm("");
+            }}
+          >
+            <FaBoxes /> Site FAQs
+          </button>
+          <button
+            className={`nav-item ${activeTab === "content" ? "active" : ""}`}
+            onClick={() => {
+              setActiveTab("content");
+              setSearchTerm("");
+            }}
+          >
+            <FaBoxes /> Homepage Copy
           </button>
           <button
             className={`nav-item ${activeTab === "contact" ? "active" : ""}`}
@@ -5020,6 +5238,16 @@ const AdminDashboard = () => {
               {activeTab === "contact" && "Contact Form Submissions"}
               {activeTab === "blog" && "Blog Management"}
               {activeTab === "coupons" && "Coupon Management"}
+              {activeTab === "inventory" && "Inventory Management"}
+              {activeTab === "returns" && "Return Requests"}
+              {activeTab === "refunds" && "Refund Queue"}
+              {activeTab === "audit" && "Audit Log"}
+              {activeTab === "support" && "Support Tickets"}
+              {activeTab === "reports" && "Reports"}
+              {activeTab === "newsletter" && "Newsletter Subscribers"}
+              {activeTab === "banners" && "Homepage Banners"}
+              {activeTab === "faqs" && "Site FAQs"}
+              {activeTab === "content" && "Homepage Copy"}
               {activeTab === "reviews" && "Product Reviews"}
               {activeTab === "vaidikvidhya" && "Vaidik Vidhya Submissions"}
               {activeTab === "pod" && "Product On Demand Submissions"}
@@ -5050,6 +5278,36 @@ const AdminDashboard = () => {
           {activeTab === "contact" && renderContactPanel()}
           {activeTab === "blog" && renderBlogPanel()}
           {activeTab === "coupons" && renderCouponsPanel()}
+          {activeTab === "inventory" && (
+            <AdminInventory token={localStorage.getItem("adminToken")} />
+          )}
+          {activeTab === "returns" && (
+            <AdminReturns token={localStorage.getItem("adminToken")} />
+          )}
+          {activeTab === "refunds" && (
+            <AdminRefunds token={localStorage.getItem("adminToken")} />
+          )}
+          {activeTab === "audit" && (
+            <AdminAudit token={localStorage.getItem("adminToken")} />
+          )}
+          {activeTab === "support" && (
+            <AdminSupport token={localStorage.getItem("adminToken")} />
+          )}
+          {activeTab === "reports" && (
+            <AdminReports token={localStorage.getItem("adminToken")} />
+          )}
+          {activeTab === "newsletter" && (
+            <AdminNewsletter token={localStorage.getItem("adminToken")} />
+          )}
+          {activeTab === "banners" && (
+            <AdminBanners token={localStorage.getItem("adminToken")} />
+          )}
+          {activeTab === "faqs" && (
+            <AdminFaqs token={localStorage.getItem("adminToken")} />
+          )}
+          {activeTab === "content" && (
+            <AdminContent token={localStorage.getItem("adminToken")} />
+          )}
           {activeTab === "reviews" && renderReviewsPanel()}
           {activeTab === "vaidikvidhya" && renderVaidikVidhyaPanel()}
           {activeTab === "pod" && renderProductOnDemandPanel()}
@@ -5458,6 +5716,32 @@ const AdminDashboard = () => {
                 </div>
 
                 <div className="form-group">
+                  <label htmlFor="edit-prod-bracelet">Bracelet Sizes (Optional)</label>
+                  <input
+                    id="edit-prod-bracelet"
+                    type="text"
+                    placeholder="e.g. 6,7,8"
+                    value={editProductForm.braceletSizes || ""}
+                    onChange={(e) =>
+                      handleEditProductFieldChange("braceletSizes", e.target.value)
+                    }
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="edit-prod-material">Material (Optional)</label>
+                  <input
+                    id="edit-prod-material"
+                    type="text"
+                    placeholder="e.g. Rudraksha, cotton thread"
+                    value={editProductForm.material || ""}
+                    onChange={(e) =>
+                      handleEditProductFieldChange("material", e.target.value)
+                    }
+                  />
+                </div>
+
+                <div className="form-group">
                   <label htmlFor="edit-prod-status">Status</label>
                   <select
                     id="edit-prod-status"
@@ -5512,6 +5796,26 @@ const AdminDashboard = () => {
                     />
                   </div>
                 )}
+              </div>
+
+              {/* Only a featured product appears in the homepage Featured row. */}
+              <div className="form-row">
+                <div className="form-group checkbox-group">
+                  <label className="checkbox-label" htmlFor="edit-prod-featured">
+                    <input
+                      id="edit-prod-featured"
+                      type="checkbox"
+                      checked={!!editProductForm.isFeatured}
+                      onChange={(e) =>
+                        handleEditProductFieldChange(
+                          "isFeatured",
+                          e.target.checked,
+                        )
+                      }
+                    />
+                    Show in the homepage Featured row
+                  </label>
+                </div>
               </div>
 
               <ProductImagesManager
@@ -5776,7 +6080,7 @@ const AdminDashboard = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <img
+                      <PlaceholderImg slot="admin-dashboard"
                         src={
                           selectedPodModal.imageUrl.startsWith("http")
                             ? selectedPodModal.imageUrl

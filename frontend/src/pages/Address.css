@@ -1,8 +1,8 @@
 .address-page {
   min-height: 100vh;
   padding: 60px 7%;
-  background: var(--c-ivory);
-  color: var(--c-navy-2);
+ background: var(--c-ivory);
+ color: var(--c-navy-2);
 }
 
 /* =========================
@@ -20,23 +20,23 @@
 
 .address-small-title {
   margin: 0 0 8px;
-  font-size: 12px;
+  font-size: var(--fs-legal);
   font-weight: 700;
   letter-spacing: 2px;
-  color: var(--c-gold);
+ color: var(--c-gold);
 }
 
 .address-page-header h1 {
   margin: 0;
   font-size: 38px;
   font-weight: 600;
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
 }
 
 .address-subtitle {
   margin: 8px 0 0;
-  color: var(--c-muted);
-  font-size: 15px;
+ color: var(--c-muted);
+  font-size: var(--fs-body-sm);
 }
 
 /* =========================
@@ -44,23 +44,23 @@
 ========================= */
 
 .add-address-btn {
-  border: none;
-  background: var(--c-navy-2);
-  color: #fff;
+ border: none;
+ background: var(--c-navy-2);
+ color: #fff;
   padding: 13px 20px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
-  font-size: 14px;
+  font-size: var(--fs-label);
   font-weight: 600;
   cursor: pointer;
   transition: 0.3s ease;
 }
 
 .add-address-btn:hover {
-  background: var(--c-gold);
+ background: var(--c-gold);
   transform: translateY(-2px);
 }
 
@@ -72,61 +72,61 @@
   max-width: 1200px;
   margin: 0 auto 25px;
   padding: 14px 18px;
-  background: #fff0f0;
-  border: 1px solid #e5aaaa;
-  color: #b42323;
+ background: var(--c-danger-tint);
+ border: 1px solid #e5aaaa;
+ color: #b42323;
   border-radius: 7px;
-  font-size: 14px;
+  font-size: var(--fs-label);
 }
 
 .address-success {
   max-width: 1200px;
   margin: 0 auto 25px;
   padding: 14px 18px;
-  background: #f0fff4;
-  border: 1px solid #a3d9b1;
-  color: #1a7a3c;
+ background: #f0fff4;
+ border: 1px solid #a3d9b1;
+ color: #1a7a3c;
   border-radius: 7px;
-  font-size: 14px;
+  font-size: var(--fs-label);
 }
 
 .order-items-list {
   list-style: none;
   margin: 12px 0 0;
   padding: 12px 0 0;
-  border-top: 1px dashed var(--c-line-soft);
+ border-top: 1px dashed var(--c-line-soft);
 }
 
 .order-items-list li {
   display: flex;
   justify-content: space-between;
   padding: 4px 0;
-  font-size: 13px;
-  color: var(--c-ink-soft);
+  font-size: var(--fs-meta);
+ color: var(--c-ink-soft);
 }
 
 .order-tracking-timeline {
   margin-top: 14px;
   padding: 14px;
-  background: var(--c-ivory);
-  border-radius: 8px;
-  border: 1px solid var(--c-line-soft);
+ background: var(--c-ivory);
+  border-radius: var(--radius-md);
+ border: 1px solid var(--c-line-soft);
 }
 
 .order-tracking-timeline .tracking-event {
   display: flex;
   justify-content: space-between;
   padding: 6px 0;
-  font-size: 13px;
-  border-bottom: 1px solid var(--c-line-soft);
+  font-size: var(--fs-meta);
+ border-bottom: 1px solid var(--c-line-soft);
 }
 
 .order-tracking-timeline .tracking-event:last-child {
-  border-bottom: none;
+ border-bottom: none;
 }
 
 .order-tracking-timeline .tracking-event span {
-  color: var(--c-muted);
+ color: var(--c-muted);
 }
 
 /* =========================
@@ -137,10 +137,12 @@
   max-width: 1200px;
   margin: 0 auto 45px;
   padding: 30px;
-  background: #fff;
-  border: 1px solid var(--c-line-soft);
-  border-radius: 12px;
-  box-shadow: 0 12px 35px rgba(7, 26, 47, 0.08);
+ background: rgba(255, 255, 255, 0.82);
+ border: 1px solid var(--c-line-soft);
+  border-radius: var(--radius-lg);
+ box-shadow: 0 12px 35px rgba(6, 48, 61, 0.08);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .address-form-header {
@@ -152,34 +154,34 @@
 
 .address-form-header h2 {
   margin: 0;
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
   font-size: 25px;
 }
 
 .address-form-header p {
   margin: 7px 0 0;
-  color: var(--c-muted);
-  font-size: 14px;
+ color: var(--c-muted);
+  font-size: var(--fs-label);
 }
 
 .close-address-form {
   width: 38px;
   height: 38px;
-  border: 1px solid var(--c-line);
+ border: 1px solid var(--c-line);
   border-radius: 50%;
-  background: #fff;
-  color: var(--c-navy-2);
+ background: #fff;
+ color: var(--c-navy-2);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-size: 18px;
+  font-size: var(--fs-h4);
   transition: 0.3s ease;
 }
 
 .close-address-form:hover {
-  background: var(--c-navy-2);
-  color: #fff;
+ background: var(--c-navy-2);
+ color: #fff;
 }
 
 /* =========================
@@ -189,13 +191,13 @@
 .address-form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: var(--space-5);
 }
 
 .address-field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .address-field.full-width {
@@ -203,9 +205,9 @@
 }
 
 .address-field label {
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 600;
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
 }
 
 .address-field input,
@@ -213,13 +215,13 @@
   width: 100%;
   box-sizing: border-box;
   padding: 13px 14px;
-  border: 1px solid var(--c-line);
-  border-radius: 6px;
-  background: #fff;
-  color: var(--c-navy-2);
+ border: 1px solid var(--c-line);
+  border-radius: var(--radius-sm);
+ background: rgba(255, 255, 255, 0.78);
+ color: var(--c-navy-2);
   font-family: inherit;
-  font-size: 14px;
-  outline: none;
+  font-size: var(--fs-label);
+ outline: none;
   transition: 0.3s ease;
 }
 
@@ -229,8 +231,8 @@
 
 .address-field input:focus,
 .address-field textarea:focus {
-  border-color: var(--c-gold);
-  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.1);
+ border-color: var(--c-gold);
+ box-shadow: 0 0 0 3px rgba(232, 185, 58, 0.1);
 }
 
 /* =========================
@@ -246,8 +248,8 @@
   align-items: center;
   gap: 10px;
   cursor: pointer;
-  font-size: 14px;
-  color: var(--c-ink-soft);
+  font-size: var(--fs-label);
+ color: var(--c-ink-soft);
 }
 
 .default-checkbox input {
@@ -263,42 +265,42 @@
 .address-form-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
+  gap: var(--space-3);
   margin-top: 25px;
   padding-top: 22px;
-  border-top: 1px solid var(--c-line-soft);
+ border-top: 1px solid var(--c-line-soft);
 }
 
 .cancel-address-btn,
 .save-address-btn {
   min-width: 130px;
   padding: 12px 20px;
-  border-radius: 6px;
-  font-size: 14px;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-label);
   font-weight: 600;
   cursor: pointer;
   transition: 0.3s ease;
 }
 
 .cancel-address-btn {
-  background: #fff;
-  color: var(--c-navy-2);
-  border: 1px solid var(--c-line);
+ background: #fff;
+ color: var(--c-navy-2);
+ border: 1px solid var(--c-line);
 }
 
 .cancel-address-btn:hover {
-  background: var(--c-ivory);
+ background: var(--c-ivory);
 }
 
 .save-address-btn {
-  background: var(--c-navy-2);
-  color: #fff;
-  border: 1px solid var(--c-navy-2);
+ background: var(--c-navy-2);
+ color: #fff;
+ border: 1px solid var(--c-navy-2);
 }
 
 .save-address-btn:hover {
-  background: var(--c-gold);
-  border-color: var(--c-gold);
+ background: var(--c-gold);
+ border-color: var(--c-gold);
 }
 
 .save-address-btn:disabled {
@@ -319,18 +321,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 20px;
+  margin-bottom: var(--space-5);
 }
 
 .saved-address-heading h2 {
   margin: 0;
   font-size: 23px;
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
 }
 
 .saved-address-heading span {
-  color: var(--c-muted);
-  font-size: 13px;
+ color: var(--c-muted);
+  font-size: var(--fs-meta);
 }
 
 /* =========================
@@ -340,25 +342,27 @@
 .addresses-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: var(--space-5);
 }
 
 .address-card {
-  background: #fff;
-  border: 1px solid var(--c-line-soft);
+ background: rgba(255, 255, 255, 0.82);
+ border: 1px solid var(--c-line-soft);
   border-radius: 10px;
   padding: 22px;
   transition: 0.3s ease;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .address-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(7, 26, 47, 0.08);
+ box-shadow: 0 12px 30px rgba(6, 48, 61, 0.08);
 }
 
 .address-card.default-address {
-  border-color: var(--c-gold);
-  box-shadow: 0 8px 25px rgba(201, 162, 39, 0.1);
+ border-color: var(--c-gold);
+ box-shadow: 0 8px 25px rgba(232, 185, 58, 0.1);
 }
 
 /* =========================
@@ -375,8 +379,8 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: var(--c-ivory-2);
-  color: var(--c-gold);
+ background: var(--c-ivory-2);
+ color: var(--c-gold);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -392,16 +396,16 @@
 
 .address-card-name h3 {
   margin: 0;
-  font-size: 17px;
-  color: var(--c-navy-2);
+  font-size: var(--fs-body-lg);
+ color: var(--c-navy-2);
 }
 
 .default-badge {
   padding: 4px 9px;
   border-radius: 20px;
-  background: var(--c-ivory-2);
-  color: var(--c-gold-ink);
-  font-size: 11px;
+ background: var(--c-ivory-2);
+ color: var(--c-gold-ink);
+  font-size: var(--fs-legal);
   font-weight: 700;
 }
 
@@ -416,13 +420,13 @@
 
 .address-details p {
   margin: 5px 0;
-  color: var(--c-muted);
-  font-size: 14px;
+ color: var(--c-muted);
+  font-size: var(--fs-label);
   line-height: 1.6;
 }
 
 .address-details .address-phone {
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
   font-weight: 600;
 }
 
@@ -433,28 +437,28 @@
 .address-card-actions {
   display: flex;
   gap: 10px;
-  border-top: 1px solid var(--c-line-soft);
+ border-top: 1px solid var(--c-line-soft);
   padding-top: 15px;
 }
 
 .address-card-actions button {
-  border: none;
-  background: transparent;
-  color: var(--c-navy-2);
+ border: none;
+ background: transparent;
+ color: var(--c-navy-2);
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 600;
   cursor: pointer;
 }
 
 .address-card-actions button:hover {
-  color: var(--c-gold);
+ color: var(--c-gold);
 }
 
 .address-card-actions .delete-address-btn:hover {
-  color: #c0392b;
+ color: var(--c-danger);
 }
 
 /* =========================
@@ -464,8 +468,8 @@
 .address-loading {
   padding: 60px 20px;
   text-align: center;
-  color: var(--c-muted);
-  background: #fff;
+ color: var(--c-muted);
+ background: #fff;
   border-radius: 10px;
 }
 
@@ -474,8 +478,8 @@
 ========================= */
 
 .empty-address {
-  background: #fff;
-  border: 1px dashed var(--c-line);
+ background: #fff;
+ border: 1px dashed var(--c-line);
   border-radius: 10px;
   padding: 65px 20px;
   text-align: center;
@@ -483,20 +487,20 @@
 
 .empty-address > svg {
   font-size: 40px;
-  color: var(--c-gold);
-  margin-bottom: 12px;
+ color: var(--c-gold);
+  margin-bottom: var(--space-3);
 }
 
 .empty-address h3 {
   margin: 0 0 7px;
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
   font-size: 20px;
 }
 
 .empty-address p {
   margin: 0 0 20px;
-  color: var(--c-muted);
-  font-size: 14px;
+ color: var(--c-muted);
+  font-size: var(--fs-label);
 }
 
 /* =========================
@@ -528,7 +532,7 @@
   }
 
   .address-form-card {
-    padding: 20px;
+    padding: var(--space-5);
   }
 
   .address-form-grid {
@@ -575,8 +579,8 @@
 .account-page {
   width: 100%;
   min-height: 100vh;
-  background: var(--c-ivory);
-  color: var(--c-navy-2);
+ background: var(--c-ivory);
+ color: var(--c-navy-2);
 }
 
 .account-container {
@@ -591,9 +595,9 @@
 ===================================================== */
 
 .account-top-section {
-  background: linear-gradient(135deg, var(--c-navy), var(--c-navy-2), var(--c-aqua));
+ background: linear-gradient(135deg, var(--c-navy), var(--c-navy-2), var(--c-aqua));
   padding: 85px 0 80px;
-  border-bottom: 1px solid var(--c-line);
+ border-bottom: 1px solid var(--c-line);
 }
 
 .account-top-section .account-container {
@@ -613,15 +617,15 @@
 
   border-radius: 50%;
 
-  background: #ffffff;
+ background: #ffffff;
 
-  border: 1px solid var(--c-gold);
+ border: 1px solid var(--c-gold);
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  color: var(--c-gold);
+ color: var(--c-gold);
 
   font-size: 25px;
 }
@@ -636,9 +640,9 @@
 .account-intro > span {
   display: block;
 
-  color: var(--c-gold);
+ color: var(--c-gold);
 
-  font-size: 11px;
+  font-size: var(--fs-legal);
 
   font-weight: 700;
 
@@ -650,9 +654,9 @@
 .account-intro h1 {
   margin: 0;
 
-  color: #fff;
+ color: #fff;
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
 
   font-size: 32px;
 
@@ -661,11 +665,11 @@
 
 .account-intro p {
   margin: 6px 0 0;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
-  color: #fff;
+ color: #fff;
 
-  font-size: 13px;
+  font-size: var(--fs-meta);
 }
 
 
@@ -678,9 +682,9 @@
 
   box-sizing: border-box;
 
-  background: rgba(255, 255, 255, 0.75);
+ background: rgba(255, 255, 255, 0.75);
 
-  border: 1px solid rgba(201, 162, 39, 0.3);
+ border: 1px solid rgba(232, 185, 58, 0.3);
 
   border-radius: 9px;
 }
@@ -688,15 +692,15 @@
 .account-reward-box p {
   margin: 0 0 6px;
 
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
 
-  font-size: 11px;
+  font-size: var(--fs-legal);
 }
 
 .account-reward-box h2 {
   margin: 0;
 
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
 
   font-size: 20px;
 
@@ -704,7 +708,7 @@
 }
 
 .account-reward-box h2 span {
-  font-size: 17px;
+  font-size: var(--fs-body-lg);
 }
 
 .account-reward-box button {
@@ -712,13 +716,13 @@
 
   padding: 0;
 
-  border: none;
+ border: none;
 
-  background: transparent;
+ background: transparent;
 
-  color: var(--c-gold-ink);
+ color: var(--c-gold-ink);
 
-  font-size: 11px;
+  font-size: var(--fs-legal);
 
   cursor: pointer;
 }
@@ -731,9 +735,9 @@
 .account-navigation {
   width: 100%;
 
-  background: #ffffff;
+ background: #ffffff;
 
-  border-bottom: 1px solid var(--c-line-soft);
+ border-bottom: 1px solid var(--c-line-soft);
 }
 
 .account-nav-inner {
@@ -751,25 +755,25 @@
     align-items: center;
     gap: 15px;
     padding: 21px 20px;
-    border: none;
-    background: transparent;
-    color: var(--c-ink-soft);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 16px;
+   border: none;
+   background: transparent;
+   color: var(--c-ink-soft);
+    font-family: var(--font-display);
+    font-size: var(--fs-body);
     cursor: pointer;
     transition: 0.2s ease;
 }
 
 .account-tab svg {
-  font-size: 12px;
+  font-size: var(--fs-legal);
 }
 
 .account-tab:hover {
-  color: var(--c-gold);
+ color: var(--c-gold);
 }
 
 .account-tab.active {
-  color: var(--c-gold);
+ color: var(--c-gold);
 }
 
 .account-tab.active::after {
@@ -785,7 +789,7 @@
 
   height: 2px;
 
-  background: var(--c-gold);
+ background: var(--c-gold);
 }
 
 
@@ -798,7 +802,7 @@
 
   padding: 45px 0 70px;
 
-  background: var(--c-ivory);
+ background: var(--c-ivory);
 }
 
 
@@ -823,26 +827,26 @@
 
   justify-content: space-between;
 
-  padding-bottom: 12px;
+  padding-bottom: var(--space-3);
 
-  border-bottom: 1px solid var(--c-line);
+ border-bottom: 1px solid var(--c-line);
 
-  margin-bottom: 24px;
+  margin-bottom: var(--space-6);
 }
 
 .section-heading h2 {
-    margin-bottom: 20px;
+    margin-bottom: var(--space-5);
     /* margin: 0; */
-    color: var(--c-navy-2);
-    font-family: Georgia, "Times New Roman", serif;
+   color: var(--c-navy-2);
+    font-family: var(--font-display);
     font-size: 21px;
     font-weight: 400;
     text-align: left;
 }
 .section-heading p{
     /* margin: 0; */
-    color: var(--c-navy-2);
-font-family: Mulish, sans-serif;    font-size: 14px;
+   color: var(--c-navy-2);
+font-family: var(--font-sans);    font-size: var(--fs-label);
 
     font-weight: 400;
     text-align: left;
@@ -881,7 +885,7 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   flex-direction: column;
 
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 
@@ -894,8 +898,8 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 .edit-field label {
     display: block;
     margin: 0;
-    color: var(--c-ink-soft);
-    font-size: 12px;
+   color: var(--c-ink-soft);
+    font-size: var(--fs-legal);
     font-weight: 700;
     letter-spacing: 0.7px;
     text-transform: uppercase;
@@ -915,19 +919,19 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   padding: 0 12px;
 
-  border: 1px solid var(--c-line);
+ border: 1px solid var(--c-line);
 
   border-radius: 4px;
 
-  background: #ffffff;
+ background: rgba(255, 255, 255, 0.78)fff;
 
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
 
-  font-family: Arial, sans-serif;
+  font-family: var(--font-sans);
 
-  font-size: 13px;
+  font-size: var(--fs-meta);
 
-  outline: none;
+ outline: none;
 
   transition: border 0.2s ease,
               box-shadow 0.2s ease;
@@ -937,7 +941,7 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 /* Placeholder */
 
 .edit-field input::placeholder {
-  color: var(--c-muted);
+ color: var(--c-muted);
 }
 
 
@@ -945,9 +949,9 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
 .edit-field input:focus,
 .edit-field select:focus {
-  border-color: var(--c-gold);
+ border-color: var(--c-gold);
 
-  box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.08);
+ box-shadow: 0 0 0 2px rgba(232, 185, 58, 0.08);
 }
 
 
@@ -991,15 +995,15 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   padding: 0 22px;
 
-  border: none;
+ border: none;
 
   border-radius: 4px;
 
-  background: var(--c-navy-2);
+ background: var(--c-navy-2);
 
-  color: #ffffff;
+ color: #ffffff;
 
-  font-size: 11px;
+  font-size: var(--fs-legal);
 
   font-weight: 600;
 
@@ -1011,7 +1015,7 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 }
 
 .save-profile-btn:hover {
-  background: var(--c-gold);
+ background: var(--c-gold);
 }
 
 
@@ -1026,24 +1030,24 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   padding-top: 22px;
 
-  border-top: 1px solid var(--c-line);
+ border-top: 1px solid var(--c-line);
 }
 
 
 /* Contact heading */
 
 .contact-heading {
-  padding-bottom: 12px;
+  padding-bottom: var(--space-3);
 
-  border-bottom: 1px solid var(--c-line);
+ border-bottom: 1px solid var(--c-line);
 }
 
 .contact-heading h2 {
   margin: 0;
 
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
 
   font-size: 19px;
 
@@ -1060,9 +1064,9 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   column-gap: 45px;
 
-  row-gap: 20px;
+  row-gap: var(--space-5);
 
-  margin-top: 20px;
+  margin-top: var(--space-5);
 }
 
 
@@ -1075,7 +1079,7 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   flex-direction: column;
 
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 
@@ -1086,9 +1090,9 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   margin: 0;
 
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
 
-  font-size: 10px;
+  font-size: var(--fs-legal);
 
   font-weight: 500;
 
@@ -1109,31 +1113,31 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   padding: 0 12px;
 
-  border: 1px solid var(--c-line);
+ border: 1px solid var(--c-line);
 
   border-radius: 4px;
 
-  background: #ffffff;
+ background: rgba(255, 255, 255, 0.78)fff;
 
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
 
-  font-family: Arial, sans-serif;
+  font-family: var(--font-sans);
 
-  font-size: 13px;
+  font-size: var(--fs-meta);
 
-  outline: none;
+ outline: none;
 
   transition: 0.2s ease;
 }
 
 .contact-item input::placeholder {
-  color: var(--c-muted);
+ color: var(--c-muted);
 }
 
 .contact-item input:focus {
-  border-color: var(--c-gold);
+ border-color: var(--c-gold);
 
-  box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.08);
+ box-shadow: 0 0 0 2px rgba(232, 185, 58, 0.08);
 }
 
 
@@ -1148,9 +1152,9 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 .marketing-info label {
   display: block;
 
-  color: var(--c-muted);
+ color: var(--c-muted);
 
-  font-size: 9px;
+  font-size: var(--fs-legal);
 
   font-weight: 500;
 
@@ -1160,11 +1164,11 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 .marketing-info p {
   margin: 7px 0 0;
 
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
 
-  font-size: 13px;
+  font-size: var(--fs-meta);
 }
 
 
@@ -1225,7 +1229,7 @@ font-family: Mulish, sans-serif;    font-size: 14px;
   .account-tab {
     padding: 14px;
 
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   /* Form becomes single column */
@@ -1273,9 +1277,9 @@ font-family: Mulish, sans-serif;    font-size: 14px;
   justify-content: space-between;
   align-items: center;
 
-  padding-bottom: 20px;
+  padding-bottom: var(--space-5);
 
-  border-bottom: 1px solid var(--c-line);
+ border-bottom: 1px solid var(--c-line);
 
   margin-bottom: 25px;
 }
@@ -1283,9 +1287,9 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 .address-small-title {
   margin: 0 0 5px;
 
-  color: var(--c-gold);
+ color: var(--c-gold);
 
-  font-size: 10px;
+  font-size: var(--fs-legal);
 
   font-weight: 600;
 
@@ -1295,9 +1299,9 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 .address-page-header h2 {
   margin: 0;
 
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
 
   font-size: 22px;
 
@@ -1307,9 +1311,9 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 .address-subtitle {
   margin: 6px 0 0;
 
-  color: var(--c-muted);
+ color: var(--c-muted);
 
-  font-size: 12px;
+  font-size: var(--fs-legal);
 }
 
 .add-address-btn {
@@ -1319,23 +1323,23 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   gap: 7px;
 
-  border: none;
+ border: none;
 
-  background: var(--c-navy-2);
+ background: var(--c-navy-2);
 
-  color: #ffffff;
+ color: #ffffff;
 
   padding: 11px 17px;
 
   border-radius: 4px;
 
-  font-size: 11px;
+  font-size: var(--fs-legal);
 
   cursor: pointer;
 }
 
 .add-address-btn:hover {
-  background: var(--c-gold);
+ background: var(--c-gold);
 }
 
 
@@ -1344,13 +1348,15 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 .address-form-card {
   padding: 25px;
 
-  border: 1px solid var(--c-line-soft);
+ border: 1px solid var(--c-line-soft);
 
   border-radius: 7px;
 
-  background: #ffffff;
+ background: #ffffff;
 
   margin-bottom: 35px;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .address-form-header {
@@ -1362,7 +1368,7 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   padding-bottom: 17px;
 
-  border-bottom: 1px solid var(--c-line-soft);
+ border-bottom: 1px solid var(--c-line-soft);
 
   margin-bottom: 22px;
 }
@@ -1370,9 +1376,9 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 .address-form-header h3 {
   margin: 0;
 
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
 
   font-size: 19px;
 
@@ -1382,9 +1388,9 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 .address-form-header p {
   margin: 6px 0 0;
 
-  color: var(--c-muted);
+ color: var(--c-muted);
 
-  font-size: 11px;
+  font-size: var(--fs-legal);
 }
 
 .close-address-form {
@@ -1392,11 +1398,11 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   height: 32px;
 
-  border: 1px solid var(--c-line);
+ border: 1px solid var(--c-line);
 
-  background: #fff;
+ background: #fff;
 
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
 
   border-radius: 4px;
 
@@ -1430,15 +1436,15 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 }
 
 .address-field label {
-    color: var(--c-ink-soft);
-    font-size: 11px;
+   color: var(--c-ink-soft);
+    font-size: var(--fs-legal);
     margin-top: 14px;
     letter-spacing: 0.5px;
 }
 .default-address-check{
-     color: var(--c-ink-soft);
-    font-size: 11px;
-    margin-top: 12px;
+    color: var(--c-ink-soft);
+    font-size: var(--fs-legal);
+    margin-top: var(--space-3);
     letter-spacing: 0.5px;
 }
 .address-field input,
@@ -1447,19 +1453,19 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   box-sizing: border-box;
 
-  border: 1px solid var(--c-line);
+ border: 1px solid var(--c-line);
 
   border-radius: 4px;
 
-  background: #fff;
+ background: rgba(255, 255, 255, 0.78);
 
   padding: 10px 12px;
 
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
 
-  font-size: 13px;
+  font-size: var(--fs-meta);
 
-  outline: none;
+ outline: none;
 }
 
 .address-field input {
@@ -1471,14 +1477,14 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   min-height: 85px;
 
-  font-family: Arial, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .address-field input:focus,
 .address-field textarea:focus {
-  border-color: var(--c-gold);
+ border-color: var(--c-gold);
 
-  box-shadow: 0 0 0 2px rgba(201, 162, 39,0.08);
+ box-shadow: 0 0 0 2px rgba(232, 185, 58,0.08);
 }
 
 .address-default-field {
@@ -1490,11 +1496,11 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   align-items: center;
 
-  gap: 8px;
+  gap: var(--space-2);
 
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
 
-  font-size: 12px;
+  font-size: var(--fs-legal);
 
   cursor: pointer;
 }
@@ -1523,29 +1529,29 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   border-radius: 4px;
 
-  font-size: 11px;
+  font-size: var(--fs-legal);
 
   cursor: pointer;
 }
 
 .cancel-address-btn {
-  border: 1px solid var(--c-line);
+ border: 1px solid var(--c-line);
 
-  background: #fff;
+ background: #fff;
 
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
 }
 
 .save-address-btn {
-  border: none;
+ border: none;
 
-  background: var(--c-navy-2);
+ background: var(--c-navy-2);
 
-  color: #fff;
+ color: #fff;
 }
 
 .save-address-btn:hover {
-  background: var(--c-gold);
+ background: var(--c-gold);
 }
 
 
@@ -1564,19 +1570,19 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   align-items: center;
 
-  padding-bottom: 12px;
+  padding-bottom: var(--space-3);
 
-  border-bottom: 1px solid var(--c-line);
+ border-bottom: 1px solid var(--c-line);
 
-  margin-bottom: 20px;
+  margin-bottom: var(--space-5);
 }
 
 .saved-address-heading h3 {
   margin: 0;
 
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
 
   font-size: 19px;
 
@@ -1584,9 +1590,9 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 }
 
 .saved-address-heading span {
-  color: var(--c-muted);
+ color: var(--c-muted);
 
-  font-size: 11px;
+  font-size: var(--fs-legal);
 }
 
 
@@ -1597,7 +1603,7 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   padding: 55px 20px;
 
-  border: 1px dashed var(--c-line);
+ border: 1px dashed var(--c-line);
 
   border-radius: 7px;
 }
@@ -1605,7 +1611,7 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 .empty-address > svg {
   font-size: 35px;
 
-  color: var(--c-gold);
+ color: var(--c-gold);
 
   margin-bottom: 10px;
 }
@@ -1613,17 +1619,17 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 .empty-address h3 {
   margin: 0;
 
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
 
-  font-size: 18px;
+  font-size: var(--fs-h4);
 }
 
 .empty-address p {
-  color: var(--c-muted);
+ color: var(--c-muted);
 
-  font-size: 12px;
+  font-size: var(--fs-legal);
 
   margin: 7px 0 18px;
 }
@@ -1632,13 +1638,13 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 /* LOADING */
 
 .address-loading {
-  padding: 40px;
+  padding: var(--space-10);
 
   text-align: center;
 
-  color: var(--c-muted);
+ color: var(--c-muted);
 
-  font-size: 13px;
+  font-size: var(--fs-meta);
 }
 
 
@@ -1647,17 +1653,17 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 .address-error {
   padding: 12px 15px;
 
-  margin-bottom: 20px;
+  margin-bottom: var(--space-5);
 
   border-radius: 4px;
 
-  background: #fff0f0;
+ background: var(--c-danger-tint);
 
-  border: 1px solid #f0caca;
+ border: 1px solid #f0caca;
 
-  color: #c0392b;
+ color: var(--c-danger);
 
-  font-size: 12px;
+  font-size: var(--fs-legal);
 }
 
 
@@ -1668,21 +1674,23 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   grid-template-columns: repeat(2, 1fr);
 
-  gap: 20px;
+  gap: var(--space-5);
 }
 
 .address-card {
-  padding: 20px;
+  padding: var(--space-5);
 
-  border: 1px solid var(--c-line);
+ border: 1px solid var(--c-line);
 
   border-radius: 7px;
 
-  background: #fff;
+ background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .address-card.default-address {
-  border-color: var(--c-gold);
+ border-color: var(--c-gold);
 }
 
 .address-card-top {
@@ -1690,7 +1698,7 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   align-items: center;
 
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .address-icon {
@@ -1700,9 +1708,9 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   border-radius: 50%;
 
-  background: var(--c-ivory);
+ background: var(--c-ivory);
 
-  color: var(--c-gold);
+ color: var(--c-gold);
 
   display: flex;
 
@@ -1716,17 +1724,17 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   align-items: center;
 
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .address-card-name h4 {
   margin: 0;
 
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
 
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
 
   font-weight: 500;
 }
@@ -1736,11 +1744,11 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   border-radius: 10px;
 
-  background: var(--c-ivory);
+ background: var(--c-ivory);
 
-  color: var(--c-gold-ink);
+ color: var(--c-gold-ink);
 
-  font-size: 9px;
+  font-size: var(--fs-legal);
 }
 
 .address-details {
@@ -1750,15 +1758,15 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 .address-details p {
   margin: 5px 0;
 
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
 
-  font-size: 12px;
+  font-size: var(--fs-legal);
 
   line-height: 1.5;
 }
 
 .address-details .address-phone {
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
 
   font-weight: 600;
 }
@@ -1766,11 +1774,11 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 .address-card-actions {
   display: flex;
 
-  gap: 8px;
+  gap: var(--space-2);
 
   padding-top: 14px;
 
-  border-top: 1px solid var(--c-line-soft);
+ border-top: 1px solid var(--c-line-soft);
 }
 
 .address-card-actions button {
@@ -1780,31 +1788,33 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   gap: 5px;
 
-  border: 1px solid var(--c-line);
+ border: 1px solid var(--c-line);
 
-  background: #fff;
+ background: rgba(255, 255, 255, 0.82);
 
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
 
   padding: 7px 12px;
 
   border-radius: 4px;
 
-  font-size: 10px;
+  font-size: var(--fs-legal);
 
   cursor: pointer;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .address-card-actions button:hover {
-  border-color: var(--c-gold);
+ border-color: var(--c-gold);
 
-  color: var(--c-gold);
+ color: var(--c-gold);
 }
 
 .address-card-actions .delete-address-btn:hover {
-  border-color: #d9534f;
+ border-color: var(--c-danger);
 
-  color: #d9534f;
+ color: var(--c-danger);
 }
 
 
@@ -1821,7 +1831,7 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   padding: 70px 20px;
 
-  border: 1px solid var(--c-line-soft);
+ border: 1px solid var(--c-line-soft);
 
   border-radius: 7px;
 }
@@ -1829,35 +1839,35 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 .empty-account-section > svg {
   font-size: 35px;
 
-  color: var(--c-gold);
+ color: var(--c-gold);
 
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
 }
 
 .empty-account-section h3 {
   margin: 0;
 
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
 
   font-size: 20px;
 }
 
 .empty-account-section p {
-  color: var(--c-muted);
+ color: var(--c-muted);
 
-  font-size: 12px;
+  font-size: var(--fs-legal);
 }
 
 .empty-account-section button {
   margin-top: 10px;
 
-  border: none;
+ border: none;
 
-  background: var(--c-navy-2);
+ background: var(--c-navy-2);
 
-  color: #fff;
+ color: #fff;
 
   padding: 10px 18px;
 
@@ -1865,7 +1875,7 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 
   cursor: pointer;
 
-  font-size: 11px;
+  font-size: var(--fs-legal);
 }
 
 
@@ -1916,54 +1926,54 @@ font-family: Mulish, sans-serif;    font-size: 14px;
 }
 
 .edit-default-address{
-  font-size: 14px;
-    font-family: Mulish, sans-serif;
+  font-size: var(--fs-label);
+    font-family: var(--font-sans);
     margin-top: 10px;
 margin-bottom: 10px;
 }
 /* CANCEL BUTTON */
 .cancel-edit-address {
-  background: transparent;
-  color: var(--c-navy-2);
-  border: 1px solid var(--c-gold);
+ background: transparent;
+ color: var(--c-navy-2);
+ border: 1px solid var(--c-gold);
   padding: 11px 24px;
   border-radius: 5px;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .cancel-edit-address:hover {
-  background: var(--c-gold);
-  color: var(--c-navy);
+ background: var(--c-gold);
+ color: var(--c-navy);
 }
 
 
 /* UPDATE BUTTON */
 .save-edit-address {
-  background: var(--c-navy-2);
-  color: #fff;
-  border: 1px solid var(--c-navy-2);
+ background: var(--c-navy-2);
+ color: #fff;
+ border: 1px solid var(--c-navy-2);
   padding: 11px 24px;
   border-radius: 5px;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .save-edit-address:hover {
-  background: var(--c-gold);
-  border-color: var(--c-gold);
+ background: var(--c-gold);
+ border-color: var(--c-gold);
 }
 
 
 /* BUTTON CONTAINER */
 .edit-address-buttons {
   display: flex;
-  gap: 12px;
-  margin-top: 20px;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
   align-items: center;
 }
 
@@ -1978,19 +1988,21 @@ margin-bottom: 10px;
 ========================================= */
 
 .saved-address-card {
-  background: #ffffff;
-  border: 1px solid var(--c-line-soft);
-  border-radius: 12px;
+ background: #ffffff;
+ border: 1px solid var(--c-line-soft);
+  border-radius: var(--radius-lg);
   padding: 22px;
   box-sizing: border-box;
   transition: all 0.3s ease;
   position: relative;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .saved-address-card:hover {
   transform: translateY(-3px);
-  border-color: var(--c-gold);
-  box-shadow: 0 10px 28px rgba(7, 26, 47, 0.08);
+ border-color: var(--c-gold);
+ box-shadow: 0 10px 28px rgba(6, 48, 61, 0.08);
 }
 
 
@@ -2004,27 +2016,27 @@ margin-bottom: 10px;
   justify-content: space-between;
   gap: 15px;
   padding-bottom: 15px;
-  border-bottom: 1px solid var(--c-ivory-2);
+ border-bottom: 1px solid var(--c-ivory-2);
 }
 
 .address-user {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
 }
 
 .address-user svg {
   width: 16px;
   height: 16px;
-  color: var(--c-gold);
+ color: var(--c-gold);
 }
 
 .address-user strong {
-  font-size: 16px;  font-family: Georgia, "Times New Roman", serif;
+  font-size: var(--fs-body);  font-family: var(--font-display);
 
   font-weight: 600;
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
 }
 
 
@@ -2038,21 +2050,21 @@ margin-bottom: 10px;
   gap: 6px;
 
   padding: 6px 10px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 
-  background: var(--c-ivory);
-  color: var(--c-gold-ink);
+ background: var(--c-ivory);
+ color: var(--c-gold-ink);
 
-  border: 1px solid var(--c-gold);
+ border: 1px solid var(--c-gold);
   border-radius: 20px;
 
-  font-size: 10px;
+  font-size: var(--fs-legal);
   font-weight: 600;
   letter-spacing: 0.5px;
 }
 
 .default-badge svg {
-  font-size: 11px;
+  font-size: var(--fs-legal);
 }
 
 
@@ -2067,27 +2079,27 @@ margin-bottom: 10px;
 .saved-address-body p {
   margin: 0 0 9px;
 
-  font-size: 14px;  font-family: Mulish, sans-serif;
+  font-size: var(--fs-label);  font-family: var(--font-sans);
 
   line-height: 1.6;
 
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
 }
 
 .saved-address-body p:first-child {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: var(--space-2);
 
-  color: var(--c-aqua-ink);
+ color: var(--c-aqua-ink);
   font-weight: 500;
 }
 
 .saved-address-body p:first-child svg {
   flex-shrink: 0;
-  margin-top: 4px;
-  color: var(--c-gold);
-  font-size: 14px;
+  margin-top: var(--space-1);
+ color: var(--c-gold);
+  font-size: var(--fs-label);
 }
 
 .saved-address-body p:nth-child(2) {
@@ -2096,10 +2108,10 @@ margin-bottom: 10px;
 
 .saved-address-body .address-phone {
   padding-left: 22px;
-  margin-top: 12px;
+  margin-top: var(--space-3);
 
-  color: var(--c-navy-2);
-  font-size: 13px;
+ color: var(--c-navy-2);
+  font-size: var(--fs-meta);
   font-weight: 500;
 }
 
@@ -2114,9 +2126,9 @@ margin-bottom: 10px;
   gap: 10px;
 
   padding-top: 15px;
-  margin-top: 8px;
+  margin-top: var(--space-2);
 
-  border-top: 1px solid var(--c-ivory-2);
+ border-top: 1px solid var(--c-ivory-2);
 }
 
 
@@ -2134,9 +2146,9 @@ margin-bottom: 10px;
 
   padding: 0 15px;
 
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 
-  font-size: 11px;
+  font-size: var(--fs-legal);
   font-weight: 600;
   letter-spacing: 0.4px;
 
@@ -2151,18 +2163,18 @@ margin-bottom: 10px;
 ========================================= */
 
 .address-edit-btn {
-  background: var(--c-navy-2);
-  color: #ffffff;
-  border: 1px solid var(--c-navy-2);
+ background: var(--c-navy-2);
+ color: #ffffff;
+ border: 1px solid var(--c-navy-2);
 }
 
 .address-edit-btn:hover {
-  background: var(--c-gold);
-  border-color: var(--c-gold);
+ background: var(--c-gold);
+ border-color: var(--c-gold);
 }
 
 .address-edit-btn svg {
-  font-size: 12px;
+  font-size: var(--fs-legal);
 }
 
 
@@ -2171,19 +2183,19 @@ margin-bottom: 10px;
 ========================================= */
 
 .address-delete-btn {
-  background: #ffffff;
-  color: #a94442;
-  border: 1px solid #e3c4c2;
+ background: #ffffff;
+ color: #a94442;
+ border: 1px solid #e3c4c2;
 }
 
 .address-delete-btn:hover {
-  background: #fff3f2;
-  border-color: #c97873;
-  color: #963c39;
+ background: var(--c-danger-tint);
+ border-color: #c97873;
+ color: #963c39;
 }
 
 .address-delete-btn svg {
-  font-size: 12px;
+  font-size: var(--fs-legal);
 }
 
 
@@ -2197,16 +2209,16 @@ margin-bottom: 10px;
 
   text-align: center;
 
-  background: #ffffff;
-  border: 1px dashed var(--c-line);
+ background: #ffffff;
+ border: 1px dashed var(--c-line);
   border-radius: 10px;
 
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
 }
 
 .no-address-message p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-label);
 }
 
 
@@ -2242,16 +2254,16 @@ margin-bottom: 10px;
   }
 
   .address-user strong {
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .default-badge {
-    font-size: 9px;
+    font-size: var(--fs-legal);
     padding: 5px 8px;
   }
 
   .saved-address-body p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
   .saved-address-actions {
@@ -2273,12 +2285,14 @@ margin-bottom: 10px;
 ========================================================= */
 
 .account-section-card {
-  background: #ffffff;
-  border: 1px solid var(--c-line-soft);
+ background: #ffffff;
+ border: 1px solid var(--c-line-soft);
   border-radius: 10px;
   padding: 30px;
   width: 100%;
   box-sizing: border-box;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 /* Order heading */
@@ -2289,21 +2303,21 @@ margin-bottom: 10px;
   align-items: center;
   padding-bottom: 18px;
   margin-bottom: 22px;
-  border-bottom: 1px solid var(--c-line-soft);
+ border-bottom: 1px solid var(--c-line-soft);
 }
 
 .account-section-card .section-heading h2 {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: 24px;
   font-weight: 500;
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
 }
 
 .account-section-card .section-heading p {
   margin: 6px 0 0;
-  font-size: 14px;
-  color: var(--c-ink-soft);
+  font-size: var(--fs-label);
+ color: var(--c-ink-soft);
 }
 
 
@@ -2314,12 +2328,12 @@ margin-bottom: 10px;
 .address-error {
   width: 100%;
   padding: 13px 16px;
-  margin-bottom: 20px;
-  border: 1px solid #f1c5c5;
-  background: #fff4f4;
-  color: #c62828;
-  border-radius: 6px;
-  font-size: 14px;
+  margin-bottom: var(--space-5);
+ border: 1px solid #f1c5c5;
+ background: var(--c-danger-tint);
+ color: #c62828;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-label);
   box-sizing: border-box;
 }
 
@@ -2330,8 +2344,8 @@ margin-bottom: 10px;
 
 .empty-state {
   min-height: 180px;
-  border: 1px solid var(--c-line-soft);
-  border-radius: 8px;
+ border: 1px solid var(--c-line-soft);
+  border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2343,22 +2357,22 @@ margin-bottom: 10px;
 
 .empty-state svg {
   font-size: 36px;
-  color: var(--c-gold);
-  margin-bottom: 12px;
+ color: var(--c-gold);
+  margin-bottom: var(--space-3);
 }
 
 .empty-state h3 {
   margin: 5px 0 8px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: 21px;
   font-weight: 500;
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
 }
 
 .empty-state p {
   margin: 0 0 18px;
-  color: var(--c-ink-soft);
-  font-size: 14px;
+ color: var(--c-ink-soft);
+  font-size: var(--fs-label);
 }
 
 
@@ -2367,19 +2381,19 @@ margin-bottom: 10px;
 ========================================================= */
 
 .start-shopping-btn {
-  border: none;
-  background: var(--c-gold);
-  color: var(--c-navy);
+ border: none;
+ background: var(--c-gold);
+ color: var(--c-navy);
   padding: 10px 22px;
   border-radius: 5px;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
 .start-shopping-btn:hover {
-  background: var(--c-gold);
+ background: var(--c-gold);
   transform: translateY(-1px);
 }
 
@@ -2400,16 +2414,18 @@ margin-bottom: 10px;
 ========================================================= */
 
 .order-card {
-  background: #ffffff;
-  border: 1px solid var(--c-line-soft);
-  border-radius: 8px;
+ background: #ffffff;
+ border: 1px solid var(--c-line-soft);
+  border-radius: var(--radius-md);
   overflow: hidden;
   transition: all 0.25s ease;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .order-card:hover {
-  border-color: var(--c-gold);
-  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+ border-color: var(--c-gold);
+ box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
 }
 
 
@@ -2422,8 +2438,8 @@ margin-bottom: 10px;
   justify-content: space-between;
   align-items: center;
   padding: 18px 20px;
-  background: var(--c-ivory);
-  border-bottom: 1px solid var(--c-line-soft);
+ background: var(--c-ivory);
+ border-bottom: 1px solid var(--c-line-soft);
 }
 
 .order-card-header > div {
@@ -2433,15 +2449,15 @@ margin-bottom: 10px;
 }
 
 .order-card-header span:first-child {
-  font-size: 10px;
+  font-size: var(--fs-legal);
   letter-spacing: 1px;
-  color: var(--c-muted);
+ color: var(--c-muted);
   font-weight: 600;
 }
 
 .order-card-header strong {
-  font-size: 14px;
-  color: var(--c-navy-2);
+  font-size: var(--fs-label);
+ color: var(--c-navy-2);
   font-weight: 600;
 }
 
@@ -2457,13 +2473,13 @@ margin-bottom: 10px;
 
   padding: 7px 14px;
 
-  background: #edf7ef;
-  color: #287a3d;
+ background: #edf7ef;
+ color: #287a3d;
 
-  border: 1px solid #cbe6d0;
+ border: 1px solid #cbe6d0;
   border-radius: 20px;
 
-  font-size: 11px;
+  font-size: var(--fs-legal);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.4px;
@@ -2477,10 +2493,12 @@ margin-bottom: 10px;
 .order-card-body {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: var(--space-5);
 
-  padding: 20px;
-  background: #ffffff;
+  padding: var(--space-5);
+ background: #ffffff;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .order-card-body > div {
@@ -2490,15 +2508,15 @@ margin-bottom: 10px;
 }
 
 .order-card-body span {
-  font-size: 10px;
+  font-size: var(--fs-legal);
   letter-spacing: 1px;
-  color: var(--c-muted);
+ color: var(--c-muted);
   font-weight: 600;
 }
 
 .order-card-body strong {
-  font-size: 15px;
-  color: var(--c-navy-2);
+  font-size: var(--fs-body-sm);
+ color: var(--c-navy-2);
   font-weight: 600;
 }
 
@@ -2514,8 +2532,10 @@ margin-bottom: 10px;
 
   padding: 14px 20px;
 
-  border-top: 1px solid var(--c-line-soft);
-  background: #ffffff;
+ border-top: 1px solid var(--c-line-soft);
+ background: #ffffff;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 
@@ -2524,15 +2544,15 @@ margin-bottom: 10px;
 ========================================================= */
 
 .view-order-btn {
-  border: 1px solid var(--c-navy-2);
-  background: var(--c-navy-2);
-  color: #ffffff;
+ border: 1px solid var(--c-navy-2);
+ background: var(--c-navy-2);
+ color: #ffffff;
 
   padding: 9px 18px;
 
   border-radius: 5px;
 
-  font-size: 12px;
+  font-size: var(--fs-legal);
   font-weight: 600;
 
   cursor: pointer;
@@ -2541,8 +2561,8 @@ margin-bottom: 10px;
 }
 
 .view-order-btn:hover {
-  background: var(--c-gold);
-  border-color: var(--c-gold);
+ background: var(--c-gold);
+ border-color: var(--c-gold);
 }
 
 
@@ -2581,7 +2601,7 @@ margin-bottom: 10px;
 
   .account-section-card {
     padding: 15px 10px;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
   }
 
   .account-section-card .section-heading {
@@ -2593,12 +2613,12 @@ margin-bottom: 10px;
   }
 
   .account-section-card .section-heading p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
   .order-card-header {
     align-items: flex-start;
-    gap: 12px;
+    gap: var(--space-3);
     flex-direction: column;
   }
 
@@ -2634,3 +2654,59 @@ margin-bottom: 10px;
 
 
 
+
+/* Entry point from the order list into the returns workflow. */
+.account-returns-link {
+  margin: 0 0 16px;
+  font-size: var(--text-sm);
+ color: var(--c-muted);
+}
+
+.account-returns-link a {
+ color: var(--c-aqua-ink);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* =========================================================
+   BATCH 4 — CUSTOMER ACCOUNT GLASS
+
+   Address.css is 2670 lines and powers the whole account area
+   (profile, orders, addresses, returns) but had 244 token
+   references and zero glass. These surfaces now share the same
+   edge language as the rest of the site.
+
+   Account cards are repeated in lists, so they take the solid
+   surface without blur. The page-level sections get real glass.
+   ========================================================= */
+.account-top-section,
+.account-section-box,
+.address-section,
+.contact-method-section {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+.account-section-card,
+.account-reward-box,
+.address-card,
+.address-form-card {
+  background: var(--glass-bg-solid);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .account-top-section,
+  .account-section-box,
+  .address-section,
+  .contact-method-section {
+    background: rgba(255, 255, 255, 0.98);
+  }
+}

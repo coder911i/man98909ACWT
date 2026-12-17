@@ -2,7 +2,7 @@
 body {
   margin: 0;
   /* background: var(--c-ivory); */
-  color: var(--c-ink);
+ color: var(--c-ink);
   font-family: Arial, Helvetica, sans-serif;
 }
 .page {
@@ -10,15 +10,17 @@ body {
 
 }
 .policy-card {
-  background: #fff;
-  border: 1px solid var(--c-ivory-2);
+ background: rgba(255, 255, 255, 0.82);
+ border: 1px solid var(--c-ivory-2);
   border-radius: 13px;
   padding: 18px 20px;
   max-width: 1000px;
   margin: 0 auto;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 .policy-card h2 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: 20px;
   line-height: 1.3;
   margin: 0 0 18px;
@@ -33,19 +35,19 @@ body {
 }
 .policy-card li {
   padding-left: 2px;
-  margin-bottom: 12px;
-  font-size:15px;
-  line-height: 1.8;  font-family: Mulish, sans-serif;
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-body-sm);
+  line-height: 1.8;  font-family: var(--font-sans);
 }
 .policy-card li::marker {
-  font-size: 11px;
+  font-size: var(--fs-legal);
 }
 .policy-card strong {
-  font-weight: 700; font-family: Mulish, sans-serif;
+  font-weight: 700; font-family: var(--font-sans);
 }
 
 .bottom-text {
-  font-size: 14px;
+  font-size: var(--fs-label);
   line-height: 1.7;
   margin: 14px 0 0;
 }
@@ -57,16 +59,16 @@ body {
   }
 
   .policy-card {
-    padding: 16px;
+    padding: var(--space-4);
   }
 
   .policy-card h2 {
-    font-size: 18px;
+    font-size: var(--fs-h4);
   }
 
   .policy-card li,
   .bottom-text {
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
   .whatsapp {
@@ -105,12 +107,12 @@ body {
   }
 
   .policy-card li {
-    font-size: 14px;
+    font-size: var(--fs-label);
     line-height: 1.8;
   }
 
   .bottom-text {
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
 }
@@ -152,7 +154,7 @@ body {
   }
 
   .policy-card li {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.75;
     padding-left: 1px;
     margin-bottom: 11px;
@@ -160,7 +162,7 @@ body {
   }
 
   .policy-card li::marker {
-    font-size: 10px;
+    font-size: var(--fs-legal);
   }
 
   .policy-card strong {
@@ -169,7 +171,7 @@ body {
   }
 
   .bottom-text {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
     margin-top: 13px;
     overflow-wrap: anywhere;
@@ -199,9 +201,9 @@ body {
   }
 
   .policy-card h2 {
-    font-size: 18px;
+    font-size: var(--fs-h4);
     line-height: 1.4;
-    margin-bottom: 12px;
+    margin-bottom: var(--space-3);
   }
 
   .policy-card h2:not(:first-child) {
@@ -209,7 +211,7 @@ body {
   }
 
   .policy-card li {
-    font-size: 12px;
+    font-size: var(--fs-legal);
     line-height: 1.75;
     margin-bottom: 10px;
   }
@@ -219,7 +221,7 @@ body {
   }
 
   .bottom-text {
-    font-size: 12px;
+    font-size: var(--fs-legal);
     line-height: 1.7;
   }
 
@@ -238,12 +240,12 @@ body {
   }
 
   .policy-card h2 {
-    font-size: 17px;
+    font-size: var(--fs-body-lg);
   }
 
   .policy-card li,
   .bottom-text {
-    font-size: 11.5px;
+    font-size: var(--fs-legal);
   }
 
 }

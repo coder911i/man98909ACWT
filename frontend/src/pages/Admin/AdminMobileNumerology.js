@@ -285,7 +285,7 @@ function Leads({ token }) {
           setQuery(mobile.replace(/\D/g, ""));
         }}
       >
-        <input className="ac-input" placeholder="Search by mobile number" value={mobile} onChange={(e) => setMobile(e.target.value)} />
+        <input className="ac-input" aria-label="Search requests by mobile number" placeholder="Search by mobile number" value={mobile} onChange={(e) => setMobile(e.target.value)} />
         <button className="ac-btn ac-btn-primary" type="submit">
           Search
         </button>
@@ -389,7 +389,7 @@ function Requests({ token }) {
           setQuery(search.trim());
         }}
       >
-        <input className="ac-input" placeholder="Search ref, name, WhatsApp or email" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <input className="ac-input" aria-label="Search requests by reference, name, WhatsApp or email" placeholder="Search ref, name, WhatsApp or email" value={search} onChange={(e) => setSearch(e.target.value)} />
         <select className="ac-input" value={status} onChange={(e) => { setPage(1); setStatus(e.target.value); }}>
           <option value="">All statuses</option>
           {REQUEST_STATUSES.map(([v, l]) => (

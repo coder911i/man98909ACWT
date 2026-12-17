@@ -2,10 +2,11 @@
   "name": "rudraksha-website",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "dependencies": {
     "@ckeditor/ckeditor5-react": "^12.0.0",
-    "@react-three/drei": "^10.7.9",
-    "@react-three/fiber": "^9.8.2",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
@@ -27,14 +28,23 @@
     "react-slick": "^0.31.0",
     "slick-carousel": "^1.8.1",
     "swiper": "^14.0.5",
-    "three": "^0.187.0",
+    "three": "^0.160.0",
     "web-vitals": "^2.1.4"
   },
+  "devDependencies": {
+    "@craco/craco": "^7.1.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "rollup": "^4.29.1",
+    "typescript": "4.9.5",
+    "vite": "^5.4.11"
+  },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
+    "start": "craco start",
+    "build": "craco build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "build:vite": "vite build",
+    "dev:vite": "vite"
   },
   "eslintConfig": {
     "extends": [
@@ -54,7 +64,15 @@
       "last 1 safari version"
     ]
   },
-  "devDependencies": {
-    "typescript": "4.9.5"
+  "jest": {
+    "moduleNameMapper": {
+      "^react-router/dom$": "<rootDir>/node_modules/react-router/dist/development/dom-export.js",
+      "^swiper/react$": "<rootDir>/src/test/swiperStub.js",
+      "^swiper/modules$": "<rootDir>/src/test/swiperStub.js",
+      "^swiper/css.*$": "<rootDir>/src/test/styleStub.js",
+      "^ckeditor5$": "<rootDir>/src/test/ckeditorStub.js",
+      "^@ckeditor/ckeditor5-react$": "<rootDir>/src/test/ckeditorStub.js",
+      "^ckeditor5/.*\\.css$": "<rootDir>/src/test/styleStub.js"
+    }
   }
 }

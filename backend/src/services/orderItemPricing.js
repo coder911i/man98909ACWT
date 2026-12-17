@@ -118,8 +118,21 @@ const priceItem = (product, quantity, selectedChoiceIds = [], productGroups = []
     }
   }
 
+  // PRD H6.5: a variant may carry an absolute price instead of a delta on the
+  // parent. When it does, that price IS the line price — the parent's price is the
+  // "from" figure for the cheapest variant, not a base to add to.
+  //
+  // If more than one selected choice carries an absolute price the configuration is
+  // ambiguous, so the highest wins: under-charging a customer is a mistake the shop
+  // cannot take back, over-charging is one it can refund.
+  const absolutePrices = selectedChoices
+    .map((choice) => choice.price)
+    .filter((price) => price !== null && price !== undefined && Number.isFinite(Number(price)))
+    .map(Number);
+
   const optionsPriceDelta = selectedChoices.reduce((sum, choice) => sum + Number(choice.priceDelta), 0);
-  const unitPrice = round2(Number(product.price) + optionsPriceDelta);
+  const basePrice = absolutePrices.length ? Math.max(...absolutePrices) : Number(product.price);
+  const unitPrice = round2(basePrice + optionsPriceDelta);
   const lineTotal = round2(unitPrice * quantity);
   return { unitPrice, lineTotal, selectedChoices };
 };

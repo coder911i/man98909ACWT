@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import usePrefersReducedMotion from "../hooks/usePrefersReducedMotion";
 import { useParams, useNavigate, Link } from "react-router-dom";
+import PlaceholderImg from "../components/ProductImage/PlaceholderImg";
 import BASE_URL from "../config";
 import "../pages/Home/Home.css";
 import { useCart } from "../context/CartContext";
@@ -10,6 +12,12 @@ import Footer from "../components/Footer/Footer";
 import RudrakshaVideos from "../components/RudrakshaSection/RudrakshaVideos";
 import Loader from "../components/Loader/Loader";
 import { useAuth } from "../context/AuthContext";
+import { getWishlistIds, addToWishlist, removeFromWishlist } from "../api/wishlistApi";
+import { trackWishlistToggle, trackViewItem, trackAddToCart } from "../utils/analytics";
+import "../styles/wishlist.css";
+import StockBadge from "../components/ProductStock/StockBadge";
+import ProductSpecs from "../components/ProductSpecs/ProductSpecs";
+import ProductAuthenticity from "../components/ProductAuthenticity/ProductAuthenticity";
 import DOMPurify from "dompurify";
 import { FiHeadphones, FiShare2 } from "react-icons/fi";
 import { FiTruck, FiPackage, FiCreditCard } from "react-icons/fi";
@@ -36,11 +44,19 @@ import {
 import { getProductById, getRelatedProducts } from "../api/productApi";
 import { getProductVideo } from "../api/productVideoApi";
 import "./ProductDetailsVideo.css";
+import { ProductStructuredData } from "../seo/JsonLd";
+import Product3D from "../components/Product3D/Product3D";
+import DeliveryEstimate from "../components/DeliveryEstimate/DeliveryEstimate";
+import ProductImage from "../components/ProductImage/ProductImage";
+import { availableStock, isPurchasable } from "../utils/availability";
+import { useThreeQuality } from "../three/useThreeScene";
+import { QUALITY } from "../three/capabilities";
 import {
   getProductReviews,
   getMyReview,
   createReview,
   updateReview,
+  deleteReview,
 } from "../api/reviewApi";
 import {
   getCouponsForProduct,
@@ -113,6 +129,8 @@ const features = [
 ];
 
 export default function ProductDetails() {
+  // Batch 7: autoplaying product video is motion; honour the OS preference.
+  const reduceMotion = usePrefersReducedMotion();
   const { id } = useParams();
   const navigate = useNavigate();
   const { isLoggedIn, accessToken } = useAuth();
@@ -125,9 +143,45 @@ export default function ProductDetails() {
   const [mainImage, setMainImage] = useState("");
   const [quantity, setQuantity] = useState(1);
 
+  // Availability drives the buy buttons and the quantity stepper. It uses the
+  // same rule StockBadge renders, so the badge and the buttons cannot disagree.
+  // null means "no known limit" — the stepper is only capped when we have a figure.
+  const maxQuantity = availableStock(product && product.stockQuantity);
+  const purchasable = isPurchasable(product && product.stockQuantity, product && product.status);
+
   // The product's optional video: it sits in the gallery as one more thumbnail.
   const [productVideo, setProductVideo] = useState(null);
+  // Wishlist heart. Only signed-in customers have a wishlist, so a guest sees
+  // the button in its empty state and is sent to sign in on click.
+  const [isSaved, setIsSaved] = useState(false);
+  const [wishlistBusy, setWishlistBusy] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadSavedState = async () => {
+      if (!accessToken || !product?.id) {
+        setIsSaved(false);
+        return;
+      }
+      const result = await getWishlistIds(accessToken);
+      if (cancelled || !result || !result.ok) return;
+      setIsSaved((result.data || []).includes(product.id));
+    };
+
+    loadSavedState();
+    return () => {
+      cancelled = true;
+    };
+  }, [accessToken, product?.id]);
+
   const [showVideo, setShowVideo] = useState(false);
+
+  // 3D view is offered only on devices that can actually render it; otherwise
+  // the toggle would be a button that shows the same flat image.
+  const [show3d, setShow3d] = useState(false);
+  const threeQuality = useThreeQuality();
+  const canShow3d = Boolean(threeQuality) && threeQuality !== QUALITY.OFF;
   const [videoFailed, setVideoFailed] = useState(false);
 
   // The option groups the admin set up for this product, what the buyer has chosen from them
@@ -155,6 +209,7 @@ export default function ProductDetails() {
   });
   const [loadingReviews, setLoadingReviews] = useState(false);
   const [myReview, setMyReview] = useState(null);
+  const [deletingReview, setDeletingReview] = useState(false);
   const [editingReview, setEditingReview] = useState(false);
   const [reviewForm, setReviewForm] = useState({ rating: 5, comment: "" });
   const [submittingReview, setSubmittingReview] = useState(false);
@@ -181,7 +236,6 @@ export default function ProductDetails() {
 
         const result = await getProductById(id);
 
-        console.log("Single Product API:", result);
 
         if (!result?.success) {
           setError(result?.message || "Product not found");
@@ -214,6 +268,10 @@ export default function ProductDetails() {
         }
 
         setProduct(productData);
+
+        // GA4 view_item. The helper existed but nothing ever called it, so the
+        // ecommerce funnel had no first step.
+        trackViewItem(productData);
 
         const apiImages = Array.isArray(productData.images)
           ? productData.images
@@ -323,6 +381,22 @@ export default function ProductDetails() {
     setReviewForm((prev) => ({ ...prev, [field]: value }));
   };
 
+
+  // The API has had a delete endpoint all along; nothing ever called it, so a
+  // customer could edit a review but never withdraw it.
+  const handleDeleteReview = async () => {
+    if (!myReview) return;
+    setDeletingReview(true);
+    const result = await deleteReview(myReview.id, accessToken);
+    setDeletingReview(false);
+
+    if (result.ok) {
+      setMyReview(null);
+      setEditingReview(false);
+    } else {
+      setReviewFormError(result.message || "Could not delete the review.");
+    }
+  };
   const handleSubmitReview = async (e) => {
     e.preventDefault();
     setReviewFormError("");
@@ -498,6 +572,8 @@ export default function ProductDetails() {
       return;
     }
 
+    if (!purchasable) return;
+
     addToCart({
       productId: product.id,
       title: productTitle,
@@ -506,6 +582,15 @@ export default function ProductDetails() {
       unitPrice: totalPrice,
       selectedChoiceIds: chosenChoiceIds,
       optionsLabel: selectionText,
+    });
+
+    // GA4 add_to_cart. Fired after the item is actually in the cart, so the
+    // funnel cannot count an add that never happened.
+    trackAddToCart({
+      id: product.id,
+      name: productTitle,
+      price: totalPrice,
+      quantity,
     });
   };
   const handleRemoveCoupon = () => {
@@ -568,6 +653,30 @@ export default function ProductDetails() {
   }
 
   const productTitle = product.title || product.name || "Product";
+
+
+  const handleWishlistToggle = async () => {
+    if (wishlistBusy) return;
+
+    if (!isLoggedIn || !accessToken) {
+      navigate("/login", { state: { from: `/product/${product.id}` } });
+      return;
+    }
+
+    setWishlistBusy(true);
+    const next = !isSaved;
+
+    const result = next
+      ? await addToWishlist(product.id, accessToken)
+      : await removeFromWishlist(product.id, accessToken);
+
+    if (result.ok) {
+      setIsSaved(next);
+      trackWishlistToggle(product, next);
+    }
+    setWishlistBusy(false);
+  };
+
 
   const productCategory = product.category?.name || product.category || "";
 
@@ -737,8 +846,40 @@ export default function ProductDetails() {
     .toLowerCase()
     .replace(/\s+/g, "-");
 
+  // The structured data must describe the page as rendered, so the trail is
+  // built from the same values the visible breadcrumb below uses.
+  const canonicalPath = `/product/${product.slug || product.id}`;
+  const siteOrigin = typeof window !== "undefined" ? window.location.origin : "";
+
+  const breadcrumbTrail = [
+    { name: "Home", path: "/" },
+    ...(productCategory
+      ? [{ name: productCategory, path: `/shop/${mainCategory}` }]
+      : []),
+    ...(productSubCategory
+      ? [
+          {
+            name: productSubCategory,
+            path: `/shop/${mainCategory}/${subCategorySlug}`,
+          },
+        ]
+      : []),
+    { name: productTitle, path: canonicalPath },
+  ];
+
   return (
     <>
+      <Helmet>
+        <link rel="canonical" href={`${siteOrigin}${canonicalPath}`} />
+      </Helmet>
+
+      <ProductStructuredData
+        product={product}
+        origin={siteOrigin}
+        path={canonicalPath}
+        breadcrumbs={breadcrumbTrail}
+      />
+
       <Header />
 
       {product && (
@@ -821,12 +962,10 @@ export default function ProductDetails() {
                       onClick={() => {
                         setMainImage(img);
                         setShowVideo(false);
+                        setShow3d(false);
                       }}
                     >
-                      <img
-                        src={getImageUrl(img)}
-                        alt={`${productTitle} ${index + 1}`}
-                      />
+                      <ProductImage slot={`product-thumb-${index + 1}`} className="product-image--compact" />
                     </button>
                   ))}
 
@@ -844,16 +983,36 @@ export default function ProductDetails() {
                       aria-pressed={showVideo}
                     >
                       {uniqueImages.length > 0 && (
-                        <img src={getImageUrl(uniqueImages[0])} alt="" />
+                        <PlaceholderImg slot="product-details" src={getImageUrl(uniqueImages[0])} alt="" />
                       )}
                       <span className="premium-thumb-play" aria-hidden="true">
                         &#9654;
                       </span>
                     </button>
                   )}
+
+                  {canShow3d && (
+                    <button
+                      type="button"
+                      className={`premium-thumb premium-thumb-3d ${show3d ? "active" : ""}`}
+                      onClick={() => {
+                        setShowVideo(false);
+                        setShow3d(true);
+                      }}
+                      aria-label="View product in 3D"
+                      aria-pressed={show3d}
+                    >
+                      3D
+                    </button>
+                  )}
                 </div>
                 <div className="premium-main-image-wrapper">
-                  {showVideo && productVideo ? (
+                  {show3d ? (
+                    <Product3D
+                      imageUrl={getImageUrl(mainImage)}
+                      alt={productTitle}
+                    />
+                  ) : showVideo && productVideo ? (
                     videoFailed ? (
                       <p className="premium-video-error" role="alert">
                         Sorry, this video can't be played right now.
@@ -863,7 +1022,7 @@ export default function ProductDetails() {
                         className="premium-main-video"
                         src={getImageUrl(productVideo.videoUrl)}
                         controls
-                        autoPlay
+                        autoPlay={!reduceMotion}
                         playsInline
                         preload="metadata"
                         aria-label={`${productTitle} video`}
@@ -871,11 +1030,7 @@ export default function ProductDetails() {
                       />
                     )
                   ) : (
-                    <img
-                      className="main-image premium-main-image"
-                      src={getImageUrl(mainImage)}
-                      alt={productTitle}
-                    />
+                    <ProductImage slot="product-main" className="main-image premium-main-image" />
                   )}
                 </div>
               </div>
@@ -904,7 +1059,21 @@ export default function ProductDetails() {
             <div className="info-box premium-info-box">
                 <div className="premium-title-row">
                 <div>
-                  <h1>{productTitle}</h1>
+                  <div className="premium-title-line">
+                    <h1>{productTitle}</h1>
+                    <button
+                      type="button"
+                      className={`wishlist-heart${isSaved ? " is-saved" : ""}`}
+                      aria-pressed={isSaved}
+                      aria-label={isSaved ? "Remove from wishlist" : "Save to wishlist"}
+                      onClick={handleWishlistToggle}
+                      disabled={wishlistBusy}
+                    >
+                      <span aria-hidden="true">{isSaved ? "\u2665" : "\u2661"}</span>
+                      {isSaved ? "Saved" : "Save"}
+                    </button>
+                    <StockBadge quantity={product.stockQuantity} status={product.status} />
+                  </div>
                   <div className="premium-rating">
                     <span className="stars">
                       {renderStars(
@@ -1063,6 +1232,7 @@ export default function ProductDetails() {
                   <button
                     type="button"
                     onClick={() => setQuantity((prev) => prev + 1)}
+                    disabled={maxQuantity !== null && quantity >= maxQuantity}
                   >
                     +
                   </button>
@@ -1071,13 +1241,17 @@ export default function ProductDetails() {
                   type="button"
                   className="premium-cart-btn"
                   onClick={handleAddToCart}
+                  disabled={!purchasable}
                 >
                   ADD TO CART
                 </button>
+
+                <DeliveryEstimate />
                 <button
                   type="button"
                   className="premium-buy-btn"
                   onClick={handleBuyNow}
+                  disabled={!purchasable}
                 >
                   BUY NOW
                 </button>
@@ -1142,6 +1316,9 @@ export default function ProductDetails() {
         )}
         <section className="product-info-section">
           <h2 className="product-info-heading">Product Information</h2>
+
+          <ProductSpecs product={product} />
+          <ProductAuthenticity product={product} />
           {/* <details open className="info-accordion">
             <summary>Description</summary>
 
@@ -1256,6 +1433,15 @@ export default function ProductDetails() {
                   >
                     Edit Review
                   </button>
+
+                  <button
+                    type="button"
+                    className="learn-btn review-delete-btn"
+                    disabled={deletingReview}
+                    onClick={handleDeleteReview}
+                  >
+                    {deletingReview ? "Deleting..." : "Delete Review"}
+                  </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmitReview} className="review-form">
@@ -1317,7 +1503,7 @@ export default function ProductDetails() {
               <h2 className="related-heading">
                 More from {productSubCategory || "this Subcategory"}
                 <div className="about-heading-line">
-                  <img
+                  <PlaceholderImg slot="product-details"
                     src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
                     alt="Heading decoration"
                   />
@@ -1350,7 +1536,7 @@ export default function ProductDetails() {
             <h2 className="info-heading">
               Things you want to know before purchase
               <div className="about-heading-line">
-                <img
+                <PlaceholderImg slot="product-details"
                   src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
                   alt="Heading decoration"
                 />
@@ -1396,7 +1582,7 @@ export default function ProductDetails() {
                   <li>Taxes and shipping charges are non-refundable.</li>
                 </ul>
 
-                <Link to="/refund" className="learn-btn">
+                <Link to="/refund-Policy" className="learn-btn">
                   View Return Policy
                 </Link>
               </div>

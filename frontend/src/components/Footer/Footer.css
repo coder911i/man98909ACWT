@@ -1,16 +1,14 @@
 .astroFooter {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(
-        135deg,
-        var(--c-navy) 0%,
-        var(--c-navy-2) 45%,
-        var(--c-aqua) 70%,
-        var(--c-gold) 100%
-    );
-    background-size: 400% 400%;
-    animation: gradientMove 12s ease infinite;
-    color: #fff;
+   /* Deep aqua field with a soft glow, instead of an animated four-stop gradient.
+      Animating background-position repaints the whole footer every frame for an
+      effect nobody asked for. */
+   background:
+       radial-gradient(900px 420px at 12% 0%, rgba(56, 211, 232, 0.18) 0%, rgba(56, 211, 232, 0) 60%),
+       radial-gradient(700px 380px at 88% 10%, rgba(232, 185, 58, 0.12) 0%, rgba(232, 185, 58, 0) 58%),
+       linear-gradient(160deg, var(--c-blue-900) 0%, var(--c-blue-800) 55%, var(--c-blue-900) 100%);
+   color: var(--c-white);
     padding:30px 5% 50px;
 }
 
@@ -34,25 +32,36 @@
     gap: 26px;
     position: relative;
     z-index: 5;
-    border-bottom: 1px solid rgba(201, 162, 39,.5);
+   border-bottom: 1px solid rgba(232, 185, 58,.5);
 }
 
 .astroFooterLogo {
-    width: 170px;
-    height: 140px;
-    display: block;
-    object-fit: contain;
-    margin-bottom: 25px;
+  /* The logo is now a placeholder div, not an <img>. `.product-image` sets
+     width:100% + aspect-ratio:1/1 at the same specificity, so whichever
+     stylesheet loads last won and the mark filled the whole column. Scoping it
+     under the footer container settles the tie. */
+  width: 170px;
+  height: 140px;
+  aspect-ratio: auto;
+  display: block;
+  object-fit: contain;
+  margin-bottom: 25px;
+}
+
+.astroFooterContainer .astroFooterLogo {
+  width: 170px;
+  height: 140px;
+  flex: 0 0 auto;
 }
 
 .astroFooterCol h3 {
     position: relative;
     display: inline-block;
-    font-size: 18px;
-    font-family: "Cormorant Garamond", serif;
+    font-size: var(--fs-h4);
+    font-family: var(--font-display), serif;
     font-weight: 700;
     margin-bottom: 25px;
-    color: var(--c-gold);
+   color: var(--c-gold);
 }
 
 .astroFooterCol h3::after {
@@ -62,36 +71,29 @@
     bottom: -8px;
     width: 60px;
     height: 2px;
-    background: linear-gradient(
+   /* Static gold rule. The old version slid a highlight by animating
+      background-position, which repaints every frame. */
+   background: linear-gradient(
         90deg,
         transparent,
-        #fff,
+        var(--c-yellow-400),
         transparent
     );
-    background-size: 200% 100%;
-    animation: slideLine 2s linear infinite;
 }
 
-@keyframes slideLine {
-    from {
-        background-position: 200% 0;
-    }
-    to {
-        background-position: -200% 0;
-    }
-}
+
 
 .astroFooterCol p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.9;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     margin-bottom: 15px;
 }
 
 .astroFooterCol h4 {
-    font-size: 13px;
-    margin-top: 20px;
-    font-family: Mulish, sans-serif;
+    font-size: var(--fs-meta);
+    margin-top: var(--space-5);
+    font-family: var(--font-sans);
     font-weight: 500;
 }
 
@@ -102,23 +104,23 @@
 }
 
 .astroFooterCol ul li {
-    margin-bottom: 16px;
+    margin-bottom: var(--space-4);
     cursor: pointer;
-    font-family: Mulish, sans-serif;
-    font-size: 14px;
+    font-family: var(--font-sans);
+    font-size: var(--fs-label);
     transition: .3s;
 }
 
 .astroFooterCol ul li:hover {
     padding-left: 5px;
-    color: var(--c-gold);
+   color: var(--c-gold);
 }
 
 .astroContactBox h5 {
     margin: 18px 0 8px;
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     font-weight: 600;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
 }
 
 .astroContactBox p {
@@ -127,27 +129,27 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #fff;
+   color: #fff;
     cursor: pointer;
 }
 
 .astroContactIcon {
-    color: #fff;
-    font-size: 16px;
+   color: #fff;
+    font-size: var(--fs-body);
     min-width: 16px;
 }
 
 .astroSocialIcons {
     display: flex;
-    gap: 12px;
+    gap: var(--space-3);
     margin-bottom: 30px;
 }
 
 .astroSocialIcons a {
     width: 45px;
     height: 45px;
-    background: rgba(255,255,255,.15);
-    color: #fff;
+   background: rgba(255,255,255,.15);
+   color: #fff;
     text-decoration: none;
     border-radius: 5px;
     display: flex;
@@ -157,14 +159,14 @@
 }
 
 .astroSocialIcons a:hover {
-    background: #fff;
-    color: var(--c-gold-ink);
+   background: #fff;
+   color: var(--c-gold-ink);
 }
 
 .astroNewsletterTitle {
-    margin-bottom: 20px;
+    margin-bottom: var(--space-5);
     font-size: 26px;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     font-weight: 500;
 }
 
@@ -176,33 +178,33 @@
 .astroNewsletter input {
     flex: 1;
     height: 50px;
-    border: 1px solid var(--c-gold);
+   border: 1px solid var(--c-gold);
     padding: 0 15px;
-    font-size: 14px;
-    font-family: Mulish, sans-serif;
+    font-size: var(--fs-label);
+    font-family: var(--font-sans);
 }
 
 .astroNewsletter button {
     padding: 0 25px;
-    border: 1px solid var(--c-gold);
-    background: var(--c-gold);
-    color: var(--c-navy);
+   border: 1px solid var(--c-gold);
+   background: var(--c-gold);
+   color: var(--c-navy);
     font-weight: 600;
     cursor: pointer;
     transition: .3s;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
 }
 
 .astroNewsletter button:hover {
-    color: var(--c-aqua-ink);
+   color: var(--c-aqua-ink);
 }
 
 .astroCopyright {
     text-align: center;
-    margin-top: 20px;
+    margin-top: var(--space-5);
     font-weight: 400;
-    font-size: 14px;
-    font-family: Mulish, sans-serif;
+    font-size: var(--fs-label);
+    font-family: var(--font-sans);
 }
 
 .astroFooterCol:first-child {
@@ -212,7 +214,7 @@
 }
 
 .astroFooterTop {
-    background: linear-gradient(
+   background: linear-gradient(
         135deg,
         var(--c-navy) 0%,
         var(--c-navy-2) 45%,
@@ -220,8 +222,8 @@
         var(--c-gold-light) 100%
     );
     background-size: 400% 400%;
-    border-top: 1px solid rgba(201, 162, 39,.5);
-    border-bottom: 1px solid rgba(201, 162, 39,.5);
+   border-top: 1px solid rgba(232, 185, 58,.5);
+   border-bottom: 1px solid rgba(232, 185, 58,.5);
     padding: 30px 7%;
     position: relative;
     overflow: hidden;
@@ -250,14 +252,29 @@
 
 .astroFooterCard {
     text-align: center;
-    color: #fff;
+   color: #fff;
+   /* Glass on the deep aqua footer: white tint, light rim, soft shadow. */
+   background: rgba(255, 255, 255, 0.08);
+   border: 1px solid rgba(255, 255, 255, 0.16);
+   border-radius: 20px;
+   padding: 26px 20px;
+   backdrop-filter: blur(16px) saturate(150%);
+   -webkit-backdrop-filter: blur(16px) saturate(150%);
+   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 30px rgba(3, 24, 32, 0.30);
+   transition: background 180ms ease-out, border-color 180ms ease-out, transform 180ms ease-out;
+}
+
+.astroFooterCard:hover {
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(232, 185, 58, 0.45);
+    transform: translateY(-3px);
 }
 
 .astroFooterIcon {
     width: 72px;
     height: 72px;
-    border: 1.5px solid var(--c-gold);
-    color: var(--c-gold);
+   border: 1.5px solid var(--c-gold);
+   color: var(--c-gold);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -268,28 +285,28 @@
 }
 
 .astroFooterCard:hover .astroFooterIcon {
-    background: var(--c-gold-light);
-    color: #0E2B19;
+   background: var(--c-gold-light);
+   color: #0E2B19;
     transform: translateY(-8px);
 }
 .astroFooterCard h3 {
-    font-size: 13px;
-    color: var(--c-gold-light);
+    font-size: var(--fs-meta);
+   color: var(--c-gold-light);
     margin-bottom: 10px;
     line-height: 1.4;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     letter-spacing: .5px;
     font-weight: 400;
-    /* font-family: "Cormorant Garamond", serif; */
+    /* font-family: var(--font-display), serif; */
     text-transform: uppercase;
 }
 
 .astroFooterCard p {
-     color: var(--c-line);
-    font-size: 13px;
+    color: var(--c-line);
+    font-size: var(--fs-meta);
     line-height: 1.7;
-       color: #ffffff;
-    font-family: Mulish, sans-serif;
+      color: #ffffff;
+    font-family: var(--font-sans);
     font-weight: 400;
 }
 
@@ -308,17 +325,17 @@
     display: block;
     text-decoration: none;
         margin-bottom: 19px;
-    color: #ffffff;
+   color: #ffffff;
     margin-left: 1px;
-    font-size: 14px;
-    font-family: Mulish, sans-serif;
+    font-size: var(--fs-label);
+    font-family: var(--font-sans);
     font-weight: 400;
     line-height: 1;
     transition: .3s;
 }
 
 .astroFooterCol ul li a:hover {
-    color: var(--c-gold);
+   color: var(--c-gold);
     padding-left: 1px;
 }
 
@@ -358,10 +375,10 @@
 
 @media(max-width:767px){
 .astroFooterTop {
-    background: linear-gradient(135deg, var(--c-navy) 0%, var(--c-navy-2) 45%, var(--c-aqua) 70%, var(--c-gold-light) 100%);
+   background: linear-gradient(135deg, var(--c-navy) 0%, var(--c-navy-2) 45%, var(--c-aqua) 70%, var(--c-gold-light) 100%);
     background-size: 400% 400%;
-    border-top: 1px solid rgba(201, 162, 39, .5);
-    border-bottom: 1px solid rgba(201, 162, 39, .5);
+   border-top: 1px solid rgba(232, 185, 58, .5);
+   border-bottom: 1px solid rgba(232, 185, 58, .5);
     padding: 27px 3%;
     position: relative;
     overflow: hidden;
@@ -388,13 +405,13 @@
         justify-content:space-between;
         align-items:center;
         padding:15px 0;
-        border-bottom:1px solid #fff;
+       border-bottom:1px solid #fff;
         cursor:pointer;
     }
 
     .astroAccordionTitle h3{
         margin:0;
-        font-size:16px;
+        font-size: var(--fs-body);
     }
 
     .astroAccordionTitle h3::after{
@@ -457,9 +474,9 @@
     margin-bottom: 34px;
 }
 .astroFooterCol p {
-    font-size: 11px;
+    font-size: var(--fs-legal);
     line-height: 1.9;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
     margin-bottom: 15px;
 }
     .astroFooterTopContainer{
@@ -469,10 +486,10 @@
     }
 
     .astroFooterCard h3{
-        font-size:15px;
+        font-size: var(--fs-body-sm);
     }
       .astroFooterCard p{
-        font-size:14px;
+        font-size: var(--fs-label);
     }
 
 }
@@ -513,8 +530,8 @@
     .astroFooterIcon {
     width: 52px;
     height: 52px;
-    border: 1.5px solid var(--c-gold);
-    color: var(--c-gold);
+   border: 1.5px solid var(--c-gold);
+   color: var(--c-gold);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -551,23 +568,23 @@
   justify-content: center;
   gap: 9px;
     min-height: 49px;  padding: 0 24px;
-  background: #d3aa27;
-  color: #ffffff;
+ background: #d3aa27;
+ color: #ffffff;
 
   border-radius: 50px;
   text-decoration: none;
 
-  font-family: Arial, sans-serif;
-  font-size: 15px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-sm);
   font-weight: 600;
 
-  box-shadow: 0 5px 20px rgba(180, 130, 20, 0.3);
+ box-shadow: 0 5px 20px rgba(180, 130, 20, 0.3);
   transition: all 0.3s ease;
 }
 
 .atelier-btn:hover {
-  background: #bd9419;
-  color: #ffffff;
+ background: #bd9419;
+ color: #ffffff;
   transform: translateY(-3px);
 }
 
@@ -604,15 +621,15 @@
     padding: 0 18px;
 
     gap: 7px;
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
   .atelier-btn .chat-icon {
-    font-size: 17px;
+    font-size: var(--fs-body-lg);
   }
 
   .atelier-btn .atelier-arrow {
-    font-size: 17px;
+    font-size: var(--fs-body-lg);
   }
 
   .atelier-btn img {
@@ -700,7 +717,7 @@
     .astroFooterContainer {
         display: block;
         width: 100%;margin-left: 1%;
-        border-bottom: 1px solid rgba(201, 162, 39, .5);
+       border-bottom: 1px solid rgba(232, 185, 58, .5);
     }
 
     .astroFooterCol:first-child {
@@ -718,12 +735,12 @@
     }
 
     .astroFooterCol p {
-        font-size: 13px;
+        font-size: var(--fs-meta);
         line-height: 1.8;
     }
 
     .astroFooterCol h3 {
-        font-size: 17px;
+        font-size: var(--fs-body-lg);
         margin-bottom: 15px;
     }
 
@@ -732,7 +749,7 @@
     }
 
     .astroFooterCol ul li a {
-        font-size: 13px;
+        font-size: var(--fs-meta);
         line-height: 1.5;
         margin-bottom: 10px;
     }
@@ -742,13 +759,13 @@
         justify-content: space-between;
         align-items: center;
         padding: 14px 0;
-        border-bottom: 1px solid rgba(255,255,255,.35);
+       border-bottom: 1px solid rgba(255,255,255,.35);
         cursor: pointer;
     }
 
     .astroAccordionTitle h3 {
         margin: 0;
-        font-size: 17px;
+        font-size: var(--fs-body-lg);
     }
 
     .astroAccordionTitle h3::after {
@@ -796,7 +813,7 @@
     }
 
     .astroCopyright {
-        font-size: 12px;
+        font-size: var(--fs-legal);
         line-height: 1.7;
         padding: 0 10px;
     }
@@ -828,12 +845,12 @@
     }
 
     .astroFooterCard h3 {
-        font-size: 12px;
+        font-size: var(--fs-legal);
         line-height: 1.5;
     }
 
     .astroFooterCard p {
-        font-size: 12px;
+        font-size: var(--fs-legal);
         line-height: 1.6;
     }
 
@@ -857,20 +874,20 @@
     .atelier-btn {
         right: 12px;
         bottom: 15px;
-        min-height: 46px;
+        min-height: var(--control);
         padding: 0 15px;
         gap: 7px;
-        font-size: 12px;
+        font-size: var(--fs-legal);
         max-width: calc(100vw - 24px);
         box-sizing: border-box;
     }
 
     .atelier-btn .chat-icon {
-        font-size: 17px;
+        font-size: var(--fs-body-lg);
     }
 
     .atelier-btn .atelier-arrow {
-        font-size: 17px;
+        font-size: var(--fs-body-lg);
     }
 
     .atelier-btn img {
@@ -894,7 +911,7 @@
     }
 
     .astroFooterCol p {
-        font-size: 12px;
+        font-size: var(--fs-legal);
     }
 
     .astroFooterTop {
@@ -910,11 +927,11 @@
     }
 
     .astroFooterCard h3 {
-        font-size: 11px;
+        font-size: var(--fs-legal);
     }
 
     .astroFooterCard p {
-        font-size: 11px;
+        font-size: var(--fs-legal);
     }
 
     .astroFooterIcon {
@@ -926,9 +943,9 @@
     .atelier-btn {
         right: 10px;
         bottom: 12px;
-        min-height: 44px;
+        min-height: var(--control);
         padding: 0 13px;
-        font-size: 11px;
+        font-size: var(--fs-legal);
     }
 }
 
@@ -936,8 +953,8 @@
 @media (max-width: 360px) {
 
     .astroFooter {
-        padding-left: 12px;
-        padding-right: 12px;
+        padding-left: var(--space-3);
+        padding-right: var(--space-3);
     }
 
     .astroFooterTopContainer {
@@ -945,18 +962,18 @@
     }
 
     .astroFooterCard h3 {
-        font-size: 11px;
+        font-size: var(--fs-legal);
     }
 
     .astroFooterCard p {
-        font-size: 10px;
+        font-size: var(--fs-legal);
     }
 
     .atelier-btn {
         right: 8px;
         bottom: 10px;
         padding: 0 10px;
-        font-size: 10px;
+        font-size: var(--fs-legal);
     }
 }
 .footer-sr-only {
@@ -968,5 +985,34 @@
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
-  border: 0;
+ border: 0;
+}
+/* =========================================================
+   BATCH 26 — FOOTER CARD GLASS
+
+   The footer itself keeps its own deep-aqua gradient: it is a dark
+   surface by design, and a light glass panel over it would fight the
+   brand rather than support it.
+
+   What does benefit is the cards sitting *inside* the footer. They get
+   a translucent light overlay with a hairline top highlight, which reads
+   as glass on a dark field without turning the footer pale.
+   ========================================================= */
+.astroFooterCard,
+.astroContactBox {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 8px 24px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .astroFooterCard,
+  .astroContactBox {
+    background: rgba(255, 255, 255, 0.10);
+  }
 }

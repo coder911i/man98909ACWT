@@ -1,11 +1,12 @@
 import React, { useEffect } from "react";
 import { FiX, FiClock, FiAward } from "react-icons/fi";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { formatINR, initials, resolveImage } from "./consultationUtils";
 
 export function ConsultantPhoto({ consultant, size = "md" }) {
   const src = resolveImage(consultant.photoUrl);
   return src ? (
-    <img className={`cn-photo cn-photo-${size}`} src={src} alt={consultant.name} loading="lazy" />
+    <PlaceholderImg slot="consultant-card" className={`cn-photo cn-photo-${size}`} src={src} alt={consultant.name} loading="lazy" />
   ) : (
     <span className={`cn-photo cn-photo-${size} cn-photo-fallback`} aria-hidden="true">
       {initials(consultant.name)}

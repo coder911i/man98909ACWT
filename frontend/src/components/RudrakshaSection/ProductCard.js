@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import {
   FiShoppingCart,
   FiEye,
@@ -154,7 +155,7 @@ const ProductCard = ({ product }) => {
 
       <Link to={`/product/${product?.id}`}>
         <div className="product-image">
-          <img
+          <PlaceholderImg slot="rudraksha-section"
             src={productImage}
             alt={productName}
             loading="lazy"

@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
+import ProductImage from "../../components/ProductImage/ProductImage";
 import API from "../../config";
 import { getCategories } from "../../api/getCategories";
 import { getProducts } from "../../api/getProducts";
 import { useParams, Link } from "react-router-dom";
+import Seo from "../../seo/Seo";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import Loader from "../../components/Loader/Loader";
@@ -56,7 +59,6 @@ export default function ShopCategoryPage() {
         setLoading(true);
         setApiError("");
         const categoryResult = await getCategories();
-        console.log("CATEGORY API:", categoryResult);
         if (!categoryResult?.success) {
           throw new Error(
             categoryResult?.message || "Unable to load categories",
@@ -92,7 +94,6 @@ export default function ShopCategoryPage() {
           signal: controller.signal,
         });
 
-        console.log("PRODUCT API:", productResult);
 
         if (productResult.success) {
           setProducts(productResult.data?.products || []);
@@ -156,6 +157,10 @@ export default function ShopCategoryPage() {
       origin: product.origin || "",
       beadSize: product.beadSizeMm || "",
       certification: product.isCertified ? "Certified" : "Not Certified",
+      // Needed by the Availability and Rating filters, which the PRD lists
+      // alongside the catalogue columns.
+      stockQuantity: Number(product.stockQuantity || 0),
+      reviewSummary: product.reviewSummary || { averageRating: 0, totalReviews: 0 },
     };
   });
   if (loading && !hasLoaded) {
@@ -205,43 +210,34 @@ export default function ShopCategoryPage() {
     rudrakshas: ["Mukhi", "Origin", "Bead Size", "Certification", "Price"],
     shivling: ["Origin", "Certification", "Price"],
     gemstones: ["Origin", "Bead Size", "Certification", "Price"],
-    crystals: ["Origin", "Color", "Size", "Price"],
+    crystals: ["Origin", "Size", "Price"],
     "shankh-sea-shells": ["Origin", "Size", "Price"],
-    "vastu-products": [
-      "Purpose",
-      "Material",
-      "Direction",
-      "Placement",
-      "Room",
-      "Price",
-    ],
-    tulsi: ["Product Type", "Bead Size", "Color", "Price"],
+    // Direction, Placement, Room, Metal, Purpose and Color are not columns on
+    // Product, so those groups could only ever say "No options available". They
+    // come back the day the catalogue stores them — not before.
+    "vastu-products": ["Material", "Price"],
+    tulsi: ["Product Type", "Bead Size", "Price"],
     shaligram: ["Origin", "Certification", "Price"],
-    pooja: ["Product Type", "Material", "Metal", "Size", "Price"],
+    pooja: ["Product Type", "Material", "Size", "Price"],
     perfumes: ["Origin", "Certification", "Price"],
   };
 
-  const currentFilters = filterMap[mainCategory] || [
-    "Origin",
-    "Certification",
-    "Price",
+  // PRD: "Search with filters: category, price, material, Mukhi, bead size,
+  // availability, rating." Availability and rating apply to every category, so
+  // they are appended rather than listed per category above.
+  const currentFilters = [
+    ...(filterMap[mainCategory] || ["Origin", "Certification", "Price"]),
+    "Availability",
+    "Rating"
   ];
   const filterFieldMap = {
     Mukhi: ["mukhiCount", "mukhi", "Mukhi"],
     Origin: ["origin", "Origin"],
     "Bead Size": ["beadSizeMm", "beadSize", "size"],
     Certification: ["certification", "certificate", "isCertified"],
-    Stone: ["stone", "gemstone"],
-    Planet: ["planet", "rulingPlanet"],
-    Color: ["color", "colour"],
     Size: ["size", "beadSizeMm"],
     "Product Type": ["productType", "type", "subcategory"],
-    Purpose: ["purpose", "intention"],
     Material: ["material"],
-    Direction: ["direction"],
-    Placement: ["placement"],
-    Room: ["room"],
-    Metal: ["metal"],
   };
   const getFilterValue = (product, filterName) => {
     const keys = filterFieldMap[filterName] || [];
@@ -268,6 +264,18 @@ export default function ShopCategoryPage() {
   currentFilters.forEach((filter) => {
     if (filter === "Price") {
       filterOptions[filter] = [];
+      return;
+    }
+
+    // Fixed vocabularies: these are not free-text columns, so deriving them from
+    // the page's products would give a different set on every category.
+    if (filter === "Availability") {
+      filterOptions[filter] = ["In Stock", "Out of Stock"];
+      return;
+    }
+
+    if (filter === "Rating") {
+      filterOptions[filter] = ["4 stars & up", "3 stars & up", "2 stars & up"];
       return;
     }
 
@@ -316,6 +324,28 @@ export default function ShopCategoryPage() {
 
     for (const filterName of currentFilters) {
       if (filterName === "Price") {
+        continue;
+      }
+
+      if (filterName === "Availability") {
+        const picked = selectedFilters.Availability || [];
+        if (picked.length > 0) {
+          const inStock = Number(product.stockQuantity || 0) > 0;
+          const wanted = picked.map((v) => v === "In Stock");
+          if (!wanted.includes(inStock)) return false;
+        }
+        continue;
+      }
+
+      if (filterName === "Rating") {
+        const picked = selectedFilters.Rating || [];
+        if (picked.length > 0) {
+          const average = Number(product.reviewSummary?.averageRating || 0);
+          const floor = Math.min(
+            ...picked.map((v) => Number(String(v).replace(/[^0-9.]/g, "")) || 0)
+          );
+          if (average < floor) return false;
+        }
         continue;
       }
 
@@ -429,17 +459,29 @@ subcategories.sort((a, b) => {
   return dateA - dateB;
 });
 
+  // Batch 10: a category page is a primary landing surface. Title and description
+  // come from the real category row; when it has not loaded yet we fall back to the
+  // URL slug rather than inventing marketing copy.
+  const seoName = currentCategory?.name || currentCategory?.title || mainCategory;
+  const seoDescription =
+    currentCategory?.description ||
+    `Buy authentic ${String(seoName || "").toLowerCase()} online at Astro Logical Solutions. Certified products, secure payment and delivery across India.`;
+
   return (
     <>
+      <Seo
+        title={seoName}
+        description={seoDescription}
+        path={`/shop/${mainCategory}`}
+        type="website"
+      />
       <Header />
       <section className="shop-banner">
-        {bannerImages[mainCategory] && (
-          <img
-            src={bannerImages[mainCategory]}
-            alt={currentCategory.name}
-            className="shop-banner-img"
-          />
-        )}
+        <ProductImage
+          slot={`category-banner-${mainCategory}`}
+          className="shop-banner-img"
+          aspect="16 / 5"
+        />
       </section>
       <div className="breadcrumb">
         <Link to="/">Home</Link>
@@ -463,16 +505,7 @@ subcategories.sort((a, b) => {
             >
               <div className="subcategory-image">
                 {item.imageUrl ? (
-                  <img
-                    src={getSubcategoryImageSrc(item.imageUrl)}
-                    alt={item.name}
-                    loading="lazy"
-                    onError={(e) => {
-                      // Broken/missing file: fall back to the letter circle
-                      e.currentTarget.style.display = "none";
-                      e.currentTarget.nextElementSibling?.removeAttribute("hidden");
-                    }}
-                  />
+                  <PlaceholderImg slot="subcategory-tile" alt={item.name} />
                 ) : null}
                 <div
                   className="subcategory-placeholder"

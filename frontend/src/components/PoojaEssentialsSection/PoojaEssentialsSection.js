@@ -399,7 +399,7 @@
 //                     key={index}
 //                   >
 
-//                     <img
+//                     <PlaceholderImg slot="pooja-section"
 //                       src={image}
 //                       alt="Pooja Essentials"
 //                     />
@@ -506,6 +506,7 @@
 
 import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { Navigation, Autoplay } from "swiper/modules";
 
 import "swiper/css";
@@ -564,7 +565,6 @@ export default function PoojaSection() {
 
         const result = await getCategories();
 
-        console.log("All Categories:", result);
 
         if (!result?.success) {
           setPoojaCategory(null);
@@ -580,7 +580,6 @@ export default function PoojaSection() {
             POOJA_CATEGORY_SLUG.toLowerCase()
         );
 
-        console.log("Pooja Category:", pooja);
 
         if (!pooja) {
           console.error("Pooja category not found");
@@ -601,7 +600,6 @@ export default function PoojaSection() {
             pooja.subcategories
           );
 
-          console.log("Sorted Pooja Subcategories:", sorted);
 
           setSubcategories(sorted);
         } else {
@@ -616,14 +614,12 @@ export default function PoojaSection() {
 
           const subResult = await subResponse.json();
 
-          console.log("Pooja Subcategories API:", subResult);
 
           if (subResult?.success) {
             const sorted = sortSubcategories(
               subResult.data || []
             );
 
-            console.log("Sorted Pooja Subcategories:", sorted);
 
             setSubcategories(sorted);
           } else {
@@ -656,7 +652,6 @@ export default function PoojaSection() {
         limit: 12,
       });
 
-      console.log("All Pooja Products:", result);
 
       if (result?.success) {
         setProducts(result?.data?.products || []);
@@ -685,7 +680,6 @@ export default function PoojaSection() {
         limit: 12,
       });
 
-      console.log("Pooja Products By Subcategory:", result);
 
       if (result?.success) {
         setProducts(result?.data?.products || []);
@@ -786,7 +780,7 @@ export default function PoojaSection() {
             >
               {banners.map((image, index) => (
                 <SwiperSlide key={index}>
-                  <img
+                  <PlaceholderImg slot="pooja-section"
                     src={image}
                     alt="Pooja Essentials"
                   />

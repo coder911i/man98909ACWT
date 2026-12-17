@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { FiArrowRight, FiCheckCircle } from "react-icons/fi";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import Loader from "../../components/Loader/Loader";
@@ -142,7 +143,7 @@ export default function ConsultationHome() {
       </section> */}
 
       <section className="consultation-banner">
-        <img
+        <PlaceholderImg slot="consultation-home"
           src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1793273193/file_000000006220820ca0783bc71b7eace0_yqhxsa.png"
           alt="Consultation Banner"
           className="consultation-banner-img"
@@ -187,7 +188,7 @@ export default function ConsultationHome() {
               {visible.map((s) => (
                 <article className="cn-card" key={s.id}>
                   {s.imageUrl && (
-                    <img
+                    <PlaceholderImg slot="consultation-home"
                       className="cn-card-img"
                       src={resolveImage(s.imageUrl)}
                       alt=""
@@ -272,7 +273,7 @@ export default function ConsultationHome() {
               Rudraksha Calculator.{" "}
             </Link>
           </div>
-                  <img src="https://i.pinimg.com/1200x/9f/3f/04/9f3f04c22808bc351e8995c8af61acf4.jpg" alt="" />
+                  <PlaceholderImg slot="consultation-home" src="https://i.pinimg.com/1200x/9f/3f/04/9f3f04c22808bc351e8995c8af61acf4.jpg" alt="" />
 
         </div>
       </section> */}
@@ -312,7 +313,7 @@ export default function ConsultationHome() {
           </div>
 
           <div className="cn-promo-image">
-            <img
+            <PlaceholderImg slot="consultation-home"
               src="https://i.pinimg.com/736x/00/6a/8e/006a8e94ac7a7a3e1e213500617402f6.jpg"
               alt="Rudraksha for spiritual guidance"
               loading="lazy"

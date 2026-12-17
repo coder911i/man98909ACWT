@@ -11,30 +11,30 @@
 
 .community-heading span {
   display: block;
-  color: var(--c-gold-ink);
-  font-size: 11px;
+ color: var(--c-gold-ink);
+  font-size: var(--fs-legal);
     text-align: center;
   letter-spacing: 3px;
   font-weight: 600;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
 }
 
 .community-heading h2 {
     font-size: 28px;
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
   margin: 10px 0;
     text-align: center;
-   font-family: Georgia, "Times New Roman", serif;
+   font-family: var(--font-display);
     font-weight: 400;
 }
 
 .community-heading p {
-  color: var(--c-muted);
-  font-size: 15px;
+ color: var(--c-muted);
+  font-size: var(--fs-body-sm);
   line-height: 1.8;
   margin-left: 20%;
   margin-top: 10px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
     text-align: center;
   max-width: 730px;
 }
@@ -65,7 +65,7 @@
   flex-shrink: 0;
   flex-basis: calc((90vw - 9px) / 5);
   max-width: 231px;
-  background: var(--c-line-soft);
+ background: var(--c-line-soft);
 }
 
 .community-card img {
@@ -81,12 +81,12 @@
 .community-overlay {
   position: absolute;
   inset: 0;
-  background: var(--c-gold);
+ background: var(--c-gold);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  color: var(--c-navy);
+ color: var(--c-navy);
   opacity: 0;
   transition:
     opacity 0.4s ease,
@@ -115,9 +115,9 @@
 
 .community-overlay h4 {
   margin: 0 0 10px;
-  font-weight: 600; font-size: 15px;
+  font-weight: 600; font-size: var(--fs-body-sm);
   line-height: 1.8;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   text-align: center;
   transform: translateY(15px);
   transition: transform 0.4s ease 0.05s;
@@ -130,8 +130,8 @@
 .community-overlay span {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: var(--space-2);
+  font-size: var(--fs-meta);
   font-weight: 600;
   transform: translateY(15px);
   transition: transform 0.4s ease 0.1s;
@@ -142,7 +142,7 @@
 }
 
 .community-overlay span svg {
-  font-size: 13px;
+  font-size: var(--fs-meta);
 }
 
 
@@ -205,7 +205,7 @@
   }
 
   .community-heading span {
-    font-size: 10px;
+    font-size: var(--fs-legal);
     letter-spacing: 2.5px;
   }
 
@@ -221,7 +221,7 @@
 
   .community-heading p {
         margin-right: 9%;
-        font-size: 14px;
+        font-size: var(--fs-label);
         line-height: 1.7;
         margin-left: 7%;
   }
@@ -245,7 +245,7 @@
   }
 
   .community-overlay h4 {
-    font-size: 18px;
+    font-size: var(--fs-h4);
   }
 
   .community-track {
@@ -314,17 +314,17 @@
 
   border-radius: 50%;
 
-  color: #fff;
+ color: #fff;
   text-decoration: none;
 
-  background: linear-gradient(
+ background: linear-gradient(
     135deg,
     var(--c-gold) 0%,
     #ee2a7b 45%,
     #6228d7 100%
   );
 
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+ box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
 
   z-index: 10;
 
@@ -381,7 +381,7 @@
   }
 
   .community-heading span {
-    font-size: 11px;
+    font-size: var(--fs-legal);
     letter-spacing: 2.5px;
   }
 
@@ -394,7 +394,7 @@
     width: 90%;
     max-width: 650px;
     margin: 10px auto 0;
-    font-size: 14px;
+    font-size: var(--fs-label);
     line-height: 1.7;
     text-align: center;
   }
@@ -426,17 +426,17 @@
 
   .instaIcon {
     font-size: 36px;
-    margin-bottom: 12px;
+    margin-bottom: var(--space-3);
   }
 
   .community-overlay h4 {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     line-height: 1.6;
     padding: 0 8px;
   }
 
   .community-overlay span {
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   .community-image-instagram {
@@ -474,9 +474,9 @@
   }
 
   .community-heading span {
-    font-size: 10px;
+    font-size: var(--fs-legal);
     letter-spacing: 2px;
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2);
   }
 
   .community-heading h2 {
@@ -491,7 +491,7 @@
     max-width: 100%;
     margin: 10px auto 0;
     padding: 0 8px;
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
     text-align: center;
   }
@@ -511,7 +511,7 @@
   .community-track {
     display: flex;
     width: max-content;
-    gap: 8px;
+    gap: var(--space-2);
     animation-duration: 22s;
   }
 
@@ -534,7 +534,7 @@
   /* Overlay */
 
   .community-overlay {
-    padding: 12px;
+    padding: var(--space-3);
   }
 
   .instaIcon {
@@ -543,13 +543,13 @@
   }
 
   .community-overlay h4 {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     line-height: 1.6;
     padding: 0 8px;
   }
 
   .community-overlay span {
-    font-size: 12px;
+    font-size: var(--fs-legal);
     gap: 6px;
   }
 
@@ -588,7 +588,7 @@
   }
 
   .community-heading p {
-    font-size: 12px;
+    font-size: var(--fs-legal);
     line-height: 1.7;
   }
 
@@ -607,7 +607,7 @@
   }
 
   .community-overlay h4 {
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .community-image-instagram {
@@ -631,4 +631,12 @@
   .community-image-instagram {
     transition: none;
   }
+}
+
+/* BATCH 26 — community card glass */
+.community-card {
+  background: var(--glass-bg-solid);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
 }

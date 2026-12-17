@@ -1,5 +1,6 @@
 import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
@@ -234,7 +235,7 @@ function About() {
     <Link to={item.link} className="pwStoryLink">
       <div className="pwStoryCard">
         <div className="pwStoryImg">
-          <img
+          <PlaceholderImg slot="about"
             src={item.image}
             alt={item.title}
             loading="lazy"
@@ -256,7 +257,7 @@ function About() {
         <div className="philosophy-container">
           <h2 className="philosophy-heading"> What Makes Us Different?</h2>
           <div className="about-heading-line">
-            <img
+            <PlaceholderImg slot="about"
               src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
               alt="Heading decoration"
             />
@@ -293,7 +294,7 @@ function About() {
           <div className="trustBox certificateBox">
             <h2>Our Certification</h2>
 
-            <img
+            <PlaceholderImg slot="about"
               src={certificate}
               alt="ISO Certificate"
               className="certificateImg"
@@ -406,7 +407,7 @@ function About() {
             <h2>
               The Three Pillars of Our Products{" "}
               <div className="about-heading-line">
-                <img
+                <PlaceholderImg slot="about"
                   src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
                   alt="Heading decoration"
                 />
@@ -477,11 +478,11 @@ function About() {
               <div className="left-content">
                 {/* <h3>Authenticity Guaranteed</h3> */}
 
-                <img src={iso} alt="ISO" />
-                <img src={qra} alt="ISO" />
+                <PlaceholderImg slot="about" src={iso} alt="ISO" />
+                <PlaceholderImg slot="about" src={qra} alt="ISO" />
 
-                <img src={uk} alt="ISO" />
-                <img src={msme} alt="ISO" />
+                <PlaceholderImg slot="about" src={uk} alt="ISO" />
+                <PlaceholderImg slot="about" src={msme} alt="ISO" />
               </div>
             </div>
 
@@ -511,7 +512,7 @@ function About() {
         <div className="heading-wrapper">
           <h2>How We Work At Astro-Logical Solutions™ </h2>
           <div className="about-heading-line">
-            <img
+            <PlaceholderImg slot="about"
               src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
               alt="Heading decoration"
             />
@@ -563,7 +564,7 @@ function About() {
               How Astro-Logical Solutions™
               <span> is Different?</span>
               <div className="about-heading-line">
-                <img
+                <PlaceholderImg slot="about"
                   src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
                   alt="Heading decoration"
                 />
@@ -719,7 +720,7 @@ function About() {
             <h2>Explore Our Spiritual Calculators</h2>
 
             <div className="about-heading-line">
-              <img
+              <PlaceholderImg slot="about"
                 src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
                 alt="Decorative divider"
               />

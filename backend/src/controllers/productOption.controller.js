@@ -8,12 +8,36 @@ const normalizeChoices = (choices) => {
     return null;
   }
 
-  return choices.map((choice, index) => ({
-    label: choice?.label,
-    priceDelta: choice?.priceDelta !== undefined ? Number(choice.priceDelta) : 0,
-    imageUrl: choice?.imageUrl || null,
-    displayOrder: choice?.displayOrder !== undefined ? Number(choice.displayOrder) : index
-  }));
+  return choices.map((choice, index) => {
+    // PRD H6.5: a variant can be a sellable thing in its own right. All three are
+    // optional, so an option that only nudges the parent price keeps working
+    // exactly as before.
+    const sku = choice?.sku === undefined || choice.sku === null
+      ? null
+      : String(choice.sku).trim().slice(0, 60) || null;
+
+    const price = choice?.price === undefined || choice.price === null || choice.price === ''
+      ? null
+      : Number(choice.price);
+
+    const stockQuantity =
+      choice?.stockQuantity === undefined || choice.stockQuantity === null || choice.stockQuantity === ''
+        ? null
+        : Number(choice.stockQuantity);
+
+    return {
+      label: choice?.label,
+      priceDelta: choice?.priceDelta !== undefined ? Number(choice.priceDelta) : 0,
+      imageUrl: choice?.imageUrl || null,
+      displayOrder: choice?.displayOrder !== undefined ? Number(choice.displayOrder) : index,
+      sku,
+      price: price === null || Number.isFinite(price) ? price : null,
+      stockQuantity:
+        stockQuantity === null || (Number.isInteger(stockQuantity) && stockQuantity >= 0)
+          ? stockQuantity
+          : null
+    };
+  });
 };
 
 const MAX_NAME = 100;

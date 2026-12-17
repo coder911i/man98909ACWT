@@ -1,5 +1,7 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
+import ProductImage from "../../components/ProductImage/ProductImage";
 import {
   FiX,
   FiTrash2,
@@ -21,6 +23,24 @@ const CartDrawer = () => {
     removeFromCart,
     updateQuantity,
   } = useCart();
+
+  const closeButtonRef = useRef(null);
+
+  // A drawer that can only be closed by clicking a small X is a keyboard trap.
+  // Escape closes it, and focus starts on the close button so the next Tab is
+  // inside the drawer rather than somewhere behind the overlay.
+  useEffect(() => {
+    if (!isCartOpen) return undefined;
+
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setIsCartOpen(false);
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    if (closeButtonRef.current) closeButtonRef.current.focus();
+
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isCartOpen, setIsCartOpen]);
 
   if (!isCartOpen) return null;
 
@@ -66,6 +86,9 @@ const CartDrawer = () => {
     >
       <div
         className="cart-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Shopping cart"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cart Header */}
@@ -83,6 +106,7 @@ const CartDrawer = () => {
             onClick={() => setIsCartOpen(false)}
             className="cart-close"
             aria-label="Close cart"
+            ref={closeButtonRef}
           >
             <FiX />
           </button>
@@ -113,10 +137,7 @@ const CartDrawer = () => {
                   className="cart-item"
                   key={item.key}
                 >
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                  />
+                  <ProductImage slot="cart-thumb" className="product-image--compact" />
 
                   <div className="cart-item-info">
                     <h3>{item.title}</h3>

@@ -39,7 +39,7 @@ export default function AdminRudraksha({ token }) {
           setQuery(search.trim());
         }}
       >
-        <input className="ac-input" placeholder="Search by name" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <input className="ac-input" aria-label="Search products by name" placeholder="Search by name" value={search} onChange={(e) => setSearch(e.target.value)} />
         <button className="ac-btn ac-btn-primary" type="submit">
           Search
         </button>

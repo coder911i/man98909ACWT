@@ -1,3 +1,4 @@
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { INSTAGRAM_URL, FACEBOOK_URL } from "../../constants/socialLinks";
 import React, { useState } from "react";
 import "./Contact.css";
@@ -5,6 +6,7 @@ import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import { submitContactForm } from "../../api/contactApi";
 import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
 import {
   FaEnvelope,
   FaMapMarkerAlt,
@@ -240,7 +242,7 @@ function Contact() {
         <h1 className="offer-title">
           Holistic Solutions for Your Well-being
           <div className="about-heading-line">
-            {/* <img
+            {/* <PlaceholderImg slot="contact"
               src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
               alt="Heading decoration" 
             /> */}
@@ -320,6 +322,22 @@ function Contact() {
                     >
                       support@astrologicalsolutions.in
                     </a>
+                  </span>
+                </div>
+              </div>
+
+              {/* PRD: contact page carries a support ticket entry point. */}
+              <div className="info-item">
+                <div className="icon">
+                  <FaEnvelope />
+                </div>
+
+                <div>
+                  <h3>Support</h3>
+                  <span>
+                    <Link className="number" to="/support">
+                      Raise a ticket and track our replies
+                    </Link>
                   </span>
                 </div>
               </div>

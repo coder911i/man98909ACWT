@@ -1,4 +1,6 @@
 const { prisma, Coupon, Category, Product, ProductOptionGroup, Order } = require('../models');
+const { csvDocument } = require('../utils/csv');
+const { recordAudit } = require('../services/audit.service');
 const { successResponse, errorResponse } = require('../utils/response');
 const { resolveCouponDiscount } = require('../services/coupon.service');
 const { priceItem, round2 } = require('../services/orderItemPricing');
@@ -502,6 +504,74 @@ const getLoginOffer = async (req, res, next) => {
   }
 };
 
+
+/**
+ * GET /coupons/admin/export (Admin Only)
+ *
+ * The coupon list as CSV. `usedCount` is the number of orders that consumed the
+ * coupon, so the report shows what a campaign actually did rather than only what
+ * was configured.
+ */
+const exportCouponsCsv = async (req, res, next) => {
+  try {
+    const MAX_ROWS = 5000;
+
+    const coupons = await Coupon.findMany({
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      take: MAX_ROWS,
+      select: {
+        code: true,
+        description: true,
+        discountType: true,
+        discountValue: true,
+        maxDiscountAmount: true,
+        minOrderAmount: true,
+        applicability: true,
+        isActive: true,
+        usedCount: true,
+        expiresAt: true,
+        createdAt: true
+      }
+    });
+
+    const header = [
+      'Code', 'Description', 'Type', 'Value', 'Max discount', 'Min order',
+      'Applies to', 'Active', 'Times used', 'Expires', 'Created'
+    ];
+
+    const rows = coupons.map((coupon) => [
+      coupon.code,
+      coupon.description,
+      coupon.discountType,
+      coupon.discountValue,
+      coupon.maxDiscountAmount,
+      coupon.minOrderAmount,
+      coupon.applicability,
+      coupon.isActive ? 'yes' : 'no',
+      coupon.usedCount,
+      coupon.expiresAt ? new Date(coupon.expiresAt).toISOString() : '',
+      coupon.createdAt ? new Date(coupon.createdAt).toISOString() : ''
+    ]);
+
+    const csv = csvDocument(header, rows);
+
+    await recordAudit({
+      actor: req.user,
+      action: 'coupons.export',
+      entityType: 'coupon',
+      metadata: { rowCount: coupons.length, truncated: coupons.length === MAX_ROWS },
+      req
+    });
+
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="coupons.csv"');
+    res.setHeader('Cache-Control', 'private, no-store');
+    return res.send(csv);
+  } catch (error) {
+    return next(error);
+  }
+};
+
 module.exports = {
   getLoginOffer,
   createCoupon,
@@ -510,5 +580,6 @@ module.exports = {
   updateCoupon,
   deleteCoupon,
   getCouponsForProduct,
-  validateCoupon
+  validateCoupon,
+  exportCouponsCsv
 };

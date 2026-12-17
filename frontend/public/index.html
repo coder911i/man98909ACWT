@@ -4,7 +4,12 @@
     <meta charset="utf-8" />
     <link rel="icon" type="image/png" href="%PUBLIC_URL%/favicon.png" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- viewport-fit=cover lets the page reach under a notch or a rounded corner;
+     the safe-area insets in the stylesheets keep content out of it. -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <meta name="theme-color" content="#071A2F" />
     <meta
       name="description"
@@ -25,8 +30,12 @@
 />
 
 <!-- Combined Google Fonts stylesheet -->
+<!-- SF Pro is the target face. It is not on Google Fonts, so the stack asks the OS
+     for it first (-apple-system / BlinkMacSystemFont resolve to SF Pro on Apple
+     devices) and falls back to Inter, which is the closest free match: same tall
+     x-height, same tight apertures, same neutral grotesque feel. -->
 <link
-  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Mulish:wght@400;500;600;700&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
   rel="stylesheet"
 />
 

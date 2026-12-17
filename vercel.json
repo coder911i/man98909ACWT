@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm install --prefix frontend",
+  "buildCommand": "CI=false NODE_OPTIONS=--max-old-space-size=4096 npm run build --prefix frontend",
+  "outputDirectory": "frontend/build",
+  "rewrites": [
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/v1/sitemap.xml"
+    }
+  ]
+}

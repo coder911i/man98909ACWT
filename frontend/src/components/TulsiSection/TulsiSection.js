@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import { Autoplay, Navigation } from "swiper/modules";
 
 import "swiper/css";
@@ -38,7 +39,6 @@ export default function TulsiSection() {
 
         const result = await getCategories();
 
-        console.log("All Categories:", result);
 
         if (!result?.success) {
           setTulsiCategory(null);
@@ -55,7 +55,6 @@ export default function TulsiSection() {
             TULSI_CATEGORY_SLUG.toLowerCase()
         );
 
-        console.log("Tulsi Category:", tulsi);
 
         if (!tulsi) {
           console.error("Tulsi category not found");
@@ -79,7 +78,6 @@ export default function TulsiSection() {
 
           const subResult = await subResponse.json();
 
-          console.log("Tulsi Subcategories:", subResult);
 
           if (subResult?.success) {
             setSubcategories(subResult.data || []);
@@ -113,7 +111,6 @@ export default function TulsiSection() {
         limit: 12,
       });
 
-      console.log("All Tulsi Products:", result);
 
       if (result?.success) {
         setProducts(result?.data?.products || []);
@@ -142,7 +139,6 @@ export default function TulsiSection() {
         limit: 12,
       });
 
-      console.log("Tulsi Products By Subcategory:", result);
 
       if (result?.success) {
         setProducts(result?.data?.products || []);
@@ -261,7 +257,7 @@ export default function TulsiSection() {
             >
               {banners.map((image, index) => (
                 <SwiperSlide key={index}>
-                  <img
+                  <PlaceholderImg slot="tulsi-section"
                     src={image}
                     alt="Tulsi, Chandan & Wood Products"
                   />

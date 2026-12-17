@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import "./Blog.css";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
@@ -304,7 +305,7 @@ function Blog() {
           </div>
           <article className="nrFeaturedCard">
             <div className="nrImageBox">
-              <img
+              <PlaceholderImg slot="blog"
                 src="https://res.cloudinary.com/dbb2hkjri/image/upload/f_auto,q_auto,w_1600/v1791891527/beffdd10-176c-4d14-a6a6-abbafcd54ce0_n13ppj.png"
                 alt="Rudraksha spiritual guidance"
               />
@@ -356,7 +357,7 @@ function Blog() {
   key={item.id}
 >
                   <div className="nrPopularImage">
-                    <img src={item.image} alt={item.title} loading="lazy" />
+                    <PlaceholderImg slot="blog" src={item.image} alt={item.title} loading="lazy" />
                   </div>
                   <div className="nrPopularContent">
                     <span className="nrPopularTag">{item.tag}</span>
@@ -393,7 +394,7 @@ function Blog() {
       <section className="blog-section">
         <div className="blog-header">
           <div className="blog-header-main">
-            <h1 className="blog-heading">Spiritual Insights That Shine</h1>
+            <h2 className="blog-heading">Spiritual Insights That Shine</h2>
 
             <div className="blog-heading-divider">
               <span></span>
@@ -457,7 +458,7 @@ function Blog() {
   className="blog-image-link"
   aria-label={`Read ${blog.title || "blog"}`}
 >
-                    <img
+                    <PlaceholderImg slot="blog"
                       src={imageSrc(blog.image, API_BASE_URL)}
                       alt={blog.title || "Blog"}
                       loading="lazy"
@@ -607,7 +608,7 @@ function Blog() {
             <h2>Explore Our Spiritual Calculators</h2>
 
             <div className="about-heading-line">
-              <img
+              <PlaceholderImg slot="blog"
                 src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
                 alt="Decorative divider"
               />

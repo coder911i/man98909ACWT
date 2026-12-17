@@ -1,0 +1,32 @@
+.stock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.stock-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+ background: currentColor;
+}
+
+.stock-badge--in {
+ color: var(--c-success);
+ background: var(--c-success-tint);
+}
+
+.stock-badge--low {
+ color: var(--c-warning);
+ background: var(--c-warning-tint);
+}
+
+.stock-badge--out {
+ color: var(--c-danger);
+ background: var(--c-danger-tint);
+}

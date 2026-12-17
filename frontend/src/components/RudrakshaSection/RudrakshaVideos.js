@@ -1,6 +1,8 @@
 
 import React from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import "./RudrakshaVideos.css";
+import usePrefersReducedMotion from "../../hooks/usePrefersReducedMotion";
 
 import video1 from "../../assets/images/product-video1.mp4";
 import video2 from "../../assets/images/product-video2.mp4";
@@ -46,6 +48,9 @@ const videos = [
 ];
 
 export default function RudrakshaVideos() {
+  // Batch 7: an autoplaying video is motion. A visitor who asked their system to
+  // reduce motion gets a still frame instead (WCAG 2.2.2).
+  const reduceMotion = usePrefersReducedMotion();
   return (
     <>
       {/* Rudraksha Wear & Care Guide */}
@@ -100,12 +105,12 @@ export default function RudrakshaVideos() {
 
           {/* Wear Guide Image */}
           <div className="guide-card image-card">
-            <img src={wearImg} alt="Rudraksha Wear Guide" />
+            <PlaceholderImg slot="rudraksha-section" src={wearImg} alt="Rudraksha Wear Guide" />
           </div>
 
           {/* Care Guide Image */}
           <div className="guide-card image-card">
-            <img src={careImg} alt="Rudraksha Care Guide" />
+            <PlaceholderImg slot="rudraksha-section" src={careImg} alt="Rudraksha Care Guide" />
           </div>
 
           {/* Care Guide Text */}
@@ -167,7 +172,7 @@ export default function RudrakshaVideos() {
           </h2>
 
           <div className="about-heading-line">
-            <img
+            <PlaceholderImg slot="rudraksha-section"
               src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
               alt="Heading decoration"
             />
@@ -189,7 +194,7 @@ export default function RudrakshaVideos() {
               <div className="video-card" key={item.id}>
                 <video
                   src={item.video}
-                  autoPlay
+                  autoPlay={!reduceMotion}
                   muted
                   loop
                   playsInline

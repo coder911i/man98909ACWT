@@ -9,6 +9,7 @@ import { getProducts } from "../../api/getProducts";
 
 import "../CategoryProducts/CategoryProducts.css";
 import "./SearchResults.css";
+import Seo from "../../seo/Seo";
 
 const PAGE_SIZE = 12;
 
@@ -100,6 +101,7 @@ export default function SearchResults() {
 
   return (
     <>
+      <Seo title="Search" noIndex path="/search" />
       <Header />
 
       <section className="category-banner">

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import "./Home.css";
 import { FiArrowRight, FiGrid } from "react-icons/fi";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -86,7 +87,6 @@ export default function CategorySection() {
 
         const result = await response.json();
 
-        console.log("Products API Response:", result);
 
         const productList =
           result?.data?.products || [];
@@ -112,10 +112,6 @@ export default function CategorySection() {
         // Show latest 8 products only
         setProducts(activeProducts.slice(0, 8));
 
-        console.log(
-          "Latest 8 New Arrivals:",
-          activeProducts.slice(0, 8)
-        );
 
       } catch (err) {
         if (err.name === "AbortError") return;
@@ -153,12 +149,10 @@ export default function CategorySection() {
           <h1>
             New <span>Arrivals</span>
 
-            <div className="about-heading-line">
-              <img
-                src="https://res.cloudinary.com/dbb2hkjri/image/upload/v1786441287/1684481897-flower-divider-horizontal-orange_f2omyx.svg"
-                alt="Heading decoration"
-              />
-            </div>
+            {/* Decorative rule. This was a flower-divider image, which is an
+                ornament, not content — a placeholder for it only ever added a
+                large empty box under the heading. Drawn in CSS instead. */}
+            <div className="about-heading-line" aria-hidden="true" />
           </h1>
         </div>
 
@@ -223,18 +217,7 @@ export default function CategorySection() {
                       <div className="category-carda">
 
                         {imageUrl ? (
-                          <img
-                            src={imageUrl}
-                            alt={productName}
-                            loading="lazy"
-                            onError={(event) => {
-                              console.error(
-                                "Product image failed:",
-                                imageUrl
-                              );
-                              event.currentTarget.style.display = "none";
-                            }}
-                          />
+                          <PlaceholderImg slot="home-category" alt={productName} />
                         ) : (
                           <div className="new-arrivals-no-image">
                             No Image Available

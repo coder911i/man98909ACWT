@@ -1,7 +1,11 @@
+import { downloadInvoice, retryOrderPayment } from "../api/orderApi";
+import { submitPayuForm } from "../utils/payu";
 import React, { useEffect, useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 
 import Header from "../components/Header/Header";
+import ConsultationHistory from "../components/ConsultationHistory/ConsultationHistory";
+import AddressBook from "../components/AddressBook/AddressBook";
 import Footer from "../components/Footer/Footer";
 import { addressLine } from "../components/AddressFields/AddressFields";
 import Loader from "../components/Loader/Loader";
@@ -23,6 +27,7 @@ import {
 
 import API from "../config";
 import "./Address.css";
+import Seo from "../seo/Seo";
 
 const Youraccount = () => {
   const navigate = useNavigate();
@@ -151,6 +156,22 @@ const handleChangePassword = async (e) => {
   }
 };
 
+// A buyer who closed the tab mid-payment leaves the order pending with no way
+// back. This resumes it with a fresh attempt.
+const [retryingOrderId, setRetryingOrderId] = useState("");
+
+const handleRetryPayment = async (order) => {
+  setRetryingOrderId(order.id);
+  const result = await retryOrderPayment(order.id, accessToken);
+  setRetryingOrderId("");
+
+  if (result.ok && result.data && result.data.payuPayment) {
+    submitPayuForm(result.data.payuPayment);
+  } else {
+    setOrderError(result.message || "Could not restart the payment.");
+  }
+};
+
 const handleViewOrder = async (orderId) => {
   if (expandedOrderId === orderId) {
     setExpandedOrderId(null);
@@ -204,7 +225,6 @@ const fetchOrders = async () => {
 
     const result = await response.json();
 
-    console.log("GET MY ORDERS RESPONSE:", result);
 
     if (!response.ok) {
       throw new Error(
@@ -265,10 +285,6 @@ const fetchOrders = async () => {
 
       const result = await response.json();
 
-      console.log(
-        "GET ADDRESSES RESPONSE:",
-        result
-      );
 
       if (!response.ok) {
         throw new Error(
@@ -436,10 +452,6 @@ useEffect(() => {
           addressForm.isDefault,
       };
 
-      console.log(
-        "POST ADDRESS BODY:",
-        requestBody
-      );
 
       const response = await fetch(
         `${API}/addresses`,
@@ -462,10 +474,6 @@ useEffect(() => {
       const result =
         await response.json();
 
-      console.log(
-        "POST ADDRESS RESPONSE:",
-        result
-      );
 
       if (!response.ok) {
         throw new Error(
@@ -510,10 +518,6 @@ useEffect(() => {
   // =====================================================
 
   const handleEditAddress = (address) => {
-    console.log(
-      "EDIT ADDRESS:",
-      address
-    );
 
     setEditingAddressId(
       address.uuid
@@ -636,15 +640,7 @@ useEffect(() => {
           editAddressForm.isDefault,
       };
 
-      console.log(
-        "UPDATE ADDRESS UUID:",
-        editingAddressId
-      );
 
-      console.log(
-        "UPDATE ADDRESS BODY:",
-        requestBody
-      );
 
       // PUT API
 
@@ -671,10 +667,6 @@ useEffect(() => {
       const result =
         await response.json();
 
-      console.log(
-        "UPDATE ADDRESS RESPONSE:",
-        result
-      );
 
       if (!response.ok) {
         throw new Error(
@@ -773,10 +765,6 @@ useEffect(() => {
       const result =
         await response.json();
 
-      console.log(
-        "DELETE ADDRESS RESPONSE:",
-        result
-      );
 
       if (!response.ok) {
         throw new Error(
@@ -851,6 +839,9 @@ useEffect(() => {
 
   return (
     <>
+      {/* Batch 10: a signed-in account page is personal. Indexing it would put a
+          customer's order history in search results. */}
+      <Seo title="My Account" noIndex path="/account" />
       <Header />
 
       <div className="account-page">
@@ -1052,6 +1043,17 @@ useEffect(() => {
           </div>
         )}
 
+        <AddressBook token={accessToken} />
+
+        <ConsultationHistory token={accessToken} />
+
+        {/* The returns workflow is reachable from the orders it applies to. */}
+        <p className="account-returns-link">
+          Need to return something? <Link to="/returns">Start a return or track a request</Link>
+          {" · "}
+          Stuck with an order? <Link to="/support">Raise a support ticket</Link>
+        </p>
+
         {/* LOADING */}
 
         {loadingOrders ? (
@@ -1141,6 +1143,22 @@ useEffect(() => {
 
                 <OrderBreakdown order={order} />
 
+                {/* A pending order is one whose payment never finished — the buyer
+                    closed the tab, or PayU redirected back before capture. */}
+                {String(order.status || "").toLowerCase() === "pending" && (
+                  <div className="order-retry-payment">
+                    <p>This order is not paid yet.</p>
+                    <button
+                      type="button"
+                      className="retry-payment-btn"
+                      disabled={retryingOrderId === order.id}
+                      onClick={() => handleRetryPayment(order)}
+                    >
+                      {retryingOrderId === order.id ? "Restarting..." : "Pay now"}
+                    </button>
+                  </div>
+                )}
+
                 <OrderActions
                   order={order}
                   token={getToken()}
@@ -1158,6 +1176,14 @@ useEffect(() => {
                 />
 
                 <div className="order-card-footer">
+
+                  <button
+                    type="button"
+                    className="view-order-btn"
+                    onClick={() => downloadInvoice(order.id, order.orderNumber, accessToken)}
+                  >
+                    DOWNLOAD INVOICE
+                  </button>
 
                   <button
                     type="button"

@@ -2,6 +2,7 @@ const { StoreSettings } = require('../models');
 
 const DEFAULTS = {
   shippingFee: 0,
+  shippingRateMode: 'flat',
   freeShippingAbove: null,
   codFee: 0,
   codEnabled: true,
@@ -18,10 +19,24 @@ const DEFAULTS = {
   deliveryMinDays: 4,
   deliveryMaxDays: 6,
   unserviceablePincodes: [],
-  addOnMaxPrice: 0
+  addOnMaxPrice: 0,
+  // PRD B5. Empty by default so the frontend keeps using its own fallback copy
+  // until an admin deliberately saves something.
+  whyChooseUsPoints: [],
+  whatsappNumber: null,
+  whatsappMessage: null,
+  whatsappSupportHours: null,
+  whatsappVisible: true,
+  // PRD H3.9. Empty means "use the shipped copy in messaging.service.js".
+  messageTemplates: {},
+  // PRD H1.5
+  newArrivalDays: 30,
+  newArrivalCount: 8
 };
 
 const PREPAID_TYPES = ['none', 'flat', 'percent'];
+/** PRD H6.10 - how the delivery charge is decided. */
+const SHIPPING_RATE_MODES = ['flat', 'live'];
 
 const round2 = (n) => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
 
@@ -35,10 +50,56 @@ const parsePincodeList = (text) => [
   )
 ];
 
+/**
+ * "Why Choose Us" points are stored as JSON text: an ordered list of
+ * { title, text, icon, visible }. A malformed value must not break the whole
+ * settings read, so anything unparseable becomes an empty list and the frontend
+ * falls back to its own copy.
+ */
+const parsePoints = (raw) => {
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((p) => p && typeof p === 'object')
+      .map((p) => ({
+        title: String(p.title || '').slice(0, 120),
+        text: String(p.text || '').slice(0, 300),
+        icon: String(p.icon || '').slice(0, 20),
+        visible: p.visible !== false
+      }))
+      .filter((p) => p.title);
+  } catch {
+    return [];
+  }
+};
+
+/**
+ * Notification templates are JSON text: { TYPE: "wording with {placeholders}" }.
+ * Anything unparseable becomes an empty object so the shipped copy is used,
+ * rather than a settings read blowing up over one bad character.
+ */
+const parseTemplates = (raw) => {
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    const out = {};
+    for (const [key, value] of Object.entries(parsed)) {
+      if (typeof value === 'string' && value.trim()) out[key] = value.slice(0, 1000);
+    }
+    return out;
+  } catch {
+    return {};
+  }
+};
+
 const toSettings = (row) =>
   row
     ? {
         shippingFee: Number(row.shippingFee),
+        shippingRateMode: SHIPPING_RATE_MODES.includes(row.shippingRateMode) ? row.shippingRateMode : 'flat',
         freeShippingAbove: row.freeShippingAbove == null ? null : Number(row.freeShippingAbove),
         codFee: Number(row.codFee),
         codEnabled: Boolean(row.codEnabled),
@@ -55,7 +116,15 @@ const toSettings = (row) =>
         deliveryMinDays: Number(row.deliveryMinDays ?? DEFAULTS.deliveryMinDays),
         deliveryMaxDays: Number(row.deliveryMaxDays ?? DEFAULTS.deliveryMaxDays),
         unserviceablePincodes: parsePincodeList(row.unserviceablePincodes),
-        addOnMaxPrice: Number(row.addOnMaxPrice || 0)
+        addOnMaxPrice: Number(row.addOnMaxPrice || 0),
+        whyChooseUsPoints: parsePoints(row.whyChooseUsPoints),
+        whatsappNumber: row.whatsappNumber || null,
+        whatsappMessage: row.whatsappMessage || null,
+        whatsappSupportHours: row.whatsappSupportHours || null,
+        whatsappVisible: row.whatsappVisible === undefined ? true : Boolean(row.whatsappVisible),
+        messageTemplates: parseTemplates(row.messageTemplates),
+        newArrivalDays: Number(row.newArrivalDays ?? DEFAULTS.newArrivalDays),
+        newArrivalCount: Number(row.newArrivalCount ?? DEFAULTS.newArrivalCount)
       }
     : { ...DEFAULTS };
 
@@ -67,7 +136,10 @@ const getCheckoutSettings = async () => toSettings(await StoreSettings.findUniqu
  * (that is checked per PIN, on request, instead of being published).
  */
 const publicSettings = (settings) => {
-  const { unserviceablePincodes, ...rest } = settings;
+  // Notification templates are admin content: the wording of a message is not
+  // something the storefront needs, and publishing it would let anyone read the
+  // copy before it is sent.
+  const { unserviceablePincodes, messageTemplates, ...rest } = settings;
   return rest;
 };
 
@@ -79,11 +151,49 @@ const publicSettings = (settings) => {
  * Shipping is judged on the subtotal before any coupon, and COD adds its fee
  * on top of that - neither changes after the buyer picks a payment method.
  */
-const computeCharges = (settings, subtotal, paymentMethod) => {
+/**
+ * The delivery charge for an order.
+ *
+ * PRD H6.10. Two modes, chosen by the admin:
+ *   'flat' - the configured fee, whatever the destination.
+ *   'live' - Shiprocket's own quote for this pickup-to-delivery pair.
+ *
+ * Three rules keep this honest:
+ *   - the free-shipping threshold wins in both modes; it is the admin's promise.
+ *   - a live quote is only used when it is a real number. A served PIN with no
+ *     quote, an unreachable courier and an unconfigured integration all fall back
+ *     to the flat fee rather than charging zero.
+ *   - this function is pure. The caller fetches the quote and passes it in, so the
+ *     number charged is the number that was shown.
+ *
+ * `liveQuote` = { freight, codCharge } from delivery.checkDelivery, or null.
+ */
+const computeCharges = (settings, subtotal, paymentMethod, liveQuote = null) => {
   const free = settings.freeShippingAbove != null && subtotal >= settings.freeShippingAbove;
+
+  // Number(null) is 0 and Number(undefined) is NaN, so a plain isFinite check would
+  // read a MISSING quote as "free delivery". Absent has to be tested before it is
+  // coerced, or every failed vendor call would ship for nothing.
+  const asCharge = (value) => {
+    if (value === null || value === undefined || value === '') return null;
+    const n = Number(value);
+    return Number.isFinite(n) ? Math.max(0, n) : null;
+  };
+
+  const liveFreight =
+    settings.shippingRateMode === 'live' ? asCharge(liveQuote?.freight) : null;
+
+  const shippingFee = free ? 0 : (liveFreight !== null ? liveFreight : settings.shippingFee);
+
+  // The courier's COD surcharge replaces the shop's only when a live quote supplied
+  // one; otherwise the configured fee stands.
+  const liveCod =
+    settings.shippingRateMode === 'live' ? asCharge(liveQuote?.codCharge) : null;
+
   return {
-    shippingFee: free ? 0 : settings.shippingFee,
-    codFee: paymentMethod === 'cod' ? settings.codFee : 0
+    shippingFee,
+    codFee: paymentMethod === 'cod' ? (liveCod !== null ? liveCod : settings.codFee) : 0,
+    shippingSource: free ? 'free-threshold' : (liveFreight !== null ? 'shiprocket' : 'flat')
   };
 };
 
@@ -163,6 +273,14 @@ const saveCheckoutSettings = async (input) => {
         ? null
         : money(input.freeShippingAbove, 'Free-shipping threshold');
   }
+  if (input.shippingRateMode !== undefined) {
+    const mode = String(input.shippingRateMode || '').toLowerCase();
+    if (!SHIPPING_RATE_MODES.includes(mode)) {
+      throw fail(`Shipping rate mode must be one of: ${SHIPPING_RATE_MODES.join(', ')}`);
+    }
+    data.shippingRateMode = mode;
+  }
+
   if (input.codEnabled !== undefined) data.codEnabled = flag(input.codEnabled);
   if (input.codAdvanceEnabled !== undefined) data.codAdvanceEnabled = flag(input.codAdvanceEnabled);
   if (input.codAdvanceAbove !== undefined) data.codAdvanceAbove = money(input.codAdvanceAbove, 'Advance threshold');
@@ -225,11 +343,76 @@ const saveCheckoutSettings = async (input) => {
   }
   if (input.addOnMaxPrice !== undefined) data.addOnMaxPrice = money(input.addOnMaxPrice, 'Add-on price limit');
 
+  // PRD B5 — content that used to be code constants.
+  if (input.whyChooseUsPoints !== undefined) {
+    const points = Array.isArray(input.whyChooseUsPoints) ? input.whyChooseUsPoints : [];
+    if (points.length > 12) throw fail('At most 12 "Why Choose Us" points');
+
+    const clean = points
+      .filter((p) => p && typeof p === 'object')
+      .map((p) => ({
+        title: String(p.title || '').trim().slice(0, 120),
+        text: String(p.text || '').trim().slice(0, 300),
+        icon: String(p.icon || '').trim().slice(0, 20),
+        visible: p.visible !== false
+      }))
+      .filter((p) => p.title);
+
+    // Stored as JSON text; an empty list means "use the built-in copy".
+    data.whyChooseUsPoints = clean.length ? JSON.stringify(clean) : null;
+  }
+
+  if (input.whatsappNumber !== undefined) {
+    const raw = String(input.whatsappNumber || '').replace(/\D/g, '');
+    // Empty clears it; anything else must be a usable Indian mobile number.
+    if (raw && !/^91[6-9]\d{9}$/.test(raw) && !/^[6-9]\d{9}$/.test(raw)) {
+      throw fail('WhatsApp number must be a 10-digit Indian mobile number');
+    }
+    data.whatsappNumber = raw || null;
+  }
+  if (input.whatsappMessage !== undefined) {
+    data.whatsappMessage = String(input.whatsappMessage || '').trim().slice(0, 500) || null;
+  }
+  if (input.whatsappSupportHours !== undefined) {
+    data.whatsappSupportHours = String(input.whatsappSupportHours || '').trim().slice(0, 120) || null;
+  }
+  if (input.whatsappVisible !== undefined) data.whatsappVisible = flag(input.whatsappVisible);
+
+  // PRD H3.9. Only known template keys are accepted, so a typo cannot silently
+  // create a template nothing ever reads.
+  if (input.messageTemplates !== undefined) {
+    const KNOWN = ['ORDER_CONFIRMED', 'COD_CONFIRM', 'ORDER_STATUS'];
+    const raw = input.messageTemplates && typeof input.messageTemplates === 'object' ? input.messageTemplates : {};
+    const clean = {};
+    for (const key of KNOWN) {
+      const value = raw[key];
+      if (typeof value === 'string' && value.trim()) clean[key] = value.trim().slice(0, 1000);
+    }
+    data.messageTemplates = Object.keys(clean).length ? JSON.stringify(clean) : null;
+  }
+
+  // PRD H1.5 - the badge window and the rail size.
+  if (input.newArrivalDays !== undefined) {
+    const n = Number(input.newArrivalDays);
+    if (!Number.isInteger(n) || n < 1 || n > 365) {
+      throw fail('New-arrival window must be a whole number of days between 1 and 365');
+    }
+    data.newArrivalDays = n;
+  }
+  if (input.newArrivalCount !== undefined) {
+    const n = Number(input.newArrivalCount);
+    if (!Number.isInteger(n) || n < 1 || n > 24) {
+      throw fail('New-arrival count must be a whole number between 1 and 24');
+    }
+    data.newArrivalCount = n;
+  }
+
   const row = await StoreSettings.upsert({ where: { id: 1 }, create: { id: 1, ...data }, update: data });
   return toSettings(row);
 };
 
 module.exports = {
+  SHIPPING_RATE_MODES,
   getCheckoutSettings,
   publicSettings,
   computeCharges,

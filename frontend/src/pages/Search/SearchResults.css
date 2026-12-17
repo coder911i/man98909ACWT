@@ -7,43 +7,43 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--space-3);
   margin-bottom: 25px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .search-page-summary {
   margin: 0;
-  font-size: 15px;
-  color: var(--c-ink-soft);
+  font-size: var(--fs-body-sm);
+ color: var(--c-ink-soft);
 }
 
 .search-page-summary strong {
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
 }
 
 .search-page-sort {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--c-ink-soft);
+ color: var(--c-ink-soft);
 }
 
 .search-page-sort select {
   height: 38px;
   padding: 0 10px;
-  border: 1px solid var(--c-line);
-  border-radius: 6px;
-  background: #fff;
+ border: 1px solid var(--c-line);
+  border-radius: var(--radius-sm);
+ background: rgba(255, 255, 255, 0.78);
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--fs-label);
   text-transform: none;
   letter-spacing: normal;
-  color: var(--c-navy-2);
+ color: var(--c-navy-2);
   cursor: pointer;
 }
 
@@ -56,18 +56,18 @@
 .search-page-empty {
   text-align: center;
   padding: 60px 20px;
-  font-family: Mulish, sans-serif;
-  color: var(--c-ink-soft);
+  font-family: var(--font-sans);
+ color: var(--c-ink-soft);
 }
 
 .search-page-empty h2 {
-  font-family: "Cormorant Garamond", serif;
-  color: var(--c-navy-2);
+  font-family: var(--font-display), serif;
+ color: var(--c-navy-2);
   margin-bottom: 10px;
 }
 
 .search-page-empty a {
-  color: var(--c-aqua-ink);
+ color: var(--c-aqua-ink);
   font-weight: 700;
 }
 
@@ -75,25 +75,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: var(--space-4);
   margin: 35px 0 10px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .search-page-pagination button {
   min-width: 80px;
   height: 38px;
-  border: 1px solid var(--c-aqua);
-  border-radius: 6px;
-  background: #fff;
-  color: var(--c-aqua-ink);
+ border: 1px solid var(--c-aqua);
+  border-radius: var(--radius-sm);
+ background: rgba(255, 255, 255, 0.78);
+ color: var(--c-aqua-ink);
   font-weight: 700;
   cursor: pointer;
 }
 
 .search-page-pagination button:hover:not(:disabled) {
-  background: var(--c-aqua);
-  color: #fff;
+ background: var(--c-aqua);
+ color: #fff;
 }
 
 .search-page-pagination button:disabled {

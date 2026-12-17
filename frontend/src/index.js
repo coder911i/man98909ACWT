@@ -35,10 +35,15 @@ import App from './App';
 import './i18n';
 import { initPageTranslate } from './utils/pageTranslate';
 import { initMobileImages } from './utils/mobileImages';
+import { initAnalytics } from './utils/analytics';
+import { hasAnalyticsConsent } from './utils/consent';
 import reportWebVitals from './reportWebVitals';
 
 initPageTranslate();
 initMobileImages();
+// Analytics loads only after the visitor has agreed. Calling it unconditionally
+// meant GA4 ran before any consent existed, which DPDP does not allow.
+if (hasAnalyticsConsent()) initAnalytics();
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 

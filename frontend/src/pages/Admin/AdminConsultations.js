@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import {
   adminGetBookings,
   adminUpdateBooking,
@@ -343,7 +344,7 @@ function Consultants({ token, flash }) {
 
         <div className="ac-photo">
           {(photo || form.photoUrl) && (
-            <img src={photo ? URL.createObjectURL(photo) : resolveImage(form.photoUrl)} alt="Consultant" />
+            <PlaceholderImg slot="admin-consultations" src={photo ? URL.createObjectURL(photo) : resolveImage(form.photoUrl)} alt="Consultant" />
           )}
           <label>Photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => setPhoto(e.target.files[0] || null)} /></label>
         </div>
@@ -375,7 +376,7 @@ function Consultants({ token, flash }) {
                   <label className="ac-check">
                     <input type="checkbox" checked={link.on} onChange={(e) => setLink(s.id, { on: e.target.checked })} /> {s.title}
                   </label>
-                  <input className="ac-input ac-fee" type="number" min="0" placeholder="Fee ₹" disabled={!link.on} value={link.fee} onChange={(e) => setLink(s.id, { fee: e.target.value })} />
+                  <input className="ac-input ac-fee" type="number" min="0" aria-label="Consultation fee in rupees" placeholder="Fee ₹" disabled={!link.on} value={link.fee} onChange={(e) => setLink(s.id, { fee: e.target.value })} />
                 </div>
               );
             })}
@@ -404,7 +405,7 @@ function Consultants({ token, flash }) {
           {list.map((c) => (
             <div className={`ac-card ${c.isActive ? "" : "is-off"}`} key={c.id}>
               <div className="ac-card-head">
-                {c.photoUrl ? <img src={resolveImage(c.photoUrl)} alt="" /> : <span className="ac-avatar">{c.name[0]}</span>}
+                {c.photoUrl ? <PlaceholderImg slot="admin-consultations" src={resolveImage(c.photoUrl)} alt="" /> : <span className="ac-avatar">{c.name[0]}</span>}
                 <div>
                   <strong>{c.name}</strong>
                   <div className="user-email">{c.headline}</div>
@@ -633,7 +634,7 @@ function Services({ token, flash }) {
         </div>
 
         <div className="ac-photo">
-          {shownImage && <img className="ac-thumb" src={shownImage} alt="Service" />}
+          {shownImage && <PlaceholderImg slot="admin-consultations" className="ac-thumb" src={shownImage} alt="Service" />}
           <label>
             Image (shown on the service card and page)
             <input
@@ -749,7 +750,7 @@ function Services({ token, flash }) {
                   <td>{CATEGORY_LABEL[s.category]}</td>
                   <td>{positions[s.id]}</td>
                   <td>{s.title}</td>
-                  <td>{s.imageUrl ? <img className="ac-thumb ac-thumb-sm" src={resolveImage(s.imageUrl)} alt="" /> : "-"}</td>
+                  <td>{s.imageUrl ? <PlaceholderImg slot="admin-consultations" className="ac-thumb ac-thumb-sm" src={resolveImage(s.imageUrl)} alt="" /> : "-"}</td>
                   <td>{s.isActive ? "Yes" : "No"}</td>
                   <td>
                     <div className="ac-actions">

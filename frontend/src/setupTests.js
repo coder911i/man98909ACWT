@@ -4,6 +4,9 @@
 // learn more: https://github.com/testing-library/jest-dom
 import '@testing-library/jest-dom';
 
-// Ensure the API config resolves to the production host during tests,
-// matching the URL expectations asserted across existing test suites.
-process.env.REACT_APP_API_URL = 'https://astrologicalsolutions.astrologicalsolutions.in/api/v1';
+// react-router v7 (and the browser APIs it uses) expect TextEncoder/TextDecoder,
+// which jsdom does not provide. Node's implementation is a drop-in.
+import { TextEncoder, TextDecoder } from "util";
+
+if (typeof global.TextEncoder === "undefined") global.TextEncoder = TextEncoder;
+if (typeof global.TextDecoder === "undefined") global.TextDecoder = TextDecoder;

@@ -6,7 +6,7 @@
   width: 100%;
   min-height: 100vh;
   /* background: var(--c-ivory); */
-  color: #3c2725;
+ color: #3c2725;
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -18,19 +18,19 @@
 .page-title {
   margin: 0 0 22px;
   text-align: center;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: 28px;
   line-height: 1.2;
   font-weight: 400;
-  color: var(--c-ink);
+ color: var(--c-ink);
 }
 
 .hero-card {
   width: min(1000px, 100%);
   margin: 0 auto;
   padding: 20px 28px 17px;
-  background: var(--c-ivory);
-  border-bottom: 1px solid var(--c-line);
+ background: var(--c-ivory);
+ border-bottom: 1px solid var(--c-line);
   text-align: center;
 }
 
@@ -40,11 +40,11 @@
   justify-content: center;
   min-height: 28px;
   padding: 0 15px;
-  border: 1px solid var(--c-gold);
+ border: 1px solid var(--c-gold);
   border-radius: 20px;
-  color: var(--c-gold);
-  background: var(--c-ivory);
-  font-size: 10px;
+ color: var(--c-gold);
+ background: var(--c-ivory);
+  font-size: var(--fs-legal);
   font-weight: 700;
   letter-spacing: 2px;
 }
@@ -55,11 +55,11 @@
 .hero-card h2 {
   margin: 11px 0 7px;
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: 26px;
   line-height: 1.2;
   font-weight: 500;
-  color: var(--c-gold);
+ color: var(--c-gold);
 }
 
 
@@ -67,11 +67,11 @@
 
   .hero-card h2 {
     margin: 11px 0 7px;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     font-size: 27px;
     line-height: 1.2;
     font-weight: 500;
-    color: var(--c-gold);
+   color: var(--c-gold);
   }
 }
 
@@ -84,8 +84,8 @@
 
   margin: 0 0 11px;
 
-  color: var(--c-gold);
-  font-size: 14px;
+ color: var(--c-gold);
+  font-size: var(--fs-label);
 }
 
 .hero-stars span {
@@ -99,9 +99,9 @@
   width: 90%;
   max-width: 620px;
   margin: 0 auto;
-  font-family: Mulish, sans-serif;
-  color: var(--c-aqua-ink);
-  font-size: 15px;
+  font-family: var(--font-sans);
+ color: var(--c-aqua-ink);
+  font-size: var(--fs-body-sm);
   line-height: 1.65;
 }
 
@@ -119,12 +119,12 @@
   align-items: center;
   min-height: 30px;
   padding: 0 13px;
-  border: 1px solid var(--c-line);
+ border: 1px solid var(--c-line);
   border-radius: 20px;
-  font-family: Mulish, sans-serif;
-  background: var(--c-ivory);
-  color: var(--c-aqua-ink);
-  font-size: 14px;
+  font-family: var(--font-sans);
+ background: var(--c-ivory);
+ color: var(--c-aqua-ink);
+  font-size: var(--fs-label);
   white-space: nowrap;
 }
 
@@ -147,55 +147,55 @@
 .section-heading {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   width: 100%;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
 }
 
 .section-heading h3 {
   flex: 0 0 auto;
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: 20px;
   line-height: 1.2;
   font-weight: 400;
-  color: var(--c-gold);
+ color: var(--c-gold);
 }
 
 .heading-line {
   flex: 1;
   height: 1px;
-  background: var(--c-line);
+ background: var(--c-line);
 }
 
 .content-section>p {
   margin: 0;
-  color: var(--c-ink-soft);
-  font-size: 16px;
-  font-family: Mulish, sans-serif;
+ color: var(--c-ink-soft);
+  font-size: var(--fs-body);
+  font-family: var(--font-sans);
   line-height: 1.8;
 
 }
 
 .content-section strong {
-  color: #3f3431;
+ color: #3f3431;
 }
 
 .link-text {
-  color: var(--c-aqua-ink);
+ color: var(--c-aqua-ink);
   font-weight: 700;
 }
 
 
 .timeline-table-wrapper {
   width: 100%;
-  margin-top: 12px;
+  margin-top: var(--space-3);
 
   overflow-x: auto;
 
-  border: 1px solid var(--c-line);
+ border: 1px solid var(--c-line);
   border-radius: 7px;
-  background: var(--c-ivory);
+ background: var(--c-ivory);
 }
 
 .timeline-table {
@@ -214,20 +214,20 @@
   text-align: left;
   vertical-align: top;
 
-  border-bottom: 1px solid var(--c-line);
+ border-bottom: 1px solid var(--c-line);
 
-  color: var(--c-ink-soft);
-  font-size: 14px;
-  font-family: Mulish, sans-serif;
+ color: var(--c-ink-soft);
+  font-size: var(--fs-label);
+  font-family: var(--font-sans);
   line-height: 1.55;
 }
 
 .timeline-table th {
-  background: var(--c-ivory);
+ background: var(--c-ivory);
 
-  color: #9a6372;
-  font-size: 14px;
-  font-family: Mulish, sans-serif;
+ color: #9a6372;
+  font-size: var(--fs-label);
+  font-family: var(--font-sans);
   font-weight: 400;
 }
 
@@ -247,11 +247,11 @@
 }
 
 .timeline-table tbody tr:last-child td {
-  border-bottom: none;
+ border-bottom: none;
 }
 
 .timeline-table td strong {
-  color: #3d302d;
+ color: #3d302d;
   font-weight: 700;
 }
 
@@ -270,7 +270,7 @@
 
   .page-title {
     font-size: 30px;
-    margin-bottom: 20px;
+    margin-bottom: var(--space-5);
   }
 
   .hero-card {
@@ -283,7 +283,7 @@
 
   .hero-description {
     width: 100%;
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   .shipping-details {
@@ -292,7 +292,7 @@
   }
 
   .content-section>p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
   .timeline-table {
@@ -318,7 +318,7 @@
   .hero-badge {
     min-height: 26px;
     padding: 0 12px;
-    font-size: 8px;
+    font-size: var(--fs-legal);
     letter-spacing: 1.5px;
   }
 
@@ -329,37 +329,37 @@
   }
 
   .hero-stars {
-    gap: 12px;
+    gap: var(--space-3);
     margin-bottom: 9px;
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .hero-description {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     text-align: center;
     line-height: 1.65;
   }
 
   .shipping-points {
     gap: 5px;
-    margin-top: 12px;
+    margin-top: var(--space-3);
   }
 
   .shipping-points span {
     display: block;
     min-height: 27px;
     padding: 4px 9px;
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .shipping-details {
     width: calc(100% - 24px);
-    padding-top: 20px;
-    padding-bottom: 40px;
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-10);
   }
 
   .content-section {
-    margin-bottom: 20px;
+    margin-bottom: var(--space-5);
   }
 
   .section-heading {
@@ -368,7 +368,7 @@
   }
 
   .section-heading h3 {
-    font-size: 17px;
+    font-size: var(--fs-body-lg);
     width: 100%;
     max-width: 100%;
     white-space: normal !important;
@@ -384,19 +384,19 @@
     margin-left: 1px;
     width: 95%;
     min-height: 100vh;
-    background: var(--c-ivory);
-    color: #3c2725;
+   background: var(--c-ivory);
+   color: #3c2725;
     font-family: Arial, Helvetica, sans-serif;
   }
 
   .content-section>p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
   }
 
   .timeline-table-wrapper {
     margin-top: 10px;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
   }
 
   .timeline-table {
@@ -407,12 +407,12 @@
   .timeline-table td {
     padding: 7px;
     font-family: system-ui;
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .timeline-table th {
-    font-family: 'Mulish';
-    font-size: 12px;
+    font-family: var(--font-sans);
+    font-size: var(--fs-legal);
   }
 }
 
@@ -426,11 +426,11 @@
   }
 
   .hero-description {
-    font-size: 9px;
+    font-size: var(--fs-legal);
   }
 
   .shipping-points span {
-    font-size: 6.5px;
+    font-size: var(--fs-legal);
     padding: 0 7px;
   }
 
@@ -465,11 +465,11 @@
 }
 
 .india-section .section-heading {
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
 }
 
 .india-intro {
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 
 
@@ -480,7 +480,7 @@
 .shipping-info-cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: var(--space-3);
   width: 100%;
   margin-top: 30px;
 }
@@ -489,10 +489,12 @@
   position: relative;
   min-height: 120px;
   padding: 15px 14px 14px;
-  background: #fff;
-  border: 1px solid var(--c-line);
+ background: rgba(255, 255, 255, 0.82);
+ border: 1px solid var(--c-line);
   border-radius: 10px;
   overflow: hidden;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .card-top-line {
@@ -501,7 +503,7 @@
   left: 0;
   width: 100%;
   height: 3px;
-  background: linear-gradient(to right,
+ background: linear-gradient(to right,
       var(--c-navy) 0%,
       var(--c-navy-2) 45%,
       var(--c-aqua) 70%,
@@ -510,18 +512,18 @@
 
 .shipping-info-card h4 {
   margin: 1px 0 10px;
-  font-family: Mulish, sans-serif;
-  font-size: 15px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-sm);
   line-height: 1.3;
   font-weight: 700;
-  color: #3d2524;
+ color: #3d2524;
 }
 
 .shipping-info-card p {
   margin: 0;
-  color: var(--c-ink-soft);
-  font-family: Mulish, sans-serif;
-  font-size: 15px;
+ color: var(--c-ink-soft);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-sm);
   line-height: 1.75;
 }
 
@@ -549,7 +551,7 @@
 @media (max-width: 991px) {
   .shipping-info-cards {
     grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    gap: var(--space-5);
   }
 
   .shipping-info-card {
@@ -557,11 +559,11 @@
   }
 
   .shipping-info-card h4 {
-    font-size: 18px;
+    font-size: var(--fs-h4);
   }
 
   .shipping-info-card p {
-    font-size: 14px;
+    font-size: var(--fs-label);
     line-height: 1.6;
   }
 
@@ -575,7 +577,7 @@
 @media (max-width: 576px) {
   .shipping-info-cards {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: var(--space-4);
   }
 
   .shipping-info-card {
@@ -585,12 +587,12 @@
   }
 
   .shipping-info-card h4 {
-    font-size: 17px;
-    margin-bottom: 8px;
+    font-size: var(--fs-body-lg);
+    margin-bottom: var(--space-2);
   }
 
   .shipping-info-card p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.6;
     margin-bottom: 0;
   }
@@ -610,8 +612,8 @@
 .support-section {
   width: 100%;
   padding: 55px 20px;
-  background: var(--c-ivory);
-  border-top: 1px solid var(--c-line);
+ background: var(--c-ivory);
+ border-top: 1px solid var(--c-line);
 }
 
 .support-content {
@@ -622,40 +624,40 @@
 
 .support-content h2 {
   margin: 0 0 10px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: 28px;
-  color: var(--c-gold);
+ color: var(--c-gold);
 }
 
 .support-content p {
   margin: 0 0 20px;
-  color: var(--c-ink-soft);
-  font-family: Mulish, sans-serif;
-  font-size: 14px;
+ color: var(--c-ink-soft);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
 }
 
 .support-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   padding: 12px 24px;
-  border: none;
+ border: none;
   border-radius: 25px;
-  background: var(--c-gold);
-  color: var(--c-navy);
-  font-family: Mulish, sans-serif;
-  font-size: 14px;
+ background: var(--c-gold);
+ color: var(--c-navy);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .support-btn svg {
-  font-size: 18px;
+  font-size: var(--fs-h4);
 }
 
 .support-btn:hover {
-  background: var(--c-gold);
+ background: var(--c-gold);
   transform: translateY(-2px);
 }
 
@@ -674,25 +676,25 @@
   max-width: 1000px;
   margin: 35px auto 0;
   padding: 15px 18px 12px;
-  background: var(--c-ivory);
-  border: 1px solid var(--c-line);
+ background: var(--c-ivory);
+ border: 1px solid var(--c-line);
   border-radius: 11px;
 }
 
 .seller-grievance-box h3 {
   margin: 0 0 9px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 16px;
+  font-family: var(--font-display);
+  font-size: var(--fs-body);
   line-height: 1.3;
   font-weight: 700;
-  color: var(--c-gold);
+ color: var(--c-gold);
 }
 
 .seller-grievance-box p {
   margin: 0 0 10px;
-  color: var(--c-ink-soft);
-  font-family: Mulish, Arial, sans-serif;
-  font-size: 14px;
+ color: var(--c-ink-soft);
+  font-family: var(--font-sans), var(--font-sans);
+  font-size: var(--fs-label);
   line-height: 1.8;
 }
 
@@ -701,18 +703,18 @@
 }
 
 .seller-grievance-box strong {
-  color: #302624;
+ color: #302624;
   font-weight: 700;
 }
 
 .seller-grievance-box a {
-  color: var(--c-gold);
+ color: var(--c-gold);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .seller-grievance-box a:hover {
-  color: var(--c-gold)
+ color: var(--c-gold)
 }
 
 
@@ -725,12 +727,12 @@
   }
 
   .seller-grievance-box h3 {
-    font-size: 16px;
+    font-size: var(--fs-body);
   }
 
 
   .seller-grievance-box p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     width: 100%;
     line-height: 1.6;
   }
@@ -743,19 +745,19 @@
     width: calc(100% - 24px);
     margin-top: 25px;
     padding: 12px 13px 10px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
   }
 
   .seller-grievance-box h3 {
-    font-size: 13px;
-    margin-bottom: 8px;
+    font-size: var(--fs-meta);
+    margin-bottom: var(--space-2);
   }
 
   .seller-grievance-box p {
     width: 100%;
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2);
   }
 }
 
@@ -768,14 +770,14 @@
   }
 
   .seller-grievance-box h3 {
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   .seller-grievance-box p {
     width: 100%;
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2);
   }
 }
 
@@ -786,7 +788,7 @@
   margin: 44px auto 0;
   min-height: 242px;
 
-  background: linear-gradient(135deg,
+ background: linear-gradient(135deg,
       var(--c-navy) 0%,
       var(--c-navy-2) 45%,
       var(--c-aqua) 70%,
@@ -798,18 +800,18 @@
   justify-content: center;
   align-items: center;
 
-  box-shadow: 0 18px 35px rgba(91, 15, 43, 0.18);
+ box-shadow: 0 18px 35px rgba(91, 15, 43, 0.18);
 }
 
 .delivery-content {
   text-align: center;
-  color: #fff;
+ color: #fff;
 }
 
 .delivery-content h2 {
   margin: 0 0 12px;
-  color: var(--c-gold);
-  font-family: Georgia, "Times New Roman", serif;
+ color: var(--c-gold);
+  font-family: var(--font-display);
   font-size: 27px;
   line-height: 1.2;
   font-weight: 700;
@@ -817,8 +819,8 @@
 
 .delivery-content p {
   margin: 0;
-  font-family: Mulish, sans-serif;
-  font-size: 15px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-sm);
   line-height: 1.8;
   font-weight: 400;
 }
@@ -826,32 +828,32 @@
 .delivery-buttons {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: var(--space-3);
   margin-top: 33px;
 }
 
 .delivery-btn {
   min-width: 170px;
   height: 51px;
-  font-family: Mulish, sans-serif;
+  font-family: var(--font-sans);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0 25px;
-  background: #fff;
-  color: var(--c-gold);
+ background: #fff;
+ color: var(--c-gold);
   border-radius: 28px;
   text-decoration: none;
-  font-family: Arial, sans-serif;
-  font-size: 14px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
   font-weight: 700;
 
   transition: all 0.2s ease;
 }
 
 .delivery-btn:hover {
-  background: var(--c-gold);
-  color: var(--c-navy);
+ background: var(--c-gold);
+ color: var(--c-navy);
   transform: translateY(-2px);
 }
 
@@ -869,7 +871,7 @@
   }
 
   .delivery-content p {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
   }
 
   .desktop-break {
@@ -944,7 +946,7 @@
   .hero-description {
     width: 100%;
     max-width: 650px;
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .shipping-details {
@@ -959,7 +961,7 @@
   }
 
   .content-section > p {
-    font-size: 14px;
+    font-size: var(--fs-label);
     line-height: 1.8;
   }
 
@@ -982,11 +984,11 @@
   }
 
   .shipping-info-card h4 {
-    font-size: 16px;
+    font-size: var(--fs-body);
   }
 
   .shipping-info-card p {
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .seller-grievance-box {
@@ -1040,13 +1042,13 @@
   .hero-card {
     width: 100%;
     padding: 19px 14px 17px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
   }
 
   .hero-badge {
     min-height: 26px;
     padding: 0 11px;
-    font-size: 9px;
+    font-size: var(--fs-legal);
     letter-spacing: 1.2px;
     text-align: center;
   }
@@ -1059,15 +1061,15 @@
   }
 
   .hero-stars {
-    gap: 12px;
-    font-size: 12px;
+    gap: var(--space-3);
+    font-size: var(--fs-legal);
     margin-bottom: 10px;
   }
 
   .hero-description {
     width: 100%;
     max-width: 100%;
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
     text-align: center;
   }
@@ -1081,7 +1083,7 @@
   .shipping-points span {
     min-height: 28px;
     padding: 5px 10px;
-    font-size: 11px;
+    font-size: var(--fs-legal);
     white-space: normal;
     text-align: center;
     justify-content: center;
@@ -1112,7 +1114,7 @@
   .section-heading h3 {
     flex: 0 1 auto;
     max-width: 100%;
-    font-size: 18px;
+    font-size: var(--fs-h4);
     line-height: 1.4;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -1123,7 +1125,7 @@
   }
 
   .content-section > p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.75;
     overflow-wrap: anywhere;
   }
@@ -1134,7 +1136,7 @@
   .timeline-table-wrapper {
     width: 100%;
     max-width: 100%;
-    margin-top: 12px;
+    margin-top: var(--space-3);
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
@@ -1147,14 +1149,14 @@
 
   .timeline-table th,
   .timeline-table td {
-    padding: 8px;
-    font-size: 12px;
+    padding: var(--space-2);
+    font-size: var(--fs-legal);
     line-height: 1.5;
     overflow-wrap: break-word;
   }
 
   .timeline-table th {
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
 
@@ -1163,7 +1165,7 @@
   .shipping-info-cards {
     width: 100%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: var(--space-3);
     margin-top: 22px;
   }
 
@@ -1176,14 +1178,14 @@
   }
 
   .shipping-info-card h4 {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
     line-height: 1.4;
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2);
     overflow-wrap: anywhere;
   }
 
   .shipping-info-card p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.65;
     overflow-wrap: anywhere;
   }
@@ -1226,13 +1228,13 @@
   }
 
   .support-content p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
   }
 
   .support-btn {
     padding: 11px 21px;
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
 
@@ -1247,13 +1249,13 @@
   }
 
   .seller-grievance-box h3 {
-    font-size: 16px;
+    font-size: var(--fs-body);
     line-height: 1.4;
   }
 
   .seller-grievance-box p {
     width: 100%;
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
     overflow-wrap: anywhere;
   }
@@ -1283,7 +1285,7 @@
   }
 
   .delivery-content p {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.7;
   }
 
@@ -1305,7 +1307,7 @@
     min-width: 0;
     height: 46px;
     padding: 0 15px;
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
 
 }
@@ -1333,7 +1335,7 @@
   }
 
   .hero-description {
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   .shipping-points {
@@ -1341,7 +1343,7 @@
   }
 
   .shipping-points span {
-    font-size: 10px;
+    font-size: var(--fs-legal);
     padding: 5px 8px;
   }
 
@@ -1356,11 +1358,11 @@
   }
 
   .section-heading h3 {
-    font-size: 16px;
+    font-size: var(--fs-body);
   }
 
   .content-section > p {
-    font-size: 12px;
+    font-size: var(--fs-legal);
     line-height: 1.75;
   }
 
@@ -1371,12 +1373,12 @@
   .timeline-table th,
   .timeline-table td {
     padding: 7px;
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .shipping-info-cards {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: var(--space-3);
     margin-top: 18px;
   }
 
@@ -1386,11 +1388,11 @@
   }
 
   .shipping-info-card h4 {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
   }
 
   .shipping-info-card p {
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   .support-section {
@@ -1407,17 +1409,17 @@
   }
 
   .seller-grievance-box h3 {
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .seller-grievance-box p {
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   .delivery-section {
     width: calc(100% - 22px);
     padding: 25px 12px;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
   }
 
   .delivery-content h2 {
@@ -1425,7 +1427,7 @@
   }
 
   .delivery-content p {
-    font-size: 12px;
+    font-size: var(--fs-legal);
   }
 
   .delivery-btn {
@@ -1449,11 +1451,11 @@
   }
 
   .hero-description {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .shipping-points span {
-    font-size: 9px;
+    font-size: var(--fs-legal);
     padding: 4px 7px;
   }
 
@@ -1462,19 +1464,19 @@
   }
 
   .section-heading h3 {
-    font-size: 15px;
+    font-size: var(--fs-body-sm);
   }
 
   .content-section > p {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .shipping-info-card h4 {
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
 
   .shipping-info-card p {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .seller-grievance-box {
@@ -1485,4 +1487,25 @@
     font-size: 19px;
   }
 
+}
+
+/* BATCH 26 — policy page glass */
+.content-section,
+.delivery-section,
+.delivery-address-section {
+  background: var(--glass-bg-solid);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
+}
+.hero-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .hero-card { background: rgba(255, 255, 255, 0.98); }
 }

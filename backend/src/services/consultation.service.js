@@ -133,6 +133,25 @@ const getAvailableSlots = async (consultantId, days = 14) => {
 // Fees
 // ---------------------------------------------------------------------------
 
+/**
+ * What a booking of this consultant-and-service pairing costs, and what state it
+ * starts in (PRD H7.5).
+ *
+ * A free session is not waiting for money it will never take, so it is confirmed
+ * straight away instead of sitting in pending_payment and being swept up by the
+ * 15-minute hold release.
+ *
+ * Pure, so the rule can be tested without standing up the slot machinery.
+ */
+const pricingFor = (consultant, link) => {
+  const requiresPayment = !link || link.requiresPayment !== false;
+  return {
+    requiresPayment,
+    amount: requiresPayment ? feeFor(consultant, link) : 0,
+    status: requiresPayment ? 'pending_payment' : 'confirmed'
+  };
+};
+
 const feeFor = (consultant, link) =>
   Number(link && link.fee != null ? link.fee : consultant.defaultFee);
 
@@ -211,7 +230,9 @@ const createBooking = async (input, user) => {
   if (!match) throw new ConsultationError('That slot is not available. Please choose another one.', 409);
   if (!match.available) throw new ConsultationError('That slot has just been booked. Please choose another one.', 409);
 
-  const amount = feeFor(consultant, link);
+  // PRD H7.5: the payment switch is per consultant-and-service pairing.
+  const pricing = pricingFor(consultant, link);
+  const amount = pricing.amount;
   const txnid = `CON${crypto.randomBytes(8).toString('hex')}`;
 
   let booking;
@@ -223,10 +244,16 @@ const createBooking = async (input, user) => {
         consultantId: consultant.id,
         userId: user ? user.id : null,
         ...details,
+        // PRD H8.6 - recorded consent, not implied consent.
+        consentAt: input.consentAt instanceof Date ? input.consentAt : new Date(),
         slotStart: slotDate,
         slotEnd: new Date(slotDate.getTime() + consultant.durationMinutes * 60000),
         durationMinutes: consultant.durationMinutes,
         amount,
+        // PRD H7.5: a free session is not waiting for money it will never take, so
+        // it is confirmed straight away instead of sitting in pending_payment and
+        // being swept up by the 15-minute hold release.
+        status: pricing.status,
         activeSlot: `${consultant.id}|${slotIso}`,
         payuTxnId: txnid
       }
@@ -400,6 +427,7 @@ module.exports = {
   createBooking,
   getBookingSummary,
   feeFor,
+  pricingFor,
   isConsultationTxn,
   verifyAndCompleteBooking,
   // exported for unit tests

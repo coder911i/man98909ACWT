@@ -1,5 +1,6 @@
 import React from "react";
 import { useParams, Link } from "react-router-dom";
+import PlaceholderImg from "../../components/ProductImage/PlaceholderImg";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import coursesData from "../../data/coursesData";
@@ -82,7 +83,7 @@ const CourseDetail = () => {
 
           <div className="course-right">
 
-            <img
+            <PlaceholderImg slot="course-detail"
               src={course.image}
               alt={course.title}
             />

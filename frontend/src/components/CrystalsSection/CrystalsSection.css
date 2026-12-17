@@ -19,11 +19,11 @@ padding:40px 20px;
 .crystals-section .section-top h2 {
       margin: 0;
     font-size: 28px;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     font-weight: 400;
-    /* font-family: "Cormorant Garamond", serif; */
+    /* font-family: var(--font-display), serif; */
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: var(--space-5);
 }
 
 /* Tabs */
@@ -31,26 +31,26 @@ padding:40px 20px;
 .crystals-section .tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .crystals-section .tabs button {
 padding: 5px 10px;
     border-radius: 40px;
-    border: 1px solid var(--c-gold);
-    background: #fff;
-    color: var(--c-ink-soft);
-    font-size: 12px;
+   border: 1px solid var(--c-gold);
+   background: #fff;
+   color: var(--c-ink-soft);
+    font-size: var(--fs-legal);
     font-weight: 700;
     transition: .35s;
-    font-family: Mulish, sans-serif;
+    font-family: var(--font-sans);
 }
 
 .crystals-section .tabs button:hover,
 .crystals-section .tabs button.active {
-  background: var(--c-aqua);
-  color: #fff;
-  border-color: var(--c-aqua);
+ background: var(--c-aqua);
+ color: #fff;
+ border-color: var(--c-aqua);
 }
 
 /* Layout */
@@ -95,14 +95,14 @@ padding: 5px 10px;
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 5px 18px rgba(0,0,0,.15);
+ background: #fff;
+ box-shadow: 0 5px 18px rgba(0,0,0,.15);
 }
 
 .crystals-section .swiper-button-next::after,
 .crystals-section .swiper-button-prev::after {
-  font-size: 18px;
-  color: var(--c-aqua-ink);
+  font-size: var(--fs-h4);
+ color: var(--c-aqua-ink);
   font-weight: bold;
 }
 
@@ -154,7 +154,7 @@ gap:10px;
 }
 
  .tabs {
-font-size:14px;
+font-size: var(--fs-label);
         margin-top: -9px;
         overflow-x: auto;
         white-space: nowrap;
@@ -179,7 +179,7 @@ height:280px;
 .crystals-section .tabs{
 overflow-x:auto;
 flex-wrap:nowrap;
-padding-bottom:8px;
+padding-bottom: var(--space-2);
 }
 
 .crystals-section .tabs::-webkit-scrollbar{
@@ -188,7 +188,7 @@ height:4px;
 
 .crystals-section .tabs button{
 white-space:nowrap;
-font-size:13px;
+font-size: var(--fs-meta);
 padding:8px 14px;
 }
 

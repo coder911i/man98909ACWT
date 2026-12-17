@@ -12,6 +12,9 @@ router.get('/config', authController.getAuthConfig);
 router.post('/signup', authLimiter, authController.signup);
 router.post('/login', authLimiter, authController.login);
 
+// Google Identity Services sign-in (5% first-sign-in coupon for new accounts)
+router.post('/google', authLimiter, authController.googleLogin);
+
 // Phone OTP step for customers (needs the challengeToken from login/signup)
 router.post('/otp/send', authLimiter, authController.sendPhoneOtp);
 router.post('/otp/verify', authLimiter, authController.verifyPhoneOtp);

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
 
+import { trackPurchase } from "../../utils/analytics";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import Loader from "../../components/Loader/Loader";
@@ -9,6 +10,7 @@ import BASE_URL from "../../config";
 import { useAuth } from "../../context/AuthContext";
 import { formatDeliveryWindow } from "../../utils/checkoutTotals";
 import "./OrderConfirmation.css";
+import Seo from "../../seo/Seo";
 
 export default function OrderConfirmation() {
   const { isLoggedIn } = useAuth();
@@ -29,6 +31,9 @@ export default function OrderConfirmation() {
         const result = await response.json();
         if (result?.success) {
           setOrderInfo(result.data);
+          // GA4 purchase. The helper existed but was never called, so completed
+          // orders never reached analytics.
+          trackPurchase(orderId, result.data?.total, result.data?.items || []);
         }
       } catch (err) {
         console.error("Order confirmation: failed to load order info", err);
@@ -51,6 +56,7 @@ export default function OrderConfirmation() {
 
   return (
     <>
+      <Seo title="Order Confirmed" noIndex path="/order-confirmation" />
       <Header />
 
       <div className="confirmation-page">

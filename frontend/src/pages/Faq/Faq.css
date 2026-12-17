@@ -13,25 +13,25 @@
 
 .astroFaq-category-btn {
   padding: 18px;
-  background: #fff;
-  border: 1px solid var(--c-line);
-  border-radius: 8px;
-  font-family: Mulish, sans-serif;
+ background: #fff;
+ border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
   cursor: pointer;
   transition: .3s;
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   font-weight: 500;
 }
 
 .astroFaq-category-btn:hover {
-  border-color: var(--c-gold-ink);
-  color: var(--c-gold-ink);
+ border-color: var(--c-gold-ink);
+ color: var(--c-gold-ink);
 }
 
 .astroFaq-category-btn.active {
-  background: var(--c-gold-ink);
-  color: #fff;
-  border-color: var(--c-gold-ink);
+ background: var(--c-gold-ink);
+ color: #fff;
+ border-color: var(--c-gold-ink);
 }
 
 .astroFaq-list {
@@ -39,7 +39,7 @@
 }
 
 .astroFaq-item {
-  border-bottom: 1px solid var(--c-line);
+ border-bottom: 1px solid var(--c-line);
   padding: 2px 0;
 }
 
@@ -53,14 +53,14 @@
 
 .astroFaq-question h4 {
   margin: 0;
-  font-size: 18px;
-  font-family: Mulish, sans-serif;
+  font-size: var(--fs-h4);
+  font-family: var(--font-sans);
 }
 
 .astroFaq-answer {
-  padding-bottom: 20px;
-  color: var(--c-muted);
-  font-family: Mulish, sans-serif;
+  padding-bottom: var(--space-5);
+ color: var(--c-muted);
+  font-family: var(--font-sans);
   line-height: 1.8;
 }
 
@@ -84,9 +84,9 @@
   }
 
     .astroFaq-category-btn {
-        padding: 8px;
-        font-size: 12px;
-        font-family: Mulish, sans-serif;
+        padding: var(--space-2);
+        font-size: var(--fs-legal);
+        font-family: var(--font-sans);
         font-weight: 600;
     }
 
@@ -96,12 +96,12 @@
   }
 
   .astroFaq-question h4 {
-        font-size: 14px;
+        font-size: var(--fs-label);
 
   }
 
   .astroFaq-answer {
-    font-size: 14px;
+    font-size: var(--fs-label);
     line-height: 1.8;
   }
 }
@@ -109,7 +109,7 @@
 .support-section {
   width: 100%;
   padding: 40px 20px;
-  background: linear-gradient(90deg, var(--c-ivory), var(--c-ivory-2));
+ background: linear-gradient(90deg, var(--c-ivory), var(--c-ivory-2));
   display: flex;
   justify-content: center;
   align-items: center;
@@ -121,36 +121,36 @@
 
 .support-content h2 {
     font-size: 28px;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     font-weight: 400;
-  color: var(--c-ink);
-  margin-bottom: 20px;
+ color: var(--c-ink);
+  margin-bottom: var(--space-5);
 
 }
 
 .support-content p {
-    font-size: 15px;
-    color: var(--c-ink);
+    font-size: var(--fs-body-sm);
+   color: var(--c-ink);
     margin-bottom: 35px;
-    font-family: 'Mulish';
+    font-family: var(--font-sans);
 }
 
 .support-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   padding: 13px 38px;
   margin-left: 14px;
 text-decoration: none;
-  border: none;
+ border: none;
   border-radius: 40px;
-  background: var(--c-gold);
-  color: var(--c-navy);
-  font-size: 17px;
+ background: var(--c-gold);
+ color: var(--c-navy);
+  font-size: var(--fs-body-lg);
   font-weight: 600;
   cursor: pointer;
   transition: 0.35s;
-  box-shadow: 0 10px 20px rgba(199, 155, 75, 0.25);
+ box-shadow: 0 10px 20px rgba(199, 155, 75, 0.25);
 }
 
 .support-btn svg {
@@ -158,9 +158,9 @@ text-decoration: none;
 }
 
 .support-btn:hover {
-  background: var(--c-gold);
+ background: var(--c-gold);
   transform: translateY(-3px);
-  box-shadow: 0 14px 25px rgba(199, 155, 75, 0.35);
+ box-shadow: 0 14px 25px rgba(199, 155, 75, 0.35);
 }
 
 @media (max-width: 992px) {
@@ -184,27 +184,27 @@ text-decoration: none;
   }
 
   .support-content p {
-    font-size: 18px;
+    font-size: var(--fs-h4);
   }
 
     .support-btn {
      padding: 9px 44px;
-        font-size: 15px;
+        font-size: var(--fs-body-sm);
         flex-direction: row;
     }
 }
 
 @media (max-width: 480px) {
   .support-content h2 {
-        font-size: 17px;
+        font-size: var(--fs-body-lg);
   }
 
   .support-content p {
-    font-size: 14px;
+    font-size: var(--fs-label);
   }
     .support-btn {
         padding: 10px 18px;
-        font-size: 15px;
+        font-size: var(--fs-body-sm);
         flex-direction: row;
         text-decoration: none;
     }
@@ -218,7 +218,7 @@ text-decoration: none;
   height: 350px;
   position: relative;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .faq-banner-img {
@@ -236,52 +236,52 @@ text-decoration: none;
   left: 6%;
   transform: translateY(-50%);
   width: 46%;
-  color: #fff;
+ color: #fff;
 }
 
 .faq-overlay h1 {
-  color: var(--c-gold);
+ color: var(--c-gold);
   font-size: 40px;
   font-weight: 600;
-  margin-bottom: 20px;
-  font-family: "Cormorant Garamond", serif;
+  margin-bottom: var(--space-5);
+  font-family: var(--font-display), serif;
 }
 
 
 .faq-overlay p {
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   line-height: 1.8;
   margin-bottom: 35px;
-  font-family: Mulish, sans-serif;
-  color: #ffffff;
+  font-family: var(--font-sans);
+ color: #ffffff;
 }
 
 .faq-search {
   width: 90%;
   height: 53px;
-  background: #fff;
-  border-radius: 16px;
+ background: rgba(255, 255, 255, 0.78);
+  border-radius: var(--radius-xl);
   display: flex;
   align-items: center;
   padding: 0px 12px;
-  border: 2px solid var(--c-gold);
+ border: 2px solid var(--c-gold);
 }
 
 .faq-search input {
   flex: 1;
-  border: none;
-  outline: none;
-  font-size: 16px;
-  color: var(--c-ink-soft);
+ border: none;
+ outline: none;
+  font-size: var(--fs-body);
+ color: var(--c-ink-soft);
 }
 
 .faq-search input::placeholder {
-  color: var(--c-muted-light);
+ color: var(--c-muted-light);
 }
 
 .search-iconv {
   font-size: 26px;
-  color: var(--c-gold);
+ color: var(--c-gold);
   margin-top: 0%;
   margin-right: 1%;
   cursor: pointer;
@@ -302,7 +302,7 @@ text-decoration: none;
   }
 
   .faq-overlay p {
-    font-size: 18px;
+    font-size: var(--fs-h4);
   }
 
   .faq-search {
@@ -322,12 +322,12 @@ text-decoration: none;
   .faq-search {
         width: 62%;
     height: 53px;
-    background: #fff;
-    border-radius: 16px;
+   background: rgba(255, 255, 255, 0.78);
+    border-radius: var(--radius-xl);
     display: flex;
     align-items: center;
     padding: 0px 12px;
-    border: 2px solid var(--c-gold);
+   border: 2px solid var(--c-gold);
   }
 
   .faq-overlay {
@@ -357,7 +357,7 @@ text-decoration: none;
   }
 
   .faq-search input {
-    font-size: 16px;
+    font-size: var(--fs-body);
         max-width: 167px;
 
   }
@@ -366,4 +366,16 @@ text-decoration: none;
     font-size: 22px;        margin-left: 43%;
 
   }
+}
+/* BATCH 26 — FAQ glass */
+.astroFaq-section, .support-section {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .astroFaq-section, .support-section { background: rgba(255, 255, 255, 0.98); }
 }
