@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import App from "./App";
 
 /**
@@ -36,26 +36,36 @@ afterEach(() => {
 });
 
 describe("application shell", () => {
+  // The intro records "seen" in sessionStorage, so without this the second test
+  // dismisses it and every later test renders a page with no intro at all.
+  beforeEach(() => {
+    window.sessionStorage.clear();
+  });
+
   it("mounts and renders the home page hero", async () => {
     render(<App />);
 
+    // The homepage now opens with the 3D solar intro. Its h1 is the hero heading;
+    // the previous copy ("Rudraksha, gemstones and consultations in one place") was
+    // replaced when the intro landed.
     expect(
-      await screen.findByRole("heading", {
-        name: /rudraksha, gemstones and consultations in one place/i,
-      })
+      await screen.findByRole("heading", { name: /your sky, mapped/i })
     ).toBeInTheDocument();
   });
 
-  it("wires the hero CTAs to real routes", async () => {
+  it("lets the visitor enter the store from the opening sequence", async () => {
     render(<App />);
 
-    const explore = await screen.findByRole("link", { name: /explore products/i });
-    const consult = screen.getByRole("link", { name: /book a consultation/i });
+    // The old hero exposed two Link CTAs (/shop/rudraksha and /vaidik-vidhya). The
+    // intro replaced them with dismiss controls, so the behaviour worth asserting is
+    // that the sequence can be left rather than trapped behind a decorative overlay.
+    const enter = await screen.findByRole("button", { name: /enter the store/i });
+    expect(screen.getByRole("button", { name: /skip intro/i })).toBeInTheDocument();
 
-    // A Link that rendered as a bare button would have no href — that is the
-    // regression this assertion exists to catch.
-    expect(explore).toHaveAttribute("href", "/shop/rudraksha");
-    expect(consult).toHaveAttribute("href", "/vaidik-vidhya");
+    fireEvent.click(enter);
+    await waitFor(() =>
+      expect(screen.queryByRole("button", { name: /enter the store/i })).not.toBeInTheDocument()
+    );
   });
 
   it("does not throw when the API is unreachable", async () => {
@@ -63,9 +73,7 @@ describe("application shell", () => {
 
     expect(() => render(<App />)).not.toThrow();
     expect(
-      await screen.findByRole("heading", {
-        name: /rudraksha, gemstones and consultations in one place/i,
-      })
+      await screen.findByRole("heading", { name: /your sky, mapped/i })
     ).toBeInTheDocument();
   });
 });

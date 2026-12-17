@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event";
 import ProductVideoManager from "./ProductVideoManager";
 import * as api from "../../api/productVideoApi";
+import API from "../../config";
 
 jest.mock("../../api/productVideoApi");
 
@@ -77,7 +78,7 @@ describe("showing the product's video", () => {
     await show();
     expect(player()).toHaveAttribute(
       "src",
-      "https://astrologicalsolutions.astrologicalsolutions.in/uploads/products/p1/old_video.mp4",
+      `${API.replace(/\/api\/v1\/?$/, "")}/uploads/products/p1/old_video.mp4`,
     );
     expect(player()).toHaveAttribute("controls");
     expect(screen.getByText("3.0 MB")).toBeInTheDocument();
