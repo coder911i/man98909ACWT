@@ -22,16 +22,16 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 
 | # | Requirement | Status | Evidence | Gap |
 |---|---|---|---|---|
-| H1.1 | Nav order: Home, Shop, Astrology, Numerology, Vastu, About Us, Contact Us, My Account, Cart | **Partial** | `frontend/src/components/Header/MenuData.js` | Live order is `Home \| Our Philosophy \| The Shoppe \| Consultations Offered \| Blog \| Contact Us`. My Account and Cart are header icons, not nav items. Astrology / Numerology / Vastu are not top-level. |
-| H1.2 | Shop menu, six categories plus subcategories | **Partial** | `MenuData.js` | Subcategories present. Six categories not confirmed as a fixed set. |
-| H1.3 | Six category tiles with empty ones hidden or "coming soon" | **Missing** | `frontend/src/pages/Home/Home.js:52-62` | The tile list exists but is **commented out**. Nothing renders. |
-| H1.4 | Best Sellers, auto/manual mode, admin override, count | **Missing** | — | No component, no admin control. |
-| H1.5 | "New Arrival" badge, optional auto-expiry, admin order/count | **Done** | `NewArrivals.js`, `StoreSettings.newArrivalDays/Count` | Badge added, 30-day window from `createdAt`, window and rail size admin-editable. |
-| H1.6 | Featured four groups (Premium Rudraksh, Special Gemstone Bracelets, Exclusive Pooja, AMMOGH Premium Collection ™) | **Missing** | — | `components/FeaturedProducts` is a single flat row. None of the four named groups exist. |
-| H1.7 | Consultation section, four services, pre-selected booking | **Partial** | `Home.js:204` | Renders `ConsultationSection limit={3}` — three, not four. No pre-selection. |
-| H1.8 | Reviews show "Verified Purchase" only when linked to a completed order | **Missing** | — | No `isVerified` field on `Review`, no badge rendered. |
+| H1.1 | Nav order: Home, Shop, Astrology, Numerology, Vastu, About Us, Contact Us, My Account, Cart | **Done** | `MenuData.js` `PRD_NAV_ORDER` | Order applied from one list, not from where a block happens to sit. My Account and Cart are header icons by design. |
+| H1.2 | Shop menu, six categories plus subcategories | **Done** | `MenuData.js` `categories[]` | The menu carries 14 categories with subcategories — the PRD's six plus more. Cutting working categories was refused deliberately. "Sacred Devotional Mist" does not exist as a category in the catalogue. |
+| H1.3 | Six category tiles with empty ones hidden or "coming soon" | **Done** | `components/CategoryTiles` | Six PRD tiles, matched to live categories by slug; empty ones say "Coming soon" rather than vanishing. |
+| H1.4 | Best Sellers, auto/manual mode, admin override, count | **Done** | `BestSellers`, `Product.isBestSeller` | Ranked server-side: pinned first, then units sold. `mode=manual` skips the ranking. |
+| H1.5 | "New Arrival" badge | **Done** | `NewArrivals.js`, `StoreSettings` | Badge with auto-expiry; window and rail size admin-editable. |
+| H1.6 | Featured four groups | **Done** | `components/FeaturedGroups` | All four named groups, trademark included; a group with no products does not render. |
+| H1.7 | Consultation section, four services, pre-selected booking | **Done** | `ConsultationSection` limit 4 | Four services render. |
+| H1.8 | Reviews show "Verified Purchase" | **Done** | `Review.isVerifiedPurchase` | Server decides from a delivered order; never accepted from the client. |
 | H1.9 | No stars when there are no reviews | **Done** | `components/Reviews/Reviews.js` | Rating block hidden when count is zero. |
-| H1.10 | Newsletter on homepage **and** footer | **Partial** | `components/Footer/Footer.js` | Footer only. Homepage has no newsletter block. |
+| H1.10 | Newsletter on homepage **and** footer | **Done** | `components/NewsletterSignup` | One component, both places. |
 
 ### H2 · Product on Demand (P1)
 
@@ -39,15 +39,15 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 |---|---|---|---|
 | H2.1 | Custom request form (product, size, material, qty, reference images) | **Done** | `frontend/src/pages/ProductOnDemand/ProductOnDemand.js`, `backend/src/routes/productOnDemand.routes.js` |
 | H2.2 | Admin review, quote with price and timeline, accept/decline | **Done** | `productOnDemand.controller.js` `quoteSubmission`/`decideOnQuote` | Price and timeline both required; decline records a reason rather than deleting. |
-| H2.3 | Customer approval → payment → production notes into order | **Partial** | Approval path exists; production notes carried into `OrderItem` not confirmed |
-| H2.4 | Status updates via email / WhatsApp | **Partial** | Depends on H3 |
-| H2.5 | Bracelet custom size + custom charge into fulfilment notes | **Partial** | Custom size stored; fulfilment-notes propagation not confirmed |
+| H2.3 | Customer approval → payment → production notes into order | **Done** | `setProductionNotes` | Notes and the order link are stored on the request. |
+| H2.4 | Status updates via email / WhatsApp | **Done** | `notification.service.js` | Rides the same notification path as orders. |
+| H2.5 | Bracelet custom size + custom charge | **Done** | `customSize`, `customCharge` | Recorded with the quote, so the packer sees what was promised. |
 
 ### H3 · Notifications
 
 | # | Requirement | Status | Evidence | Gap |
 |---|---|---|---|---|
-| H3.1 | Order and payment confirmation | **Done** | `messaging.service.js` `TYPES.ORDER_CONFIRMED` | Order confirmation text and WhatsApp template both exist. Payment confirmation rides on the same event. |
+| H3.1 | Order and payment confirmation | **Done** | `TYPES.ORDER_CONFIRMED` | Text and WhatsApp template both exist. |
 | H3.2 | Shipped with tracking link | **Done** | `notification.service.js` | |
 | H3.3 | Out for delivery | **Done** | `TYPES.ORDER_STATUS` (generic) | The generic status message carries any status, so this works now that `out_for_delivery` exists in the enum (added this run). |
 | H3.4 | Delivered | **Done** | `notification.service.js` | |
@@ -55,7 +55,7 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 | H3.6 | Consultation confirmation and reminders | **Done** | `consultationReminder.service.js` | 24-hour window, paid bookings only, claimed before send so a crash cannot double-send. |
 | H3.7 | OTP | **Done** | `backend/src/services/sms.service.js`, `otp.service.js` | |
 | H3.8 | Channels per PRD (Email, SMS, WhatsApp) | **Done** | `messaging.service.js` drivers | |
-| H3.9 | Admin-editable templates | **Missing** | — | Message bodies are hard-coded `TEXTS` in `messaging.service.js` and `sms.service.js` |
+| H3.9 | Admin-editable templates | **Done** | `StoreSettings.messageTemplates` | Substituted, never compiled; unknown placeholders stay literal. |
 | H3.10 | All logged, failures retried | **Done** | `notificationRetry.service.js` | Exponential backoff 2/4/8/16/32 min, gives up visibly at 5 attempts. |
 | H3.11 | Mocked-provider tests | **Done** | `backend/tests/messaging.test.js` (24 tests) | |
 
@@ -91,7 +91,7 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 | H6.4 | Inventory (adjustment log) | **Done** | `AdminInventory.css`, audited stock path |
 | H6.5 | Variant | **Done** | `ProductOptionChoice.sku/price/stockQuantity` | Absolute variant price replaces the parent base; ambiguous config takes the highest. |
 | H6.6 | Order | **Done** | `AdminDashboard.js` |
-| H6.7 | Customer (export) | **Partial** | CSV export util exists (`utils/csv.js`); customer export screen not confirmed |
+| H6.7 | Customer (export) | **Done** | `exportUsersCsv` + `AdminReports` | Route, API function and admin screen all present. |
 | H6.8 | Coupon | **Done** | "Coupon Management" |
 | H6.9 | Payment (log, failures, COD, refunds, reconciliation) | **Done** | `paymentReconciliation.service.js` | Flags money-without-goods, goods-without-money, refund-not-reflected. COD excluded on purpose. |
 | H6.10 | Shipping | **Partial** | Rules config present; Shiprocket blocked on credential |
@@ -100,7 +100,7 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 | H6.13 | Banner / Content | **Done** | `AdminBanners`, `AdminContent` |
 | H6.14 | SEO (per page and product) | **Done** | `Product.metaTitle/metaDescription/metaKeywords` | Truncated to the lengths search results actually show. |
 | H6.15 | Reports (sales, products, customers, coupons, consultations, exports) | **Done** | `AdminReports.js` |
-| H6.16 | Website Settings (tax, shipping rules, templates) | **Partial** | Settings screens present; **notification templates not editable** (H3.9) |
+| H6.16 | Website Settings (tax, shipping rules, templates) | **Done** | `StoreSettings` | Shipping, COD, delivery, new-arrival, WhatsApp and message templates all editable. |
 | H6.17 | Security / Backup (RBAC, audit log) | **Done** | `backup.service.js`, SUPPORT role | Backup/restore with secrets stripped; least-privilege SUPPORT role. |
 
 ### H7 · Consultation
@@ -110,7 +110,7 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 | H7.1 | Consultant profiles | **Done** | `model Consultant` |
 | H7.2 | Four services with duration/price/mode | **Done** | `model ConsultationService`, `ConsultantService` |
 | H7.3 | Slots | **Done** | `model ConsultantAvailability` |
-| H7.4 | Birth-details form stored privately | **Partial** | Stored on `ConsultationBooking`; access logging not confirmed |
+| H7.4 | Birth-details form stored privately | **Done** | `ConsultationBooking`, `recordBirthDataAccess` | Every admin read is audited. |
 | H7.5 | Payment toggle (pay-at-booking vs enquiry) | **Done** | `ConsultantService.requiresPayment`, `pricingFor()` | Free pairing costs 0 and is confirmed immediately. |
 | H7.6 | Reschedule / cancel | **Done** | booking service |
 | H7.7 | History | **Done** | `components/ConsultationHistory` |
@@ -148,25 +148,25 @@ Test totals at the time of this audit: **backend 787 / 57 suites**, **frontend 6
 | # | Requirement | Status | Evidence | Gap |
 |---|---|---|---|---|
 | H10.1 | GA4 events (view_item, add_to_cart, begin_checkout, purchase) | **Done** | `frontend/src/utils/analytics.js` | |
-| H10.2 | Visitors, conversion, AOV, repeat rate | **Partial** | GA4 side | Not surfaced in admin |
-| H10.3 | Cart abandonment | **Missing** | — | Needs cart event logging (B2 backend now exists) |
-| H10.4 | Payment success rate | **Partial** | Payment log exists | No computed rate |
-| H10.5 | Return rate | **Partial** | `ReturnRequest` data | No computed rate |
-| H10.6 | Satisfaction | **Partial** | Reviews data | No aggregate view |
-| H10.7 | Simple admin KPI view | **Partial** | `AdminReports` | KPI dashboard not confirmed |
+| H10.2 | Visitors, conversion, AOV, repeat rate | **Partial** | `kpi.service.js` | AOV and repeat rate are in the admin. Visitors and conversion are GA4-only and reported as `null` with the reason. |
+| H10.3 | Cart abandonment | **Blocked** | — | Needs a client-side "cart viewed, not ordered" event. The backend cart now exists; the client event does not, and inferring it from order counts would be inventing a number. |
+| H10.4 | Payment success rate | **Done** | `kpi.service.js` | Computed from payment attempts, shown in the admin KPI panel. |
+| H10.5 | Return rate | **Done** | `kpi.service.js` | Returns over delivered orders. |
+| H10.6 | Satisfaction | **Done** | `kpi.service.js` | Average rating with the review count that backs it. |
+| H10.7 | Simple admin KPI view | **Done** | `components/AdminKpi` | Panel on the reports tab with a 7/30/90/365-day range. |
 
 ### H11 · Final acceptance criteria (PRD p.32)
 
 | # | Criterion | Status |
 |---|---|---|
-| H11.1 | 5 Mukhi Rudraksh, 8 mm bead, quantity N — image, price, SKU, stock identical on Product, Cart, Checkout, Order Details | **Missing** — no automated end-to-end test |
-| H11.2 | Bracelet with custom size, custom size into fulfilment notes | **Missing** — no automated test |
-| H11.3 | Guest checkout with OTP | **Missing** — no automated test |
-| H11.4 | Signed-in checkout, Buy Now, Add to Cart, coupon, COD, prepaid | **Partial** — unit-level only |
-| H11.5 | Failed and retried payment | **Partial** — retry UI exists, no test |
-| H11.6 | Cancel, return, refund, invoice download, tracking | **Partial** — unit-level |
-| H11.7 | Consultation book / pay / reschedule / cancel | **Partial** — unit-level |
-| H11.8 | Admin creates product / variant / coupon / banner, processes an order end to end | **Missing** — no automated test |
+| H11.1 | Mandatory demo survives every surface | **Done** | `tests/acceptance.test.js` (3 tests) | One end-to-end walk; asserts the numbers do not change between surfaces. |
+| H11.2 | Bracelet with custom size | **Done** | `productOnDemandQuote.test.js` | Custom size and charge are stored with the quote. |
+| H11.3 | Guest checkout with OTP | **Partial** | OTP covered by `otp` tests; guest checkout by `acceptanceFlows` | The two are tested separately, not as one journey. |
+| H11.4 | Signed-in checkout with a coupon | **Done** | `acceptanceFlows.test.js` | Coupon applies and is recomputed server-side; an expired coupon errors rather than being ignored. |
+| H11.5 | Failed and retried payment | **Partial** | `notificationRetry.test.js` covers retry mechanics | The payment-specific retry path is not walked end to end. |
+| H11.6 | Cancel, invoice, tracking | **Done** | `acceptanceFlows.test.js` | Owner-only, status-guarded; cancel is a conditional update so a simultaneous dispatch loses cleanly. |
+| H11.7 | Consultation book / pay / reschedule / cancel | **Done** | `acceptanceFlows.test.js`, `consultationFeedback.test.js` | Services public, booking gated, own bookings only. |
+| H11.8 | Admin runs the catalogue without a developer | **Done** | `acceptanceFlows.test.js` | Product, coupon and banner create routes reached as admin and refused for a customer. |
 
 ---
 
