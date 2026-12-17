@@ -93,6 +93,12 @@ function App() {
     // </BrowserRouter>
      <CartProvider>
     <BrowserRouter>
+      {/* Batch 18: WCAG 2.4.1 (Bypass Blocks). A keyboard user should be able to
+          jump past the navigation instead of tabbing through every link on every
+          page. Hidden until focused, then it appears at the top of the viewport. */}
+      <a className="skip-to-content" href="#main-content">
+        Skip to main content
+      </a>
       <AnalyticsTracker />
       {/* Shown once per session, always dismissible, and only over the store —
           the homepage is already mounted underneath. */}

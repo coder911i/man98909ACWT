@@ -622,3 +622,34 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================================
+   BATCH 18 — SKIP LINK (WCAG 2.4.1 Bypass Blocks)
+
+   Visually hidden until it receives keyboard focus, then it appears at
+   the top of the viewport. It is deliberately the first focusable element
+   in the document so one Tab reaches it.
+   ========================================================= */
+.skip-to-content {
+  position: absolute;
+  top: -100px;
+  left: var(--space-4);
+  z-index: 9999;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--c-blue-800);
+  color: var(--c-white);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+  transition: top var(--dur-fast) var(--ease-out);
+}
+
+.skip-to-content:focus,
+.skip-to-content:focus-visible {
+  top: var(--space-4);
+  color: var(--c-white);
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
