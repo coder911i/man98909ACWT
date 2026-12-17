@@ -302,3 +302,21 @@
   .mn-grid { grid-template-columns: repeat(3, 64px); }
   .mn-cell { height: 64px; }
 }
+
+/* =========================================================
+   BATCH 35 — NUMEROLOGY CHECKER GLASS
+   ========================================================= */
+.mn-chip,
+.mn-facts,
+.mn-finding-group {
+  background: var(--glass-bg-solid);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
+}
+
+.mn-cell {
+  background: var(--glass-bg-solid);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+}
