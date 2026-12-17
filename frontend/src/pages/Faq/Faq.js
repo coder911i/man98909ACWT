@@ -421,7 +421,7 @@ function Refund() {
 
       <Header />
       <section className="faq-banner">
-        <PlaceholderImg slot="faq" src={bannerImg} alt="FAQ Banner" className="faq-banner-img" />
+        <PlaceholderImg slot="faq" src={bannerImg} alt="FAQ Banner" className="faq-banner-img" showImage />
 
         <div className="faq-overlay">
           <h1>Frequently Asked Question</h1>

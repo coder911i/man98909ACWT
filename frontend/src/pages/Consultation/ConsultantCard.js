@@ -6,7 +6,7 @@ import { formatINR, initials, resolveImage } from "./consultationUtils";
 export function ConsultantPhoto({ consultant, size = "md" }) {
   const src = resolveImage(consultant.photoUrl);
   return src ? (
-    <PlaceholderImg slot="consultant-card" className={`cn-photo cn-photo-${size}`} src={src} alt={consultant.name} loading="lazy" />
+    <PlaceholderImg slot="consultant-card" className={`cn-photo cn-photo-${size}`} src={src} alt={consultant.name} showImage loading="lazy" />
   ) : (
     <span className={`cn-photo cn-photo-${size} cn-photo-fallback`} aria-hidden="true">
       {initials(consultant.name)}

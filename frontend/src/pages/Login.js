@@ -104,7 +104,7 @@ const Login = () => {
       <div className="auth-scrim" aria-hidden="true" />
       <aside className="auth-brand">
         <Link to="/" className="auth-brand-logo" aria-label="Astro Logical Solutions home">
-          <PlaceholderImg slot="login" src={logo} alt="Astro Logical Solutions" />
+          <PlaceholderImg slot="login" src={logo} alt="Astro Logical Solutions" showImage />
         </Link>
         <span className="auth-brand-eyebrow">Members&rsquo; area</span>
         <h1>

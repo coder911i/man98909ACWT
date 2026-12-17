@@ -478,11 +478,11 @@ function About() {
               <div className="left-content">
                 {/* <h3>Authenticity Guaranteed</h3> */}
 
-                <PlaceholderImg slot="about" src={iso} alt="ISO" />
-                <PlaceholderImg slot="about" src={qra} alt="ISO" />
+                <PlaceholderImg slot="about" src={iso} alt="ISO" showImage />
+                <PlaceholderImg slot="about" src={qra} alt="ISO" showImage />
 
-                <PlaceholderImg slot="about" src={uk} alt="ISO" />
-                <PlaceholderImg slot="about" src={msme} alt="ISO" />
+                <PlaceholderImg slot="about" src={uk} alt="ISO" showImage />
+                <PlaceholderImg slot="about" src={msme} alt="ISO" showImage />
               </div>
             </div>
 

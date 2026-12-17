@@ -51,8 +51,49 @@ const buildSvg = (label) => {
 </svg>`;
 };
 
-const PlaceholderImg = ({ slot, alt, className = "", style, aspect, src, ...rest }) => {
+/**
+ * Renders either the pending-artwork placeholder, or the real image.
+ *
+ * By default this is a placeholder: product photography was removed pending cloud
+ * image IDs, so 60-odd product slots deliberately show a stand-in while keeping the
+ * intended source in `data-image-src`.
+ *
+ * `showImage` is the opt-in for assets that are NOT pending - a bundled brand logo,
+ * an ISO badge, a consultant portrait. Those files ship with the bundle, so drawing
+ * a dashed "LOGIN" box where the logo belongs is a defect, not a pending state.
+ *
+ * If the real image fails to load we fall back to the placeholder rather than leaving
+ * a broken-image icon, so a missing file still degrades gracefully.
+ */
+const PlaceholderImg = ({
+  slot,
+  alt,
+  className = "",
+  style,
+  aspect,
+  src,
+  showImage = false,
+  ...rest
+}) => {
   const label = slot || alt || "image pending";
+  const [failed, setFailed] = React.useState(false);
+
+  if (showImage && src && !failed) {
+    return (
+      <img
+        className={className || undefined}
+        style={aspect ? { aspectRatio: aspect, ...style } : style}
+        data-image-slot={slot || "image"}
+        data-image-src={src}
+        src={src}
+        alt={alt || ""}
+        loading="lazy"
+        decoding="async"
+        onError={() => setFailed(true)}
+        {...rest}
+      />
+    );
+  }
 
   return (
     <img

@@ -635,7 +635,7 @@ function Services({ token, flash }) {
         </div>
 
         <div className="ac-photo">
-          {shownImage && <PlaceholderImg slot="admin-consultations" className="ac-thumb" src={shownImage} alt="Service" />}
+          {shownImage && <PlaceholderImg slot="admin-consultations" className="ac-thumb" src={shownImage} alt="Service" showImage />}
           <label>
             Image (shown on the service card and page)
             <input
