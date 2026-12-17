@@ -53,6 +53,25 @@ All 97 stylesheets parse. Verified after every batch.
   `hooks/usePrefersReducedMotion.js` (WCAG 2.2.2).
 - Focus ring, reduced-motion CSS and dialog semantics were already present.
 
+## SEO coverage (after Batches 8, 10–14)
+
+| Measure | Result |
+|---|---|
+| Routed components | 36 |
+| With an SEO head | 36 |
+| **Coverage** | **100%** |
+
+Breakdown:
+- 15 pages already had Helmet before this work.
+- 19 gained a head during Batches 10–14 (11 in one pattern batch, 4 hand-patched,
+  3 private pages given noindex, 1 landing page indexed).
+- `MobileNumerology.js` is a three-line re-export of `MobileNumerologyLanding`,
+  which carries the head, so it counts as covered.
+
+Indexed pages get a canonical, Open Graph and Twitter metadata. Private surfaces
+are explicitly noindex: admin login, admin dashboard, account, wishlist, checkout,
+order confirmation, confirm-order, search results, booking steps, recorded course.
+
 ## Not verified
 
 | Item | Why |
