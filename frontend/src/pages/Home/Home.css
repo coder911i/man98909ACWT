@@ -49,7 +49,7 @@
 
 .feature-content p {
   margin-top: 4px;
-  font-size: 11px;
+  font-size: var(--fs-legal);
  color: var(--c-muted);
   font-family: var(--font-sans);
   line-height: 1.5;
@@ -96,7 +96,7 @@
   }
 
   .feature-content h4 {
-    font-size: 10px;
+    font-size: var(--fs-legal);
   }
 
   .feature-content p {
@@ -595,12 +595,12 @@
   }
 
   .vvFeature-content h4 {
-    font-size: 11px;
+    font-size: var(--fs-legal);
     line-height: 1.3;
   }
 
   .vvFeature-content p {
-    font-size: 10px;
+    font-size: var(--fs-legal);
     line-height: 1.4;
     margin-top: 4px;
   }
@@ -1051,7 +1051,7 @@
   }
 
   .rashi-card p {
-    font-size: 11px
+    font-size: var(--fs-legal)
     ;
   }
 
@@ -1213,7 +1213,7 @@
 .journal-label {
   display: block;
  color: var(--c-gold-ink);
-  font-size: 11px;
+  font-size: var(--fs-legal);
   letter-spacing: 3px;
   font-weight: 600;
   margin-bottom: 8px;
@@ -1753,7 +1753,7 @@
   }
 
   .journal-label {
-    font-size: 11px;
+    font-size: var(--fs-legal);
     margin-bottom: 10px;
   }
 
@@ -1802,7 +1802,7 @@
 
   .journal-list-meta {
     gap: 8px;
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .journal-list-meta span {
@@ -1842,7 +1842,7 @@
     top: 25px;
     left: 25px;
     padding: 10px 15px;
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .journal-featured-content {
@@ -1931,7 +1931,7 @@
 
   .journal-label {
     display: block;
-    font-size: 10px;
+    font-size: var(--fs-legal);
     letter-spacing: 2px;
     margin-bottom: 9px;
     text-align: center;
@@ -1993,7 +1993,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 5px 8px;
-    font-size: 10px;
+    font-size: var(--fs-legal);
     line-height: 1.5;
   }
 
@@ -2049,7 +2049,7 @@
     top: 18px;
     left: 15px;
     padding: 8px 12px;
-    font-size: 10px;
+    font-size: var(--fs-legal);
     border-radius: 7px;
   }
 
@@ -2204,13 +2204,13 @@
   }
 
   .journal-featured-content p {
-    font-size: 11px;
+    font-size: var(--fs-legal);
     margin-bottom: 12px;
   }
 
   .journal-read-btn {
     padding: 9px 13px;
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .journal-slider-arrow {
@@ -3200,7 +3200,7 @@
   }
 
   .small-heading {
-    font-size: 10px;
+    font-size: var(--fs-legal);
     letter-spacing: 2px;
   }
 
@@ -3546,7 +3546,7 @@
   }
 
   .expert-feature span {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .feature-divider {
@@ -3577,7 +3577,7 @@
   }
 
   .expert-feature span {
-    font-size: 10px;
+    font-size: var(--fs-legal);
   }
 
   .feature-divider {
@@ -3635,7 +3635,7 @@
   }
 
   .expert-feature span {
-    font-size: 11px;
+    font-size: var(--fs-legal);
     text-align: center;
     white-space: normal;
     line-height: 1.4;
@@ -3681,7 +3681,7 @@
   }
 
   .expert-feature span {
-    font-size: 10px;
+    font-size: var(--fs-legal);
   }
 
   .feature-divider {
@@ -3869,7 +3869,7 @@
   }
 
   .feature-item p {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 }
 
@@ -3882,7 +3882,7 @@
   }
 
   .feature-item p {
-    font-size: 10px;
+    font-size: var(--fs-legal);
   }
 
   .feature-circle {
@@ -4143,7 +4143,7 @@
  color: var(--c-navy);
   border-radius: 4px;
   padding: 5px 9px;
-  font-size: 11px;
+  font-size: var(--fs-legal);
   font-weight: 700;
 }
 
@@ -4164,7 +4164,7 @@
 
 .premium-benefit svg {
  color: var(--c-navy-2);
-  font-size: 10px;
+  font-size: var(--fs-legal);
 }
 
 .premium-customization {
@@ -4206,7 +4206,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
+  font-size: var(--fs-legal);
   font-weight: 700;
 }
 
@@ -4259,7 +4259,7 @@
 .premium-style-card strong {
   display: block;
   text-align: center;
-  font-size: 11px;
+  font-size: var(--fs-legal);
   margin-top: 5px;
  color: var(--c-ink);
 }
@@ -4273,7 +4273,7 @@
   border-radius: 50%;
  background: var(--c-gold-ink);
  color: #fff;
-  font-size: 10px;
+  font-size: var(--fs-legal);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4319,7 +4319,7 @@
 }
 
 .free-label {
-  font-size: 11px;
+  font-size: var(--fs-legal);
   font-weight: 700;
  color: var(--c-gold-ink);
 }
@@ -4371,13 +4371,13 @@
 
 .premium-design-card strong {
   display: block;
-  font-size: 11px;
+  font-size: var(--fs-legal);
   margin: 2px 0;
  color: var(--c-ink);
 }
 
 .premium-design-card>span {
-  font-size: 10px;
+  font-size: var(--fs-legal);
  color: var(--c-gold-ink);
 }
 
@@ -4468,7 +4468,7 @@
   height: 39px;
   border-radius: 8px;
   cursor: pointer;
-  font-size: 11px;
+  font-size: var(--fs-legal);
   font-weight: 700;
   letter-spacing: 0.35px;
 }
@@ -4653,7 +4653,7 @@
   }
 
   .premium-share-btn {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .premium-price-row h2 {
@@ -5087,7 +5087,7 @@
  color: var(--c-gold-ink);
   border-radius: 20px;
   padding: 5px 12px;
-  font-size: 11px;
+  font-size: var(--fs-legal);
   font-weight: 700;
   cursor: pointer;
 }
@@ -5143,7 +5143,7 @@
 }
 
 .coupon-card-body span {
-  font-size: 11px;
+  font-size: var(--fs-legal);
  color: var(--c-muted);
 }
 
@@ -6114,7 +6114,7 @@ section {
   }
 
   .feature-item p {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   /* ---------- FAQ ---------- */
@@ -6219,7 +6219,7 @@ section {
   }
 
   .expert-feature span {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .expert-buttons {
@@ -6265,7 +6265,7 @@ section {
   }
 
   .premium-image-features p {
-    font-size: 11px;
+    font-size: var(--fs-legal);
   }
 
   .premium-title-row {
@@ -6277,7 +6277,7 @@ section {
   }
 
   .premium-share-btn {
-    font-size: 11px;
+    font-size: var(--fs-legal);
     flex-shrink: 0;
   }
 
@@ -6486,7 +6486,7 @@ section {
   }
 
   .feature-item p {
-    font-size: 10px;
+    font-size: var(--fs-legal);
   }
 
   .rqf-title h2 {
@@ -6515,7 +6515,7 @@ section {
   }
 
   .expert-feature span {
-    font-size: 10px;
+    font-size: var(--fs-legal);
   }
 
   .premium-main-image-wrapper,
@@ -6929,4 +6929,78 @@ text-decoration: none;
         flex-direction: row;
         text-decoration: none;
     }
+}
+
+/* =========================================================
+   BATCH 2 — HOMEPAGE GLASS APPLICATION
+
+   Home.css had 363 token references but zero glass, so the
+   homepage still read as flat cards on a gradient. These rules
+   put the page-level primitives from Batch 1 to work here.
+
+   Performance rule: backdrop-filter is expensive, so it is NOT
+   applied to every card. Small repeated cards get a solid
+   near-white surface with the glass border and highlight; only
+   the few large, once-per-page surfaces get real blur.
+   ========================================================= */
+
+/* Large surfaces — one per page section, so blur cost is bounded. */
+.category-section,
+.mukhi-section,
+.promise-section,
+.faq-section,
+.coupons-section {
+  position: relative;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+/* Repeated cards — no blur, but the same edge language so they belong
+   to the same family as the panels above them. */
+.category-card,
+.feature-card,
+.rashi-card,
+.premium-design-card,
+.premium-offer-card,
+.premium-style-card,
+.mukhi-card,
+.calculator-card,
+.coupon-card {
+  background: var(--glass-bg-solid);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
+  transition: transform var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out);
+}
+
+.category-card:hover,
+.feature-card:hover,
+.rashi-card:hover,
+.premium-design-card:hover,
+.mukhi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--glass-highlight), var(--shadow-md);
+}
+
+/* Motion is a preference, not a decoration. */
+@media (prefers-reduced-motion: reduce) {
+  .category-card,
+  .feature-card,
+  .rashi-card,
+  .premium-design-card,
+  .mukhi-card {
+    transition: none;
+  }
+  .category-card:hover,
+  .feature-card:hover,
+  .rashi-card:hover,
+  .premium-design-card:hover,
+  .mukhi-card:hover {
+    transform: none;
+  }
 }
