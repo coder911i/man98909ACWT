@@ -1511,3 +1511,48 @@ display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap
     transform: none;
   }
 }
+
+/* =========================================================
+   BATCH 5 — CONSULTATION GLASS
+
+   Consultation.css had 137 token references and zero glass.
+   Consultant cards are repeated in a grid, so they take the solid
+   surface without blur. Panels and CTA sections get real glass.
+
+   The hero blocks are deliberately excluded: they carry imagery, and
+   a blur over a photograph only muddies it.
+   ========================================================= */
+.cn-panel,
+.cn-cta-section {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+.cn-card,
+.cn-provide-card {
+  background: var(--glass-bg-solid);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
+  transition: transform var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out);
+}
+
+.cn-card:hover,
+.cn-provide-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--glass-highlight), var(--shadow-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cn-card, .cn-provide-card { transition: none; }
+  .cn-card:hover, .cn-provide-card:hover { transform: none; }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cn-panel, .cn-cta-section { background: rgba(255, 255, 255, 0.98); }
+}
