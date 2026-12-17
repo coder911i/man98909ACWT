@@ -3487,7 +3487,7 @@ font-family: var(--font-display);
   .pagination button,
   .read-more-link,
   .nrReadMore {
-    min-height: 36px;
+    min-height: var(--control-sm);
   }
 
 }
@@ -4085,7 +4085,7 @@ text-decoration: none;
 
   .spiritual-calculator-card__button {
     width: 100%;
-    min-height: 45px;
+    min-height: var(--control);
     padding: 11px 12px;
     font-size: var(--fs-legal);
   }

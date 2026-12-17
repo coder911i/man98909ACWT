@@ -86,7 +86,7 @@
 .newsletter-input {
   flex: 1 1 auto;
   min-width: 0;
-  min-height: 48px;
+  min-height: var(--control-lg);
   padding: 0 18px;
 
   border-radius: var(--radius-pill);
@@ -117,7 +117,7 @@
 
 .newsletter-submit {
   flex: 0 0 auto;
-  min-height: 48px;
+  min-height: var(--control-lg);
   padding: 0 26px;
 
   border-radius: var(--radius-pill);

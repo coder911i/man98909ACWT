@@ -1549,7 +1549,7 @@ color:#fff;
 .offerbar-wrapper {
     margin-left: 2%;
     width: 100%;
-  min-height: 45px;
+  min-height: var(--control);
 
   display: flex;
   align-items: center;

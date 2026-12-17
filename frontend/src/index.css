@@ -290,6 +290,21 @@
 
   /* Horizontal page gutter. One value, so every page breathes the same. */
   --gutter: var(--space-5);
+
+  /* ================================================================
+     CONTROL HEIGHTS  (Batch 37)
+
+     Measured: button min-heights were declared at 36, 40, 44, 45, 46
+     and 48px. On a row of buttons that reads as sloppiness, which is
+     the "inconsistent button heights" defect.
+
+     Three sizes, by role rather than by page. 44px is the WCAG 2.5.8
+     minimum target, so it is the default and nothing goes below it on
+     a touch device.
+     ================================================================ */
+  --control-sm: 36px;   /* compact / inline actions, desktop only */
+  --control: 44px;      /* the default: WCAG 2.5.8 minimum target */
+  --control-lg: 52px;   /* primary CTAs and checkout actions */
 }
 
 @media (max-width: 768px) {
@@ -448,7 +463,7 @@ label {
   .review-arrow,
   .viewAll,
   .explore-btn {
-    min-height: 44px;
+    min-height: var(--control);
     min-width: 44px;
     display: inline-flex;
     align-items: center;
@@ -612,7 +627,7 @@ body {
   a[class*="btn"],
   input[type="submit"],
   input[type="button"] {
-    min-height: 44px;
+    min-height: var(--control);
   }
 
   /* iOS zooms the page when a focused field is under 16px. This is the single
@@ -702,7 +717,7 @@ body {
   .btn,
   [class*="-btn"],
   [class*="Btn"] {
-    min-height: 44px;
+    min-height: var(--control);
   }
 
   /* A checkbox or radio is small by design; the label is the target, so
@@ -719,7 +734,7 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 44px;
+    min-height: var(--control);
   }
 }
 

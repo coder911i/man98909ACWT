@@ -133,7 +133,7 @@
 }
 
 .retry-payment-btn {
-  min-height: 40px;
+  min-height: var(--control);
   padding: 0 var(--space-5);
  border: none;
   border-radius: var(--radius-pill);

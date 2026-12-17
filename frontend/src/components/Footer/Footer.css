@@ -874,7 +874,7 @@
     .atelier-btn {
         right: 12px;
         bottom: 15px;
-        min-height: 46px;
+        min-height: var(--control);
         padding: 0 15px;
         gap: 7px;
         font-size: var(--fs-legal);
@@ -943,7 +943,7 @@
     .atelier-btn {
         right: 10px;
         bottom: 12px;
-        min-height: 44px;
+        min-height: var(--control);
         padding: 0 13px;
         font-size: var(--fs-legal);
     }

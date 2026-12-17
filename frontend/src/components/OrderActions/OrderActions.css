@@ -12,7 +12,7 @@
 .oa-notice { margin: 0; padding: 10px 12px; border-radius: var(--radius-md);background: #e8f5e9;color: #1b5e20; font-size: var(--fs-label); }
 
 .oa-buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.oa-btn { min-height: 44px; padding: 0 16px; border-radius: var(--radius-pill);border: 2px solid var(--c-gold);background: transparent;color: var(--c-navy); font-family: inherit; font-weight: 700; font-size: var(--fs-label); cursor: pointer; }
+.oa-btn { min-height: var(--control); padding: 0 16px; border-radius: var(--radius-pill);border: 2px solid var(--c-gold);background: transparent;color: var(--c-navy); font-family: inherit; font-weight: 700; font-size: var(--fs-label); cursor: pointer; }
 .oa-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .oa-btn-gold {background: var(--c-gold); }
 .oa-btn-danger {border-color: var(--c-danger);color: var(--c-danger); }
@@ -25,11 +25,11 @@
 .oa-small { font-size: var(--fs-meta);color: var(--c-muted); }
 .oa-form { display: flex; flex-direction: column; gap: var(--space-3); }
 .oa-field { display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-meta); font-weight: 600;color: var(--c-ink); }
-.oa-field input, .oa-field select { width: 100%; box-sizing: border-box; min-height: 46px; padding: 8px 12px;border: 1.5px solid var(--c-line); border-radius: 10px;background: rgba(255, 255, 255, 0.78);color: var(--c-ink); font-family: inherit; font-size: var(--fs-body); }
+.oa-field input, .oa-field select { width: 100%; box-sizing: border-box; min-height: var(--control); padding: 8px 12px;border: 1.5px solid var(--c-line); border-radius: 10px;background: rgba(255, 255, 255, 0.78);color: var(--c-ink); font-family: inherit; font-size: var(--fs-body); }
 .oa-pin-ok {color: var(--c-success); font-weight: 500; }
 .oa-error { margin: 0;color: var(--c-danger); font-size: var(--fs-meta); }
 .oa-dates { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.oa-date { min-height: 44px; padding: 0 14px; border-radius: var(--radius-pill);border: 2px solid var(--c-line);background: #fff;color: var(--c-ink); font-family: inherit; font-weight: 600; font-size: var(--fs-label); cursor: pointer; }
+.oa-date { min-height: var(--control); padding: 0 14px; border-radius: var(--radius-pill);border: 2px solid var(--c-line);background: #fff;color: var(--c-ink); font-family: inherit; font-weight: 600; font-size: var(--fs-label); cursor: pointer; }
 .oa-date.active {background: var(--c-navy);border-color: var(--c-navy);color: var(--c-gold-light); }
 .oa-actions { display: flex; flex-direction: column-reverse; gap: var(--space-2); margin-top: var(--space-1); }
 .oa-actions .oa-btn { width: 100%; }

@@ -171,7 +171,7 @@
 .auth-back {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: var(--control);
   margin-bottom: var(--space-2);
   font-size: var(--fs-meta);
   font-weight: 600;
@@ -384,7 +384,7 @@
   background: none;
   border: none;
   padding: 8px 4px;
-  min-height: 44px;
+  min-height: var(--control);
   font: inherit;
   font-weight: 600;
   color: var(--c-aqua-ink);
@@ -432,7 +432,7 @@
   background: none;
   border: 0;
   padding: 10px 4px;
-  min-height: 44px;
+  min-height: var(--control);
   color: var(--c-aqua-ink);
   font-weight: 600;
   font-size: var(--fs-label);

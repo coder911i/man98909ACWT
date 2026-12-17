@@ -76,7 +76,7 @@
 .ch-error { margin: 0 0 var(--space-3); font-size: var(--text-sm);color: var(--c-danger); }
 
 .ch-retry {
-  min-height: 36px;
+  min-height: var(--control-sm);
   padding: 0 var(--space-4);
  border: var(--border-strong);
   border-radius: var(--radius-md);

@@ -5222,7 +5222,7 @@
 .productSlider .cardBody h4 {
   font-size: var(--fs-body-sm);
   line-height: 1.5;
-  min-height: 45px;
+  min-height: var(--control);
   margin: 0 0 8px;
 }
 
@@ -6343,7 +6343,7 @@ section {
 
   .certificate-option {
     height: auto;
-    min-height: 48px;
+    min-height: var(--control-lg);
     padding: 10px 12px;
     gap: 10px;
   }
@@ -6617,7 +6617,7 @@ section {
   width: 44px;
   height: 44px;
   min-width: 44px;
-  min-height: 44px;
+  min-height: var(--control);
 
   display: inline-flex;
   align-items: center;
@@ -6654,7 +6654,7 @@ section {
   width: 44px;
   height: 44px;
   min-width: 44px;
-  min-height: 44px;
+  min-height: var(--control);
 
   display: inline-flex;
   align-items: center;
@@ -6692,7 +6692,7 @@ section {
     width: 44px;
     height: 44px;
     min-width: 44px;
-    min-height: 44px;
+    min-height: var(--control);
     margin: var(--space-1);
   }
 }

@@ -61,7 +61,7 @@
 
 .as-input {
   flex: 1 1 240px;
-  min-height: 40px;
+  min-height: var(--control);
   padding: var(--space-2) var(--space-3);
  border: var(--border-strong);
   border-radius: var(--radius-md);
@@ -69,7 +69,7 @@
 }
 
 .as-send, .as-resolve, .as-close {
-  min-height: 40px;
+  min-height: var(--control);
   padding: 0 var(--space-4);
   border-radius: var(--radius-md);
   font-size: var(--text-sm);

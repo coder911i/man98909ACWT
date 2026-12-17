@@ -29,7 +29,7 @@
 }
 
 .rp-field input {
-  min-height: 40px;
+  min-height: var(--control);
   padding: var(--space-2) var(--space-3);
  border: var(--border-strong);
   border-radius: var(--radius-md);
@@ -67,7 +67,7 @@
 .rp-detail { margin: 0; font-size: var(--text-sm);color: var(--c-muted); }
 
 .rp-download {
-  min-height: 40px;
+  min-height: var(--control);
   padding: 0 var(--space-5);
  border: none;
   border-radius: var(--radius-pill);

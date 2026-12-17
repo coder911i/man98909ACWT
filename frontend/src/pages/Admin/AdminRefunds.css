@@ -60,7 +60,7 @@
 
 .rf-input {
   flex: 1 1 220px;
-  min-height: 40px;
+  min-height: var(--control);
   padding: var(--space-2) var(--space-3);
  border: var(--border-strong);
   border-radius: var(--radius-md);
@@ -68,7 +68,7 @@
 }
 
 .rf-record {
-  min-height: 40px;
+  min-height: var(--control);
   padding: 0 var(--space-4);
  border: none;
   border-radius: var(--radius-md);

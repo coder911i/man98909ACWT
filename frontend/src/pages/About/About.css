@@ -2027,7 +2027,7 @@ width: 38px;
 
 .pwStoryCard h4 {
   width: 100%;
-  min-height: 44px;
+  min-height: var(--control);
   margin: 15px 0 0;
   padding: 0 4px;
  color: var(--c-ink);
@@ -2379,7 +2379,7 @@ width: 38px;
   }
 
   .pwStoryCard h4 {
-    min-height: 40px;
+    min-height: var(--control);
     margin-top: var(--space-3);
     font-size: var(--fs-body);
   }
@@ -3647,7 +3647,7 @@ width: 38px;
 
   .spiritual-calculator-card__button {
     width: 100%;
-    min-height: 45px;
+    min-height: var(--control);
     padding: 11px 12px;
     font-size: var(--fs-legal);
   }

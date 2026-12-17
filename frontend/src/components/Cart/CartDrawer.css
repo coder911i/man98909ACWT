@@ -256,7 +256,7 @@
   display: block;
   position: relative;
   width: 100%;
-  min-height: 45px;
+  min-height: var(--control);
   padding: var(--space-3);
   margin-top: var(--space-3);
   cursor: pointer;
@@ -300,7 +300,7 @@
 @media (pointer: coarse) {
   .cart-checkout-btn,
   .cart-continue-btn {
-    min-height: 44px;
+    min-height: var(--control);
   }
 }
 

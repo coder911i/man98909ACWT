@@ -49,7 +49,7 @@
 .an-meta { font-size: var(--text-xs);color: var(--c-muted); }
 
 .an-remove {
-  min-height: 36px;
+  min-height: var(--control-sm);
   padding: 0 var(--space-4);
  border: var(--border-width) solid var(--c-danger);
   border-radius: var(--radius-pill);

@@ -28,7 +28,7 @@
 }
 
 .aa-select {
-  min-height: 40px;
+  min-height: var(--control);
   padding: var(--space-2) var(--space-3);
  border: var(--border-strong);
   border-radius: var(--radius-md);
@@ -102,7 +102,7 @@
 }
 
 .aa-page-btn {
-  min-height: 36px;
+  min-height: var(--control-sm);
   padding: 0 var(--space-4);
  border: var(--border-strong);
   border-radius: var(--radius-md);
