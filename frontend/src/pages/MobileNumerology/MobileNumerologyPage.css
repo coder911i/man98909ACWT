@@ -194,7 +194,7 @@
 .mnp-price {
  background: var(--c-navy);
  color: #fff;
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   padding: 26px;
 }
 .mnp-price h2,
@@ -316,7 +316,7 @@
 .mnr-form {
  background: #fff;
  border: 1px solid var(--c-ivory-2);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   padding: 22px;
  box-shadow: 0 6px 20px rgba(6, 48, 61, 0.06);
 }
@@ -354,7 +354,7 @@
 .mnr-field input[type="time"] {
   padding: 11px 12px;
  border: 1px solid var(--c-line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font: inherit;
  background: rgba(255, 255, 255, 0.78);
  color: var(--c-ink);
@@ -432,7 +432,7 @@
 .mnr-error {
   margin: 0 0 12px;
   padding: 12px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
  background: rgba(163, 21, 21, 0.08);
  color: var(--c-danger);
  border: 1px solid #f3b8b2;
@@ -446,7 +446,7 @@
 .mnr-done {
  background: #fff;
  border: 2px solid var(--c-gold);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   padding: 28px 22px;
   text-align: center;
 }

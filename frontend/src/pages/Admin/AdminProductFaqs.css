@@ -10,7 +10,7 @@
 .pfaqA-empty {
   padding: 14px;
  border: 1px dashed var(--c-line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
  color: #5b6b7d;
 }
 .pfaqA-row {
@@ -35,7 +35,7 @@
   min-width: 34px;
   padding: 5px 10px;
  border: 1px solid var(--c-line);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
  background: #fff;
   cursor: pointer;
   font: inherit;
@@ -59,7 +59,7 @@
 .pfaqA-row textarea {
   padding: 9px 11px;
  border: 1px solid var(--c-line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font: inherit;
   font-weight: 400;
   resize: vertical;
@@ -67,7 +67,7 @@
 .pfaqA-add {
   padding: 9px 16px;
  border: 1px dashed #a88a18;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
  background: transparent;
   cursor: pointer;
   font: inherit;
@@ -80,7 +80,7 @@
 .pfaqA-error {
   margin-top: var(--space-3);
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
  background: rgba(163, 21, 21, 0.08);
  border: 1px solid #f3b8b2;
  color: var(--c-danger);
@@ -95,7 +95,7 @@
 .pfaqA-cancel,
 .pfaqA-save {
   padding: 10px 20px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font: inherit;
   font-weight: 700;
   cursor: pointer;

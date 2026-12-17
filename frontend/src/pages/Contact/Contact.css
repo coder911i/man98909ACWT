@@ -278,7 +278,7 @@
 .contact-form-error,
 .contact-form-success {
     padding: 12px 16px;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     font-size: var(--fs-label);
     margin-bottom: 20px
 }

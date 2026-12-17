@@ -47,7 +47,7 @@
  background: var(--c-ink);
  color: #fff;
  border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 8px 14px;
   font-size: var(--fs-meta);
   font-weight: 600;
@@ -63,7 +63,7 @@
 .pim-notice {
   margin: 12px 0 0;
   padding: 8px 12px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: var(--fs-meta);
   line-height: 1.4;
 }
@@ -115,7 +115,7 @@
 .pim-card {
  background: rgba(255, 255, 255, 0.82);
  border: 1px solid var(--c-line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: var(--space-2);
   display: flex;
   flex-direction: column;
@@ -132,7 +132,7 @@
 .pim-thumb {
   position: relative;
   aspect-ratio: 1 / 1;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
  background: var(--c-line-soft);
 }
@@ -155,7 +155,7 @@
  color: #991b1b;
  background: #fef2f2;
  border: 1px dashed #fca5a5;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   box-sizing: border-box;
 }
 
@@ -168,7 +168,7 @@
   font-size: var(--fs-legal);
   font-weight: 700;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .pim-actions {
@@ -182,7 +182,7 @@
  background: #fff;
  color: var(--c-ink);
  border: 1px solid var(--c-line);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 5px 8px;
   font-size: var(--fs-legal);
   cursor: pointer;

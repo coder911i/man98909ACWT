@@ -112,7 +112,7 @@
     width: 270px;
     min-width: 270px;
     /* border: 1px solid line-soft; */
-    border-radius: 8px;
+    border-radius: var(--radius-md);
    background: rgba(255, 255, 255, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(18px) saturate(165%);
@@ -397,7 +397,7 @@
     width:110px;
     height:48px;
    border: 1px solid var(--c-line);
-    border-radius:6px;
+    border-radius: var(--radius-sm);
     overflow:hidden;
 }
 
@@ -582,7 +582,7 @@
 
 .faq-card {
  border: 1px solid var(--c-line-soft);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   margin-bottom: var(--space-3);
   overflow: hidden;
   transition: all .3s ease;

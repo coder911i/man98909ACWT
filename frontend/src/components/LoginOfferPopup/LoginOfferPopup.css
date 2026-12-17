@@ -86,7 +86,7 @@
 
 .lo-btn {
   min-height: 48px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
  border: 2px solid transparent;
   font-family: inherit;
   font-size: var(--fs-body);

@@ -48,7 +48,7 @@
 
 .wa-label {
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
  background: #fff;
  color: #0b2440;
   font-size: var(--fs-label);

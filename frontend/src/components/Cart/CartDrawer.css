@@ -78,7 +78,7 @@
   height: 105px;
   object-fit: contain;
  background: var(--surface-sunken);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .cart-item-info {

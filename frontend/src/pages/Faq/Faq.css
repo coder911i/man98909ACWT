@@ -15,7 +15,7 @@
   padding: 18px;
  background: #fff;
  border: 1px solid var(--c-line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-family: var(--font-sans);
   cursor: pointer;
   transition: .3s;
@@ -218,7 +218,7 @@ text-decoration: none;
   height: 350px;
   position: relative;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .faq-banner-img {
@@ -260,7 +260,7 @@ text-decoration: none;
   width: 90%;
   height: 53px;
  background: rgba(255, 255, 255, 0.78);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   display: flex;
   align-items: center;
   padding: 0px 12px;
@@ -323,7 +323,7 @@ text-decoration: none;
         width: 62%;
     height: 53px;
    background: rgba(255, 255, 255, 0.78);
-    border-radius: 16px;
+    border-radius: var(--radius-xl);
     display: flex;
     align-items: center;
     padding: 0px 12px;

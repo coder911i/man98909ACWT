@@ -255,7 +255,7 @@ margin: 0;
         height: auto;
         min-height: 0;
         overflow: hidden;
-        border-radius: 12px;
+        border-radius: var(--radius-lg);
     }
 
     .left-banner img {
@@ -481,7 +481,7 @@ margin-bottom: -40px;}
     height: 402px;
     object-fit: cover;
     border: 1px solid line-soft;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: #fff;
     padding: var(--space-5);
 }
@@ -582,7 +582,7 @@ margin-bottom: -40px;}
     color: white;
     font-family: var(--font-sans);
     padding: 5px 30px;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     font-size: var(--fs-body-sm);
 }
 
@@ -674,7 +674,7 @@ margin-bottom: -40px;}
     width: 49%;
     margin-top: 15px;
     font-family: var(--font-sans);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
 } */
 
 
@@ -1328,7 +1328,7 @@ padding: 20px 14px;
 
 .related-card {
    border: 1px solid var(--c-line-soft);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     padding: 18px;
     text-align: center;
     text-decoration: none;
@@ -1510,7 +1510,7 @@ padding: 20px 14px;
 @media (max-width: 576px) {
     .bannewr {
         margin: 20px 15px;
-        border-radius: 12px;
+        border-radius: var(--radius-lg);
     }
 
     .bannewr img {

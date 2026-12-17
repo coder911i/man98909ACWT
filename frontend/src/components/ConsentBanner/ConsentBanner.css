@@ -52,7 +52,7 @@
 .consent-btn {
   min-height: 40px;
   padding: 0 18px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-family: var(--font-sans);
   font-size: 0.82rem;
   font-weight: 600;

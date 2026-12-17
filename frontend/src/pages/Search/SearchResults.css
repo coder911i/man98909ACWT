@@ -37,7 +37,7 @@
   height: 38px;
   padding: 0 10px;
  border: 1px solid var(--c-line);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
  background: rgba(255, 255, 255, 0.78);
   font-family: inherit;
   font-size: var(--fs-label);
@@ -84,7 +84,7 @@
   min-width: 80px;
   height: 38px;
  border: 1px solid var(--c-aqua);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
  background: rgba(255, 255, 255, 0.78);
  color: var(--c-aqua-ink);
   font-weight: 700;

@@ -71,7 +71,7 @@
 .course-info div {
  background: rgba(255,255,255,.08);
   padding: 18px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .course-info h5 {
@@ -660,7 +660,7 @@ font-size:28px;
    background:#fff;
     padding:18px 25px;
     margin-bottom:18px;
-    border-radius:12px;
+    border-radius: var(--radius-lg);
    box-shadow:0 8px 20px rgba(0,0,0,.06);
     font-size: var(--fs-body-lg);
 }
@@ -1454,7 +1454,7 @@ font-size:28px;
     margin:0 auto 20px;
    background: var(--c-ivory);
     padding:25px;
-    border-radius:12px;
+    border-radius: var(--radius-lg);
    box-shadow:0 8px 20px rgba(0,0,0,.06);
 }
 

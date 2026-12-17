@@ -89,7 +89,7 @@
   min-height: 48px;
   padding: 0 18px;
 
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid rgba(8, 145, 178, 0.22);
   background: rgba(255, 255, 255, 0.82);
 
@@ -120,7 +120,7 @@
   min-height: 48px;
   padding: 0 26px;
 
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid rgba(255, 244, 200, 0.65);
   background: var(--gradient-gold);
   color: #20180A;

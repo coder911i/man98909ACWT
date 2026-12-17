@@ -1007,7 +1007,7 @@ gap:15px;
 
 padding:15px;
 
-border-radius:8px;
+border-radius: var(--radius-md);
 
 background: ivory;
 
@@ -1020,7 +1020,7 @@ border: 1px solid line-soft;
 } */
 .mega-item {
     padding: 15px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     /* background: ivory; */
     transition: .3s;
     cursor: pointer;
@@ -1057,7 +1057,7 @@ height:220px;
 
 object-fit:cover;
 
-border-radius:12px;
+border-radius: var(--radius-lg);
 
 margin-bottom: var(--space-5);
 
@@ -1107,7 +1107,7 @@ width:420px;
 height:48px;
 display:flex;
 align-items:center;background: rgba(255, 255, 255, 0.78);border: 1px solid var(--c-line);
-border-radius:8px;
+border-radius: var(--radius-md);
 padding:0 15px;
 }
 
@@ -1168,7 +1168,7 @@ height:65px;
 
 object-fit:cover;
 
-border-radius:8px;
+border-radius: var(--radius-md);
 
 }
 
@@ -1184,7 +1184,7 @@ text-align:center;
 .category-card{
 background:white;
 
-border-radius:12px;
+border-radius: var(--radius-lg);
 
 overflow:hidden;
 
@@ -1299,7 +1299,7 @@ color: var(--c-aqua-ink);
 padding: var(--space-3);
     font-size: var(--fs-label);
 
-border-radius:8px;
+border-radius: var(--radius-md);
 
 margin-bottom: var(--space-2);
 
@@ -1348,7 +1348,7 @@ gap:15px;
 padding:14px;
 border: 1px solid var(--c-line-soft);
 
-border-radius:8px;
+border-radius: var(--radius-md);
 
 cursor:pointer;
 

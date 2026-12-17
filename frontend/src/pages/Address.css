@@ -48,7 +48,7 @@
  background: var(--c-navy-2);
  color: #fff;
   padding: 13px 20px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -109,7 +109,7 @@
   margin-top: 14px;
   padding: 14px;
  background: var(--c-ivory);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
  border: 1px solid var(--c-line-soft);
 }
 
@@ -139,7 +139,7 @@
   padding: 30px;
  background: rgba(255, 255, 255, 0.82);
  border: 1px solid var(--c-line-soft);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
  box-shadow: 0 12px 35px rgba(6, 48, 61, 0.08);
   backdrop-filter: blur(14px) saturate(150%);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
@@ -216,7 +216,7 @@
   box-sizing: border-box;
   padding: 13px 14px;
  border: 1px solid var(--c-line);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
  background: rgba(255, 255, 255, 0.78);
  color: var(--c-navy-2);
   font-family: inherit;
@@ -275,7 +275,7 @@
 .save-address-btn {
   min-width: 130px;
   padding: 12px 20px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: var(--fs-label);
   font-weight: 600;
   cursor: pointer;
@@ -1990,7 +1990,7 @@ margin-bottom: 10px;
 .saved-address-card {
  background: #ffffff;
  border: 1px solid var(--c-line-soft);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 22px;
   box-sizing: border-box;
   transition: all 0.3s ease;
@@ -2146,7 +2146,7 @@ margin-bottom: 10px;
 
   padding: 0 15px;
 
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 
   font-size: var(--fs-legal);
   font-weight: 600;
@@ -2332,7 +2332,7 @@ margin-bottom: 10px;
  border: 1px solid #f1c5c5;
  background: var(--c-danger-tint);
  color: #c62828;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: var(--fs-label);
   box-sizing: border-box;
 }
@@ -2345,7 +2345,7 @@ margin-bottom: 10px;
 .empty-state {
   min-height: 180px;
  border: 1px solid var(--c-line-soft);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2416,7 +2416,7 @@ margin-bottom: 10px;
 .order-card {
  background: #ffffff;
  border: 1px solid var(--c-line-soft);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   transition: all 0.25s ease;
   backdrop-filter: blur(14px) saturate(150%);
@@ -2601,7 +2601,7 @@ margin-bottom: 10px;
 
   .account-section-card {
     padding: 15px 10px;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
   }
 
   .account-section-card .section-heading {

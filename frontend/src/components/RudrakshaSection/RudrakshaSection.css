@@ -255,7 +255,7 @@
     .left-banner {
         width: 100%;
         height: 240px;
-        border-radius: 16px;
+        border-radius: var(--radius-xl);
         overflow: hidden;
     }
 
@@ -303,7 +303,7 @@
 
     /* Product Card */
     .product-card {
-        border-radius: 16px;
+        border-radius: var(--radius-xl);
         overflow: hidden;
     }
 
@@ -410,7 +410,7 @@
         height: 42px;
         flex: none;
         padding: 0;
-        border-radius: 8px;
+        border-radius: var(--radius-md);
     }
 
     .cart-btn span {
@@ -425,7 +425,7 @@
     .view-btn {
         width: 42px;
         height: 42px;
-        border-radius: 8px;
+        border-radius: var(--radius-md);
     }
 
     .view-btn svg {
@@ -470,7 +470,7 @@
     height: 402px;
     object-fit: fill;
    border: 1px solid var(--c-line-soft);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
    background: #fff;
     padding: 1px;
 }
@@ -582,7 +582,7 @@
    color: var(--c-navy);
     font-family: var(--font-sans);
     padding: 5px 30px;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     font-size: var(--fs-body-sm);
 }
 
@@ -674,7 +674,7 @@
     width: 100%;
     margin-top: 7px;
     font-family: var(--font-sans);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
 }
 
 /* Details */
@@ -1313,7 +1313,7 @@
 
 .related-card {
    border: 1px solid var(--c-line-soft);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     padding: 18px;
     text-align: center;
     text-decoration: none;
@@ -1490,7 +1490,7 @@
 @media (max-width: 576px) {
     .bannewr {
         margin: 20px 15px;
-        border-radius: 12px;
+        border-radius: var(--radius-lg);
     }
 
     .bannewr img {
@@ -1623,7 +1623,7 @@
     flex: 1;
     width: auto;
     height: 38px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
   }
 }
 
