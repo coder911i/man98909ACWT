@@ -394,7 +394,7 @@ function Blog() {
       <section className="blog-section">
         <div className="blog-header">
           <div className="blog-header-main">
-            <h1 className="blog-heading">Spiritual Insights That Shine</h1>
+            <h2 className="blog-heading">Spiritual Insights That Shine</h2>
 
             <div className="blog-heading-divider">
               <span></span>
