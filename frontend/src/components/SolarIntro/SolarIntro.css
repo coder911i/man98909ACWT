@@ -18,11 +18,14 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
+ /* Deep black to midnight navy, with cosmic blue and royal violet settling at the
+    edges and a warm gold bloom behind the sun. Deep space reads black; the teal
+    the rest of the site uses would have made it look like an underwater scene. */
  background:
-    radial-gradient(ellipse 60% 50% at 16% 82%, rgba(46, 90, 168, 0.30) 0%, rgba(46, 90, 168, 0) 62%),
-    radial-gradient(ellipse 55% 45% at 84% 18%, rgba(120, 84, 170, 0.24) 0%, rgba(120, 84, 170, 0) 62%),
-    radial-gradient(circle at 50% 48%, rgba(232, 185, 58, 0.12) 0%, rgba(232, 185, 58, 0) 54%),
-    linear-gradient(168deg, #021A22 0%, #06303D 44%, #032430 100%);
+    radial-gradient(ellipse 60% 50% at 16% 82%, rgba(61, 139, 255, 0.26) 0%, rgba(61, 139, 255, 0) 62%),
+    radial-gradient(ellipse 55% 45% at 84% 18%, rgba(109, 74, 255, 0.24) 0%, rgba(109, 74, 255, 0) 62%),
+    radial-gradient(circle at 50% 48%, rgba(229, 188, 114, 0.14) 0%, rgba(229, 188, 114, 0) 54%),
+    linear-gradient(168deg, #03030A 0%, #080D20 46%, #03030A 100%);
   opacity: 1;
   transition: opacity 700ms var(--ease-out);
 }
@@ -50,8 +53,11 @@
    no GPU, copy still readable. */
 .solar-intro-stage--poster {
  background:
-    radial-gradient(circle at 50% 48%, rgba(255, 214, 120, 0.34) 0%, rgba(232, 150, 40, 0.16) 18%, rgba(232, 150, 40, 0) 42%),
-    radial-gradient(ellipse 50% 34% at 50% 52%, rgba(232, 185, 58, 0.16) 0%, rgba(232, 185, 58, 0) 70%);
+    radial-gradient(circle at 50% 48%, rgba(255, 224, 150, 0.40) 0%, rgba(229, 188, 114, 0.18) 18%, rgba(229, 188, 114, 0) 44%),
+    radial-gradient(ellipse 50% 34% at 50% 52%, rgba(229, 188, 114, 0.16) 0%, rgba(229, 188, 114, 0) 70%),
+    radial-gradient(ellipse 70% 50% at 18% 84%, rgba(61, 139, 255, 0.18) 0%, transparent 64%),
+    radial-gradient(ellipse 60% 46% at 82% 16%, rgba(109, 74, 255, 0.16) 0%, transparent 64%),
+    linear-gradient(168deg, #03030A 0%, #080D20 50%, #03030A 100%);
 }
 
 /* --------------------------------------------------------------- copy ------ */
@@ -423,4 +429,51 @@
 
 @media (prefers-reduced-motion: reduce) {
   .solar-intro-hover-tag { animation: none; }
+}
+
+/* =========================================================
+   CHOREOGRAPHED ENTRANCE
+
+   The 3D scene stages itself: the sun scales in over 0.9s, the orbits draw
+   between 0.5s and 2.1s, and the eight grahas grow in from 0.9s with a 0.18s
+   stagger between them. The copy follows on the same clock, so the whole
+   sequence lands at about 3s - inside the 3-5s the brief asks for.
+
+   Delays are on the elements, not JS timers: nothing to clear on unmount, and
+   the browser handles it even if a frame is dropped.
+   ========================================================= */
+
+.solar-intro-copy > * {
+  opacity: 0;
+  animation: solar-intro-rise 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+/* The eyebrow lands as the first planets appear. */
+.solar-intro-copy .solar-intro-eyebrow { animation-delay: 1.5s; }
+/* The headline after the system has started assembling. */
+.solar-intro-copy .solar-intro-title { animation-delay: 1.8s; }
+.solar-intro-copy .solar-intro-text { animation-delay: 2.05s; }
+/* The CTA is last, as the brief specifies. */
+.solar-intro-copy .solar-intro-actions { animation-delay: 2.3s; }
+.solar-intro-copy .solar-intro-cue { animation-delay: 2.6s; }
+
+@keyframes solar-intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reduced motion: show the copy immediately, no rise, no delay. The scene already
+   renders a single still frame in this mode, so there is nothing to wait for. */
+@media (prefers-reduced-motion: reduce) {
+  .solar-intro-copy > * {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
 }

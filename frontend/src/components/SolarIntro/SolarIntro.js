@@ -2,7 +2,10 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useThreeScene } from "../../three/useThreeScene";
 import "./SolarIntro.css";
 
-const loadScene = () => import("../../three/solarSystemScene");
+// The Navagraha scene: Surya at the centre with the eight grahas orbiting it.
+// solarSystemScene models the eight astronomical planets plus two gem stand-ins,
+// which is the wrong cast for an astrology entry experience.
+const loadScene = () => import("../../three/grahaScene");
 
 const STORAGE_KEY = "astro.intro.seen";
 
@@ -166,19 +169,18 @@ const SolarIntro = ({ storage = typeof window !== "undefined" ? window.sessionSt
         <p className="solar-intro-eyebrow">
           <span className="solar-intro-rule" aria-hidden="true" />
           <span className="solar-intro-star" aria-hidden="true">✦</span>
-          <span className="solar-intro-brand">AstroLogical Solutions</span>
+          <span className="solar-intro-brand">Astro Logical Solutions</span>
           <span className="solar-intro-star" aria-hidden="true">✦</span>
           <span className="solar-intro-rule" aria-hidden="true" />
         </p>
-        <h1 className="solar-intro-title">Your sky, mapped</h1>
+        <h1 className="solar-intro-title">Align with the Universe</h1>
         <p className="solar-intro-text">
-          Rudraksha, gemstones and Vedic consultations — read through the same
-          nine grahas that have guided this tradition for centuries.
+          Discover the cosmic connection behind your journey.
         </p>
 
         <div className="solar-intro-actions">
           <button type="button" className="solar-intro-enter" onClick={close} ref={enterRef}>
-            Enter the store
+            Enter the Cosmos
           </button>
           <button type="button" className="solar-intro-skip" onClick={close} ref={skipRef}>
             Skip intro

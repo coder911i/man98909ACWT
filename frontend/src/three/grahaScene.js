@@ -256,6 +256,7 @@ export const createScene = (canvas, { quality = QUALITY.HIGH, reducedMotion = fa
   });
   materials.push(orbitMaterial);
 
+  const orbitLines = [];
   GRAHAS.forEach((graha) => {
     const points = [];
     const segments = 128;
@@ -271,6 +272,10 @@ export const createScene = (canvas, { quality = QUALITY.HIGH, reducedMotion = fa
     geometries.push(geometry);
     const line = new THREE.Line(geometry, orbitMaterial);
     line.rotation.x = graha.tilt * 0.35;
+    line.material = orbitMaterial.clone();
+    line.material.opacity = 0;
+    materials.push(line.material);
+    orbitLines.push(line);
     scene.add(line);
   });
 
@@ -337,7 +342,10 @@ export const createScene = (canvas, { quality = QUALITY.HIGH, reducedMotion = fa
       mesh,
       ringMesh,
       phase: (index / GRAHAS.length) * Math.PI * 2,
-      baseDistance: graha.distance
+      baseDistance: graha.distance,
+      // Staggered entrance: the first planet starts after the sun has settled and
+      // each subsequent one follows, so the system assembles rather than appearing.
+      revealDelay: 0.9 + index * 0.18
     });
   });
 
@@ -387,11 +395,31 @@ export const createScene = (canvas, { quality = QUALITY.HIGH, reducedMotion = fa
 
     sunMesh.rotation.y = t * 0.05;
 
+    // Staged entrance. With reduced motion the system is simply present - there is no
+    // reveal to run, and a visitor who asked for less motion should not sit through one.
+    const reveal = reducedMotion ? 1 : Math.min(t / 0.9, 1);
+    sunGroup.scale.setScalar(0.001 + reveal * 0.999);
+
+    for (let i = 0; i < orbitLines.length; i += 1) {
+      const line = orbitLines[i];
+      // Orbits draw themselves in just behind the sun.
+      const progress = reducedMotion ? 1 : Math.max(0, Math.min((t - 0.5 - i * 0.06) / 0.8, 1));
+      line.material.opacity = 0.28 * progress;
+    }
+
     for (let i = 0; i < bodies.length; i += 1) {
       const body = bodies[i];
       body.pivot.rotation.y = t * body.speed + body.phase;
       body.mesh.rotation.y = t * 0.4;
       if (body.ringMesh) body.ringMesh.rotation.z = t * 0.06;
+
+      // Each planet grows in after its own delay.
+      const grow = reducedMotion
+        ? 1
+        : Math.max(0, Math.min((t - body.revealDelay) / 0.7, 1));
+      // Ease-out, so the planet settles rather than stopping dead.
+      const eased = 1 - (1 - grow) * (1 - grow);
+      body.mesh.scale.setScalar(0.001 + eased * 0.999);
     }
 
     if (!reducedMotion) {

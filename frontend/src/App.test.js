@@ -49,7 +49,7 @@ describe("application shell", () => {
     // the previous copy ("Rudraksha, gemstones and consultations in one place") was
     // replaced when the intro landed.
     expect(
-      await screen.findByRole("heading", { name: /your sky, mapped/i })
+      await screen.findByRole("heading", { name: /align with the universe/i })
     ).toBeInTheDocument();
   });
 
@@ -59,12 +59,12 @@ describe("application shell", () => {
     // The old hero exposed two Link CTAs (/shop/rudraksha and /vaidik-vidhya). The
     // intro replaced them with dismiss controls, so the behaviour worth asserting is
     // that the sequence can be left rather than trapped behind a decorative overlay.
-    const enter = await screen.findByRole("button", { name: /enter the store/i });
+    const enter = await screen.findByRole("button", { name: /enter the cosmos/i });
     expect(screen.getByRole("button", { name: /skip intro/i })).toBeInTheDocument();
 
     fireEvent.click(enter);
     await waitFor(() =>
-      expect(screen.queryByRole("button", { name: /enter the store/i })).not.toBeInTheDocument()
+      expect(screen.queryByRole("button", { name: /enter the cosmos/i })).not.toBeInTheDocument()
     );
   });
 
@@ -73,7 +73,7 @@ describe("application shell", () => {
 
     expect(() => render(<App />)).not.toThrow();
     expect(
-      await screen.findByRole("heading", { name: /your sky, mapped/i })
+      await screen.findByRole("heading", { name: /align with the universe/i })
     ).toBeInTheDocument();
   });
 });

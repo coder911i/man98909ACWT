@@ -49,7 +49,7 @@ describe("SolarIntro", () => {
 
     const dialog = screen.getByRole("dialog");
     expect(dialog.getAttribute("aria-label")).toMatch(/opening sequence/i);
-    expect(screen.getByText("Your sky, mapped")).toBeInTheDocument();
+    expect(screen.getByText("Align with the Universe")).toBeInTheDocument();
   });
 
   it("can be skipped immediately and records that it was seen", () => {
