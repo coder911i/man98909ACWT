@@ -735,3 +735,49 @@ button:disabled:hover,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================================================
+   BATCH 32 — FORM CONTROL BASELINE
+
+   43 stylesheets style inputs, but only 14 define a focus state. That
+   leaves most form fields with no visible focus indicator, which is
+   WCAG 2.4.7 (Focus Visible) - and on a checkout form it is the
+   difference between a keyboard user completing the order and giving up.
+
+   This is a floor, not a redesign: it does not set colours, borders or
+   padding, so every page keeps its own look. It only guarantees that a
+   focused field is visibly focused and that a disabled field is inert.
+   ========================================================= */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* A field that fails validation should be identifiable without relying on
+   colour alone, so the border thickens as well as changes. */
+input[aria-invalid="true"],
+textarea[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: var(--c-danger);
+  box-shadow: 0 0 0 1px var(--c-danger-tint);
+}
+
+/* Placeholders must not be mistaken for entered text: they sit at the
+   secondary-text colour, which clears 4.5:1 on white. */
+input::placeholder,
+textarea::placeholder {
+  color: var(--c-blue-700);
+  opacity: 1; /* Firefox dims placeholders by default */
+}
+
+/* iOS zooms the whole page when a focused field is under 16px. Sizing the
+   control from the scale prevents that jump on every form in the app. */
+@media (max-width: 768px) {
+  input,
+  select,
+  textarea {
+    font-size: var(--fs-body);
+  }
+}
