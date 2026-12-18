@@ -1,0 +1,891 @@
+@import "./styles/liquid-glass.css";
+@import "./styles/states.css";
+
+/* Google Fonts — Playfair Display for display/headlines, Raleway for body/title/label,
+   Source Code Pro for mono. Matches the Stitch design system exactly. */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Raleway:wght@400;600&family=Source+Code+Pro:wght@500&display=swap");
+
+/* =========================================================
+   BRAND PALETTE  (single source of truth — every stylesheet
+   uses these variables instead of hard-coded colours)
+
+   Direction: White + Aqua Blue Apple-inspired design system,
+   aligned with the Stitch design reference tokens.
+   ========================================================= */
+:root {
+  /* ================================================================
+     Palette: white + aqua blue, with solar gold as the accent.
+     ================================================================ */
+
+  /* Aqua blue — the base. Deep for text, mid for actions, light for tint. */
+  --c-blue-900: #172126;
+  --c-blue-800: #008F9E;
+  --c-blue-700: #00C9D8;
+  --c-blue-600: #00C9D8;
+  --c-blue-500: #00C9D8;   /* primary action */
+  --c-blue-400: #00C9D8;
+  --c-blue-300: #00C9D8;
+  --c-blue-200: #EAFBFC;
+  --c-blue-100: #EAFBFC;
+  --c-blue-50:  #F7FAFB;
+
+  /* Yellow — the accent. Never body text on white: it fails contrast. */
+  --c-yellow-700: #8A6A05;  /* yellow TEXT on white (5.1:1) */
+  --c-yellow-600: #B08A0A;
+  --c-yellow-500: #E8B93A;  /* the brand yellow */
+  --c-yellow-400: #F5C542;
+  --c-yellow-300: #FFD966;
+  --c-yellow-200: #FFE9A8;
+
+  /* White — surfaces and text on blue. */
+  --c-white: #FFFFFF;
+  --c-white-90: rgba(255, 255, 255, 0.90);
+  --c-white-70: rgba(255, 255, 255, 0.70);
+
+  /* ---- Stitch design reference tokens -------------------------------
+     These match the exported Stitch screens exactly. */
+  --c-space-black: #03030A;
+  --c-midnight-navy: #080D20;
+  --c-solar-gold: #FFD66B;
+  --c-antique-gold: #D8B45B;
+  --c-cosmic-violet: #7654C8;
+  --c-nebula-blue: #3D8BFF;
+  --c-aqua: #00C9D8;
+  --c-deep-aqua: #008F9E;
+  --c-pale-aqua: #EAFBFC;
+  --c-dark-text: #172126;
+  --c-secondary-text: #68777D;
+
+  /* ---- Legacy aliases ---------------------------------------------
+     The components were written against these names. They now resolve
+     to the new palette, so a hundred files do not need editing. */
+  --c-navy: #172126;
+  --c-navy-2: #008F9E;
+  --c-aqua: #00C9D8;
+  --c-aqua-ink: #00C9D8;
+  --c-aqua-light: #00C9D8;
+  --c-aqua-glow: rgba(0, 201, 216, 0.35);
+  --c-gold: var(--c-yellow-500);
+  --c-gold-light: var(--c-yellow-300);
+  --c-gold-dark: var(--c-yellow-600);
+  --c-gold-ink: var(--c-yellow-700);
+  --c-ivory: var(--c-blue-50);
+  --c-ivory-2: var(--c-blue-100);
+
+  /* ---- Text ------------------------------------------------------- */
+  --c-ink: #172126;        /* body text on white */
+  --c-ink-soft: #68777D;
+  --c-muted: #68777D;
+  --c-muted-light: #68777D;
+  --c-line: #E5EEF0;
+  --c-line-soft: #E5EEF0;
+
+  /* ---- State ------------------------------------------------------ */
+  --c-success: #14663C;
+  --c-success-tint: rgba(20, 102, 60, 0.10);
+  --c-warning: #8A5A05;
+  --c-warning-tint: rgba(232, 185, 58, 0.16);
+  --c-danger: #A31515;
+  --c-danger-tint: rgba(163, 21, 21, 0.10);
+
+  /* ---- Surfaces --------------------------------------------------- */
+  --surface-page: var(--c-blue-50);
+  --surface-raised: var(--c-white);
+  --surface-sunken: var(--c-blue-100);
+  --surface-inverse: #172126;
+  --surface-overlay: rgba(23, 33, 38, 0.62);
+
+  /* ---- Glass ------------------------------------------------------
+     One material, used by every surface. Tuned for a blue page: the
+     tint is cool white so a card over the blue gradient reads as glass
+     rather than as a grey box. */
+  --glass-bg: rgba(255, 255, 255, 0.10);
+  --glass-bg-strong: rgba(255, 255, 255, 0.18);
+  --glass-bg-solid: rgba(255, 255, 255, 0.94);
+  --glass-border: rgba(229, 238, 240, 0.28);
+  --glass-border-strong: rgba(229, 238, 240, 0.45);
+  --glass-rim-top: rgba(255, 255, 255, 0.60);
+  --glass-rim-bottom: rgba(255, 255, 255, 0.10);
+  --glass-blur: 20px;
+  --glass-saturate: 170%;
+  --glass-shadow: 0 8px 32px rgba(23, 33, 38, 0.28);
+  --glass-shadow-hover: 0 16px 48px rgba(23, 33, 38, 0.38);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  --glass-highlight-strong: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --glass-radius: 20px;
+  --glass-radius-pill: 999px;
+
+  /* Glass on a light page needs a darker tint to stay readable. */
+  --glass-light-bg: rgba(255, 255, 255, 0.72);
+  --glass-light-border: rgba(8, 145, 178, 0.20);
+  --glass-light-shadow: 0 8px 30px rgba(7, 72, 92, 0.12);
+
+/* ---- Typography --------------------------------------------------
+     A single scale; headings clamp so they stay readable at 360px
+     without a separate mobile override.
+
+     Playfair Display for display/headlines (premium serif), Raleway
+     for body/title/label (clean sans-serif). Matches the Stitch
+     design system exactly. */
+  --font-display: "Playfair Display", serif;
+  --font-sans: "Raleway", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  /* Wider jumps between the display sizes. Luxury pages read as calm because the
+     gap between body and headline is large; a compressed scale reads as a form. */
+  --text-2xl: clamp(1.5rem, 2.2vw, 1.875rem);
+  --text-3xl: clamp(1.875rem, 3vw, 2.5rem);
+  --text-4xl: clamp(2.25rem, 4.2vw, 3.4rem);
+
+  /* Headlines sit tighter than body. This is the single biggest reason premium
+     headlines read as "designed" rather than "default". */
+  --tracking-display: -0.022em;
+  --tracking-heading: -0.014em;
+  --tracking-body: 0;
+  --tracking-caps: 0.16em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.2;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+
+  /* ---- Spacing (4px base) ----------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ---- Radius, borders, shadows ----------------------------------- */
+  /* Values updated to match the Stitch design system: 6/10/12/24/9999px. */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  --border-width: 1px;
+  --border-subtle: var(--border-width) solid var(--c-line-soft);
+  --border-strong: var(--border-width) solid var(--c-line);
+
+  /* Two-layer shadows: a tight contact shadow plus a wide ambient one. A single
+     large blur reads as a grey smudge; the pair reads as a lifted surface. */
+  --shadow-sm:
+    0 1px 2px rgba(6, 48, 61, 0.06),
+    0 1px 3px rgba(6, 48, 61, 0.04);
+  --shadow-md:
+    0 2px 6px rgba(6, 48, 61, 0.06),
+    0 8px 24px rgba(6, 48, 61, 0.07);
+  --shadow-lg:
+    0 4px 12px rgba(6, 48, 61, 0.07),
+    0 18px 48px rgba(6, 48, 61, 0.11);
+
+  /* ---- Focus ------------------------------------------------------
+     Visible on every surface: a gold ring plus a navy offset reads on
+     both the ivory page and the navy sections. */
+  /* ---- Gold surface -------------------------------------------------
+     The primary button gradient lived in three stylesheets with slightly
+     different stops, so the same button looked different on different pages.
+     One token now feeds all of them. */
+  --gradient-gold: linear-gradient(180deg, #FBE7A4 0%, var(--c-yellow-500) 52%, #C79A16 100%);
+  --gradient-gold-hover: linear-gradient(180deg, #FDF0BE 0%, var(--c-yellow-400) 52%, #D4A61C 100%);
+  --shadow-gold:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 2px 6px rgba(120, 86, 8, 0.18),
+    0 10px 28px rgba(232, 185, 58, 0.32);
+
+  --focus-ring-color: var(--c-gold);
+  --focus-ring: 2px solid var(--focus-ring-color);
+  --focus-offset: 2px;
+
+  /* ---- Motion ----------------------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+
+  /* ---- Layering ----------------------------------------------------
+     Batch 38: this scale was being bypassed. Measured values in the
+     stylesheets included 99999, 9999, 9998, 3000, 2000 and 999 - the
+     classic z-index arms race, where each new element adds a 9 until
+     nobody can reason about the order.
+
+     The concrete bug that created: header dropdowns sat at 99999 while
+     modal overlays sat at 2000-3000, so a mega menu rendered ABOVE an
+     open dialog. That is backwards.
+
+     One ordered scale, lowest to highest:
+     ---------------------------------------------------------------- */
+  --z-base: 0;
+  --z-raised: 10;         /* lifted cards, sticky table headers */
+  --z-sticky: 100;        /* the header bar itself */
+  --z-dropdown: 200;      /* mega menu, search results */
+  --z-sidebar: 300;       /* mobile navigation drawer */
+  --z-overlay: 1300;      /* modal backdrop */
+  --z-modal: 1310;        /* modal panel, above its own backdrop */
+  --z-toast: 1400;        /* notifications, above modals */
+  /* Above everything: a keyboard user must be able to reach it. */
+  --z-skip: 9999;
+
+  /* ================================================================
+     TYPE SCALE  (Batch 1 — Foundation)
+
+     Before this existed there was no scale: 12px appeared 224 times,
+     13px 268 times, 14px 316 times, and 10-11px 346 times. Text sizes
+     were chosen per-stylesheet, so the same heading was a different
+     size on different pages, and a lot of body copy was below the
+     size most people can comfortably read on a phone.
+
+     This is one modular scale with a floor. Nothing below 13px for
+     real content; 12px is reserved for legal and fine print only.
+     Headings use clamp() so they scale with the viewport instead of
+     jumping at breakpoints.
+     ================================================================ */
+
+  /* Display and headings — fluid, clamped between phone and desktop.
+     Matches Stitch design tokens: Playfair Display at 56/40/32/24px. */
+  --fs-display: clamp(3.5rem, 8.4vw, 5.5rem);      /* 56px desktop */
+  --fs-h1: clamp(2rem, 3.6vw, 3rem);               /* 48px -> 32px */
+  --fs-h2: clamp(1.5rem, 2.6vw, 2.25rem);          /* 36px -> 24px */
+  --fs-h3: clamp(1.25rem, 1.9vw, 1.625rem);        /* 26px -> 20px */
+  --fs-h4: 1.25rem;                                /* 20px */
+
+  /* Body and UI. 16px is the floor for body copy.
+     Matches Stitch: body-lg 16px, body-md 14px, label-lg 14px, label-sm 12px. */
+  --fs-body-lg: 1rem;                              /* 16px */
+  --fs-body: 0.9375rem;                            /* 15px */
+  --fs-body-sm: 0.875rem;                          /* 14px */
+  --fs-label: 0.875rem;                            /* 14px */
+  --fs-label-lg: 0.875rem;                         /* 14px */
+  --fs-label-sm: 0.75rem;                          /* 12px */
+  --fs-title-lg: 1.25rem;                          /* 20px */
+  --fs-title-md: 1rem;                             /* 16px */
+  --fs-meta: 0.8125rem;                            /* 13px */
+
+  /* Fine print only — never for content a customer must read. */
+  --fs-legal: 0.75rem;                             /* 12px */
+
+  /* Line heights, paired to the scale above. */
+  --lh-tight: 1.02;
+  --lh-heading: 1.25;
+  --lh-snug: 1.4;
+  --lh-body: 1.65;
+  --lh-loose: 1.8;
+
+  /* Weights — four is enough; more makes a page look unsettled. */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Letter spacing. Large text needs slight negative tracking;
+     small caps labels need positive. */
+  --ls-tight: -0.02em;
+  --ls-normal: 0;
+  --ls-wide: 0.02em;
+  --ls-caps: 0.08em;
+
+  /* Measure — the readable line length for body copy. */
+  --measure: 68ch;
+
+  /* ---- Stitch spacing tokens --------------------------------------
+     gutter-xs 4px · gutter-sm 8px · gutter-md 16px · gutter-lg 24px ·
+     gutter-xl 32px · section 64px · page-margin 24px */
+  --gutter-xs: var(--space-1);
+  --gutter-sm: var(--space-2);
+  --gutter-md: var(--space-4);
+  --gutter-lg: var(--space-6);
+  --gutter-xl: var(--space-8);
+  --section-padding: var(--space-16);
+  --page-margin: var(--space-4);
+
+  /* ================================================================
+     CONTAINER WIDTHS  (Batch 36)
+
+     Measured across the stylesheets: containers were declared at 12
+     different max-widths — 1400, 1401, 1320, 1308, 1300, 1250, 1200,
+     1120, 1100, 850... Because each page picked its own, content did
+     not line up from one page to the next, which is exactly the
+     "incorrect container widths" defect.
+
+     1401px alongside 1400px is the clearest symptom: a one-pixel
+     difference that can only be a local hack, not a design decision.
+
+     Three widths, chosen by content type rather than by page:
+     ================================================================ */
+  --container-wide: 1400px;    /* full-bleed commerce and hero sections */
+  --container: 1200px;         /* standard page content */
+  --container-narrow: 850px;   /* policy, legal and long-form reading */
+
+  /* Horizontal page gutter. One value, so every page breathes the same. */
+  --gutter: var(--space-5);
+
+  /* ================================================================
+     CONTROL HEIGHTS  (Batch 37)
+
+     Measured: button min-heights were declared at 36, 40, 44, 45, 46
+     and 48px. On a row of buttons that reads as sloppiness, which is
+     the "inconsistent button heights" defect.
+
+     Three sizes, by role rather than by page. 44px is the WCAG 2.5.8
+     minimum target, so it is the default and nothing goes below it on
+     a touch device.
+     ================================================================ */
+  --control-sm: 36px;   /* compact / inline actions, desktop only */
+  --control: 44px;      /* the default: WCAG 2.5.8 minimum target */
+  --control-lg: 52px;   /* primary CTAs and checkout actions */
+}
+
+@media (max-width: 768px) {
+  :root { --gutter: var(--space-4); }
+}
+
+/* Responsive breakpoints (media queries cannot read custom properties,
+   so these are the single documented set the stylesheets use):
+   360px phone · 768px tablet · 1024px laptop · 1280px desktop */
+
+/* A single, consistent focus treatment for interactive elements. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+ outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+body {
+  margin: 0;
+  /* background: var(--c-ivory); */
+  /* color: var(--c-ink); */
+  /* PRD Phase D: one pairing, declared once.
+     Playfair Display for headlines, Raleway for body — matching the
+     Stitch design system exactly, with Noto Sans Devanagari for Hindi
+     legibility and system fallbacks for Windows/Android visitors. */
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont,
+    'Segoe UI Variable', 'Segoe UI', Roboto, 'Noto Sans Devanagari',
+    'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Batch 1: body copy now comes from the scale, not from an inherited default.
+     16px is the floor — below that, text is hard to read on a phone in daylight. */
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-blue-900);
+}
+
+/* ---------------------------------------------------------------
+   Global type hierarchy (Batch 1 — Foundation)
+
+   These are the defaults every page inherits. A stylesheet may still
+   override a specific heading, but it no longer has to invent a size:
+   there is now one scale, and these rules bind the tags to it.
+
+   `text-wrap: balance` stops a long heading from leaving one orphan
+   word on its own line; `pretty` does the same for paragraphs.
+   --------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 var(--space-3);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-tight);
+  color: var(--c-blue-900);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--fs-h1); font-weight: var(--fw-bold); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-h4); }
+h5 { font-size: var(--fs-body-sm); font-weight: var(--fw-semibold); }
+h6 {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+}
+
+p {
+  margin: 0 0 var(--space-4);
+  text-wrap: pretty;
+}
+
+/* Long-form prose keeps a readable measure instead of running the full
+   width of a desktop screen. */
+p:where(:not([class])) {
+  max-width: var(--measure);
+}
+
+small {
+  font-size: var(--fs-meta);
+}
+
+/* Any element that must not shrink below a comfortable reading size. */
+.legal-text,
+.policy-text {
+  font-size: var(--fs-legal);
+  line-height: var(--lh-loose);
+  color: var(--c-blue-700);
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Hide Google Translate's own UI; language is chosen from the header dropdown */
+.goog-te-banner-frame,
+.skiptranslate > iframe,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-tooltip {
+  display: none !important;
+}
+body {
+  top: 0 !important;
+}
+.goog-text-highlight {
+ background: none !important;
+ box-shadow: none !important;
+}
+
+/* =========================================================
+   MOBILE BASELINE (phones are ~all of the traffic)
+   ========================================================= */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+a,
+button,
+select,
+input,
+textarea,
+label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(232, 185, 58, 0.25);
+}
+
+@media (max-width: 768px) {
+  /* iOS Safari zooms the whole page when a field under 16px is focused */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: var(--fs-body) !important;
+  }
+
+  /* Comfortable (>= 44px) tap targets for small links / icon buttons */
+  footer a,
+  .astroFooterCol a {
+    display: inline-block;
+    padding: 12px 0;
+  }
+
+  .cartIcon,
+  .review-arrow,
+  .viewAll,
+  .explore-btn {
+    min-height: var(--control);
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-category-header {
+    padding: 13px 0;
+  }
+
+  /* Desktop-only left offsets that pushed these blocks past the right edge */
+  .premium-trust-bar,
+  .product-info-section {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box;
+    padding: 0 16px;
+  }
+
+  .product-info-heading {
+    font-size: 22px !important;
+  }
+
+  /* Shop toolbar: search on its own row, Filter + Sort side by side */
+  .shop-topbar {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    box-sizing: border-box;
+  }
+
+  .shop-topbar .category-search {
+    grid-column: 1 / -1;
+    order: -1;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    box-sizing: border-box;
+    padding: 8px 12px;
+  }
+}
+
+/* =========================================================
+   COMMERCE INTERACTIONS
+   One consistent press / disabled / motion treatment for every
+   button in the shop, cart and checkout. Declared with :where() so
+   its specificity is zero and each page keeps the final say on
+   colour — this layer only guarantees the *behaviour* matches.
+   ========================================================= */
+:where(
+  .cart-checkout-btn,
+  .cart-continue-btn,
+  .checkout-place-order-btn,
+  .checkout-gate-btn,
+  .checkout-addon-btn,
+  .checkout-link-btn,
+  .pagination-btn,
+  .top-filter-btn,
+  .support-btn,
+  .faq-btn
+) {
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+/* A press should feel like a press, not like nothing happened. */
+:where(
+  .cart-checkout-btn,
+  .cart-continue-btn,
+  .checkout-place-order-btn,
+  .checkout-gate-btn,
+  .checkout-addon-btn,
+  .checkout-link-btn,
+  .pagination-btn,
+  .top-filter-btn,
+  .support-btn,
+  .faq-btn
+):active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* A disabled primary action must look unavailable, not just ignore clicks. */
+:where(
+  .cart-checkout-btn,
+  .cart-continue-btn,
+  .checkout-place-order-btn,
+  .checkout-gate-btn,
+  .checkout-addon-btn,
+  .checkout-link-btn,
+  .pagination-btn,
+  .top-filter-btn,
+  .support-btn,
+  .faq-btn
+):disabled,
+:where(.cart-checkout-btn, .checkout-place-order-btn)[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Two primary calls to action get the same lift, so the cart and the
+   checkout feel like the same product. */
+:where(.cart-checkout-btn, .checkout-place-order-btn):hover:not(:disabled) {
+  transform: translateY(-2px);
+ box-shadow: var(--shadow-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(
+    .cart-checkout-btn,
+    .cart-continue-btn,
+    .checkout-place-order-btn,
+    .checkout-gate-btn,
+    .checkout-addon-btn,
+    .checkout-link-btn,
+    .pagination-btn,
+      .top-filter-btn,
+    .support-btn,
+    .faq-btn
+  ) {
+    transition: none;
+  }
+
+  :where(.cart-checkout-btn, .checkout-place-order-btn):hover:not(:disabled),
+  :where(.cart-checkout-btn, .cart-continue-btn, .checkout-place-order-btn):active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* ============================================================================
+   MOBILE FOUNDATIONS
+
+   The site is designed mobile-first. These rules are the floor every screen
+   stands on: no sideways scroll, comfortable tap targets, and content that
+   stays clear of notches and home indicators.
+   ========================================================================== */
+
+html {
+  /* A single wide element anywhere used to shift the whole page sideways on a
+     phone, which then felt broken. This contains it. */
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  /* Removes the grey flash on tap in favour of the explicit :active states the
+     components already define. */
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 767px) {
+  /* 44px is the smallest comfortable target on a touch screen; anything less is
+     a mis-tap waiting to happen. */
+  button,
+  [role="button"],
+  a[class*="btn"],
+  input[type="submit"],
+  input[type="button"] {
+    min-height: var(--control);
+  }
+
+  /* iOS zooms the page when a focused field is under 16px. This is the single
+     most common mobile form annoyance and it costs one rule to avoid. */
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+
+  /* Body copy on a phone sits at 15-16px; anything smaller is unreadable at
+     arm's length. */
+  body {
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+
+  /* Full-bleed sections should not butt against the screen edge. */
+  .page,
+  main {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+}
+
+/* Respect the user's motion preference at the root, so a single declaration
+   covers components that forget to check it themselves. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+   BATCH 18 — SKIP LINK (WCAG 2.4.1 Bypass Blocks)
+
+   Visually hidden until it receives keyboard focus, then it appears at
+   the top of the viewport. It is deliberately the first focusable element
+   in the document so one Tab reaches it.
+   ========================================================= */
+.skip-to-content {
+  position: absolute;
+  top: -100px;
+  left: var(--space-4);
+  z-index: var(--z-skip);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--c-blue-800);
+  color: var(--c-white);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+  transition: top var(--dur-fast) var(--ease-out);
+}
+
+.skip-to-content:focus,
+.skip-to-content:focus-visible {
+  top: var(--space-4);
+  color: var(--c-white);
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* =========================================================
+   BATCH 28 — TOUCH TARGETS AND INTERACTION STATES
+
+   WCAG 2.5.8 (Target Size, Minimum) asks for a 44x44 CSS px target.
+   Measured across the stylesheets: 22 controls already meet it, but 33
+   declare 36-40px, which is a genuine miss on a phone where the thumb is
+   the pointer.
+
+   The fix is scoped to coarse pointers only. A mouse is precise, so
+   desktop layouts keep their tighter metrics and nothing reflows there.
+   ========================================================= */
+@media (pointer: coarse) {
+  button,
+  [role="button"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  .btn,
+  [class*="-btn"],
+  [class*="Btn"] {
+    min-height: var(--control);
+  }
+
+  /* A checkbox or radio is small by design; the label is the target, so
+     grow the row instead of the control itself. */
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-width: 24px;
+    min-height: 24px;
+  }
+
+  /* Links styled as buttons need the same treatment. */
+  a[class*="-btn"],
+  a[class*="Btn"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--control);
+  }
+}
+
+/* ---------------------------------------------------------------
+   One disabled treatment for the whole site.
+
+   38 stylesheets define their own :disabled state with different
+   opacities. This is the floor: whatever a page does, a disabled
+   control is visibly inert and never responds to the pointer.
+   --------------------------------------------------------------- */
+button:disabled,
+[role="button"][aria-disabled="true"],
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Never let a disabled control react to hover. */
+button:disabled:hover,
+[role="button"][aria-disabled="true"]:hover {
+  transform: none;
+}
+
+/* ---------------------------------------------------------------
+   Reduced-motion floor for interactive elements.
+
+   21 stylesheets already honour this for their own animations; this
+   catches any control that adds a transition later without checking.
+   --------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
+   BATCH 32 — FORM CONTROL BASELINE
+
+   43 stylesheets style inputs, but only 14 define a focus state. That
+   leaves most form fields with no visible focus indicator, which is
+   WCAG 2.4.7 (Focus Visible) - and on a checkout form it is the
+   difference between a keyboard user completing the order and giving up.
+
+   This is a floor, not a redesign: it does not set colours, borders or
+   padding, so every page keeps its own look. It only guarantees that a
+   focused field is visibly focused and that a disabled field is inert.
+   ========================================================= */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* A field that fails validation should be identifiable without relying on
+   colour alone, so the border thickens as well as changes. */
+input[aria-invalid="true"],
+textarea[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: var(--c-danger);
+  box-shadow: 0 0 0 1px var(--c-danger-tint);
+}
+
+/* Placeholders must not be mistaken for entered text: they sit at the
+   secondary-text colour, which clears 4.5:1 on white. */
+input::placeholder,
+textarea::placeholder {
+  color: var(--c-blue-700);
+  opacity: 1; /* Firefox dims placeholders by default */
+}
+
+/* iOS zooms the whole page when a focused field is under 16px. Sizing the
+   control from the scale prevents that jump on every form in the app. */
+@media (max-width: 768px) {
+  input,
+  select,
+  textarea {
+    font-size: var(--fs-body);
+  }
+}
+
+/* =========================================================
+   BATCH 41 — REDUCED-MOTION SAFETY NET
+
+   Measured: 53 stylesheets declare a transition, but only 28 contain a
+   prefers-reduced-motion guard. The other 25 animate regardless of what the
+   visitor asked for, which is the "respect prefers-reduced-motion" failure.
+
+   Individual files should still handle their own motion - this is the floor
+   beneath them, not a replacement. It neutralises CSS transitions and keyframe
+   animations for every element at once.
+
+   Deliberately NOT a blanket `animation: none`: the 3D scenes are driven by
+   requestAnimationFrame in JavaScript and already render a single still frame
+   under reduced motion, so they are unaffected by this rule either way. Turning
+   off CSS animation here cannot break them.
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

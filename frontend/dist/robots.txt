@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /#/admin-login
+Disallow: /#/admin-dashboard
+Disallow: /#/admin-products
+Disallow: /#/admin-orders
+Disallow: /#/admin-customers
+Disallow: /#/admin-cms
+Disallow: /#/admin-settings
+
+Sitemap: /sitemap.xml

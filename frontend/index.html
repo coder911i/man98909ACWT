@@ -1,71 +1,21 @@
 <!doctype html>
-<!--
-  Vite entry document (Batch 20).
-  Ported from public/index.html: same meta tags, fonts, manifest and favicon.
-  public/index.html is kept untouched so the CRA build still works during the
-  transition; this file is what Vite reads.
--->
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="icon" href="/favicon.ico" />
-    <!-- viewport-fit=cover lets the page reach under a notch or a rounded corner;
-     the safe-area insets in the stylesheets keep content out of it. -->
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <meta name="theme-color" content="#071A2F" />
-    <meta
-      name="description"
-      content="Astro Logical Solutions - trusted astrology consultations, remedies and services."
-    />
-    <!-- <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet"> -->
-     <!-- <link rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Mulish:wght@200..1000&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"> -->
-
-<!-- Preconnect to Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link
-  rel="preconnect"
-  href="https://fonts.gstatic.com"
-  crossorigin
-/>
-
-<!-- Combined Google Fonts stylesheet -->
-<!-- SF Pro is the target face. It is not on Google Fonts, so the stack asks the OS
-     for it first (-apple-system / BlinkMacSystemFont resolve to SF Pro on Apple
-     devices) and falls back to Inter, which is the closest free match: same tall
-     x-height, same tight apertures, same neutral grotesque feel. -->
-<link
-  href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-  rel="stylesheet"
-/>
-
-
-    <link rel="apple-touch-icon" href="/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="/manifest.json" />
-    <!--
-      Notice the use of  in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>Astro Logical Solutions</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Astro Logical™ Solutions — Vedic Artifacts, Knowledge Hub & Studio Control Centre</title>
+    <meta name="description" content="ISO 9001 certified Rudraksha, natural Jyotish gemstones, Navagraha knowledge hub, Numerology & Vastu guide, and Studio Admin Control Centre." />
+    <meta property="og:title" content="Astro Logical™ Solutions — Vedic Artifacts & Knowledge Hub" />
+    <meta property="og:description" content="ISO 9001 certified Rudraksha, natural Jyotish gemstones, Navagraha knowledge hub, and Vedic Journal." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Raleway:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
   </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
     <div id="root"></div>
-    <script type="module" src="/src/index.js"></script>
-    </body>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
